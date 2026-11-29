@@ -84,7 +84,7 @@ class StubContentProvider implements ContentProvider {
     return STUB_CONTENT.filter(c => (!opts.type || c.type === opts.type) && (showDrafts() && opts.includeDrafts === true || c.status === 'published'));
   }
   async get(slug: string) { return STUB_CONTENT.find(c => c.slug === slug && (showDrafts() || c.status === 'published')) ?? null; }
-  async relatedTo(modelId: string) { return STUB_CONTENT.filter(c => (showDrafts() || c.status === 'published') && (c.relatedModelIds.includes(modelId) || c.tags.includes('prices'))); }
+  async relatedTo(modelId: string) { return STUB_CONTENT.filter(c => (showDrafts() || c.status === 'published') && (c.relatedModelIds.includes(modelId) || (c.type !== 'news' && c.tags.includes('prices')))); } // brand news appears only on the cars it names
 }
 
 let provider: ContentProvider | null = null;

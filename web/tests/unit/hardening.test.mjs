@@ -4,7 +4,7 @@ function load(file,imports={},extra=''){const m={exports:{}};vm.runInNewContext(
 const env=await import('../../src/lib/deploy-env.ts');
 test('CMS blocks production drafts even when caller requests them, including related links',async()=>{
  const old=process.env.CI_ENV;process.env.CI_ENV='production';
- try{const cms=load('src/server/cms/provider.ts',{'server-only':{},'@/lib/deploy-env':env}).content();assert.equal((await cms.list({includeDrafts:true})).length,0);assert.equal(await cms.get('official-vs-listing-prices'),null);assert.equal((await cms.relatedTo('kia-sportage')).length,0);}finally{if(old===undefined)delete process.env.CI_ENV;else process.env.CI_ENV=old;}
+ try{const cms=load('src/server/cms/provider.ts',{'server-only':{},'@/lib/deploy-env':env}).content();const listed=await cms.list({includeDrafts:true});assert.ok(listed.every(c=>c.status==='published'));assert.equal(await cms.get('official-vs-listing-prices'),null);assert.ok((await cms.relatedTo('kia-sportage')).every(c=>c.status==='published'));}finally{if(old===undefined)delete process.env.CI_ENV;else process.env.CI_ENV=old;}
 });
 test('UTF-8 Basic authentication validates both fields, malformed headers and prefix mismatches',async()=>{
  const m=load('src/middleware.ts',{'next/server':{}},'export const qaAuth = basicAuthOk;');

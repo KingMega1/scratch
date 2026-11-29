@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ConsentSettings from '@/components/ConsentSettings';
 import type { Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { vehicles } from '@/server/vehicles/read-model';
@@ -43,6 +44,7 @@ export default function Footer({ locale, dataVersion }: { locale: Locale; dataVe
             <li><Link prefetch={false} href={L('/contact')}>{f.contact}</Link></li>
             <li><Link prefetch={false} href={L('/privacy')}>{f.privacy}</Link></li>
             <li><Link prefetch={false} href={L('/terms')}>{f.terms}</Link></li>
+            <li><ConsentSettings label={dict(locale).consent.panelTitle} /></li>
           </ul></div>
         </div>
         <div className="gf-bottom">

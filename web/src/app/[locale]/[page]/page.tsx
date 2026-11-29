@@ -30,6 +30,7 @@ export default async function StaticPage({ params }: P) {
     <article className="wrap section prose" style={{ paddingBlockStart: 32 }}>
       <h1 className="h-page">{title}</h1>
       <p>{body}</p>
+      {page === 'privacy' ? <p>{dict(locale).consent.policyCopy}</p> : null}
       {page === 'methodology' ? (
         <>
           <p className="small tnum">{locale === 'ar' ? 'نسخة البيانات' : 'Data version'}: <bdi>{meta.registry_version}</bdi> · {locale === 'ar' ? 'لقطة' : 'Snapshot'}: <bdi>{meta.snapshot_id}</bdi></p>

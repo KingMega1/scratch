@@ -6,7 +6,8 @@ import '@/styles/site.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageView from '@/components/PageView';
-import { GtmHead, GtmNoScript } from '@/components/GoogleTagManager';
+import ConsentBanner from '@/components/ConsentBanner';
+import { GtmHead } from '@/components/GoogleTagManager';
 import { LOCALES, dirOf, isLocale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { SITE_URL } from '@/lib/seo';
@@ -43,11 +44,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         {env === 'production' ? <GtmHead /> : null}
       </head>
       <body>
-        {env === 'production' ? <GtmNoScript /> : null}
         <a className="skip" href="#main">{t.skip}</a>
         <Header locale={locale} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} dataVersion={meta.registry_version} />
+        <ConsentBanner locale={locale} />
         <PageView universeVersion={meta.registry_version} />
       </body>
     </html>

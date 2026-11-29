@@ -553,12 +553,21 @@ test.describe('production-only boundaries (local build, no deploy)',()=>{
     expect(await page.evaluate(()=>localStorage.getItem('ci_events'))).toBeNull();
     await expect(page.locator('html')).toHaveAttribute('data-env','prod');
   });
-  test('production loads GTM-5WVQ2M7S once, with noscript fallback, and CSP allows it',async({request})=>{
+  test('production loads GTM-5WVQ2M7S once, consent denied by default, no noscript tag, and CSP allows it',async({request,page})=>{
+    await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({status:200,contentType:'application/javascript',body:''}));
     for(const l of ['ar','en']){
       const res=await request.get(`/${l}`);const html=await res.text();
-      // count real <script> tags; the React flight payload repeats the markup as text
-      expect(html.match(/<script[^>]*src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=GTM-5WVQ2M7S"/g)?.length).toBe(1);
-      expect(html).toContain('googletagmanager.com/ns.html?id=GTM-5WVQ2M7S');
+      // the server HTML never carries the container tag: the boot script injects it after the consent default
+      expect(html).not.toMatch(/<script[^>]*src="https:\/\/www\.googletagmanager\.com\/gtm\.js/);
+      // opt-in (R4): no consent can be given without JS, so there is no noscript tag
+      expect(html).not.toContain('googletagmanager.com/ns.html');
+      const at=html.indexOf("gtag('consent','default'");
+      expect(at).toBeGreaterThan(-1);
+      expect(at).toBeLessThan(html.indexOf('googletagmanager.com/gtm.js'));
+      await page.goto(`/${l}`);
+      await expect(page.locator('script[src="https://www.googletagmanager.com/gtm.js?id=GTM-5WVQ2M7S"]')).toHaveCount(1);
+      const first=await page.evaluate(()=>Array.from((window as unknown as {dataLayer:any[]}).dataLayer[0]).slice(0,3));
+      expect(first).toEqual(['consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}]);
       const csp=res.headers()['content-security-policy'];
       expect(csp).toMatch(/script-src [^;]*https:\/\/www\.googletagmanager\.com/);
       expect(csp).toMatch(/connect-src [^;]*google-analytics\.com/);
@@ -706,6 +715,31 @@ test.describe('buyer journey end to end', () => {
       await page.locator(`a[href="/${l}/cars/${target}"]`).first().click();
       await expect(page).toHaveURL(new RegExp(`/${l}/cars/${target}$`));
       await expect(page.locator('h1')).toBeVisible();
+    });
+  }
+});
+
+test.describe('cookie consent (opt-in)', () => {
+  for (const l of ['ar', 'en'] as const) {
+    test(`${l}: nothing stored before a choice; reject then change from the footer`, async ({ page, context }) => {
+      await page.goto(`/${l}`);
+      const banner = page.locator('.consent[data-consent="banner"]');
+      await expect(banner).toBeVisible();
+      await expect(banner.locator('button')).toHaveCount(3);
+      expect((await context.cookies()).map(c => c.name)).not.toContain('ci_consent');
+      expect(await page.evaluate(() => localStorage.getItem('ci_anon'))).toBeNull();
+      await banner.locator('button').nth(1).click();
+      expect((await context.cookies()).find(c => c.name === 'ci_consent')?.value).toMatch(/^v1\.a0\./);
+      await page.reload();
+      await expect(page.locator('.consent[data-consent]')).toHaveCount(0);
+      await page.locator('.gf-link').click();
+      const box = page.locator('.consent input[name="analytics"]');
+      await expect(box).not.toBeChecked();
+      await box.check();
+      await page.locator('.consent-actions button').first().click();
+      expect((await context.cookies()).find(c => c.name === 'ci_consent')?.value).toMatch(/^v1\.a1\./);
+      await page.reload();
+      await expect.poll(() => page.evaluate(() => localStorage.getItem('ci_anon'))).not.toBeNull();
     });
   }
 });

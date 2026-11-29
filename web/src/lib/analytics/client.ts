@@ -1,4 +1,5 @@
 'use client';
+import { parseConsent } from '@/lib/consent';
 import { FORBIDDEN_KEYS, JOURNEY_STAGE, SCHEMA_VERSION, WEB_EVENTS, type WebEvent } from './contract';
 
 /* Browser transport: window.dataLayer (GTM-compatible) + optional same-origin collector.
@@ -31,7 +32,10 @@ export function track(event: WebEvent, props: Props = {}) {
   if (!required) return;
   const clean: Props = {};
   for (const [k, v] of Object.entries(props)) if (!FORBIDDEN_KEYS.test(k)) clean[k] = v;
-  if (!anon) { anon = store.get('ci_anon') || uuid(); store.set('ci_anon', anon); }
+  // The visitor id is persisted only after a "yes"; otherwise it lives in memory for this page load.
+  const consented = !!parseConsent(document.cookie)?.analytics;
+  if (!anon) anon = (consented && store.get('ci_anon')) || uuid();
+  if (consented) store.set('ci_anon', anon);
   if (!session) session = uuid();
   const qs = new URLSearchParams(location.search);
   const env = ['prod', 'staging', 'qa', 'dev'].includes(qs.get('env') || '') ? qs.get('env') : (document.documentElement.dataset.env || 'dev');
@@ -44,13 +48,13 @@ export function track(event: WebEvent, props: Props = {}) {
     session_id: session, anon_id: anon, client_seq: ++seq, source_app: 'web',
     engine_version: (ctx.engine_version as string) ?? null, universe_version: (ctx.universe_version as string) ?? null,
     result_id: (ctx.result_id as string) ?? null,
-    env, is_test: env !== 'prod' || !!qs.get('synthetic_id'), consent_state: 'essential',
+    env, is_test: env !== 'prod' || !!qs.get('synthetic_id'), consent_state: consented ? 'analytics' : 'essential',
     lang: document.documentElement.lang, locale: document.documentElement.lang, viewport: innerWidth < 600 ? 'mobile' : innerWidth < 1024 ? 'tablet' : 'desktop',
     page: location.pathname, route, journey_stage: JOURNEY_STAGE[route] || 'other', referrer_origin, props: clean,
   };
   (window.dataLayer = window.dataLayer || []).push(e);
   const endpoint = document.querySelector<HTMLMetaElement>('meta[name="ci-track-endpoint"]')?.content || '';
-  if (endpoint && navigator.sendBeacon) navigator.sendBeacon(endpoint, new Blob([JSON.stringify(e)], { type: 'application/json' }));
+  if (endpoint && consented && navigator.sendBeacon) navigator.sendBeacon(endpoint, new Blob([JSON.stringify(e)], { type: 'application/json' }));
   // QA buffer (persistent browsing trail in localStorage): non-production builds only.
   if (document.documentElement.dataset.env !== 'prod') {
     try { const buf = JSON.parse(store.get('ci_events') || '[]'); buf.push(e); store.set('ci_events', JSON.stringify(buf.slice(-300))); } catch { /* ignore */ }
