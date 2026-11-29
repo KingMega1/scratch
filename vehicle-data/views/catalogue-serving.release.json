@@ -3,7 +3,7 @@
   "release_id": "P2-CEO-CONFIRMED-20261102-R1",
   "state": "VERIFYING",
   "acceptance": "P2_ACCEPTED_FIELDS_ONLY",
-  "generated_as_of": "2026-11-08",
+  "generated_as_of": "2026-11-29",
   "identity_authority": {
     "version": "U11-2026-09-26",
     "commit": "1947c0d0bd979f92720324fba68b13f2b767f71d",
@@ -20,17 +20,17 @@
       "id_accepted": 283,
       "price_accepted": 215,
       "price_tier_a": 133,
-      "price_source_dated": 132,
+      "price_source_dated": 124,
       "market_status_official": 37,
       "specs_accepted": 200,
-      "warranty_accepted": 110,
+      "warranty_accepted": 112,
       "brochure_accepted": 84,
       "hero_accepted": 84,
-      "hero_accepted_hq": 80,
+      "hero_accepted_hq": 78,
       "hero_limited_archive": 123,
       "gallery_models": 72,
       "logo_accepted": 254,
-      "fully_enriched": 40
+      "fully_enriched": 42
     }
   },
   "relation": "Website on-sale set equals pinned U11 on-sale set (283). 'accepted' carries only P2-ACCEPTED values; absent means UNKNOWN. P1 recommendation semantics unchanged.",
@@ -42873,7 +42873,6 @@
       "price_status": "ACCEPTED",
       "conflicts": [],
       "missing_evidence": [
-        "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"
       ],
       "accepted": {
@@ -42884,218 +42883,177 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 889990,
+          "price_from": 899990,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "Comfort",
-              "price_egp": 889990,
+              "price_egp": 899990,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-001",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-001",
+              "printed_date": "2026-11-25"
             },
             {
               "model_year": null,
               "label": "Luxury",
-              "price_egp": 989990,
+              "price_egp": 999990,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-002",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-002",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "airbags": [
             {
-              "value": "2",
-              "unit": "count",
-              "applicability": "Classic",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "2",
+              "value": "4",
               "unit": "count",
               "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             },
             {
               "value": "6",
               "unit": "count",
               "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
+            }
+          ],
+          "boot_l": [
+            {
+              "value": "406",
+              "unit": "L",
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "engine": [
             {
               "value": "1.5L",
               "unit": "",
-              "applicability": "Classic",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "1.5L",
-              "unit": "",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "1.5L",
-              "unit": "",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            }
-          ],
-          "fuel_tank_l": [
-            {
-              "value": "45",
-              "unit": "l",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "height_mm": [
             {
-              "value": "1489",
+              "value": "1490",
               "unit": "mm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            }
-          ],
-          "kerb_weight_kg": [
-            {
-              "value": "1230",
-              "unit": "kg",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "length_mm": [
             {
-              "value": "4601",
+              "value": "4607",
               "unit": "mm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "power_hp": [
             {
-              "value": "120 @ 6000",
+              "value": "110",
               "unit": "hp",
-              "applicability": "Classic",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "120 @ 6000",
-              "unit": "hp",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "120 @ 6000",
-              "unit": "hp",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "torque_nm": [
             {
-              "value": "150 @ 4500",
+              "value": "140",
               "unit": "Nm",
-              "applicability": "Classic",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "150 @ 4500",
-              "unit": "Nm",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "150 @ 4500",
-              "unit": "Nm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "transmission": [
             {
               "value": "CVT",
               "unit": "",
-              "applicability": "Classic",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "CVT",
-              "unit": "",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
-            },
-            {
-              "value": "CVT",
-              "unit": "",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "wheelbase_mm": [
             {
               "value": "2680",
               "unit": "mm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ],
           "width_mm": [
             {
               "value": "1818",
               "unit": "mm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/mg5/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
             }
           ]
         },
-        "warranty": null,
+        "warranty": [
+          {
+            "value": "6 years / 150000 km",
+            "unit": "",
+            "applicability": "Comfort / Luxury",
+            "issuer": "MG Egypt",
+            "source": "drive:1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6#page=4"
+          }
+        ],
         "brochures": [
           {
-            "drive_id": null,
-            "title": "V2-MG5-Amended-Brochure-FINAL.pdf",
-            "issuer": "MG Egypt official site (www.mgmotor.com.eg)",
-            "scope": "View Brochure",
-            "url": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf"
+            "drive_id": "1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6",
+            "title": "MG 5- Final.pdf",
+            "issuer": "MG Egypt",
+            "scope": "Comfort, Luxury",
+            "url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view",
+            "sha256": "7429cd1c7c61aaab56bea7159f022459811474d68fe9483ba9dbe9daecd85705"
           }
         ],
         "logo": {
@@ -43122,55 +43080,107 @@
           }
         },
         "hero_image": {
-          "src": "/media/p2/models/mg-5.webp",
-          "credit": "MG Egypt / Mansour",
-          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
-          "image_url": "https://www.mgmotor.com.eg/wp-content/uploads/2022/06/0009-3.jpg",
+          "src": "/media/p2/models/mg-5-2026.webp",
+          "credit": "MG",
+          "source_url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view",
+          "image_url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view#xref=117",
           "flags": [],
           "status": "ACCEPT",
-          "quality_class": "HQ",
-          "sha256": "99944d2099cc11dca6116f046d6352ef6dafb972cddde83a7f0c745998df9c1b",
+          "quality_class": "WEB",
+          "sha256": "518b6b3314af3aea7840a047b06218607930480aa12be7241f57cde55f830783",
           "meta": {
-            "view_angle": "side",
-            "color": "white",
+            "view_angle": "front_3q",
+            "color": "silver",
             "setting": "studio",
             "people": false,
             "model_year": null,
             "trim": null,
-            "width": 1920,
-            "height": 1080,
-            "served_file_sha256": "c19bdaa2bf5ae11e21ee6f0a52f6f517ec6f4190390f286ce1ef7acb1b2c1201",
-            "alt_en": "White MG 5, side view",
-            "alt_ar": "ام جي ام جي 5 - منظر جانبي"
+            "width": 1173,
+            "height": 830,
+            "served_file_sha256": "66be1996253f7fd1ea572f27817c1644d5d40ee4023df4b45860068f49025af2",
+            "alt_en": "All-new MG 5, silver, front three-quarter view",
+            "alt_ar": "ام جي 5 الجديدة كليًا - منظر أمامي جانبي"
           }
         },
         "hero_image_limited": null,
         "gallery": [
           {
-            "asset_id": "d7bd11a37ec8",
-            "sha256": "d7bd11a37ec8177b36a3b601a48f0d2d78c54d4a391ed026638722892796f11c",
-            "width": "1139",
-            "height": "800",
+            "asset_id": "41a4b96fe653",
+            "sha256": "41a4b96fe6536be69db559a9ece2295b3703196a617f37d97b1f7ed05d420ba9",
+            "width": "758",
+            "height": "623",
             "quality_class": "WEB",
-            "url": "https://www.mgmotor.com.eg/wp-content/uploads/2022/07/MG5_ME_1.5L-CVT-DEL_Blue_Front-70_Beauty.jpg",
-            "page": "https://www.mgmotor.com.eg/model/mg5/",
-            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13)",
+            "url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view#xref=4",
+            "page": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view",
+            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13; brochure supplied by CEO, MG Go 2026-11-29)",
             "status": "ACCEPT",
-            "src": "/media/p2/models/mg-5/01.webp",
+            "src": "/media/p2/models/mg-5/2026-01.webp",
             "meta": {
-              "view_angle": "front_3q",
-              "color": "blue",
-              "setting": "outdoor",
+              "view_angle": "front",
+              "color": "silver",
+              "setting": "studio",
               "people": false,
               "model_year": null,
               "trim": null,
-              "width": 1139,
-              "height": 800,
-              "served_file_sha256": "c1d4b3d7dd726f9279ee94bdc950fa4e43c24584ba843118dcdd13cf1d5cd8bf",
-              "alt_en": "Blue MG 5, front three-quarter view",
-              "alt_ar": "ام جي ام جي 5 - منظر أمامي جانبي"
+              "width": 758,
+              "height": 623,
+              "served_file_sha256": "e1ea6c81e9ae2cc6069141c79003fdfca570fc07580f1ae4a60f7c9be09a60a7",
+              "alt_en": "All-new MG 5, silver, front view",
+              "alt_ar": "ام جي 5 الجديدة كليًا - منظر أمامي"
             },
-            "credit": "MG Egypt / Mansour"
+            "credit": "MG"
+          },
+          {
+            "asset_id": "40b137d2634a",
+            "sha256": "40b137d2634a6bd9fade9f98340102856a01ec49112a75f85f489de03cc1ff23",
+            "width": "758",
+            "height": "622",
+            "quality_class": "WEB",
+            "url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view#xref=10",
+            "page": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view",
+            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13; brochure supplied by CEO, MG Go 2026-11-29)",
+            "status": "ACCEPT",
+            "src": "/media/p2/models/mg-5/2026-02.webp",
+            "meta": {
+              "view_angle": "interior",
+              "color": null,
+              "setting": "interior",
+              "people": false,
+              "model_year": null,
+              "trim": null,
+              "width": 758,
+              "height": 622,
+              "served_file_sha256": "d47624d9f23385dd1380a0b92278505671ec16bb6f0f480408be6de7bed852e9",
+              "alt_en": "All-new MG 5 cabin: steering wheel, dashboard and centre screen",
+              "alt_ar": "ام جي 5 الجديدة كليًا - المقصورة الداخلية"
+            },
+            "credit": "MG"
+          },
+          {
+            "asset_id": "7a9f371264d8",
+            "sha256": "7a9f371264d8009a1bd2178f08263b077dd02293140b677dae09146090e3b21a",
+            "width": "494",
+            "height": "323",
+            "quality_class": "WEB",
+            "url": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view#xref=5",
+            "page": "https://drive.google.com/file/d/1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6/view",
+            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13; brochure supplied by CEO, MG Go 2026-11-29)",
+            "status": "ACCEPT",
+            "src": "/media/p2/models/mg-5/2026-03.webp",
+            "meta": {
+              "view_angle": "detail",
+              "color": "silver",
+              "setting": "studio",
+              "people": false,
+              "model_year": null,
+              "trim": null,
+              "width": 494,
+              "height": 323,
+              "served_file_sha256": "41cf947985cfcc586eb94a5e614b7ecdb0471d0c02f61434b6e8fa721f395d24",
+              "alt_en": "All-new MG 5 open boot with luggage",
+              "alt_ar": "ام جي 5 الجديدة كليًا - شنطة السيارة"
+            },
+            "credit": "MG"
           }
         ],
         "conflicts": [
@@ -43326,27 +43336,41 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 1750000,
+          "price_from": 1775000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "Trophy",
-              "price_egp": 1750000,
+              "price_egp": 1775000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-011",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-011",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "airbags": [
@@ -43623,24 +43647,38 @@
           "price_from": 1325000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "G50 Plus",
               "price_egp": 1325000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-007",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-007",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "engine": [
@@ -43793,24 +43831,38 @@
           "price_from": 1175000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "Luxury",
               "price_egp": 1175000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-006",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-006",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "engine": [
@@ -44032,36 +44084,33 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 1550000,
+          "price_from": 1675000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
-              "label": "HS AS33 LUX",
-              "price_egp": 1550000,
-              "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
-              "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
-            },
-            {
-              "model_year": null,
               "label": "HS HEV",
-              "price_egp": 1650000,
+              "price_egp": 1675000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-010",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-010",
+              "printed_date": "2026-11-25",
               "powertrain": "hybrid",
               "plug_in": false,
               "powertrain_source": {
@@ -44071,7 +44120,13 @@
                 "rule": "VP-1"
               }
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "airbags": [
@@ -44364,7 +44419,21 @@
         ],
         "conflicts": [
           "power_hp: SP-1 CONFLICT: MG Egypt HS page prose 221 hp vs spec table 200 hp (hybrid)"
-        ]
+        ],
+        "powertrains": [
+          "hybrid"
+        ],
+        "powertrains_correction": {
+          "rc1": [
+            "hybrid",
+            "petrol"
+          ],
+          "to": [
+            "hybrid"
+          ],
+          "rule": "VP-2",
+          "basis": "AT-39 version powertrains from accepted price lists (registry/version_powertrains_20261108.csv)"
+        }
       }
     },
     {
@@ -44409,24 +44478,38 @@
           "price_from": 1425000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "Luxury",
               "price_egp": 1425000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-008",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-008",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "airbags": [
@@ -44672,29 +44755,42 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 1959990,
+          "price_from": 1989990,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
-              "label": "RX9",
-              "price_egp": 1959990,
+              "label": "RX9 PHEV",
+              "price_egp": 1989990,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
-              "powertrain": "PHEV"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-012",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-012",
+              "powertrain": "PHEV",
+              "printed_date": "2026-11-25"
             }
           ],
-          "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "battery_kwh": [
@@ -45027,7 +45123,6 @@
       "price_status": "ACCEPTED",
       "conflicts": [],
       "missing_evidence": [
-        "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"
       ],
       "accepted": {
@@ -45038,201 +45133,224 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 1165000,
+          "price_from": 1050000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
-              "label": "ZS Plus",
+              "label": "ZS COM",
+              "price_egp": 1050000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
+              "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-003",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-003",
+              "printed_date": "2026-11-25"
+            },
+            {
+              "model_year": null,
+              "label": "ZS LUX",
               "price_egp": 1165000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-004",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-004",
+              "printed_date": "2026-11-25"
+            },
+            {
+              "model_year": null,
+              "label": "ZS Turbo",
+              "price_egp": 1290000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
+              "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-005",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-005",
+              "printed_date": "2026-11-25"
             }
-          ]
+          ],
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "airbags": [
             {
-              "value": "4",
+              "value": "2",
               "unit": "count",
               "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             },
             {
               "value": "4",
               "unit": "count",
               "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             },
             {
-              "value": "4",
+              "value": "6",
               "unit": "count",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
+            }
+          ],
+          "boot_l": [
+            {
+              "value": "443",
+              "unit": "L",
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
           "engine": [
             {
               "value": "1.5L",
               "unit": "",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             },
             {
-              "value": "1.5L",
+              "value": "1.5L Turbo",
               "unit": "",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "1.5L",
-              "unit": "",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
-          "fuel_tank_l": [
+          "height_mm": [
             {
-              "value": "48",
-              "unit": "l",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "45",
-              "unit": "l",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "value": "1635",
+              "unit": "mm",
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
-          "kerb_weight_kg": [
+          "length_mm": [
             {
-              "value": "1258",
-              "unit": "kg",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "1318",
-              "unit": "kg",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "value": "4430",
+              "unit": "mm",
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
           "power_hp": [
             {
-              "value": "119 @ 5600",
+              "value": "110",
               "unit": "hp",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             },
             {
-              "value": "119 @ 5600",
+              "value": "170",
               "unit": "hp",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "118 @ 6000",
-              "unit": "hp",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
           "torque_nm": [
             {
-              "value": "150",
+              "value": "140",
               "unit": "Nm",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
+              "applicability": "Comfort / Luxury",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             },
             {
-              "value": "150",
+              "value": "275",
               "unit": "Nm",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "180 @ 4500",
-              "unit": "Nm",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
           "transmission": [
             {
-              "value": "4 Speed Automatic",
-              "unit": "",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
-              "value": "4 Speed Automatic",
-              "unit": "",
-              "applicability": "Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
-            {
               "value": "CVT",
               "unit": "",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ],
           "wheelbase_mm": [
             {
-              "value": "2585",
+              "value": "2610",
               "unit": "mm",
-              "applicability": "Comfort",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/zs/"
-            },
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
+            }
+          ],
+          "width_mm": [
             {
-              "value": "2585",
+              "value": "1818",
               "unit": "mm",
-              "applicability": "New ZS / Luxury",
-              "issuer": "mg_eg_web",
-              "source": "https://www.mgmotor.com.eg/model/new-zs/"
+              "applicability": "Comfort / Luxury / Luxury Turbo",
+              "issuer": "MG Egypt",
+              "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
             }
           ]
         },
-        "warranty": null,
+        "warranty": [
+          {
+            "value": "6 years / 150000 km",
+            "unit": "",
+            "applicability": "Comfort / Luxury / Luxury Turbo",
+            "issuer": "MG Egypt",
+            "source": "drive:18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-#page=4"
+          }
+        ],
         "brochures": [
           {
-            "drive_id": null,
-            "title": "ZS-Brochure_compressed.pdf",
-            "issuer": "MG Egypt official site (www.mgmotor.com.eg)",
-            "scope": "View Brochure",
-            "url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf"
+            "drive_id": "18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-",
+            "title": "MG ZS- Final.pdf",
+            "issuer": "MG Egypt",
+            "scope": "Comfort, Luxury, Luxury Turbo",
+            "url": "https://drive.google.com/file/d/18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-/view",
+            "sha256": "1fe1caa0028fac79b747f8143fb905fb2c024a704f9bee4579bc9856decb8b2b"
           }
         ],
         "logo": {
@@ -45259,55 +45377,55 @@
           }
         },
         "hero_image": {
-          "src": "/media/p2/models/mg-zs.webp",
-          "credit": "MG Egypt / Mansour",
-          "source_url": "https://www.mgmotor.com.eg/model/zs/",
-          "image_url": "https://www.mgmotor.com.eg/wp-content/uploads/2022/07/comp_000_0010_000_v004.1109-2.jpg",
+          "src": "/media/p2/models/mg-zs-2026.webp",
+          "credit": "MG",
+          "source_url": "https://drive.google.com/file/d/18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-/view",
+          "image_url": "https://drive.google.com/file/d/18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-/view#xref=121",
           "flags": [],
           "status": "ACCEPT",
-          "quality_class": "HQ",
-          "sha256": "e4bc3aed271bd1f51b11f8d8b647eaa7e1006b1d1d9a3b7d42bb3dd84dd2ef21",
+          "quality_class": "WEB",
+          "sha256": "39acdd3a0fe10b79fd1a5bc03c5fe286cde3db9cf44ef7ac4f6c108a9a008174",
           "meta": {
-            "view_angle": "side",
+            "view_angle": "front_3q",
             "color": "red",
-            "setting": "cutout",
+            "setting": "outdoor",
             "people": false,
             "model_year": null,
             "trim": null,
-            "width": 1920,
-            "height": 1080,
-            "served_file_sha256": "d217f3ec8815ea2372b075df66688c2ba4574df1d476f888dc4a397f3fa34019",
-            "alt_en": "Red MG ZS, side view",
-            "alt_ar": "ام جي زد اس - منظر جانبي"
+            "width": 1173,
+            "height": 830,
+            "served_file_sha256": "c189d0ddceb1e67c387f53ed968c59085ec40cfb9b6fb886ba240d9bc29b4f99",
+            "alt_en": "All-new MG ZS, red, front three-quarter view",
+            "alt_ar": "ام جي زد اس الجديدة كليًا - منظر أمامي جانبي"
           }
         },
         "hero_image_limited": null,
         "gallery": [
           {
-            "asset_id": "14d3c7f05818",
-            "sha256": "14d3c7f05818e91fb4a75b6462d9a110dc244067f9402a69539674222bae23c1",
-            "width": "1920",
-            "height": "1080",
-            "quality_class": "HQ",
-            "url": "https://www.mgmotor.com.eg/wp-content/uploads/2022/07/comp_000_0010_000_v004.1109-3.jpg",
-            "page": "https://www.mgmotor.com.eg/model/zs/",
-            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13)",
+            "asset_id": "af6ec8aa6b01",
+            "sha256": "af6ec8aa6b01f17ced761c3a67b2c18dca8e60400ef02b47c1fe472e8073f6c6",
+            "width": "758",
+            "height": "624",
+            "quality_class": "WEB",
+            "url": "https://drive.google.com/file/d/18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-/view#xref=4",
+            "page": "https://drive.google.com/file/d/18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-/view",
+            "rights_basis": "CEO_APPROVED_OEM_OFFICIAL (CEO-MEDIA-2026-10-13; brochure supplied by CEO, MG Go 2026-11-29)",
             "status": "ACCEPT",
-            "src": "/media/p2/models/mg-zs/01.webp",
+            "src": "/media/p2/models/mg-zs/2026-01.webp",
             "meta": {
-              "view_angle": "side",
-              "color": "white",
-              "setting": "cutout",
+              "view_angle": "rear_3q",
+              "color": "red",
+              "setting": "outdoor",
               "people": false,
               "model_year": null,
               "trim": null,
-              "width": 1920,
-              "height": 1080,
-              "served_file_sha256": "3920b237ef655ce08da6dcba01c7333a0bc75b086fa5a32b027215c93f735fb1",
-              "alt_en": "White MG ZS, side view",
-              "alt_ar": "ام جي زد اس - منظر جانبي"
+              "width": 758,
+              "height": 624,
+              "served_file_sha256": "89f6bd478f44365c331802e09f687a3d8eff62d6d6cb154591a211b0ade8e9bf",
+              "alt_en": "All-new MG ZS, red, rear three-quarter view",
+              "alt_ar": "ام جي زد اس الجديدة كليًا - منظر خلفي جانبي"
             },
-            "credit": "MG Egypt / Mansour"
+            "credit": "MG"
           }
         ],
         "conflicts": []
@@ -63898,7 +64016,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "765bc533ee0a",
+  "revision": "0f79fad2551a",
   "market_additions": [
     {
       "p1_id": null,
@@ -65223,29 +65341,42 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 1475000,
+          "price_from": 1500000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "RX5+ Luxury",
-              "price_egp": 1475000,
+              "price_egp": 1500000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
-              "powertrain": "Petrol"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-009",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-009",
+              "powertrain": "Petrol",
+              "printed_date": "2026-11-25"
             }
           ],
-          "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "boot_l": [
@@ -76260,26 +76391,39 @@
           "price_from": 2850000,
           "model_year": null,
           "tier": "A",
-          "effective_date": "2026-10-15",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-15",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-29",
           "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-          "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
+          "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
           "trims": [
             {
               "model_year": null,
               "label": "Cyberster",
               "price_egp": 2850000,
               "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-29",
               "issuer": "Al Mansour / MG Egypt (CEO-supplied list)",
-              "evidence_url": "https://drive.google.com/file/d/1_dDrnnkdgWrMVcZ7zkGujDW9tELTigQ7/view",
-              "powertrain": "Electric"
+              "evidence_url": "https://drive.google.com/file/d/1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6/view",
+              "price_id": "mg1129-013",
+              "source_type": "Official Pricelist",
+              "source_carrier": "CEO-supplied copy of branded Mansour/MG retail price list dated 25.11.2026",
+              "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+              "confirmation_status": "CEO_CONFIRMED",
+              "confirmation_authority": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+              "ledger_row_id": "MG1129-013",
+              "powertrain": "Electric",
+              "printed_date": "2026-11-25"
             }
           ],
-          "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
+          "printed_date": "2026-11-25",
+          "confirmation_status": "CEO_CONFIRMED",
+          "source_type": "Official Pricelist",
+          "source_sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+          "price_scope": "confirmed_intake_trim_cohort",
+          "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1"
         },
         "specs": {
           "drive": [

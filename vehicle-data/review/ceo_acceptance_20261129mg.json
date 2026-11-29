@@ -1,0 +1,35 @@
+{
+ "task_id": "AT-120/AT-138 MG",
+ "release_id": "P2-CEO-CONFIRMED-20261129-MG-R1",
+ "state": "CANDIDATE_BLOCKED_NOT_ACCEPTED",
+ "base_commit": "62f6cbb",
+ "intake": "CEO approval 'MG Go' (2026-11-29); price observations accepted in Control Tower AT-138",
+ "priced_observations": 13,
+ "accepted_retail_rows": 13,
+ "dispositions": {
+  "ACCEPT": 13
+ },
+ "source_files": [
+  {
+   "drive": "1qtLC_IhNhp2w6zTOAHEZ40d2hEaSDGG6",
+   "sha256": "a5dd6d4ecda25e3491ea4afc1242ff42431ae447c8248cd92f378675192f8c61",
+   "name": "PHOTO-2026-11-25-15-44-53.jpg"
+  },
+  {
+   "drive": "1m_lebinbkChQB6MbiQ4EtpMCORxMZSa6",
+   "sha256": "7429cd1c7c61aaab56bea7159f022459811474d68fe9483ba9dbe9daecd85705",
+   "name": "MG 5- Final.pdf"
+  },
+  {
+   "drive": "18C0HzwVdfvaNUeUQeo0lYJuuVy8oGvc-",
+   "sha256": "1fe1caa0028fac79b747f8143fb905fb2c024a704f9bee4579bc9856decb8b2b",
+   "name": "MG ZS- Final.pdf"
+  }
+ ],
+ "holds": [
+  "no model year on the list: kept null",
+  "ZS price labels (ZS COM/LUX/Turbo) are not bound to brochure grade names",
+  "no discontinuation inferred for omitted versions (HS AS33 LUX, ZS Plus, MG4, MG6); served price shows the confirmed cohort only and earlier rows stay in registry/u11_prices.csv",
+  "16 December launch date not used"
+ ]
+}

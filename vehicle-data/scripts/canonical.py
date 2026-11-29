@@ -461,6 +461,12 @@ CORE_SPECS = {"power_hp", "system_power_hp", "motor_power_hp", "motor_power_kw",
               "battery_kwh", "ev_range_km", "ground_clearance_mm", "airbags", "drive", "boot_l", "fuel_consumption_l100"}
 
 
+def generation_replacements():
+    """GEN-1: registry/generation_replacements.csv lists models whose generation was replaced by owner decision."""
+    p = os.path.join(ROOT, "registry", "generation_replacements.csv")
+    return {r["p1_id"]: r for r in read(p)} if os.path.exists(p) else {}
+
+
 def spec_facts():
     """SP-1: official Egypt page (O4, HIGH) or accepted Egypt brochure/price-list facts; differing values for the same
     model+field+applicability -> REWORK (CONFLICT)."""
@@ -481,8 +487,15 @@ def spec_facts():
                           source=r["source_url"], issuer=r["source"], tier="A", status="ACCEPT" if ok else "REWORK",
                           reason="SP-1 official Egypt page" if ok else f'SP-1 confidence {r["confidence"]}'))
     f += market_spec_facts()
+    gen = generation_replacements()
+    for x in f:  # GEN-1: a replaced generation keeps only facts from the new generation's brochure (history kept)
+        g = gen.get(x["p1_id"])
+        if g and not x["source"].startswith(f'drive:{g["brochure_drive_id"]}'):
+            x["status"], x["reason"] = "SUPERSEDED_GENERATION", f'GEN-1 previous generation; replaced by {g["brochure_drive_id"]}'
     seen = {}
     for x in f:  # same fact from two pages (e.g. page variants) collapses; different values conflict
+        if x["status"] == "SUPERSEDED_GENERATION":
+            continue
         seen.setdefault((x["p1_id"], x["field"], x["applicability"]), set()).add(x["value"].strip().lower())
     out, dedup = [], set()
     for x in f:
@@ -490,7 +503,9 @@ def spec_facts():
         if (k, x["value"]) in dedup:
             continue
         dedup.add((k, x["value"]))
-        if (x["p1_id"], x["field"]) in KNOWN_CONFLICTS and "hybrid" in x["applicability"].lower():
+        if x["status"] == "SUPERSEDED_GENERATION":
+            pass
+        elif (x["p1_id"], x["field"]) in KNOWN_CONFLICTS and "hybrid" in x["applicability"].lower():
             x["status"], x["reason"] = "REWORK", KNOWN_CONFLICTS[(x["p1_id"], x["field"])]
         elif len(seen[k]) > 1 and x["status"] == "ACCEPT":
             x["status"], x["reason"] = "REWORK", "SP-1 CONFLICT: " + " vs ".join(sorted(seen[k]))
