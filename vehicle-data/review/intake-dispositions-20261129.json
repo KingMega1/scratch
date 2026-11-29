@@ -1,0 +1,482 @@
+{
+  "schema": "carindex.p2.daily-intake/v1",
+  "date": "2026-11-29",
+  "timezone": "Africa/Cairo",
+  "observed_at_utc": "2026-11-29T13:13:00Z",
+  "scout": {
+    "exact_query": "Task = INTAKE-2026-11-29",
+    "found": true,
+    "url": "https://app.notion.com/p/4276811407bc81b4affde49ad461803d",
+    "reported": "0 new Drive files at05:28Z;26 headline-only news rows2249–2274;no DATA candidate",
+    "fresh_delta": "Haval upload12:34Z after Scout; no invented handoff",
+    "lead_holds": [
+      "Toyota 5-SUV event: HOLD no issuer announcement/model/trim/MY/price package",
+      "Kaiyi local assembly and Lynk offer: NEWS-ONLY; not accepted facts"
+    ]
+  },
+  "inventory": {
+    "requested_folder": "1qrIrfSU51zdEsmeXSPThIS620dEUBwHU",
+    "requested_count": 0,
+    "replacement_folder": "1km1N5E3fV_C_amFxpBJUNW2KuEY0qIZF",
+    "replacement_count": 7,
+    "new_files": 1,
+    "metadata_unchanged": 6,
+    "current_snapshot": [
+      {
+        "file_id": "1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As",
+        "name": "B2EE115B-4977-4572-932C-58804EC15CCA.JPG",
+        "modified_time": "2026-11-29T12:34:27.171Z",
+        "bytes": 502476,
+        "state": "NEW",
+        "prior_sha256": null,
+        "hash_status": "FRESH_ORIGINAL_SHA256",
+        "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c"
+      },
+      {
+        "file_id": "1SwspMQF2rovlPsKOGfSaCrhNyIohJZwI",
+        "name": "226D7536-6C7A-420E-9CC9-CCF26A4E85A1.JPG",
+        "modified_time": "2026-11-26T08:50:44.677Z",
+        "bytes": 494592,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "9b4647ba9e2a1b28562be8cbebd6537072faa2eb872f62aad167418d290310d0",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "9b4647ba9e2a1b28562be8cbebd6537072faa2eb872f62aad167418d290310d0"
+      },
+      {
+        "file_id": "1ySvZBRJeYPlAYf_9w950kjmcBf-pQFYN",
+        "name": "CB2EC127-D723-413A-A839-5310543D104A.JPG",
+        "modified_time": "2026-11-26T08:50:44.128Z",
+        "bytes": 698528,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "48b6338fd617943f881786acc477f1b9650465f8248e8c4f853210be54a017cf",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "48b6338fd617943f881786acc477f1b9650465f8248e8c4f853210be54a017cf"
+      },
+      {
+        "file_id": "1f70qrdkEE0WGDeE-PCFe_esVAZd6pZGd",
+        "name": "A0FF609A-B15F-4AF5-8989-3A9E505F01FE.JPG",
+        "modified_time": "2026-11-26T08:50:44.122Z",
+        "bytes": 716467,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "2ddb9b40e99c14d9f84d7d5d376539dc807805e0cb512df47d585a5bd1df92a0",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "2ddb9b40e99c14d9f84d7d5d376539dc807805e0cb512df47d585a5bd1df92a0"
+      },
+      {
+        "file_id": "1k360KcwB4L9V25Taurm7U5l7fDoXTnH1",
+        "name": "CDDD3F07-4BE4-4F6A-9C0A-94F810811B78.JPG",
+        "modified_time": "2026-11-26T08:50:43.999Z",
+        "bytes": 585884,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "958ef7839fde30b0ba0b430d1b8ccb5c7413cb3c611efe72e19adec857afd92c",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "958ef7839fde30b0ba0b430d1b8ccb5c7413cb3c611efe72e19adec857afd92c"
+      },
+      {
+        "file_id": "1gs-HeAolwuaripPfGjUpRpA-bbzrHdMx",
+        "name": "325EC35E-6474-4965-93C5-B37483B503D6.JPG",
+        "modified_time": "2026-11-26T08:50:43.671Z",
+        "bytes": 286702,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "4536c815892f23d131e0fc3cea3019097ae1259f66ac9d5ac82d74fef2dd8c82",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "4536c815892f23d131e0fc3cea3019097ae1259f66ac9d5ac82d74fef2dd8c82"
+      },
+      {
+        "file_id": "1OT2pr_BZYhLdHcpQm-S_HKgWUOgCHJ30",
+        "name": "581025D8-5F30-45A9-893D-F6BA18842434.JPG",
+        "modified_time": "2026-11-26T08:50:43.602Z",
+        "bytes": 266596,
+        "state": "METADATA_UNCHANGED",
+        "prior_sha256": "5693ac8168d487e9c0da525bb50302c19b1d788887ba7b5f1c9cacb4284b5c76",
+        "hash_status": "Historical original-byte hash retained; not recomputed today",
+        "sha256": "5693ac8168d487e9c0da525bb50302c19b1d788887ba7b5f1c9cacb4284b5c76"
+      }
+    ],
+    "pagination": "No next token",
+    "revision_comparison": "Prior ledger revisions unavailable; six IDs/mtime/size match. Historical SHA256 retained; not freshly rehashed.",
+    "new_revision_id": "0B0rm8qn_QAJxYzlZTVhxNm1qKzZzU2I5ZE91RDUwaTRZMFlFPQ",
+    "new_revision_modified": "2026-11-29T12:34:27.171Z",
+    "uploader": "Moustafa Megahed",
+    "archive": "Old folder empty; replacement active. No whole-archive continuity claim."
+  },
+  "source_documents": [
+    {
+      "url": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "bytes": 502476,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "page_count": 1,
+      "pages_read": [
+        1
+      ],
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "issuer": "GB Auto / GWM / HAVAL",
+      "tier": "A CEO-supplied list policy",
+      "disposition": "ACCEPT_EVIDENCE_ONLY_SEMANTIC_DUPLICATE",
+      "original_complete": true,
+      "hash_fresh": true,
+      "prior_source": {
+        "drive_id": "17ujD2yJr6fUiGlpE6N5xp3Opgja_1int",
+        "sha256": "429fff7b7f3497b39650560feaf1c9824741733924c5d6b65bda66c199c112fa"
+      },
+      "identity": "Different bytes/hash; eight printed price facts match accepted list. No new price change."
+    }
+  ],
+  "candidates_today": [
+    {
+      "candidate_id": "HAVAL-ceo1108-039",
+      "canonical_model_id": "m_000145",
+      "p1_id": "haval/h6",
+      "trim": "1.5T 7DCT Platinum",
+      "model_year": 2026,
+      "field": "price_egp",
+      "source_value": 1390000,
+      "accepted_registry_value": 1390000,
+      "accepted_price_id": "ceo1108-039",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-040",
+      "canonical_model_id": "m_000145",
+      "p1_id": "haval/h6",
+      "trim": "1.5T 7DCT Ultra",
+      "model_year": 2026,
+      "field": "price_egp",
+      "source_value": 1580000,
+      "accepted_registry_value": 1580000,
+      "accepted_price_id": "ceo1108-040",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-041",
+      "canonical_model_id": "m_000022",
+      "p1_id": "haval/h7",
+      "trim": "1.5T 2DHT HEV Ultra Black Edition",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 1795000,
+      "accepted_registry_value": 1795000,
+      "accepted_price_id": "ceo1108-041",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-036",
+      "canonical_model_id": "m_000146",
+      "p1_id": "haval/jolion",
+      "trim": "1.5T 7DCT Standard",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 1040000,
+      "accepted_registry_value": 1040000,
+      "accepted_price_id": "ceo1108-036",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-037",
+      "canonical_model_id": "m_000146",
+      "p1_id": "haval/jolion",
+      "trim": "1.5T 7DCT Deluxe",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 1095000,
+      "accepted_registry_value": 1095000,
+      "accepted_price_id": "ceo1108-037",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-038",
+      "canonical_model_id": "m_000146",
+      "p1_id": "haval/jolion",
+      "trim": "1.5T 7DCT High Deluxe",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 1195000,
+      "accepted_registry_value": 1195000,
+      "accepted_price_id": "ceo1108-038",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-042",
+      "canonical_model_id": "m_000377",
+      "p1_id": "haval/v7",
+      "trim": "1.5T 2DHT HEV FWD Ultra",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 1915000,
+      "accepted_registry_value": 1915000,
+      "accepted_price_id": "ceo1108-042",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    },
+    {
+      "candidate_id": "HAVAL-ceo1108-043",
+      "canonical_model_id": "m_000377",
+      "p1_id": "haval/v7",
+      "trim": "1.5T 4DHT PHEV Hi4 Ultra",
+      "model_year": 2027,
+      "field": "price_egp",
+      "source_value": 2190000,
+      "accepted_registry_value": 2190000,
+      "accepted_price_id": "ceo1108-043",
+      "disposition": "ALREADY_KNOWN_NO_PROMOTION",
+      "source": "GB Auto / GWM Haval 6 Nov list; watermark is internal carrier only",
+      "source_date": "2026-11-06",
+      "effective_date": null,
+      "tier": "A CEO-supplied list policy",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+      "confidence": "HIGH exact visual/registry match",
+      "public_source_label": "Official Pricelist"
+    }
+  ],
+  "additional_claims": [
+    {
+      "model": "haval/h7 and haval/v7",
+      "trim_MY": "Listed MY2027 HEV/PHEV rows; warranty applicability not accepted",
+      "field": "hybrid/PHEV warranty and roadside assistance",
+      "disposition": "HOLD",
+      "blocker": "Need GB Auto terms for exact trim/component coverage, mileage interpretation and exclusions; price list is insufficient full warranty policy",
+      "owner": "P2 owner",
+      "next_action": "Obtain issuer warranty terms",
+      "source_date": "2026-11-06",
+      "tier": "A document; no field acceptance",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c"
+    },
+    {
+      "field": "watermarked vehicle thumbnails",
+      "disposition": "REJECT_PUBLIC_ASSET_USE",
+      "blocker": "No rights-cleared original",
+      "original_drive_link": "https://drive.google.com/file/d/1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As/view",
+      "page": 1,
+      "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c"
+    }
+  ],
+  "candidate_summary": {
+    "new_documents": 1,
+    "already_known_prices": 8,
+    "new_price_changes": 0,
+    "new_canonical_acceptances": 0,
+    "warranty_groups_hold": 1
+  },
+  "owner_reconciliation": {
+    "AT138": {
+      "url": "https://app.notion.com/p/4276811407bc810db1caca625c3eed5e",
+      "decision": "Original C14 empty Tucson/Corolla returns rejected/scope closed. Corolla reworked; Soueast9,ROX facts/MG13 exact-label observations accepted with explicit mapping holds; no new canonical snapshot."
+    },
+    "AT141": {
+      "url": "https://app.notion.com/p/4276811407bc81409fa0df453a4f9c2a",
+      "decision": "Later CEO/Ops: MG to Claude; ChatGPT retains Corolla/Soueast/ROX. P1 unpaused, candidate only. No production GO."
+    },
+    "MY2027_Optra": "Unqualified pending issuer/effective date/trim mapping; retained."
+  },
+  "worker": {
+    "automation_id": "6aea3cef04e88191be46412d5db5b305",
+    "enabled": false,
+    "stop_intentional": true,
+    "off_over_24h": false,
+    "stop_reason": "Recovery boundary and slot cap; later MG reassignment. Do not restart or create second batch.",
+    "batch": "20261129-R1",
+    "batches_authorized_today": 1,
+    "slots_maximum": 4,
+    "actual_execution_evidence": "Slot1 inline and slot2 persisted receipt confirmed. Latest matching actual scheduler run confirms slot4 read-only attempt. Slot3 incomplete only reported by latest runtime summary; its individual receipt/run ID unavailable. Not four independently verified scheduler run IDs.",
+    "independently_evidenced_executions_minimum": 3,
+    "slots": [
+      {
+        "slot": 1,
+        "target": "Corolla",
+        "outcome": "Correction staged; canonical integration pending; applicability holds retained",
+        "commit": "845bb9edcf892bcf3c7b29abf1cc34c733a8aa6f",
+        "receipt": "https://app.notion.com/p/4276811407bc813a8a91d04dd2a23dc9",
+        "run_id": "UNAVAILABLE (inline)"
+      },
+      {
+        "slot": 2,
+        "target": "Soueast",
+        "outcome": "9 owner-accepted observations staged READY; canonical integration pending",
+        "commit": "17d9f15c1952edd6f615a1201d08df4ebf4ec440",
+        "receipt": "https://app.notion.com/p/4276811407bc81d6a6dcca681b97806d",
+        "run_id": "UNAVAILABLE"
+      },
+      {
+        "slot": 3,
+        "target": "ROX",
+        "outcome": "Integration incomplete per latest runtime summary; individual heartbeat/package receipt unavailable",
+        "commit": "UNAVAILABLE",
+        "run_id": "UNAVAILABLE"
+      },
+      {
+        "slot": 4,
+        "target": "MG",
+        "outcome": "Transferred to Claude by AT141; actual worker performed read-only owner review, no commit/integration. Ownership resolved; do not resurrect ownership blocker.",
+        "run_id": "b876bc8f-7fe4-8329-a6bb-1b4f64255948"
+      }
+    ],
+    "counts": {
+      "new_canonical_accepted": 0,
+      "new_fully_owner_held_slots": 0,
+      "new_owner_dropped_slots": 0,
+      "chatgpt_integration_pending": 3,
+      "transferred_to_claude": 1,
+      "committed_review_packages": 2,
+      "all_outcomes_resolved": false
+    },
+    "last_actual_run": {
+      "id": "b876bc8f-7fe4-8329-a6bb-1b4f64255948",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-11-29T12:00:00Z",
+      "started_at": "2026-11-29T11:59:56.076468Z",
+      "completed_at": "2026-11-29T12:00:19.723135Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6aea3d93-9d24-83e9-ab43-67dc92fe7d5e"
+      }
+    },
+    "last_actual_runtime_cairo": "2026-11-29T14:00:19.723135+02:00",
+    "last_persisted_heartbeat": "2026-11-29T10:00:08.907Z, AT142",
+    "slot3_4_persisted_heartbeat": "UNAVAILABLE",
+    "latest_result_matches_last_run": true,
+    "latest_result_created_inside_run": true,
+    "stop_gate": "No B2 while any outcome unresolved; no override. No new three-consecutive owner HOLD/DROPPED outcomes established. Field/source holds not counted as scheduler runs."
+  },
+  "nightly_handoff": {
+    "automation_id": "6aea48caebac8191a561fb1a953b732d",
+    "enabled": false,
+    "off_over_24h": true,
+    "stop_intentional": "UNAVAILABLE",
+    "event_type": "BLOCKER",
+    "last_run_id": "162e3a18-745c-832d-98ac-121ab2730c9f",
+    "started_at": "2026-11-19T22:34:12.952984Z",
+    "completed_at": "2026-11-19T22:34:32.986504Z",
+    "source": "Fresh matching automation peek",
+    "note": "Historical missing-owner rationale superseded; no dispatch claimed."
+  },
+  "frozen": {
+    "data_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+    "serving_revision": "765bc533ee0a",
+    "serving_sha256": "ddb02dbc8241233e02405288669fb089bc32cc19270c4c86787718cbac477b98",
+    "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+    "freshly_checked_branch_head": "21048f0a1b7122a26aa92d9debcdbf71b10c8434",
+    "freeze_receipt_commit": "21048f0a1b7122a26aa92d9debcdbf71b10c8434",
+    "freeze_receipt_path": "releases/P2-FREEZE-20261111.json",
+    "new_snapshot": false,
+    "index": "https://app.notion.com/p/4156811407bc818d81d1f988aa9e36f5",
+    "receipt_freshly_read": true,
+    "releases_directory": "Only P2-FREEZE-20261111.json",
+    "index_verified": true
+  },
+  "telemetry": {
+    "model": "UNAVAILABLE",
+    "input": "UNAVAILABLE",
+    "output": "UNAVAILABLE",
+    "cache": "UNAVAILABLE",
+    "total": "UNAVAILABLE",
+    "cost": "UNAVAILABLE",
+    "aggregate_usage": "UNAVAILABLE",
+    "duration": {
+      "latest_worker_scheduler_seconds": 23.646667,
+      "nightly_scheduler_seconds": 20.03352,
+      "current_intake": "UNAVAILABLE"
+    },
+    "source": "Matching actual runtime timestamps; no estimates"
+  },
+  "tests": {
+    "fresh": [
+      "Full502476-byte original SHA256/one-page visual read",
+      "8 exact accepted price row comparisons",
+      "Folder ID/mtime/size comparison",
+      "Exact Scout/daily-status queries and targeted search",
+      "Current owner/scope reconciliation and matched actual scheduler receipt",
+      "Both review packages fetched at exact commits",
+      "Canonical branch/ref/releases/freeze/index read"
+    ],
+    "canonical_suite": "NOT RUN; no canonical edit/promotion",
+    "historical": "Freeze receipt: owner54 tests, independent49blobhashes and7targeted regressions; full54 not independently reproduced. 17Nov audit54/54 is historical owner/auditor evidence, not fresh executor tests.",
+    "serving_rehash_today": false,
+    "production_revision_binding": "UNVERIFIED"
+  },
+  "carry_forward": {
+    "prior_ledger_commit": "304dcb539f96a4c863222ff5457ee6436787271c",
+    "prior_path": "vehicle-data/review/intake-dispositions-20261128.json",
+    "scope": "Preserve prior evidence/holds except explicit AT138/141 supersessions. Groove55 field holds/LT material conflict/rights; MG generation/MY/trim restrictions per owner. No inherited facts."
+  },
+  "blockers": [
+    "Corolla/Soueast review packages not canonically integrated/tested/frozen; ROX completion/heartbeat gap.",
+    "Nightly digest OFF>24h; stop intentionality UNAVAILABLE.",
+    "MG execution with Claude; no completion/freeze verified; no duplicate integration.",
+    "Obsolete original intake folder empty; replacement tracked.",
+    "Prefilter still rejects Egypt-brand headlines per Scout; no repair receipt."
+  ],
+  "scope": {
+    "p1": "Unpaused by later CEO; candidate only/no acceptance authority",
+    "p5": "Preview per handoff; production only separate CEO GO exact commit/preview/rollback",
+    "public_copy": "No changes; press names internal only",
+    "images": "No images published"
+  },
+  "daily_status_can_complete": true
+}
