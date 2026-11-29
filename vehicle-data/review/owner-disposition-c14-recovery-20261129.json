@@ -1,0 +1,233 @@
+{
+  "schema": "carindex.p2.recovery-owner-disposition/v1",
+  "batch": "20261129-R1",
+  "slot": 1,
+  "date": "2026-11-29",
+  "observed_at": "2026-11-29T09:28:54.486Z",
+  "authority": "https://app.notion.com/p/4276811407bc810db1caca625c3eed5e",
+  "heartbeat": "https://app.notion.com/p/4276811407bc813a8a91d04dd2a23dc9",
+  "automation_id": "6aea3cef04e88191be46412d5db5b305",
+  "execution": "actual inline execution from automations_run_now; scheduler run ID UNAVAILABLE",
+  "scope_decisions": {
+    "tucson_original": "REJECT empty return; original B1 scope closed; no MY2024 to MY2027 inheritance",
+    "corolla_original": "REJECT original empty return; requeue consumed by this recovery slot"
+  },
+  "source": {
+    "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+    "title": "Corolla-Brochure-2026.pdf",
+    "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+    "bytes": 9266656,
+    "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+    "modified_time": "2026-10-15T13:13:52.705Z",
+    "revision_id": "UNAVAILABLE",
+    "pages": 6,
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+    "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+    "tier": "A OEM Egypt brochure already registered ACCEPT",
+    "canonical_model": "toyota/corolla m_000261 petrol; toyota/corolla-hybrid m_000413 HEV separate",
+    "trim": "Active, Comfort, Smart*, Elegance; Elegance HEV (p3)",
+    "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+    "source_document_status": "ALREADY_ACCEPTED_IN_FROZEN_REGISTRY; no new acceptance",
+    "registry_comparison": "Frozen brochures.csv contains same title/9266656bytes/Toyota Egypt official URL and16hexSHAprefixf74651d7cf368007. Drive original matches size/prefix. Full canonical source-byte identity not independently verified because registry stores only prefix, no fullsha/DriveID in that row.",
+    "oem_url": "https://toyota.com.eg/storage/52783/Corolla-Brochure-2026.pdf",
+    "decision": "HOLD_FOR_NEW_FACT_PROMOTION",
+    "exact_hold": "Original C14 execution had no staged Corolla package and did not verify this named source. Document existence/provenance gap closed; per-field missing-value/dedup/trim/MY binding and canonical tests/acceptance remain necessary. No whole-document fact promotion.",
+    "image_use": "No public assets extracted/published"
+  },
+  "fresh_source_access": {
+    "drive_text": "metadata only, no extracted text",
+    "drive_original": "Transport closed; original bytes not freshly rehashed",
+    "oem_original_url": "404",
+    "oem_model_pages": "no readable specification body",
+    "historical_hash": "Attributed to complete 28Nov original inspection, not rehashed29Nov"
+  },
+  "canonical_read": {
+    "commit": "62f6cbb",
+    "path": "vehicle-data/registry/u11_spec_facts.csv",
+    "corolla_rows": 14,
+    "corolla_rows_exact": [
+      "toyota/corolla,boot_l,470,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,drive,FWD,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,engine_cc,1600,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,fuel_tank_l,50,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,length_mm,4630,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,power_hp,96 HP(Engine) & 93 HP(HEV Motor),hp,Corolla Hybrid,toyota_eg_web,A,https://toyota.com.eg/en/models/toyota-corolla-hybrid,ACCEPT,SP-1 official Egypt page",
+      "toyota/corolla,power_hp,120,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,power_hp,120 HP/ 6000 RPM,hp,model page,toyota_eg_web,A,https://toyota.com.eg/en/models/corolla,ACCEPT,SP-1 official Egypt page",
+      "toyota/corolla,powertrain_class,Petrol,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,seats,5,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,torque_nm,154,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,warranty,5 years / 150000 km,,market trim pages: model,ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/7153d54a7be9 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,wheelbase_mm,2700,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)",
+      "toyota/corolla,width_mm,1780,,\"market trim pages: Active\t, Comfort, Elegance, Smart, Smart with Sunroof\",ContactCars+Hatla2ee,B,https://www.contactcars.com/en/new-cars/toyota-corolla/0977e0f927a1 | https://www.contactcars.com/en/new-cars/toyota-corolla/3c706eba9fb1 | https://www.contactcars.com/en/new-cars/toyota-corolla/93109c3fa6c8 | https://www.contactcars.com/en/new-cars/toyota-corolla/a47905bb45bb | https://www.contactc,ACCEPT,SP-2 identical value on 2 sites (US_2026-10-22_39539500040)"
+    ]
+  },
+  "correction": {
+    "id": "C14-REWORK-COROLLA-POWER-SEPARATION",
+    "decision": "ACCEPT correction of cross-model attribution; READY_FOR_INTEGRATION",
+    "old_row": "toyota/corolla,power_hp,96 HP(Engine) & 93 HP(HEV Motor),hp,Corolla Hybrid,toyota_eg_web,A,https://toyota.com.eg/en/models/toyota-corolla-hybrid,ACCEPT,SP-1 official Egypt page",
+    "proposed_action": "Remove this hybrid-labelled row from petrol toyota/corolla. Retain both independently supported petrol120HP observations pending normal dedup. Preserve original source/evidence history. Do not create a summed189HP claim or blindly copy to hybrid without its existing-row comparison.",
+    "reason": "The accepted row itself explicitly says Corolla Hybrid and cites the hybrid OEM route. Its parent key toyota/corolla is petrol. This is a namespace error and does not require guessing MY.",
+    "canonical_write_performed": false
+  },
+  "remaining": [
+    {
+      "field": "dimensions_mm",
+      "source_claim": {
+        "length": 4630,
+        "width": 1780,
+        "height": 1455,
+        "wheelbase": 2700
+      },
+      "page": 2,
+      "trim": "Model-level drawing; exact cohort binding unresolved",
+      "canonical_model": "toyota/corolla",
+      "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+      "evidence": {
+        "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+        "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+        "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+        "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+        "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+        "tier": "A OEM Egypt brochure already registered ACCEPT",
+        "page": 2
+      },
+      "decision": "HOLD",
+      "exact_hold": "Brochure cohort/current trim applicability unresolved; known matching baseline values are duplicates, while1598cc/CVT/height1455 require source-scoped binding before promotion."
+    },
+    {
+      "field": "petrol_engine",
+      "source_claim": {
+        "capacity_cc": 1598,
+        "power": "120 HP @6000 rpm",
+        "torque": "154 Nm @5200 rpm",
+        "transmission": "Automatic CVT",
+        "tank_l": 50
+      },
+      "page": 3,
+      "trim": "Active/Comfort/Smart*/Elegance petrol columns",
+      "canonical_model": "toyota/corolla",
+      "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+      "evidence": {
+        "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+        "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+        "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+        "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+        "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+        "tier": "A OEM Egypt brochure already registered ACCEPT",
+        "page": 3
+      },
+      "decision": "HOLD",
+      "exact_hold": "Brochure cohort/current trim applicability unresolved; known matching baseline values are duplicates, while1598cc/CVT/height1455 require source-scoped binding before promotion."
+    },
+    {
+      "field": "hev_engine_and_motor",
+      "source_claim": {
+        "capacity_cc": 1798,
+        "engine_power": "96 HP @5200 rpm",
+        "motor_power": "93 HP",
+        "engine_torque": "142 Nm @3600 rpm",
+        "motor_torque": "185 Nm",
+        "tank_l": 43
+      },
+      "page": [
+        3,
+        5
+      ],
+      "trim": "Elegance HEV only; no sum of engine+motor outputs; separate hybrid canonical identity",
+      "canonical_model": "toyota/corolla-hybrid",
+      "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+      "evidence": {
+        "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+        "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+        "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+        "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+        "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+        "tier": "A OEM Egypt brochure already registered ACCEPT",
+        "page": [
+          3,
+          5
+        ]
+      },
+      "decision": "HOLD",
+      "exact_hold": "Exact HEV trim/MY binding and hybrid canonical-row comparison missing; engine and motor outputs must remain separate."
+    },
+    {
+      "field": "airbags",
+      "source_claim": "Front driver/passenger all printed trims; front side/curtain marked Elegance and Elegance HEV only",
+      "page": 3,
+      "trim": "Per-column values only; p2 generic6airbagimage not applied to Active/Comfort/Smart",
+      "canonical_model": "toyota/corolla",
+      "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+      "evidence": {
+        "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+        "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+        "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+        "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+        "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+        "tier": "A OEM Egypt brochure already registered ACCEPT",
+        "page": 3
+      },
+      "decision": "HOLD",
+      "exact_hold": "Exact current trim/MY equipment binding missing; generic airbag illustration cannot establish per-trim count."
+    },
+    {
+      "field": "boot_l",
+      "source_claim": 470,
+      "page": 4,
+      "trim": "Illustrative cargo image; exact petrol/HEV measurement applicability unresolved",
+      "canonical_model": "toyota/corolla",
+      "model_year": "UNAVAILABLE in printed content — 2026 filename is not proof of MY",
+      "evidence": {
+        "file_id": "1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL",
+        "original_drive_link": "https://drive.google.com/file/d/1Ignl_AjhIYOV1KDrbW3HtqzjyG6wHHIL/view",
+        "sha256": "f74651d7cf36800725e8f01e2b3cb84976a473c2c5d2aee90cb5d9c3c6e9783e",
+        "source": "Toyota Egypt OEM brochure; Toyota Egypt contact/logo/url on p6",
+        "source_date": "2025-11 — Nov2025 printed p3; no day/effective date inferred",
+        "tier": "A OEM Egypt brochure already registered ACCEPT",
+        "page": 4
+      },
+      "decision": "HOLD",
+      "exact_hold": "Exact petrol/HEV applicability of illustrative cargo figure missing; existing petrol470L row already accepted so do not duplicate."
+    }
+  ],
+  "dedup": {
+    "unchanged": [
+      "length4630",
+      "width1780",
+      "wheelbase2700",
+      "boot470",
+      "tank50",
+      "petrolpower120",
+      "torque154"
+    ],
+    "missing_or_different": [
+      "height1455",
+      "transmissionCVT",
+      "engine1600rounded versus1598exact"
+    ],
+    "prior_incomplete_registry_claim": "spec_facts.csv absence must not be generalized: u11_spec_facts.csv has Corolla rows and the hybrid contamination above."
+  },
+  "outcome": "Slot1 executed; correction package produced; applicability holds remain. No canonical snapshot/freeze/deploy.",
+  "tests": {
+    "cross_model_row_present": true,
+    "wrong_row_explicitly_hybrid": true,
+    "petrol120_preserved": true,
+    "holds_have_blockers": true,
+    "canonical_suite": "NOT RUN — review package only"
+  },
+  "next_action": "Next hourly slot2: Soueast accepted facts integration; do not spend slot2 repeating Corolla. Integrator applies accepted cross-model correction with canonical rebuild/tests. Held fields resume only on applicability evidence.",
+  "telemetry": {
+    "model": "UNAVAILABLE",
+    "tokens": "UNAVAILABLE",
+    "cost": "UNAVAILABLE"
+  }
+}
