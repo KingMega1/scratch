@@ -18,7 +18,7 @@ const ar = {
     browseAll: 'كل العربيات', byBrand: 'حسب الماركة', byBody: 'حسب نوع العربية', launches: 'الجديد في السوق',
     marketPrices: 'أسعار السيارات', newsL: 'أخبار', guidesL: 'أدلة', insightsL: 'تحليلات',
     methodology: 'طريقة الشغل', independence: 'استقلاليتنا', about2: 'عن كار إندكسد', contact: 'تواصل معانا', privacy: 'الخصوصية', terms: 'الشروط',
-    rights: '© 2026 كار إندكسد',
+    rights: '© 2026 كار إندكسد', follow: 'تابعنا',
     data: (v: string) => `نسخة البيانات ${v}`,
   },
   home: {
@@ -142,13 +142,14 @@ const ar = {
   },
   consent: {
     title: 'خصوصيتك قرارك',
-    body: 'كار إندكسد بيستخدم ملفات الكوكيز الأساسية علشان الموقع يشتغل. ولو وافقت، بنستخدم كمان كوكيز التحليلات علشان نعرف أنهي صفحات مفيدة وأنهي لأ، ونحسّن الموقع. مفيش حاجة تانية بتشتغل غير بموافقتك، وتقدر تغيّر اختيارك في أي وقت.',
+    body: 'كار إندكسد بيستخدم ملفات الكوكيز الأساسية علشان الموقع يشتغل. ولو وافقت، بنستخدم كمان كوكيز التحليلات علشان نعرف أنهي صفحات مفيدة وأنهي لأ، ونحسّن الموقع. وكمان بنعدّ زيارات الصفحات من غير كوكيز. تقدر تغيّر اختيارك في أي وقت.',
     accept: 'موافق على الكل', reject: 'ارفض غير الضروري', choose: 'اختار بنفسي', policy: 'سياسة الخصوصية',
     panelTitle: 'إعدادات الكوكيز', panelIntro: 'اختار اللي يريحك. الكوكيز الأساسية شغالة دايمًا لأن الموقع مش هيشتغل من غيرها.',
     essential: 'أساسية. بتحافظ على أمان الموقع وبتفتكر لغتك واختيارك هنا.',
     analytics: 'التحليلات. بتقولنا بشكل مجمّع الناس بتستخدم الموقع إزاي، علشان نصلّح اللي مش واضح. مش بنستخدمها علشان نتعرّف عليك.',
     save: 'احفظ اختياراتي', saved: 'تم الحفظ. تقدر تغيّره في أي وقت من أسفل الصفحة.',
     policyCopy: 'الكوكيز. بنستخدم عدد قليل من الكوكيز. الأساسية بتحافظ على أمان الموقع وبتفتكر لغتك واختيارك للكوكيز. كوكيز التحليلات، بموافقتك بس، بتوريّنا بشكل مجمّع أنهي صفحات مفيدة. مش بنبيع بيانات شخصية. تقدر تغيّر اختيارك في أي وقت من "إعدادات الكوكيز" أسفل الصفحة. اختيارك بيتحفظ 6 شهور.',
+    visitCopy: 'عدّ الزيارات. بنستخدم Vercel Web Analytics علشان نعدّ زيارات الصفحات من غير كوكيز، حتى لو رفضت كوكيز التحليلات. بيسجّل الصفحة والموقع اللي جيت منه والمكان التقريبي ونوع الجهاز والمتصفح، ومش بيتربط باسمك أو بعنوان الإنترنت (IP) بتاعك. بنشيل كلمات البحث وأي حاجة بعد علامة "?" من عنوان الصفحة قبل ما يتبعت.',
   },
   pages: {
     methodology: ['طريقة الشغل', 'كل سعر على كار إندكسد جاي من مصدر مسمّى وله تاريخ. بنفرّق بين السعر الرسمي وسعر السوق، وبنعرض الحالة جنب كل رقم. لو المصادر مختلفة بنعرض كل الأرقام ومش بناخد متوسط. العلامة حوالين الرقم معناها إننا راجعناه على مصدر رسمي بتاريخ. لو مش متأكدين من رقم، بنقول كده ومش بنخمّن.'],
@@ -178,7 +179,7 @@ const en: Dict = {
     browseAll: 'All cars', byBrand: 'By brand', byBody: 'By body type', launches: 'New to the market',
     marketPrices: 'Car prices', newsL: 'News', guidesL: 'Guides', insightsL: 'Insights',
     methodology: 'Methodology', independence: 'Independence', about2: 'About', contact: 'Contact', privacy: 'Privacy', terms: 'Terms',
-    rights: '© 2026 CarIndexed',
+    rights: '© 2026 CarIndexed', follow: 'Follow us',
     data: (v: string) => `Data version ${v}`,
   },
   home: {
@@ -302,13 +303,14 @@ const en: Dict = {
   },
   consent: {
     title: 'Your privacy, your choice',
-    body: 'CarIndexed uses essential cookies to make the site work. With your OK, we also use analytics cookies to see which pages help and which do not, so we can improve the site. Nothing else runs unless you accept. You can change this any time.',
+    body: 'CarIndexed uses essential cookies to make the site work. With your OK, we also use analytics cookies to see which pages help and which do not, so we can improve the site. We also count page visits without cookies. You can change your cookie choice any time.',
     accept: 'Accept all', reject: 'Reject non-essential', choose: 'Choose', policy: 'Privacy policy',
     panelTitle: 'Cookie settings', panelIntro: 'Choose what you are happy with. Essential cookies are always on because the site cannot work without them.',
     essential: 'Essential. Keep the site secure and remember your language and your choice here.',
     analytics: 'Analytics. Tell us, in aggregate, how people use the site, so we can fix what is confusing. We do not use this to identify you.',
     save: 'Save my choices', saved: 'Saved. You can change this any time from the footer.',
     policyCopy: 'Cookies. We use a small number of cookies. Essential cookies keep the site secure and remember your language and your cookie choice. Analytics cookies, only with your consent, show us in aggregate which pages are useful. We do not sell personal data. You can change your choice at any time using "Cookie settings" in the footer. Your choice is stored for 6 months.',
+    visitCopy: 'Visit counting. We use Vercel Web Analytics to count page visits without cookies, even if you reject analytics cookies. It records the page, the referring site, approximate location, and device and browser type, and is not tied to your name or IP address. Search terms and anything else after "?" are removed from the page address before it is sent.',
   },
   pages: {
     methodology: ['Methodology', 'Every price on CarIndexed comes from a named kind of source with a date. We keep official prices apart from market prices and show the state next to every figure. When sources disagree we show every figure and never average. The bracket around a figure means we checked it against an official, dated source. When we aren’t sure of a figure, we say so instead of guessing.'],

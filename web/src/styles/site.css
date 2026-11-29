@@ -154,6 +154,10 @@ html[dir='rtl'] .gh-drawer nav a[aria-current='page'] { box-shadow: inset -4px 0
 html[lang='ar'] .gf h2 { text-transform: none; letter-spacing: 0; font-size: 14px; }
 .gf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
 .gf ul a { display: inline-flex; min-height: 32px; align-items: center; }
+.gf-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 16px; border-block-end: 1px solid rgba(255,255,255,.16); font-size: 14px; }
+.gf-social > span { color: var(--ci-color-white); font-weight: 700; }
+.gf-social ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.gf-social a { display: inline-flex; min-height: 32px; min-width: 24px; align-items: center; }
 .gf-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-block-start: 20px; font-size: 13px; }
 @media (min-width: 1024px) { .gf-cols { grid-template-columns: 1.4fr repeat(4, 1fr); } .gf-brand { grid-column: auto; } }
 

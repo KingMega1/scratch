@@ -37,7 +37,7 @@ export async function middleware(req: NextRequest) {
     return res;
   }
 
-  if (pathname.startsWith('/api/') || pathname.startsWith('/_next/') || PUBLIC_FILE.test(pathname)) return NextResponse.next();
+  if (pathname.startsWith('/api/') || pathname.startsWith('/_next/') || pathname.startsWith('/_vercel/') || PUBLIC_FILE.test(pathname)) return NextResponse.next();
 
   const seg = pathname.split('/')[1];
   if (LOCALES.includes(seg)) return NextResponse.next();
@@ -51,4 +51,4 @@ export async function middleware(req: NextRequest) {
 
 /* Run only where locale routing or /admin protection applies: never for static files (photos, fonts, logos), the API or
    Next internals, which would otherwise each cost a middleware invocation (P0 11 Nov 2026). */
-export const config = { matcher: ['/((?!_next/static|_next/image|api/|media/|fonts/|brand/|favicon|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpe?g|webp|avif|ico|ttf|woff2?|txt|xml|json)$).*)'] };
+export const config = { matcher: ['/((?!_next/static|_next/image|_vercel/|api/|media/|fonts/|brand/|favicon|robots\\.txt|sitemap\\.xml|.*\\.(?:svg|png|jpe?g|webp|avif|ico|ttf|woff2?|txt|xml|json)$).*)'] };

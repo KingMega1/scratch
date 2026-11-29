@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageView from '@/components/PageView';
 import ConsentBanner from '@/components/ConsentBanner';
+import VisitCounter from '@/components/VisitCounter';
 import { GtmHead } from '@/components/GoogleTagManager';
 import { LOCALES, dirOf, isLocale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
@@ -50,6 +51,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Footer locale={locale} dataVersion={meta.registry_version} />
         <ConsentBanner locale={locale} />
         <PageView universeVersion={meta.registry_version} />
+        {env === 'local' ? null : <VisitCounter />}
       </body>
     </html>
   );

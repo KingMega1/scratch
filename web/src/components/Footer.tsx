@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ConsentSettings from '@/components/ConsentSettings';
 import type { Locale } from '@/lib/i18n/config';
+import { SOCIAL_LINKS } from '@/lib/social';
 import { dict } from '@/lib/i18n/dictionaries';
 import { vehicles } from '@/server/vehicles/read-model';
 import { brandName, sortBrands } from '@/components/brand';
@@ -47,6 +48,12 @@ export default function Footer({ locale, dataVersion }: { locale: Locale; dataVe
             <li><ConsentSettings label={dict(locale).consent.panelTitle} /></li>
           </ul></div>
         </div>
+        <nav className="gf-social" aria-label={f.follow}>
+          <span>{f.follow}</span>
+          <ul>
+            {SOCIAL_LINKS.map(s => <li key={s.name}><a href={s.href} target="_blank" rel="noopener noreferrer"><bdi>{s.name}</bdi></a></li>)}
+          </ul>
+        </nav>
         <div className="gf-bottom">
           <span>{f.rights}</span>
           <span>{t.taglineShort}</span>
