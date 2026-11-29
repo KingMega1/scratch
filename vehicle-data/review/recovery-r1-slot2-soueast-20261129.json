@@ -1,0 +1,153 @@
+{
+  "batch": "20261129-R1",
+  "slot": 2,
+  "authority": "https://app.notion.com/p/4276811407bc810db1caca625c3eed5e",
+  "verifier": "https://app.notion.com/p/4276811407bc81bcadd2ff7257b9441c",
+  "baseline": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+  "baseline_blob": "26ae0ca3d678617dfe9b938b2b20abff4149e231",
+  "support_registry_blob": "b03cd34c3a4db15eb4beb62b6ed31690b885e8a5",
+  "source": {
+    "url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+    "bytes": 263366,
+    "sha256": "ac11c69b8316a1bc59ab17515eced97728c8d17f6f50720e199efac83c88f200",
+    "hash_basis": "AT-136 prior original download; current metadata size matched",
+    "page": 1,
+    "source_date": "2026-11-18",
+    "effective_date": null,
+    "issuer": "MANEAST / SOUEAST CEO-supplied list",
+    "tier": "A",
+    "public_provenance": "Official Pricelist"
+  },
+  "rows": [
+    {
+      "candidate": "S2",
+      "model_id": "m_000247",
+      "p1_id": "soueast/s-05",
+      "model_year": 2027,
+      "trim_label": "Highline 1.5L Turbo",
+      "trim_key": "highlineturbo",
+      "baseline_price_id": "d8ec51473826",
+      "baseline_egp": 1090000,
+      "price_egp": 1090000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "d8ec51473826,m_000247,soueast/s-05,2027,Highline 1.5L Turbo,highlineturbo,1090000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S05 / Highline 1.5L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000019",
+      "p1_id": "soueast/s-06",
+      "model_year": 2027,
+      "trim_label": "Highline 1.5L Turbo",
+      "trim_key": "highlineturbo",
+      "baseline_price_id": "ffbd95483129",
+      "baseline_egp": 1370000,
+      "price_egp": 1370000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "ffbd95483129,m_000019,soueast/s-06,2027,Highline 1.5L Turbo,highlineturbo,1370000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S06 / Highline 1.5L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000019",
+      "p1_id": "soueast/s-06",
+      "model_year": 2027,
+      "trim_label": "Premium 1.6L Turbo",
+      "trim_key": "premiumturbo",
+      "baseline_price_id": "4df0c9037b86",
+      "baseline_egp": 1510000,
+      "price_egp": 1510000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "4df0c9037b86,m_000019,soueast/s-06,2027,Premium 1.6L Turbo,premiumturbo,1510000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S06 / Premium 1.6L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000019",
+      "p1_id": "soueast/s-06",
+      "model_year": 2027,
+      "trim_label": "DM Intelligent 1.5L Turbo PHEV",
+      "trim_key": "dmintelligentturbophev",
+      "baseline_price_id": "56da3a73ba02",
+      "baseline_egp": 1689000,
+      "price_egp": 1689000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "56da3a73ba02,m_000019,soueast/s-06,2027,DM Intelligent 1.5L Turbo PHEV,dmintelligentturbophev,1689000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S06 DM / Intelligent 1.5L Turbo PHEV; issuer logo not on image; brand-only list; PHEV (DM) derivative,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000248",
+      "p1_id": "soueast/s-07",
+      "model_year": 2027,
+      "trim_label": "Highline 1.5L Turbo",
+      "trim_key": "highlineturbo",
+      "baseline_price_id": "98d068262f65",
+      "baseline_egp": 1415000,
+      "price_egp": 1415000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "98d068262f65,m_000248,soueast/s-07,2027,Highline 1.5L Turbo,highlineturbo,1415000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S07 / Highline 1.5L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000248",
+      "p1_id": "soueast/s-07",
+      "model_year": 2027,
+      "trim_label": "Premium 1.6L Turbo",
+      "trim_key": "premiumturbo",
+      "baseline_price_id": "eae0de5d8c13",
+      "baseline_egp": 1555000,
+      "price_egp": 1555000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "eae0de5d8c13,m_000248,soueast/s-07,2027,Premium 1.6L Turbo,premiumturbo,1555000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S07 / Premium 1.6L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000249",
+      "p1_id": "soueast/s-08-dm",
+      "model_year": 2027,
+      "trim_label": "DM Intelligent 1.5L Turbo PHEV",
+      "trim_key": "dmintelligentturbophev",
+      "baseline_price_id": "a9f460462c28",
+      "baseline_egp": 1849000,
+      "price_egp": 1849000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "a9f460462c28,m_000249,soueast/s-08-dm,2027,DM Intelligent 1.5L Turbo PHEV,dmintelligentturbophev,1849000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S08 DM / Intelligent 1.5L Turbo PHEV; issuer logo not on image; brand-only list; PHEV (DM) derivative,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S2",
+      "model_id": "m_000013",
+      "p1_id": "soueast/s-09",
+      "model_year": 2027,
+      "trim_label": "Flagship 1.6L Turbo",
+      "trim_key": "flagshipturbo",
+      "baseline_price_id": "bf0efe9fa10a",
+      "baseline_egp": 1620000,
+      "price_egp": 1620000,
+      "action": "append evidence refresh; preserve prior observation",
+      "baseline_exact_row": "bf0efe9fa10a,m_000013,soueast/s-09,2027,Flagship 1.6L Turbo,flagshipturbo,1620000,2026-10-18,SOURCE_STATED,2026-10-18,\"Soueast Egypt price list, issuer logo not shown (CEO-supplied)\",A,https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view,OCT21:drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe:sha256:2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562,2026-10-21,HIGH,ACCEPT,PA-1 official importer/distributor document; CEO-supplied Drive evidence uploaded 2026-10-21; CEO instruction: use as confirmed prices; document date as printed: 2026-10-18; model/trim as printed: S09 / Flagship 1.6L Turbo; issuer logo not on image; brand-only list,1,trim,,,,,,,,,,,,,"
+    },
+    {
+      "candidate": "S1",
+      "model_id": "m_000019",
+      "p1_id": "soueast/s-06",
+      "model_year": 2027,
+      "trim_label": "Highline Plus 1.5L Turbo",
+      "trim_key": "highlineplusturbo",
+      "baseline_price_id": null,
+      "baseline_egp": null,
+      "price_egp": 1390000,
+      "action": "new price-only trim; no equipment inheritance"
+    }
+  ],
+  "excluded": [
+    "warranty",
+    "offer",
+    "colour surcharge",
+    "equipment inheritance",
+    "watermarked images"
+  ],
+  "status": "READY_FOR_INTEGRATION; no canonical promotion",
+  "tests": {
+    "eight_exact_accepted_rows_match_both_refs": true,
+    "new_trim_absent": true,
+    "unique_keys": 9,
+    "canonical_suite": "NOT RUN"
+  }
+}
