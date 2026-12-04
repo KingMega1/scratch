@@ -1,0 +1,3093 @@
+{
+  "schema": "carindex.p2.daily-intake/v1",
+  "date": "2026-12-04",
+  "timezone": "Africa/Cairo",
+  "observed_at_utc": "2026-12-04T13:17:05Z",
+  "event_type": "BLOCKER",
+  "scout": {
+    "exact_schema_query": "Task = INTAKE-2026-12-04",
+    "found": true,
+    "targeted_search_completed": true,
+    "url": "https://app.notion.com/p/42c6811407bc81af8f96ef927c9a52b9",
+    "task_id": "AT-165",
+    "reported_new_files": 28,
+    "actual_new_files": 29,
+    "after_scout_file_id": "1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c",
+    "after_scout_uploaded_at": "2026-12-04T11:42:06.342Z",
+    "no_invented_handoff": true,
+    "sheet": "17 NEWS-ONLY rows2333–2349 as reported; not scheduler runs; no vehicle data promotion from headlines."
+  },
+  "inventory": {
+    "requested_folder": "1qrIrfSU51zdEsmeXSPThIS620dEUBwHU",
+    "requested_count": 0,
+    "replacement_folder": "1km1N5E3fV_C_amFxpBJUNW2KuEY0qIZF",
+    "replacement_count": 42,
+    "new_files": 29,
+    "metadata_changed_files": 0,
+    "metadata_unchanged": 13,
+    "current_snapshot": [
+      {
+        "file_id": "1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c",
+        "title": "85EF7819-C099-4688-869F-051BFBEEC1EA.JPG",
+        "bytes": 325135,
+        "modified_time": "2026-12-04T11:42:06.342Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxODBlZDhMYTBVQ1pQMHpxUldCcS9NeE8valJzPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1bhxedYlQ5WZ_84N7IcDCHakSmu6uEBMN",
+        "title": "DB9612E8-C8E4-4DB3-8941-CDD86DBDF4E2.JPG",
+        "bytes": 601137,
+        "modified_time": "2026-12-03T21:45:52.596Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxUFdZVmtNZVN3eWNNbUozYjlOYTFEaVJyMjFRPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "68979e3f88d1c979077d0cff233a1883f27a4a1c76d68dd4796e512c082ebd34",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1UrRvlwjxMd9mf6zLBwNh2_yxZm2mJbi1",
+        "title": "E207B78E-C2F3-42E0-A5A8-D0DE28962BC9.JPG",
+        "bytes": 571932,
+        "modified_time": "2026-12-03T21:45:08.010Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxRFpsZnRDWnpJZSsvQUF4RGZ4M0RVV084aEc0PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "e823db89be944c8a51dd0039227f66133da73c963eee8b1752e1b99b7cf35083",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1YYoILENdNJy4KLLRKlu3AuSOuxdRJ2m3",
+        "title": "B51412EC-880B-4B26-889C-DD24921FCF2F.JPG",
+        "bytes": 789466,
+        "modified_time": "2026-12-03T19:37:40.438Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxZTFzYzROM2ZHMVdLem5oL3NzbHh4ckJ0LzdzPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "276887e2b5b956df9d93c2ecb7275c150ea9861b74adf0d726d9207202a2abd0",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "10I2MqqB-wBkc_zbHmh9ADLSIOT1gmsjm",
+        "title": "F085FE39-341F-452B-A613-B476AA001ACA.JPG",
+        "bytes": 642328,
+        "modified_time": "2026-12-03T19:37:02.978Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxbmRnaUVhY0ZJWU96Y1Z4Z2JBdGdlZ2I2SEFRPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "acc8de6e278009fd6524b98c1a3626e5263edbff9a14828b01fb063458f757ec",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1EARiaUoHgLZRZl8yn3gsCxFWhNL5aKvj",
+        "title": "F5B1F447-06F2-4194-AED3-AC25A0432B31.JPG",
+        "bytes": 296614,
+        "modified_time": "2026-12-03T19:36:41.551Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxb0gvNmFKbXdsTS8xeDZRb1ZwOWxnUUZSeG5BPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "a69b09535d546ab9a33cf685316f2335ebe2e4f491ac5b616672b22929316cf5",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1Q0bT8PE4LnwUJfVF0yzSBSEu-cg0vR-j",
+        "title": "124450EC-51F1-47EE-B0B2-62AF04CBBB0A.JPG",
+        "bytes": 361907,
+        "modified_time": "2026-12-03T19:35:49.066Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxdGhSMmNwS1ZRNHJQT1FmM1BTNzg5b1NXeVN3PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "46625ffde69827f5b8509e617717e7436408dab0d2aee1f72f8aa4e37219cabb",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK",
+        "title": "54A3B38C-FB3B-4A53-AECF-6248E3361BA0.JPG",
+        "bytes": 781930,
+        "modified_time": "2026-12-03T19:34:44.996Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxTFBkelBjbWR3bGpMMENZYTIvc2lYVXd0ME1NPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1EuwERCpkiAKXCAHctNiOFAI-apqlJWv6",
+        "title": "AF048F92-2FD5-48CF-B524-5B6EF7229463.PNG",
+        "bytes": 1939201,
+        "modified_time": "2026-12-03T19:30:35.191Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxQUxJb254QUZHblpWbFhKRUdjT0QrU3J4M2hzPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "bc9eefd1446e0d7668cf1e73a987935ddd2bd8f0c611245084623d70af53c4ab",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1m61wDzpYgST-5yPkEgWQhgjevtiQpzQ6",
+        "title": "720FD841-A84E-47EE-9DC8-3BF2420EC314.JPG",
+        "bytes": 557327,
+        "modified_time": "2026-12-03T19:30:34.208Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxSGtFbWhEbjN4VDltZnVEL2JyRERYa0l2OEQ4PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "62845b4168c56e44c3c994701e0551d9a90905cf3f4ba6cb40a7ff1183a939e3",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1-l9K-wilTbuLx27Lwr-du9pvnkMXe2dJ",
+        "title": "97142FCF-5044-4596-B90D-AAE3102C9A9C.JPG",
+        "bytes": 365287,
+        "modified_time": "2026-12-03T19:28:23.445Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxM25wdm5SdjRvT0NVQzNqSDJzZG5ZTGpnYVBJPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "fb7ccc2f813b851f02ff9f64fbb532a11d42df2578d165eb37afb9583255cd4d",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1-Ybl9XnHd06bEvvSIt8ydxWfREwRxLyG",
+        "title": "42C03B43-5198-47DF-A773-3260C77107BA.JPG",
+        "bytes": 414941,
+        "modified_time": "2026-12-03T19:28:23.394Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxN2NpSE1aemVyVVB1bTNaaXVyQm1HOTk0eE93PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "f72a0b182fc512e1c2c017fdababe0a5676ed57ba859e42748135dd5b3d6194e",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i",
+        "title": "0E1013CD-0079-4F40-996E-DC018ECBD61D.JPG",
+        "bytes": 460826,
+        "modified_time": "2026-12-03T19:28:23.369Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxZDdhOEtFbm1obWtzT1N4NXh6NTdpOVlDSVk0PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1w9MhcBLHmq9aBNPbAr_LB4t4e4KxlHlY",
+        "title": "EBD0D5F2-1D4B-43D0-9BCB-40F30FC0CFCC.JPG",
+        "bytes": 353625,
+        "modified_time": "2026-12-03T19:28:23.368Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxWEJ1UnVsaGo1WjY1LzA1MUxtR3JIUjJlRkFFPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "098fda2fb938b4e24352f9ddf9081fa842a715204901a8bc0f8bfae9a57f85d4",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "17bPam1SYGGAPmpKQd3HTON9_yoQvXXr_",
+        "title": "2CA95E03-45F6-4796-9761-BF0063C59697.JPG",
+        "bytes": 496266,
+        "modified_time": "2026-12-03T19:28:23.366Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxSlBIVGNscEFYaEl3QXZRTWtsMCtxdTNSeXZBPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "9e5579dbccfa7224fcb36ec5f4cbc55304f04faa21aeb7588b1e57099b7f336f",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1JZkrl7oYFHAenUPpOL8IqO84ZPSiQT_B",
+        "title": "F21C855F-46A8-4868-8FA4-090C54E7A1DA.JPG",
+        "bytes": 624491,
+        "modified_time": "2026-12-03T19:28:23.345Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxTzFUNU1YVkEwSjNINmhBZVpXQm1VL2VETDE4PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "5753f599c98034973c7556b00046a2ebb3e0595ae30ec21be328e08d0641d850",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03",
+        "title": "A16BE13D-7284-4089-93D0-5809E5B6CA37.JPG",
+        "bytes": 460826,
+        "modified_time": "2026-12-03T19:25:42.218Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxUFJVRm1GUGJMN0ZKZFBNSVZudkhyenZQcE5JPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1B-oHSjcm1wafoEx6VpdbSFVE9A0AbPD7",
+        "title": "0CF117D9-782F-4A41-8A12-8B6DE1A80B8D.JPG",
+        "bytes": 287909,
+        "modified_time": "2026-12-03T19:08:01.709Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxZ1VoeEFuUjcrOEFBZWU0R1BkOElnTWRWWk9BPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "e895cb360438e5de330479e40462fec14f14ed6356cb8dd5f873ee055ea7fbb6",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1bia3xA9zFsOXSTlhjom4YmcsD6-7lFAj",
+        "title": "7D025442-2A15-4ACB-8371-67D97EA54982.JPG",
+        "bytes": 461264,
+        "modified_time": "2026-12-03T19:08:01.649Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxTjNYVlk5SlpoM1pld3QxZUdxOUdwMEZ1QW1BPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "903d8635bc039327ff2fd96459d5c321c94ae26130dfc727d46f1df1cef0588f",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "179l5RmRp6W7kzTdBUjnszlogjJoJhite",
+        "title": "72411417-7D82-4130-8320-F191C90AC5F9.JPG",
+        "bytes": 175631,
+        "modified_time": "2026-12-03T19:07:10.194Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxYUFOOGlZeFp2ZlpkTWI0eGtUelQwc0VkR24wPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "7d89df31f037e02e2f4df29069b2aa68bc19c784dd5599a3d96b661851c434ec",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6",
+        "title": "DB88191B-B0DD-4C26-BC07-14CF66FB47D9.JPG",
+        "bytes": 149811,
+        "modified_time": "2026-12-03T19:07:09.445Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxRWlJdThIcm5aVC9NTTIyOXdYUDI1VGpQUHI0PQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1PdbjEruziobUFO-AGdZdxsDcK6yDtWns",
+        "title": "30147624-E5ED-415B-BABF-EDA575A1EB09.JPG",
+        "bytes": 542774,
+        "modified_time": "2026-12-03T19:07:06.001Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxVG4waFFobjZNMmkxNzlCejBzb3hxTEw5UW9ZPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "46eaa634a562bab71826b448daee14469020aeb10a77372966055641869a6d4f",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1veYItl5IeBMmY7IFXabjtv4g1t59SR27",
+        "title": "5563514E-722B-4A9D-8F3D-8B2738C9C8E8.JPG",
+        "bytes": 573549,
+        "modified_time": "2026-12-03T19:07:05.405Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxdDFvNkZXS0puWmlwU3FDRnNoOGdXN0J6amZNPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "ed5dd09ecc449f2ad4964b66fda37a627b0cf619c307d4cad6b64ee25648c112",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo",
+        "title": "79D713F5-9D9F-42F1-8D50-C6F809722D36.JPG",
+        "bytes": 579604,
+        "modified_time": "2026-12-03T19:07:05.365Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxNGJrSFRiWEZFMUh4YW1IaEV6Y3ZnL3BrRG1zPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1ifg-XbEVTyGkUMaHq6aM43mzW-DsDoCB",
+        "title": "617F04C6-90F2-4E97-90A4-C08D3A691395.JPG",
+        "bytes": 278386,
+        "modified_time": "2026-12-03T19:07:05.015Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxT0psQlA1N203YnEremZtUDA5VVdMd09OZG5JPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "7bc4f135f7028715383b3da1c1dfd6c4b176d0d82ffc40dc915910786b324069",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1qKCRi23mlWEwliOKpxoJrJ-0lCKvBQPc",
+        "title": "FB3EECE5-4766-40C4-81DB-23930E5BB661.JPG",
+        "bytes": 552097,
+        "modified_time": "2026-12-03T19:07:04.860Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxWGFreFJ0KytMUFQxS3dwb3ArQ1B5MkVRcktVPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "a69e2568072d078e5203891fecf66e1796793c0f220acc0747a2e7a80df9ed55",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1g57gier-J1LIyULcLeQX6SvuEHvnxdIN",
+        "title": "7F8CFFE6-7BF0-47DC-9C67-78C6A6D87486.PNG",
+        "bytes": 689645,
+        "modified_time": "2026-12-03T19:07:04.555Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxbURNU0x1ZmJMeXF4MERtSkxSQm9sZ013NXVnPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "8d53efb9ee4b0cf0955f7147b5c02c0c3ef56d307ac70edb4981a7678be18737",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1BNAwXYiqyqO0zecF0uP-13osB5JojF0y",
+        "title": "2C2156FE-F7C3-4E5D-AC6C-68963B53F55B.JPG",
+        "bytes": 412152,
+        "modified_time": "2026-12-03T19:07:03.628Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxc1dvQXB1M3VGaTI5TzFUY1VkOTVBaGVHQ1VjPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "30eabcf928f0ad970ac0249f9156464cea46990381c65e77deede8a268257665",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV",
+        "title": "B41C0B01-F0EA-40FF-A648-9B7F3843CB0D.JPG",
+        "bytes": 117811,
+        "modified_time": "2026-12-03T19:07:03.557Z",
+        "state": "NEW",
+        "revision_id": "0B0rm8qn_QAJxYVJVMklqellDTnUzT0xvZHpjZXB2QkpzT1YwPQ",
+        "prior_revision_id": null,
+        "revision_comparison": "NEW",
+        "prior_metadata_match": null,
+        "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d",
+        "hash_status": "FRESH COMPLETE ORIGINAL"
+      },
+      {
+        "file_id": "1ceJxenGHLfRNp1Dv0wdJ6uOR6QOGBuPf",
+        "title": "0D5C47DE-68C9-4ACB-9CB1-D47DC016CB00.JPG",
+        "bytes": 789466,
+        "modified_time": "2026-12-02T11:46:26.086Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxb1NiTnJCSkQ1Z3cwdTNrMHg0UU5nRjlZU3JFPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxb1NiTnJCSkQ1Z3cwdTNrMHg0UU5nRjlZU3JFPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "276887e2b5b956df9d93c2ecb7275c150ea9861b74adf0d726d9207202a2abd0",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1UdJcd04xUpESYlTdMH3Xqd__G8JftPuQ",
+        "title": "6142BBCE-6993-41CF-9728-8631F7CAB7CD.JPG",
+        "bytes": 642328,
+        "modified_time": "2026-12-02T11:45:05.664Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxaXYvS1J5M3NIT2JxalVzUEtzdzA3cTBHVHpzPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxaXYvS1J5M3NIT2JxalVzUEtzdzA3cTBHVHpzPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "acc8de6e278009fd6524b98c1a3626e5263edbff9a14828b01fb063458f757ec",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1AbPXcHJbDl7p0L8waMtOHL6onXnDv8-r",
+        "title": "0E9F1104-955D-41DD-99E7-DBD5D1E95E14.JPG",
+        "bytes": 296614,
+        "modified_time": "2026-12-02T11:45:04.000Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxa1lheTVJNkpOZWFyc2RRZ3ZDSm9kQmFxcEpRPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxa1lheTVJNkpOZWFyc2RRZ3ZDSm9kQmFxcEpRPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "a69b09535d546ab9a33cf685316f2335ebe2e4f491ac5b616672b22929316cf5",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1qGPPD0WXfsxTyjnVumbyyM-7LJStMfLe",
+        "title": "E6855E34-E36D-41EF-96A0-77F003CC6579.JPG",
+        "bytes": 361907,
+        "modified_time": "2026-12-02T11:43:32.931Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxQzA5MTE0ZUpSQUFXV1NOMUFVck1jRXJpMzVvPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxQzA5MTE0ZUpSQUFXV1NOMUFVck1jRXJpMzVvPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "46625ffde69827f5b8509e617717e7436408dab0d2aee1f72f8aa4e37219cabb",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1cIgbPzGtjvtejeBrtt4Wh9VjJFBRPrpy",
+        "title": "E5E5F8D7-AD37-4E51-A0CA-A70801A53710.JPG",
+        "bytes": 232018,
+        "modified_time": "2026-11-29T20:39:29.630Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxZ2pVUStZYnM4SU9HN1M3UjAxNTdWY2Y1TVljPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxZ2pVUStZYnM4SU9HN1M3UjAxNTdWY2Y1TVljPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "1a907719826fb2e6383554d5b9d874c5e9527606098a45d1701e796240507a9d",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1I3ouXT_gil1FOfmeZC8aDjNn6D3w4iRE",
+        "title": "B39DB3FA-BBAA-422B-B837-9B95094DEC54.JPG",
+        "bytes": 384615,
+        "modified_time": "2026-11-29T20:39:29.504Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxWFlRTXJ1Rzd4MkZoSFF3RCt0c1V2SVRIbWdjPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxWFlRTXJ1Rzd4MkZoSFF3RCt0c1V2SVRIbWdjPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "f2939b806b63a48605c1f33a04513163d75bbf86e143b08ae17ebc2eb3a75049",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1nlWj_aiFohXQgOJ43QjoFNbBWqb6o5As",
+        "title": "B2EE115B-4977-4572-932C-58804EC15CCA.JPG",
+        "bytes": 502476,
+        "modified_time": "2026-11-29T12:34:27.171Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxYzlZTVhxNm1qKzZzU2I5ZE91RDUwaTRZMFlFPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxYzlZTVhxNm1qKzZzU2I5ZE91RDUwaTRZMFlFPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "00c78a88bc258cbed2e1026192fbd3a4325280f6195fd1c17a2d423aa73db20c",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1SwspMQF2rovlPsKOGfSaCrhNyIohJZwI",
+        "title": "226D7536-6C7A-420E-9CC9-CCF26A4E85A1.JPG",
+        "bytes": 494592,
+        "modified_time": "2026-11-26T08:50:44.677Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxV3p5ZytsOGpjZW13UktLT1Nna3VoYVNnOEs0PQ",
+        "prior_revision_id": "0B0rm8qn_QAJxV3p5ZytsOGpjZW13UktLT1Nna3VoYVNnOEs0PQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "9b4647ba9e2a1b28562be8cbebd6537072faa2eb872f62aad167418d290310d0",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1ySvZBRJeYPlAYf_9w950kjmcBf-pQFYN",
+        "title": "CB2EC127-D723-413A-A839-5310543D104A.JPG",
+        "bytes": 698528,
+        "modified_time": "2026-11-26T08:50:44.128Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxdGpYQWhKWHB0bEdDRFZNU0VwMG50UlJvRXlJPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxdGpYQWhKWHB0bEdDRFZNU0VwMG50UlJvRXlJPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "48b6338fd617943f881786acc477f1b9650465f8248e8c4f853210be54a017cf",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1f70qrdkEE0WGDeE-PCFe_esVAZd6pZGd",
+        "title": "A0FF609A-B15F-4AF5-8989-3A9E505F01FE.JPG",
+        "bytes": 716467,
+        "modified_time": "2026-11-26T08:50:44.122Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxcGNIVytBd2s0bHBnVFF6aTFWMFRrSXBxRWdFPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxcGNIVytBd2s0bHBnVFF6aTFWMFRrSXBxRWdFPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "2ddb9b40e99c14d9f84d7d5d376539dc807805e0cb512df47d585a5bd1df92a0",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1k360KcwB4L9V25Taurm7U5l7fDoXTnH1",
+        "title": "CDDD3F07-4BE4-4F6A-9C0A-94F810811B78.JPG",
+        "bytes": 585884,
+        "modified_time": "2026-11-26T08:50:43.999Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxNHlHd1BSOWZZSk5NM2RESFNSeEY2NmNKdllrPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxNHlHd1BSOWZZSk5NM2RESFNSeEY2NmNKdllrPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "958ef7839fde30b0ba0b430d1b8ccb5c7413cb3c611efe72e19adec857afd92c",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1gs-HeAolwuaripPfGjUpRpA-bbzrHdMx",
+        "title": "325EC35E-6474-4965-93C5-B37483B503D6.JPG",
+        "bytes": 286702,
+        "modified_time": "2026-11-26T08:50:43.671Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxdXB0U1NCaWVkbmNFeWZ0UDFSNHFNQjlRREVJPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxdXB0U1NCaWVkbmNFeWZ0UDFSNHFNQjlRREVJPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "4536c815892f23d131e0fc3cea3019097ae1259f66ac9d5ac82d74fef2dd8c82",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      },
+      {
+        "file_id": "1OT2pr_BZYhLdHcpQm-S_HKgWUOgCHJ30",
+        "title": "581025D8-5F30-45A9-893D-F6BA18842434.JPG",
+        "bytes": 266596,
+        "modified_time": "2026-11-26T08:50:43.602Z",
+        "state": "UNCHANGED",
+        "revision_id": "0B0rm8qn_QAJxcjFRODFYVzVMNUVTV0tmU3FKZHJ4M0ZaVUNJPQ",
+        "prior_revision_id": "0B0rm8qn_QAJxcjFRODFYVzVMNUVTV0tmU3FKZHJ4M0ZaVUNJPQ",
+        "revision_comparison": "MATCH",
+        "prior_metadata_match": true,
+        "sha256": "5693ac8168d487e9c0da525bb50302c19b1d788887ba7b5f1c9cacb4284b5c76",
+        "hash_status": "HISTORICAL COMPLETE ORIGINAL; not recomputed today"
+      }
+    ],
+    "pagination": "No next_page_token;42direct children",
+    "new_original_byte_hashes": 29,
+    "complete_download_sizes_match": 29,
+    "old_revision_matches": 13,
+    "historical_hashes_retained_not_recomputed": 13,
+    "new_carriers_identical_to_prior_hashes": 4,
+    "new_internal_duplicate_pair": "files12/16 exact byte hash match; one underlying carrier",
+    "no_deletion_or_whole_archive_continuity_claim": true
+  },
+  "source_documents": [
+    {
+      "file_id": "1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c",
+      "title": "85EF7819-C099-4688-869F-051BFBEEC1EA.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Egy Car comparison: MG5 facelift / Geely Emgrand",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-04T11:42:06.342Z",
+      "tier": "C single undated media",
+      "bytes": 325135,
+      "expected_bytes": 325135,
+      "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxODBlZDhMYTBVQ1pQMHpxUldCcS9NeE8valJzPQ",
+      "disposition": "HOLD",
+      "reason": "Exact delivered generation, trim/MY, OEM specs/test cycle and dated prices not established; approximate price ranges not accepted.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1bhxedYlQ5WZ_84N7IcDCHakSmu6uEBMN",
+      "title": "DB9612E8-C8E4-4DB3-8941-CDD86DBDF4E2.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1bhxedYlQ5WZ_84N7IcDCHakSmu6uEBMN/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Nawa3 Arabiyat / ONYX registration analysis",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T21:45:52.596Z",
+      "tier": "C single media",
+      "bytes": 601137,
+      "expected_bytes": 601137,
+      "sha256": "68979e3f88d1c979077d0cff233a1883f27a4a1c76d68dd4796e512c082ebd34",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxUFdZVmtNZVN3eWNNbUozYjlOYTFEaVJyMjFRPQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Registration aggregate commentary is not vehicle catalogue evidence; no primary report or harmonized period/methodology.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1UrRvlwjxMd9mf6zLBwNh2_yxZm2mJbi1",
+      "title": "E207B78E-C2F3-42E0-A5A8-D0DE28962BC9.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1UrRvlwjxMd9mf6zLBwNh2_yxZm2mJbi1/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Nawa3 Arabiyat / ONYX registrations table",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T21:45:08.010Z",
+      "tier": "C single media",
+      "bytes": 571932,
+      "expected_bytes": 571932,
+      "sha256": "e823db89be944c8a51dd0039227f66133da73c963eee8b1752e1b99b7cf35083",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxRFpsZnRDWnpJZSsvQUF4RGZ4M0RVV084aEc0PQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Registration/model rankings require primary report and methodology; not catalogue facts.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1YYoILENdNJy4KLLRKlu3AuSOuxdRJ2m3",
+      "title": "B51412EC-880B-4B26-889C-DD24921FCF2F.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1YYoILENdNJy4KLLRKlu3AuSOuxdRJ2m3/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Alam ElSyarat ten-car roundup",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:37:40.438Z",
+      "tier": "C single media",
+      "bytes": 789466,
+      "expected_bytes": 789466,
+      "sha256": "276887e2b5b956df9d93c2ecb7275c150ea9861b74adf0d726d9207202a2abd0",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxZTFzYzROM2ZHMVdLem5oL3NzbHh4ckJ0LzdzPQ",
+      "disposition": "ACCEPT_BYTE_IDENTICAL_DUPLICATE_CARRIER",
+      "reason": "Exact hash matches prior roundup; all ten exact prior price holds persist, no new source independence.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "10I2MqqB-wBkc_zbHmh9ADLSIOT1gmsjm",
+      "title": "F085FE39-341F-452B-A613-B476AA001ACA.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/10I2MqqB-wBkc_zbHmh9ADLSIOT1gmsjm/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Essam Ghanem Audi repost",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:37:02.978Z",
+      "tier": "A underlying Audi list; C carrier prose",
+      "bytes": 642328,
+      "expected_bytes": 642328,
+      "sha256": "acc8de6e278009fd6524b98c1a3626e5263edbff9a14828b01fb063458f757ec",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxbmRnaUVhY0ZJWU96Y1Z4Z2JBdGdlZ2I2SEFRPQ",
+      "disposition": "ACCEPT_BYTE_IDENTICAL_DUPLICATE_CARRIER",
+      "reason": "Matches prior repost; prior 11 price observations and separate warranty/power/cross-MY holds unchanged.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1EARiaUoHgLZRZl8yn3gsCxFWhNL5aKvj",
+      "title": "F5B1F447-06F2-4194-AED3-AC25A0432B31.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1EARiaUoHgLZRZl8yn3gsCxFWhNL5aKvj/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Audi Egypt retail price list",
+      "source_date": "2026-12-01",
+      "source_date_precision": "day",
+      "upload_time": "2026-12-03T19:36:41.551Z",
+      "tier": "A underlying branded list",
+      "bytes": 296614,
+      "expected_bytes": 296614,
+      "sha256": "a69b09535d546ab9a33cf685316f2335ebe2e4f491ac5b616672b22929316cf5",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxb0gvNmFKbXdsTS8xeDZRb1ZwOWxnUUZSeG5BPQ",
+      "disposition": "ACCEPT_BYTE_IDENTICAL_DUPLICATE_CARRIER",
+      "reason": "Matches prior standalone list; eight pending owner integrations, three reconfirmations; no new facts.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1Q0bT8PE4LnwUJfVF0yzSBSEu-cg0vR-j",
+      "title": "124450EC-51F1-47EE-B0B2-62AF04CBBB0A.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1Q0bT8PE4LnwUJfVF0yzSBSEu-cg0vR-j/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Auto Agency relative X-Trail teaser",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:35:49.066Z",
+      "tier": "C single media",
+      "bytes": 361907,
+      "expected_bytes": 361907,
+      "sha256": "46625ffde69827f5b8509e617717e7436408dab0d2aee1f72f8aa4e37219cabb",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxdGhSMmNwS1ZRNHJQT1FmM1BTNzg5b1NXeVN3PQ",
+      "disposition": "ACCEPT_BYTE_IDENTICAL_DUPLICATE_CARRIER",
+      "reason": "Matches prior teaser; relative tomorrow is not absolute dated issuer proof.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK",
+      "title": "54A3B38C-FB3B-4A53-AECF-6248E3361BA0.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Alam ElSyarat November launch roundup",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:34:44.996Z",
+      "tier": "C single media",
+      "bytes": 781930,
+      "expected_bytes": 781930,
+      "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxTFBkelBjbWR3bGpMMENZYTIvc2lYVXd0ME1NPQ",
+      "disposition": "HOLD",
+      "reason": "Ten individual launch/model-generation claims need issuer or two independent dated sources; upload date not publication date.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1EuwERCpkiAKXCAHctNiOFAI-apqlJWv6",
+      "title": "AF048F92-2FD5-48CF-B524-5B6EF7229463.PNG",
+      "original_drive_link": "https://drive.google.com/file/d/1EuwERCpkiAKXCAHctNiOFAI-apqlJWv6/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Auto Zone registration commentary + graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:30:35.191Z",
+      "tier": "C single media",
+      "bytes": 1939201,
+      "expected_bytes": 1939201,
+      "sha256": "bc9eefd1446e0d7668cf1e73a987935ddd2bd8f0c611245084623d70af53c4ab",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxQUxJb254QUZHblpWbFhKRUdjT0QrU3J4M2hzPQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Primary report/methodology and rights absent; registration analytics only, no catalogue promotion.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1m61wDzpYgST-5yPkEgWQhgjevtiQpzQ6",
+      "title": "720FD841-A84E-47EE-9DC8-3BF2420EC314.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1m61wDzpYgST-5yPkEgWQhgjevtiQpzQ6/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Auto Zone registration graphic",
+      "source_date": "2026-12-02",
+      "source_date_precision": "day",
+      "upload_time": "2026-12-03T19:30:34.208Z",
+      "tier": "C single media",
+      "bytes": 557327,
+      "expected_bytes": 557327,
+      "sha256": "62845b4168c56e44c3c994701e0551d9a90905cf3f4ba6cb40a7ff1183a939e3",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxSGtFbWhEbjN4VDltZnVEL2JyRERYa0l2OEQ4PQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Dated2December2026, reporting Jan–Oct; primary report not supplied; analytics scope separate.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1-l9K-wilTbuLx27Lwr-du9pvnkMXe2dJ",
+      "title": "97142FCF-5044-4596-B90D-AAE3102C9A9C.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1-l9K-wilTbuLx27Lwr-du9pvnkMXe2dJ/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Ali ElAiady X-Trail launch-event photo",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.445Z",
+      "tier": "C third-party event carrier",
+      "bytes": 365287,
+      "expected_bytes": 365287,
+      "sha256": "fb7ccc2f813b851f02ff9f64fbb532a11d42df2578d165eb37afb9583255cd4d",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxM25wdm5SdjRvT0NVQzNqSDJzZG5ZTGpnYVBJPQ",
+      "disposition": "HOLD",
+      "reason": "Event corroboration only, no exact dated issuer price/spec sheet, no cleared photo rights.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1-Ybl9XnHd06bEvvSIt8ydxWfREwRxLyG",
+      "title": "42C03B43-5198-47DF-A773-3260C77107BA.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1-Ybl9XnHd06bEvvSIt8ydxWfREwRxLyG/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Alam ElSyarat X-Trail price graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.394Z",
+      "tier": "C single media",
+      "bytes": 414941,
+      "expected_bytes": 414941,
+      "sha256": "f72a0b182fc512e1c2c017fdababe0a5676ed57ba859e42748135dd5b3d6194e",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxN2NpSE1aemVyVVB1bTNaaXVyQm1HOTk0eE93PQ",
+      "disposition": "HOLD",
+      "reason": "PRICE UNCONFIRMED; issuer page still contains conflicting trim price lines; no MY/effective binding.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i",
+      "title": "0E1013CD-0079-4F40-996E-DC018ECBD61D.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Sayarat ElYoum X-Trail launch slide photo/post",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.369Z",
+      "tier": "C media carrier of event slide",
+      "bytes": 460826,
+      "expected_bytes": 460826,
+      "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxZDdhOEtFbm1obWtzT1N4NXh6NTdpOVlDSVk0PQ",
+      "disposition": "HOLD",
+      "reason": "Slide corroborates launch price/after-sales claims but undated screenshot is not a registered dated issuer list/terms sheet; PRICE UNCONFIRMED.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1w9MhcBLHmq9aBNPbAr_LB4t4e4KxlHlY",
+      "title": "EBD0D5F2-1D4B-43D0-9BCB-40F30FC0CFCC.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1w9MhcBLHmq9aBNPbAr_LB4t4e4KxlHlY/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Alam ElSyarat X-Trail price graphic repost",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.368Z",
+      "tier": "C same underlying publisher",
+      "bytes": 353625,
+      "expected_bytes": 353625,
+      "sha256": "098fda2fb938b4e24352f9ddf9081fa842a715204901a8bc0f8bfae9a57f85d4",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxWEJ1UnVsaGo1WjY1LzA1MUxtR3JIUjJlRkFFPQ",
+      "disposition": "HOLD",
+      "reason": "Same graphic as file11 with different crop/container; not independent source; PRICE UNCONFIRMED.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "17bPam1SYGGAPmpKQd3HTON9_yoQvXXr_",
+      "title": "2CA95E03-45F6-4796-9761-BF0063C59697.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/17bPam1SYGGAPmpKQd3HTON9_yoQvXXr_/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Egy Car X-Trail / Lynk & Co08 comparison",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.366Z",
+      "tier": "C single media",
+      "bytes": 496266,
+      "expected_bytes": 496266,
+      "sha256": "9e5579dbccfa7224fcb36ec5f4cbc55304f04faa21aeb7588b1e57099b7f336f",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxSlBIVGNscEFYaEl3QXZRTWtsMCtxdTNSeXZBPQ",
+      "disposition": "HOLD",
+      "reason": "No exact dated version/trim/MY binding for comparison or dated Lynk price; PRICE UNCONFIRMED; no asset rights.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1JZkrl7oYFHAenUPpOL8IqO84ZPSiQT_B",
+      "title": "F21C855F-46A8-4868-8FA4-090C54E7A1DA.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1JZkrl7oYFHAenUPpOL8IqO84ZPSiQT_B/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Nawa3 Arabiyat X-Trail two-tier graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:28:23.345Z",
+      "tier": "C single media",
+      "bytes": 624491,
+      "expected_bytes": 624491,
+      "sha256": "5753f599c98034973c7556b00046a2ebb3e0595ae30ec21be328e08d0641d850",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxTzFUNU1YVkEwSjNINmhBZVpXQm1VL2VETDE4PQ",
+      "disposition": "HOLD",
+      "reason": "First/second trim labels insufficient for exact version/MY; PRICE UNCONFIRMED.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03",
+      "title": "A16BE13D-7284-4089-93D0-5809E5B6CA37.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Sayarat ElYoum launch slide repost",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:25:42.218Z",
+      "tier": "C duplicate media carrier",
+      "bytes": 460826,
+      "expected_bytes": 460826,
+      "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxUFJVRm1GUGJMN0ZKZFBNSVZudkhyenZQcE5JPQ",
+      "disposition": "ACCEPT_BYTE_IDENTICAL_DUPLICATE_CARRIER",
+      "reason": "Exact bytes match file12; same underlying source, not independent, all price/terms holds persist.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1B-oHSjcm1wafoEx6VpdbSFVE9A0AbPD7",
+      "title": "0CF117D9-782F-4A41-8A12-8B6DE1A80B8D.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1B-oHSjcm1wafoEx6VpdbSFVE9A0AbPD7/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Nawa3 Arabiyat SUV registrations / Haval forecast commentary",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:08:01.709Z",
+      "tier": "C single media",
+      "bytes": 287909,
+      "expected_bytes": 287909,
+      "sha256": "e895cb360438e5de330479e40462fec14f14ed6356cb8dd5f873ee055ea7fbb6",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxZ1VoeEFuUjcrOEFBZWU0R1BkOElnTWRWWk9BPQ",
+      "disposition": "HOLD",
+      "reason": "Registration commentary rejected for catalogue; future H6 MY2027 arrival/current-stock/status/price claims need dated issuer evidence.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1bia3xA9zFsOXSTlhjom4YmcsD6-7lFAj",
+      "title": "7D025442-2A15-4ACB-8371-67D97EA54982.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1bia3xA9zFsOXSTlhjom4YmcsD6-7lFAj/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Nawa3 Arabiyat SUV registrations table",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:08:01.649Z",
+      "tier": "C single media",
+      "bytes": 461264,
+      "expected_bytes": 461264,
+      "sha256": "903d8635bc039327ff2fd96459d5c321c94ae26130dfc727d46f1df1cef0588f",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxTjNYVlk5SlpoM1pld3QxZUdxOUdwMEZ1QW1BPQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Jan–Oct registration aggregate; no primary report/methodology; no catalogue promotion or image reuse.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "179l5RmRp6W7kzTdBUjnszlogjJoJhite",
+      "title": "72411417-7D82-4130-8320-F191C90AC5F9.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/179l5RmRp6W7kzTdBUjnszlogjJoJhite/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Soueast-branded S06 Highline Plus advertisement",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:10.194Z",
+      "tier": "B brand-marked single undated carrier",
+      "bytes": 175631,
+      "expected_bytes": 175631,
+      "sha256": "7d89df31f037e02e2f4df29069b2aa68bc19c784dd5599a3d96b661851c434ec",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxYUFOOGlZeFp2ZlpkTWI0eGtUelQwc0VkR24wPQ",
+      "disposition": "HOLD_OFFER_TERMS",
+      "reason": "Trim corroboration only; price already owner-accepted AT138/staged17d9f15. 4y/60k maintenance needs validity and exact eligibility.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6",
+      "title": "DB88191B-B0DD-4C26-BC07-14CF66FB47D9.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Raya Auto XPENG December price list, landscape",
+      "source_date": "2026-12",
+      "source_date_precision": "month",
+      "upload_time": "2026-12-03T19:07:09.445Z",
+      "tier": "A underlying distributor list",
+      "bytes": 149811,
+      "expected_bytes": 149811,
+      "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxRWlJdThIcm5aVC9NTTIyOXdYUDI1VGpQUHI0PQ",
+      "disposition": "ACCEPT_DOCUMENT_EVIDENCE",
+      "reason": "12 price rows individually transcribed against portrait28; same source, not independent; no MY/day/equipment inference.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1PdbjEruziobUFO-AGdZdxsDcK6yDtWns",
+      "title": "30147624-E5ED-415B-BABF-EDA575A1EB09.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1PdbjEruziobUFO-AGdZdxsDcK6yDtWns/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Misr Cars X-Trail two-tier graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:06.001Z",
+      "tier": "C single media",
+      "bytes": 542774,
+      "expected_bytes": 542774,
+      "sha256": "46eaa634a562bab71826b448daee14469020aeb10a77372966055641869a6d4f",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxVG4waFFobjZNMmkxNzlCejBzb3hxTEw5UW9ZPQ",
+      "disposition": "HOLD",
+      "reason": "First/second labels and undated graphic do not resolve issuer page conflict; PRICE UNCONFIRMED.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1veYItl5IeBMmY7IFXabjtv4g1t59SR27",
+      "title": "5563514E-722B-4A9D-8F3D-8B2738C9C8E8.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1veYItl5IeBMmY7IFXabjtv4g1t59SR27/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Alam ElSyarat Arrizo6GT cashback graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:05.405Z",
+      "tier": "C single undated media",
+      "bytes": 573549,
+      "expected_bytes": 573549,
+      "sha256": "ed5dd09ecc449f2ad4964b66fda37a627b0cf619c307d4cad6b64ee25648c112",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxdDFvNkZXS0puWmlwU3FDRnNoOGdXN0J6amZNPQ",
+      "disposition": "HOLD",
+      "reason": "Cashback validity, MY/trim eligibility and issuer terms absent; do not replace accepted list prices.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo",
+      "title": "79D713F5-9D9F-42F1-8D50-C6F809722D36.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Sayarat ElYoum X-Trail specs/price graphic",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:05.365Z",
+      "tier": "C single media",
+      "bytes": 579604,
+      "expected_bytes": 579604,
+      "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxNGJrSFRiWEZFMUh4YW1IaEV6Y3ZnL3BrRG1zPQ",
+      "disposition": "HOLD",
+      "reason": "Power conflicts with dated coverage; system torque not motor arithmetic sum; MY2027 single-source; PRICE UNCONFIRMED.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1ifg-XbEVTyGkUMaHq6aM43mzW-DsDoCB",
+      "title": "617F04C6-90F2-4E97-90A4-C08D3A691395.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1ifg-XbEVTyGkUMaHq6aM43mzW-DsDoCB/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Yasser Shaaban XPENG list repost",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:05.015Z",
+      "tier": "A underlying distributor list; C prose",
+      "bytes": 278386,
+      "expected_bytes": 278386,
+      "sha256": "7bc4f135f7028715383b3da1c1dfd6c4b176d0d82ffc40dc915910786b324069",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxT0psQlA1N203YnEremZtUDA5VVdMd09OZG5JPQ",
+      "disposition": "ACCEPT_CARRIER_ONLY",
+      "reason": "Price list corroboration, not independent; use original printed rows, no blanket social prose acceptance.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1qKCRi23mlWEwliOKpxoJrJ-0lCKvBQPc",
+      "title": "FB3EECE5-4766-40C4-81DB-23930E5BB661.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1qKCRi23mlWEwliOKpxoJrJ-0lCKvBQPc/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Essam Ghanem XPENG transcription, first portion",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:04.860Z",
+      "tier": "C media prose / A embedded underlying list",
+      "bytes": 552097,
+      "expected_bytes": 552097,
+      "sha256": "a69e2568072d078e5203891fecf66e1796793c0f220acc0747a2e7a80df9ed55",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxWGFreFJ0KytMUFQxS3dwb3ArQ1B5MkVRcktVPQ",
+      "disposition": "ACCEPT_CARRIER_ONLY",
+      "reason": "Same underlying list; prices use original list and individually reviewed rows; no separate spec promotion.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1g57gier-J1LIyULcLeQX6SvuEHvnxdIN",
+      "title": "7F8CFFE6-7BF0-47DC-9C67-78C6A6D87486.PNG",
+      "original_drive_link": "https://drive.google.com/file/d/1g57gier-J1LIyULcLeQX6SvuEHvnxdIN/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "XPENG transcription continuation",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:04.555Z",
+      "tier": "C unattributed continuation",
+      "bytes": 689645,
+      "expected_bytes": 689645,
+      "sha256": "8d53efb9ee4b0cf0955f7147b5c02c0c3ef56d307ac70edb4981a7678be18737",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxbURNU0x1ZmJMeXF4MERtSkxSQm9sZ013NXVnPQ",
+      "disposition": "HOLD",
+      "reason": "No standalone issuer/date attribution; do not count as independent source or accept explanatory claims.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1BNAwXYiqyqO0zecF0uP-13osB5JojF0y",
+      "title": "2C2156FE-F7C3-4E5D-AC6C-68963B53F55B.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1BNAwXYiqyqO0zecF0uP-13osB5JojF0y/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Islam Hewela registration group shares",
+      "source_date": null,
+      "source_date_precision": "UNAVAILABLE",
+      "upload_time": "2026-12-03T19:07:03.628Z",
+      "tier": "C single media",
+      "bytes": 412152,
+      "expected_bytes": 412152,
+      "sha256": "30eabcf928f0ad970ac0249f9156464cea46990381c65e77deede8a268257665",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxc1dvQXB1M3VGaTI5TzFUY1VkOTVBaGVHQ1VjPQ",
+      "disposition": "REJECT_CATALOGUE_PROMOTION",
+      "reason": "Aggregate Jan–Oct shares not vehicle catalogue facts; primary report/methodology absent.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    },
+    {
+      "file_id": "1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV",
+      "title": "B41C0B01-F0EA-40FF-A648-9B7F3843CB0D.JPG",
+      "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+      "page": 1,
+      "pages_read": [
+        1
+      ],
+      "source": "Raya Auto XPENG December price list, portrait",
+      "source_date": "2026-12",
+      "source_date_precision": "month",
+      "upload_time": "2026-12-03T19:07:03.557Z",
+      "tier": "A underlying distributor list",
+      "bytes": 117811,
+      "expected_bytes": 117811,
+      "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d",
+      "complete_original_download": true,
+      "fresh_hash": true,
+      "visually_inspected": true,
+      "revision_id": "0B0rm8qn_QAJxYVJVMklqellDTnUzT0xvZHpjZXB2QkpzT1YwPQ",
+      "disposition": "ACCEPT_DOCUMENT_EVIDENCE",
+      "reason": "12 price rows individually reviewed; no model year printed; month only, no invented effective day.",
+      "image_disposition": "NO_PUBLIC_USE; require OEM or rights-cleared asset separately"
+    }
+  ],
+  "candidates_today": [
+    {
+      "candidate_id": "XPENG-DEC-01",
+      "canonical_model_id": "m_000282",
+      "p1_id": "xpeng/m03",
+      "model_label": "XPENG M03+",
+      "trim_label": "M03+ FWD EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 1430000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "31df6f5a9b29",
+      "baseline_price": 1400000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 30000,
+      "change_type": "PRICE_CHANGE",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "HOLD_CANONICAL_PROMOTION_READY_FOR_OWNER_REVIEW",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-02",
+      "canonical_model_id": "m_000280",
+      "p1_id": "xpeng/g7",
+      "model_label": "XPENG G7",
+      "trim_label": "RWD Flagship Super REEV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2350000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "b6006eaa40d0",
+      "baseline_price": 2299900,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 50100,
+      "change_type": "PRICE_CHANGE",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "HOLD_CANONICAL_PROMOTION_READY_FOR_OWNER_REVIEW",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-03",
+      "canonical_model_id": "m_000401",
+      "p1_id": "xpeng/gx",
+      "model_label": "XPENG GX",
+      "trim_label": "Flagship Super REEV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 3950000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "8a75879a2f79",
+      "baseline_price": 3750000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 200000,
+      "change_type": "PRICE_CHANGE",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "HOLD_CANONICAL_PROMOTION_READY_FOR_OWNER_REVIEW",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-04",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "XPENG L03",
+      "trim_label": "RWD Premium REEV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 1750000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": null,
+      "baseline_price": null,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": null,
+      "delta": null,
+      "change_type": "NEW_MODEL_OBSERVATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "HOLD_CANONICAL_PROMOTION_READY_FOR_OWNER_REVIEW",
+      "blocker": "No canonical L03 ID: owner must establish model/powertrain identity, allocate ID, preserve MY unknown, test/rebuild/freeze. No automatic new-model inheritance.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-05",
+      "canonical_model_id": "m_000279",
+      "p1_id": "xpeng/g6",
+      "model_label": "XPENG G6",
+      "trim_label": "RWD Flagship EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2220000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "b293f816cbc8",
+      "baseline_price": 2220000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-06",
+      "canonical_model_id": "m_000281",
+      "p1_id": "xpeng/g9",
+      "model_label": "XPENG G9",
+      "trim_label": "RWD Premium EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2790000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "df15d3190f5e",
+      "baseline_price": 2790000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-07",
+      "canonical_model_id": "m_000281",
+      "p1_id": "xpeng/g9",
+      "model_label": "XPENG G9",
+      "trim_label": "RWD Flagship EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2890000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "b675f8e564da",
+      "baseline_price": 2890000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-08",
+      "canonical_model_id": "m_000281",
+      "p1_id": "xpeng/g9",
+      "model_label": "XPENG G9",
+      "trim_label": "AWD Performance EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 3150000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "ee73640b5a00",
+      "baseline_price": 3150000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-09",
+      "canonical_model_id": "m_000283",
+      "p1_id": "xpeng/p7",
+      "model_label": "XPENG The Next P7",
+      "trim_label": "AWD Performance EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2899900,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "f8f835a57390",
+      "baseline_price": 2899900,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-10",
+      "canonical_model_id": "m_000403",
+      "p1_id": "xpeng/p7-plus",
+      "model_label": "XPENG P7+",
+      "trim_label": "RWD Flagship EV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2199900,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "937e2b80ed0d",
+      "baseline_price": 2199900,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-11",
+      "canonical_model_id": "m_000403",
+      "p1_id": "xpeng/p7-plus",
+      "model_label": "XPENG P7+",
+      "trim_label": "REEV-RWD Flagship Super REEV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 2249900,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "2b7814e04303",
+      "baseline_price": 2249900,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    },
+    {
+      "candidate_id": "XPENG-DEC-12",
+      "canonical_model_id": "m_000284",
+      "p1_id": "xpeng/x9",
+      "model_label": "XPENG X9",
+      "trim_label": "Flagship Super REEV",
+      "model_year": null,
+      "model_year_basis": "not printed; no snapshot MY borrowed",
+      "field": "price_egp",
+      "source_value": 3649000,
+      "sources": [
+        {
+          "source": "Raya Auto XPENG December price list, portrait",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1ufFsZ-pie6kBWD2q2M4Aar7qg3FW29mV/view",
+          "page": 1,
+          "sha256": "75466ef85134183be824040b3732c638e727aac6ab83184a570d054876df116d"
+        },
+        {
+          "source": "Raya Auto XPENG December price list, landscape",
+          "source_date": "2026-12",
+          "source_date_precision": "month",
+          "tier": "A underlying distributor list",
+          "original_drive_link": "https://drive.google.com/file/d/1D70ED2wzeGC-k09vF1Cb5nsa9qO_3po6/view",
+          "page": 1,
+          "sha256": "20c8f9ceb32d7a2611b313407546cc27f9c9ef671afd2a60ac3dcb9e5f839f66"
+        }
+      ],
+      "independent_sources": 1,
+      "baseline_price_id": "91acf625d98d",
+      "baseline_price": 3649000,
+      "baseline_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+      "baseline_status": "ACCEPT",
+      "delta": 0,
+      "change_type": "RECONFIRMATION",
+      "effective_date": null,
+      "evidence_disposition": "ACCEPT_SOURCE_SCOPED_PRICE_OBSERVATION",
+      "canonical_disposition": "NO_PRICE_CHANGE_RECONFIRMATION",
+      "blocker": "Owner exact-row integration, history preservation, canonical tests/rebuild and freeze remain required for snapshot promotion.",
+      "owner": "P2 owner",
+      "next_action": "Integrate exact printed price observation within authorized scope after current batch outcomes resolved; no second scheduler batch."
+    }
+  ],
+  "held_claim_groups": [
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "MG5-COMPARISON",
+      "canonical_model_id": "m_000204",
+      "p1_id": "mg/5",
+      "model_label": "MG5 facelift",
+      "field": "engine/power/torque/gearbox/consumption/wheelbase/length/cargo",
+      "sources": [
+        {
+          "source": "Egy Car comparison: MG5 facelift / Geely Emgrand",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c/view",
+          "page": 1,
+          "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Single undated media comparison does not establish Egypt delivered generation/trim/MY or consumption test cycle. MG owned by Claude; no parallel replacement.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "EMGRAND-COMPARISON",
+      "canonical_model_id": "m_000372",
+      "p1_id": "geely/emgrand",
+      "model_label": "Geely Emgrand",
+      "field": "engine/power/torque/gearbox/consumption/wheelbase/length/cargo",
+      "sources": [
+        {
+          "source": "Egy Car comparison: MG5 facelift / Geely Emgrand",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c/view",
+          "page": 1,
+          "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Single undated media comparison; no trim/MY/test-cycle or issuer applicability.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "MG5-APPROX-PRICE",
+      "canonical_model_id": "m_000204",
+      "p1_id": "mg/5",
+      "model_label": "MG5",
+      "field": "price_egp",
+      "sources": [
+        {
+          "source": "Egy Car comparison: MG5 facelift / Geely Emgrand",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c/view",
+          "page": 1,
+          "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7"
+        }
+      ],
+      "disposition": "PRICE UNCONFIRMED",
+      "blocker": "Approximate ranges and unknown trims/MY/date do not establish exact current price; preserve accepted historical rows.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "EMGRAND-APPROX-PRICE",
+      "canonical_model_id": "m_000372",
+      "p1_id": "geely/emgrand",
+      "model_label": "Geely Emgrand",
+      "field": "price_egp",
+      "sources": [
+        {
+          "source": "Egy Car comparison: MG5 facelift / Geely Emgrand",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1-UlPT_MErEsYWNUxywHy_RWqhzPyYb7c/view",
+          "page": 1,
+          "sha256": "77dd79f5128ae0b21053097545db8d25614fd855f98eb989679a7c153874f1f7"
+        }
+      ],
+      "disposition": "PRICE UNCONFIRMED",
+      "blocker": "Approximate ranges and unknown trims/MY/date do not establish exact current price; preserve accepted historical rows.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-1",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Venucia V-Online",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-23"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-2",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Venucia Star",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-23"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-3",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Volkswagen Golf",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-12"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-4",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Jetour X70 Plus",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-11"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-5",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Mercedes-Benz GLB",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-26"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-6",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Chevrolet Groove",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-25"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-7",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "MG ZS",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-25"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-8",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "MG5",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-25"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-9",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Toyota Land Cruiser FJ",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-29"
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "NOV-LAUNCH-10",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Toyota Hilux",
+      "field": "launch_date/version",
+      "sources": [
+        {
+          "source": "Alam ElSyarat November launch roundup",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1D2lY06nYwbLJZjpFPYMuI0wOI7jacWBK/view",
+          "page": 1,
+          "sha256": "c9dee5283799eb7f9845568ff27943538497d3acced1e0fc0aa614015f1a6890"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "One media roundup and unspecified exact version/trim/MY; primary issuer or independent agreeing dated reports not supplied.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "source_claimed_date": "2026-11-29"
+    },
+    {
+      "model_year": null,
+      "trim_label": "Acenta",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-PRICE-ACENTA",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "price_egp",
+      "sources": [
+        {
+          "source": "Alam ElSyarat X-Trail price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1-Ybl9XnHd06bEvvSIt8ydxWfREwRxLyG/view",
+          "page": 1,
+          "sha256": "f72a0b182fc512e1c2c017fdababe0a5676ed57ba859e42748135dd5b3d6194e"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail launch slide photo/post",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C media carrier of event slide",
+          "original_drive_link": "https://drive.google.com/file/d/1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Alam ElSyarat X-Trail price graphic repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C same underlying publisher",
+          "original_drive_link": "https://drive.google.com/file/d/1w9MhcBLHmq9aBNPbAr_LB4t4e4KxlHlY/view",
+          "page": 1,
+          "sha256": "098fda2fb938b4e24352f9ddf9081fa842a715204901a8bc0f8bfae9a57f85d4"
+        },
+        {
+          "source": "Nawa3 Arabiyat X-Trail two-tier graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1JZkrl7oYFHAenUPpOL8IqO84ZPSiQT_B/view",
+          "page": 1,
+          "sha256": "5753f599c98034973c7556b00046a2ebb3e0595ae30ec21be328e08d0641d850"
+        },
+        {
+          "source": "Sayarat ElYoum launch slide repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C duplicate media carrier",
+          "original_drive_link": "https://drive.google.com/file/d/1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Misr Cars X-Trail two-tier graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1PdbjEruziobUFO-AGdZdxsDcK6yDtWns/view",
+          "page": 1,
+          "sha256": "46eaa634a562bab71826b448daee14469020aeb10a77372966055641869a6d4f"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "PRICE UNCONFIRMED",
+      "blocker": "Fresh OEM page still displays two prices per trim without dated effective/version separation. Two dated publishers agree on launch coverage but common underlying release/independence not established. Event-slide photo strengthens corroboration, does not settle current issuer version/MY conflict. No proposed/public number; historical accepted rows preserved.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ],
+      "verifier_difference": "AT166 marks launch price ACCEPT-READY; this execution retains current-price hold under explicit conflicting-price rule."
+    },
+    {
+      "model_year": null,
+      "trim_label": "Tekna",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-PRICE-TEKNA",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "price_egp",
+      "sources": [
+        {
+          "source": "Alam ElSyarat X-Trail price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1-Ybl9XnHd06bEvvSIt8ydxWfREwRxLyG/view",
+          "page": 1,
+          "sha256": "f72a0b182fc512e1c2c017fdababe0a5676ed57ba859e42748135dd5b3d6194e"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail launch slide photo/post",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C media carrier of event slide",
+          "original_drive_link": "https://drive.google.com/file/d/1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Alam ElSyarat X-Trail price graphic repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C same underlying publisher",
+          "original_drive_link": "https://drive.google.com/file/d/1w9MhcBLHmq9aBNPbAr_LB4t4e4KxlHlY/view",
+          "page": 1,
+          "sha256": "098fda2fb938b4e24352f9ddf9081fa842a715204901a8bc0f8bfae9a57f85d4"
+        },
+        {
+          "source": "Nawa3 Arabiyat X-Trail two-tier graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1JZkrl7oYFHAenUPpOL8IqO84ZPSiQT_B/view",
+          "page": 1,
+          "sha256": "5753f599c98034973c7556b00046a2ebb3e0595ae30ec21be328e08d0641d850"
+        },
+        {
+          "source": "Sayarat ElYoum launch slide repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C duplicate media carrier",
+          "original_drive_link": "https://drive.google.com/file/d/1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Misr Cars X-Trail two-tier graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1PdbjEruziobUFO-AGdZdxsDcK6yDtWns/view",
+          "page": 1,
+          "sha256": "46eaa634a562bab71826b448daee14469020aeb10a77372966055641869a6d4f"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "PRICE UNCONFIRMED",
+      "blocker": "Fresh OEM page still displays two prices per trim without dated effective/version separation. Two dated publishers agree on launch coverage but common underlying release/independence not established. Event-slide photo strengthens corroboration, does not settle current issuer version/MY conflict. No proposed/public number; historical accepted rows preserved.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ],
+      "verifier_difference": "AT166 marks launch price ACCEPT-READY; this execution retains current-price hold under explicit conflicting-price rule."
+    },
+    {
+      "model_year": null,
+      "trim_label": "Acenta / Tekna",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-LAUNCH",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "launch/version identity",
+      "sources": [
+        {
+          "source": "Ali ElAiady X-Trail launch-event photo",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C third-party event carrier",
+          "original_drive_link": "https://drive.google.com/file/d/1-l9K-wilTbuLx27Lwr-du9pvnkMXe2dJ/view",
+          "page": 1,
+          "sha256": "fb7ccc2f813b851f02ff9f64fbb532a11d42df2578d165eb37afb9583255cd4d"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail launch slide photo/post",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C media carrier of event slide",
+          "original_drive_link": "https://drive.google.com/file/d/1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Event photo and dated media corroborate 3Dec launch; exact dated issuer version/MY binding not acquired; no inferred MY2027 from single graphic.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ],
+      "evidence_disposition": "CORROBORATION_ONLY"
+    },
+    {
+      "model_year": null,
+      "trim_label": "Acenta / Tekna",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-POWER",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "power output and units",
+      "sources": [
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Dated media disagree on power; no dated issuer spec sheet or exact units/version binding. Do not equate PS and hp.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ]
+    },
+    {
+      "model_year": null,
+      "trim_label": "Tekna e-4ORCE",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-TORQUE",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "system torque",
+      "sources": [
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Graphic system value equals arithmetic sum of front/rear values; no issuer system-torque definition. Never sum motor torque for canonical system output.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ]
+    },
+    {
+      "model_year": null,
+      "trim_label": "Acenta / Tekna",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-SEATS",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "seat count",
+      "sources": [
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Graphic says7generically; dated coverage distinguishes trims; frozen exact-version specs and issuer current delivered trim applicability not resolved.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ]
+    },
+    {
+      "model_year": null,
+      "trim_label": "Acenta / Tekna",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XTRAIL-AFTERSALES",
+      "canonical_model_id": "m_000223",
+      "p1_id": "nissan/x-trail",
+      "model_label": "Nissan X-Trail facelift",
+      "field": "warranty/free maintenance",
+      "sources": [
+        {
+          "source": "Sayarat ElYoum X-Trail launch slide photo/post",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C media carrier of event slide",
+          "original_drive_link": "https://drive.google.com/file/d/1hbfvAKKb-kkDYmhzQqFFVojATl4uD46i/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Sayarat ElYoum launch slide repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C duplicate media carrier",
+          "original_drive_link": "https://drive.google.com/file/d/1fv1AI4GsXUWz9nM-ms5gW5QPPTcVGt03/view",
+          "page": 1,
+          "sha256": "31305782a6ae8bab2f31b0ab40fcfffafca17914f02f2221b0430592690c7e61"
+        },
+        {
+          "source": "Sayarat ElYoum X-Trail specs/price graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1d_tTswpMpLV-8i4vkRDR80ezNuw0o0Vo/view",
+          "page": 1,
+          "sha256": "04da12d5a8a442a7d02e7138dfc84c4b6729c26d21f8d35f1a05932208bba947"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Launch slide and media after-sales claims lack issued full maintenance terms/validity and exact eligibility. Existing warranty facts not revoked; no blanket source-to-offer promotion.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "additional_sources": [
+        {
+          "source": "Masrawy",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/3/3088381/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D9%86%D9%8A%D8%B3%D8%A7%D9%86-%D8%AA%D8%B7%D8%B1%D8%AD-x-trail-%D8%A7%D9%84%D9%81%D9%8A%D8%B3-%D9%84%D9%8A%D9%81%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%802-3-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Auto Express EG",
+          "source_date": "2026-12-03",
+          "tier": "B dated media",
+          "url": "https://www.autoexpress-eg.com/2026/12/03/نيسان-إيجيبت-تقدم-النسخة-الأحدث-من-x-trail-ال/",
+          "page": "HTML body",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        },
+        {
+          "source": "Nissan Egypt",
+          "source_date": null,
+          "tier": "A issuer page, undated",
+          "url": "https://ar.nissan.com.eg/vehicles/new/x-trail.html",
+          "page": "HTML trim headings/price lines",
+          "sha256": "UNAVAILABLE — raw response bytes not acquired"
+        }
+      ]
+    },
+    {
+      "model_year": null,
+      "trim_label": "first trim (not named)",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "LYNK08-COMPARISON-PRICE",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Lynk & Co08",
+      "field": "price_egp",
+      "sources": [
+        {
+          "source": "Egy Car X-Trail / Lynk & Co08 comparison",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/17bPam1SYGGAPmpKQd3HTON9_yoQvXXr_/view",
+          "page": 1,
+          "sha256": "9e5579dbccfa7224fcb36ec5f4cbc55304f04faa21aeb7588b1e57099b7f336f"
+        }
+      ],
+      "disposition": "PRICE UNCONFIRMED",
+      "blocker": "Single undated comparison, unidentified trim/MY/terms; no issuer or two independent dated sources.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    },
+    {
+      "model_year": null,
+      "trim_label": null,
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "HAVAL-H6-FORECAST",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Haval H6",
+      "field": "MY2027 arrival / MY2026 stock depletion / status / current price",
+      "sources": [
+        {
+          "source": "Nawa3 Arabiyat SUV registrations / Haval forecast commentary",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single media",
+          "original_drive_link": "https://drive.google.com/file/d/1B-oHSjcm1wafoEx6VpdbSFVE9A0AbPD7/view",
+          "page": 1,
+          "sha256": "e895cb360438e5de330479e40462fec14f14ed6356cb8dd5f873ee055ea7fbb6"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Single relative-date social forecast; no issuer dated arrival/stock/discontinuation proof. Registration decrease is not stock or model status proof.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "price_disposition": "PRICE UNCONFIRMED"
+    },
+    {
+      "model_year": null,
+      "trim_label": "Highline Plus",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "SOUEAST-HIGHLINE-PLUS-AD",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "Soueast S06",
+      "field": "trim corroboration and maintenance offer",
+      "sources": [
+        {
+          "source": "Soueast-branded S06 Highline Plus advertisement",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "B brand-marked single undated carrier",
+          "original_drive_link": "https://drive.google.com/file/d/179l5RmRp6W7kzTdBUjnszlogjJoJhite/view",
+          "page": 1,
+          "sha256": "7d89df31f037e02e2f4df29069b2aa68bc19c784dd5599a3d96b661851c434ec"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Price is already owner-accepted AT138 and staged17d9f15; no new price candidate. Undated ad does not state offer validity or exact trim/MY eligibility.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "evidence_disposition": "CORROBORATES_EXISTING_OWNER_TRIM",
+      "offer_observation": {
+        "years": 4,
+        "km": 60000
+      },
+      "price_action": "NONE — preserve accepted MY2027 observation; integration pending"
+    },
+    {
+      "model_year": null,
+      "trim_label": "Comfort",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "ARRIZO6-CASHBACK-COMFORT",
+      "canonical_model_id": "m_000082",
+      "p1_id": "chery/arrizo-6-gt",
+      "model_label": "Chery Arrizo6GT",
+      "field": "cashback offer",
+      "sources": [
+        {
+          "source": "Alam ElSyarat Arrizo6GT cashback graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1veYItl5IeBMmY7IFXabjtv4g1t59SR27/view",
+          "page": 1,
+          "sha256": "ed5dd09ecc449f2ad4964b66fda37a627b0cf619c307d4cad6b64ee25648c112"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Undated single-media offer: no issuer, exact MY/eligibility/effective dates/full terms or second dated independent source. Do not replace list price.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "cashback_claim_egp": 36000,
+      "baseline_list_price_id": "04465fface52"
+    },
+    {
+      "model_year": null,
+      "trim_label": "Luxury",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "ARRIZO6-CASHBACK-LUXURY",
+      "canonical_model_id": "m_000082",
+      "p1_id": "chery/arrizo-6-gt",
+      "model_label": "Chery Arrizo6GT",
+      "field": "cashback offer",
+      "sources": [
+        {
+          "source": "Alam ElSyarat Arrizo6GT cashback graphic",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C single undated media",
+          "original_drive_link": "https://drive.google.com/file/d/1veYItl5IeBMmY7IFXabjtv4g1t59SR27/view",
+          "page": 1,
+          "sha256": "ed5dd09ecc449f2ad4964b66fda37a627b0cf619c307d4cad6b64ee25648c112"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Undated single-media offer: no issuer, exact MY/eligibility/effective dates/full terms or second dated independent source. Do not replace list price.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion.",
+      "cashback_claim_egp": 36000,
+      "baseline_list_price_id": "e822e7df45a0"
+    },
+    {
+      "model_year": null,
+      "trim_label": "printed configurations only",
+      "canonical_disposition": "HOLD",
+      "owner": "P2 owner",
+      "proposed_value": null,
+      "candidate_id": "XPENG-CARRIER-PROSE",
+      "canonical_model_id": null,
+      "p1_id": null,
+      "model_label": "XPENG listed models",
+      "field": "explanatory range-extender/performance/charging claims",
+      "sources": [
+        {
+          "source": "Yasser Shaaban XPENG list repost",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "A underlying distributor list; C prose",
+          "original_drive_link": "https://drive.google.com/file/d/1ifg-XbEVTyGkUMaHq6aM43mzW-DsDoCB/view",
+          "page": 1,
+          "sha256": "7bc4f135f7028715383b3da1c1dfd6c4b176d0d82ffc40dc915910786b324069"
+        },
+        {
+          "source": "Essam Ghanem XPENG transcription, first portion",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C media prose / A embedded underlying list",
+          "original_drive_link": "https://drive.google.com/file/d/1qKCRi23mlWEwliOKpxoJrJ-0lCKvBQPc/view",
+          "page": 1,
+          "sha256": "a69e2568072d078e5203891fecf66e1796793c0f220acc0747a2e7a80df9ed55"
+        },
+        {
+          "source": "XPENG transcription continuation",
+          "source_date": null,
+          "source_date_precision": "UNAVAILABLE",
+          "tier": "C unattributed continuation",
+          "original_drive_link": "https://drive.google.com/file/d/1g57gier-J1LIyULcLeQX6SvuEHvnxdIN/view",
+          "page": 1,
+          "sha256": "8d53efb9ee4b0cf0955f7147b5c02c0c3ef56d307ac70edb4981a7678be18737"
+        }
+      ],
+      "disposition": "HOLD",
+      "blocker": "Price-list acceptance does not promote social technical explanations; exact version technical sources and independent field review required.",
+      "next_action": "P2 owner obtain exact dated issuer/independent evidence, resolve scope and compare accepted rows before field promotion."
+    }
+  ],
+  "source_document_rejections": [
+    "1bhxedYlQ5WZ_84N7IcDCHakSmu6uEBMN",
+    "1UrRvlwjxMd9mf6zLBwNh2_yxZm2mJbi1",
+    "1EuwERCpkiAKXCAHctNiOFAI-apqlJWv6",
+    "1m61wDzpYgST-5yPkEgWQhgjevtiQpzQ6",
+    "1bia3xA9zFsOXSTlhjom4YmcsD6-7lFAj",
+    "1BNAwXYiqyqO0zecF0uP-13osB5JojF0y"
+  ],
+  "candidate_summary": {
+    "price_observations_individually_source_verified": 12,
+    "price_rises": 3,
+    "new_L03_price_observation": 1,
+    "reconfirmations": 8,
+    "new_canonical_accepted": 0,
+    "canonical_promotion_pending_new_observations": 4,
+    "held_claim_groups": 27,
+    "rejected_catalogue_document_groups": 6,
+    "byte_identical_prior_carriers": 4,
+    "intake_review_is_not_scheduler_batch": true
+  },
+  "owner_reconciliation": {
+    "fresh_pages": [
+      "AT-138 owner",
+      "AT-141 MG transfer",
+      "AT-142 actual heartbeat",
+      "AT-165 Scout",
+      "AT-166 verifier",
+      "AT-167 content brief",
+      "AT-39 current morning4Dec",
+      "Open Items4Dec",
+      "AT-59 freeze index"
+    ],
+    "ROX": "AT138 source-scoped1–6 acceptances stand, integration/register original pending; no new brochure proof for remaining holds.",
+    "Soueast": "Highline Plus price already accepted and staged; Scout 'unknown price' is superseded by AT138/package17d9f15, as AT166 correctly notes.",
+    "Audi": "8 source-ready exact observations still pending canonical integration;3 prior reconfirmations, no new owner acceptance.",
+    "Nissan": "AT166 ACCEPT-READY is verification recommendation, not owner acceptance. Fresh issuer dual price lines remain; explicit PRICE UNCONFIRMED gate applied, no proposed number.2datedmedia individually sourced; independence/common release unresolved.",
+    "content_brief": "AT167 is PENDING CEO APPROVAL and says P2 not accepted / nothing published. It contains held X-Trail price/spec claims; do not treat brief as acceptance or publication clearance.",
+    "no_new_owner_acceptance_receipt": true
+  },
+  "worker": {
+    "automation_id": "6aea3cef04e88191be46412d5db5b305",
+    "enabled": false,
+    "stop_intentional": true,
+    "off_over_24h": true,
+    "stop_reason": "Intentionalfour-slotrecoveryboundary;unresolvedintegrations,noB2",
+    "last_actual_run": {
+      "id": "b876bc8f-7fe4-8329-a6bb-1b4f64255948",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-11-29T12:00:00Z",
+      "started_at": "2026-11-29T11:59:56.076468Z",
+      "completed_at": "2026-11-29T12:00:19.723135Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6aea3d93-9d24-83e9-ab43-67dc92fe7d5e"
+      }
+    },
+    "latest_result_matches_run": true,
+    "latest_result_created_inside_run": true,
+    "age_hours_since_last_completion": 121.27924361111111,
+    "last_persisted_heartbeat": "2026-11-29T10:00:08.907Z; AT142 freshly read",
+    "today": {
+      "batches_run": 0,
+      "slots_run": 0,
+      "new_canonical_accepted": 0,
+      "new_owner_held": 0,
+      "dropped": 0
+    },
+    "previous_batch": "20261129-R1",
+    "previous_slots": [
+      {
+        "slot": 1,
+        "target": "Corolla",
+        "outcome": "Correction staged; canonical integration pending; applicability holds retained",
+        "commit": "845bb9edcf892bcf3c7b29abf1cc34c733a8aa6f",
+        "receipt": "https://app.notion.com/p/4276811407bc813a8a91d04dd2a23dc9",
+        "run_id": "UNAVAILABLE (inline)"
+      },
+      {
+        "slot": 2,
+        "target": "Soueast",
+        "outcome": "9 owner-accepted observations staged READY; canonical integration pending",
+        "commit": "17d9f15c1952edd6f615a1201d08df4ebf4ec440",
+        "receipt": "https://app.notion.com/p/4276811407bc81d6a6dcca681b97806d",
+        "run_id": "UNAVAILABLE"
+      },
+      {
+        "slot": 3,
+        "target": "ROX",
+        "outcome": "Integration incomplete per latest runtime summary; individual heartbeat/package receipt unavailable",
+        "commit": "UNAVAILABLE",
+        "run_id": "UNAVAILABLE"
+      },
+      {
+        "slot": 4,
+        "target": "MG",
+        "outcome": "Transferred to Claude by AT141; actual worker performed read-only owner review, no commit/integration. Ownership resolved; do not resurrect ownership blocker.",
+        "run_id": "b876bc8f-7fe4-8329-a6bb-1b4f64255948"
+      }
+    ],
+    "counts": {
+      "integration_pending_chatgpt": 3,
+      "MGtransferred": 1,
+      "committedreviewpackages": 2
+    },
+    "run_proof": "Inline1/persisted2/actual4confirmed;slot3summaryonly. Newintake4filesand22rowsnotworkerbatch/slots.",
+    "stop_gate": "Current user's three consecutive owner HOLD/DROPPED rule preserved; no new proven streak. Four-slot cap and3unresolved integrations independently prevent restart/B2. Historical four-review wording not used to weaken current user rule.",
+    "schedule_status": "finished"
+  },
+  "nightly_handoff": {
+    "automation_id": "6aea48caebac8191a561fb1a953b732d",
+    "enabled": false,
+    "off_over_24h": true,
+    "stop_intentional": "UNAVAILABLE",
+    "last_actual_run": {
+      "id": "162e3a18-745c-832d-98ac-121ab2730c9f",
+      "recorded_status": "completed",
+      "scheduled_for": "2026-11-19T22:30:00Z",
+      "started_at": "2026-11-19T22:34:12.952984Z",
+      "completed_at": "2026-11-19T22:34:32.986504Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6aeae64d-1a74-83e8-bc98-cd7f4f56d73f"
+      }
+    },
+    "latest_result_matches_run": true,
+    "dispatch": "NONE;oldmissingownerrationalesuperseded",
+    "freshly_verified": true
+  },
+  "frozen": {
+    "data_commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+    "serving_revision": "765bc533ee0a",
+    "serving_sha256": "ddb02dbc8241233e02405288669fb089bc32cc19270c4c86787718cbac477b98",
+    "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+    "freshly_checked_branch_head": "21048f0a1b7122a26aa92d9debcdbf71b10c8434",
+    "freeze_receipt_commit": "21048f0a1b7122a26aa92d9debcdbf71b10c8434",
+    "freeze_receipt_path": "releases/P2-FREEZE-20261111.json",
+    "new_snapshot": false,
+    "index": "https://app.notion.com/p/4156811407bc818d81d1f988aa9e36f5",
+    "receipt_freshly_read": true,
+    "releases_directory": "OnlyP2-FREEZE-20261111.json",
+    "index_verified": true,
+    "canonical_ref_checked": true,
+    "serving_fresh_rehash_by_this_executor": false,
+    "other_fresh_rehash": "AT166 and morningAT39 report matching hash; attributed, not current executor rehash."
+  },
+  "telemetry": {
+    "model": "UNAVAILABLE",
+    "input": "UNAVAILABLE",
+    "output": "UNAVAILABLE",
+    "cache": "UNAVAILABLE",
+    "total": "UNAVAILABLE",
+    "cost": "UNAVAILABLE",
+    "duration": {
+      "last_worker_seconds": 23.646667,
+      "last_nightly_seconds": 20.03352,
+      "current_intake": "UNAVAILABLE"
+    },
+    "source": "Fresh automation peek matched run/result IDs and timestamps; no provider billing/token receipt. AT166 93935subagenttokens self-reported, not current executor telemetry."
+  },
+  "tests": {
+    "fresh": [
+      "29complete downloads exact metadata size match and SHA256",
+      "29original page1 images visually inspected; original/collage views",
+      "4byte-identical prior carriers confirmed;12/16internal duplicate confirmed",
+      "42file metadata comparison,13old revision matches,29newrevision IDs",
+      "12XPENG rows visually match both original layouts;11baselineacceptedrows compare;L03absent",
+      "Actualworker/nightlyreceipt/heartbeat/owner reconciliation",
+      "Canonicalhead/releases/freeze/index verified unchanged"
+    ],
+    "canonical_suite": "NOT RUN — no canonical edit/promotion",
+    "historical_freeze": {
+      "owner_report": {
+        "passed": 54,
+        "source": "data_commit message and P2 owner Control Tower receipt"
+      },
+      "independent": {
+        "blob_hashes_verified": 49,
+        "optra_regression": "2/2 PASS",
+        "version_powertrains_regression": "5/5 PASS",
+        "serving_and_canonical_sha256": "PASS",
+        "full_suite": "Initial isolated run hit four setup errors from missing history/review/script prerequisites. Full 54-test suite not independently reproduced; seven directly applicable tests passed."
+      },
+      "ci_runs_at_data_commit": []
+    },
+    "ledger_committed_readback": "Validation is reported in the daily Notion status after commit; this JSON does not self-assert a future commit or readback."
+  },
+  "carry_forward": {
+    "prior_ledger_commit": "65be71b5cf30e9319a93943ff515334c50e3e5f5",
+    "prior_path": "vehicle-data/review/intake-dispositions-20261203.json",
+    "scope": "All non-superseded prior candidate/field holds remain, including Audi warranty/PS, roundup identities, Tucson offer, ROX equipment/MY, MGgeneration mappings and image rights.",
+    "MY2027_Optra": "Unqualified until issuer/effective date/trim mapping evidenced; no number promoted"
+  },
+  "blockers": [
+    "WorkerOFF>121h, intentional four-slot boundary,3canonical integrations pending;noB2.",
+    "NightlyOFF>24h,stopintentUNAVAILABLE;P1candidateonly.",
+    "XPENG4new/changed observations and priorAudi8 pending exact canonical integration/tests/freeze.",
+    "X-Trailcurrent prices PRICE UNCONFIRMED;version/MY/power/torque/seats/after-sales unresolved.",
+    "Soueast maintenance and Arrizo cashback lack dates/terms/eligibility;no list price replacement.",
+    "MG5/Emgrand comparison and November launch roundup source scope insufficient;images notcleared."
+  ],
+  "scope": {
+    "p1": "nightlycandidateonly",
+    "p5": "deployonlyCEOGO",
+    "public_copy": "Unchanged;pressnamesinternal",
+    "images": "No newassets;OEMorrights-clearedonly",
+    "reporting": "29filesand12pricesarenotschedulerrunIDs"
+  },
+  "daily_status_can_complete": true
+}
