@@ -30,6 +30,12 @@ class ConfirmedIntake(unittest.TestCase):
   held={r['p1_id'] for r in rows('registry/price_holds.csv')}
   def bad_year(p):return any(t.get('model_year') and not 2015<=t['model_year']<=2035 for t in (p or {}).get('trims',[]))
   vp={x['p1_id']:{(str(r['model_year']),r['trim_label']) for r in rows('registry/version_powertrains_20261108.csv') if r['status']=='ACCEPT' and r['p1_id']==x['p1_id']} for x in rows('registry/version_powertrains_20261108.csv')}
+  # GEN-1 (CEO MG Go 2026-11-29, revision approved 2026-12-04): an owner-listed generation replacement may stop serving
+  # the previous generation's specs, brochure and images, only if those rows are retained in the registries as superseded
+  replaced={r['p1_id'] for r in rows('registry/generation_replacements.csv')}
+  self.assertEqual(replaced,{'mg/5','mg/zs'})
+  for f,status in (('u11_spec_facts','SUPERSEDED_GENERATION'),('brochures','SUPERSEDED_GENERATION'),('media_accepted','SUPERSEDED')):
+   self.assertTrue(replaced<={r.get('p1_id') or r['owner'] for r in rows(f'registry/{f}.csv') if r['status']==status},f)
   for old in self.old['models']:
    now=self.by[old['p1_id']]
    if old['p1_id'] in vp and old.get('price'):  # VP-1 (AT-39): powertrain of listed versions corrected from the price list's own wording
@@ -37,6 +43,7 @@ class ConfirmedIntake(unittest.TestCase):
    if old['p1_id'] in held or bad_year(old.get('price')):affected=affected|{old['p1_id']}
    for k,v in old.items():
     if k in ('gaps','rework_price_rows') or (k=='price' and old['p1_id'] in affected):continue  # counters are not evidence
+    if old['p1_id'] in replaced and k in ('specs','brochures','hero_image','gallery'):continue
     if k=='hero_image_limited' and v and now.get('hero_image') and (now['hero_image'] or {}).get('src')==v.get('src'):
      # IM-2: the shared file holds the accepted official hero; the archive record keeps its provenance but is no longer served as that file
      self.assertIsNone(now[k]['src']);self.assertEqual({x:y for x,y in now[k].items() if x not in('src','meta')},{x:y for x,y in v.items() if x!='src'});continue
