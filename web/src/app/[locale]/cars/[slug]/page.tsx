@@ -24,7 +24,12 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, slug } = await params;
   const car = vehicles().get(slug);
   if (!isLocale(locale) || !car) return {};
-  return pageMeta(locale, `/cars/${car.id}`, carNameText(car, locale));
+  const name = carNameText(car, locale);
+  // Coverage varies by model; don't assert an amount, year or spec in search snippets.
+  const description = locale === 'ar'
+    ? `شوف أسعار وفئات ومواصفات ${name} في مصر حسب البيانات المتاحة، وقارنها بعربيات تانية.`
+    : `See available prices, trims and specs for the ${name} in Egypt, and compare it with other models.`;
+  return pageMeta(locale, `/cars/${car.id}`, name, description);
 }
 
 function TrimTable({ trims, locale }: { trims: PublicTrim[]; locale: Locale }) {
