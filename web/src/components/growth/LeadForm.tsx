@@ -5,6 +5,13 @@ import type { Locale } from '@/lib/i18n/config';
 import { growth } from '@/lib/i18n/growth';
 import { track } from '@/lib/analytics/client';
 import { CONSENT_VERSION, normalizeEgMobile, TIMINGS, WANTS } from '@/lib/leads/contract';
+import { price as fmtPrice } from '@/lib/format';
+
+type Answer = {
+  label: string; href: string | null;
+  price: { kind: 'official' | 'market' | 'range' | 'none'; value: number | null; min: number | null; max: number | null; modelYear: number | null };
+  brochure: { url: string; issuer: string | null } | null;
+};
 
 /* Buyer request: official price + brochure, test drive, financing. Posts to /api/v1/leads only.
    Name, mobile and email never go to analytics (only source, wants and error codes). Consent to be contacted is
@@ -18,6 +25,7 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
   const [wants, setWants] = useState<string[]>(['price']);
   const [err, setErr] = useState<Record<string, string>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'failed'>('idle');
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const started = useRef(false);
   useEffect(() => { track('lead_form_view', { source }); }, [source]);
   const start = () => { if (!started.current) { started.current = true; track('lead_form_start', { source }); } };
@@ -44,11 +52,34 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
       page: location.pathname, hp: String(fd.get('company_website') || ''),
     };
     const res = await fetch('/api/v1/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
-    if (res?.ok) { setState('done'); track('lead_submit', { source, wants, timing: body.timing ?? null, dealer_ok: body.consent_dealer, model_id: car.id }); }
-    else { setState('failed'); const j = res ? await res.json().catch(() => ({})) : {}; track('lead_error', { source, code: (j as { field?: string; error?: string }).field || (j as { error?: string }).error || 'network' }); }
+    if (res?.ok) {
+      const j = await res.json().catch(() => ({})) as { answer?: Answer | null };
+      setAnswer(j.answer ?? null); setState('done');
+      track('lead_submit', { source, wants, timing: body.timing ?? null, dealer_ok: body.consent_dealer, model_id: car.id, answered: !!j.answer });
+    } else { setState('failed'); const j = res ? await res.json().catch(() => ({})) : {}; track('lead_error', { source, code: (j as { field?: string; error?: string }).field || (j as { error?: string }).error || 'network' }); }
   }
 
-  if (state === 'done') return <p className="lead-done" role="status" data-lead-done="true">{c.done}</p>;
+  if (state === 'done') {
+    if (!answer) return <p className="lead-done" role="status" data-lead-done="true">{c.done}</p>;
+    const p = answer.price;
+    const yr = p.modelYear ? ` (${c.ansYear} ${p.modelYear})` : '';
+    const priceLine = p.kind === 'official' || p.kind === 'market' ? `${p.kind === 'official' ? c.ansOfficial : c.ansMarket} ${fmtPrice(p.value!, locale)}${yr}`
+      : p.kind === 'range' ? `${c.ansRange} ${fmtPrice(p.min!, locale)}${p.max != null && p.max !== p.min ? ` – ${fmtPrice(p.max, locale)}` : ''}${yr}`
+      : c.ansNone;
+    return (
+      <div className="lead-done" role="status" data-lead-done="true" data-lead-answer="true">
+        <p><strong>{c.ansH} {answer.label}</strong></p>
+        <ul className="lead-answer">
+          <li data-answer-price={p.kind}>{priceLine}</li>
+          <li>{answer.brochure
+            ? <a href={answer.brochure.url} target="_blank" rel="noopener noreferrer" onClick={() => track('lead_answer_click', { source, link: 'brochure' })}>{c.ansBrochure}</a>
+            : c.ansNoBrochure}</li>
+          {answer.href ? <li><Link prefetch={false} href={answer.href} onClick={() => track('lead_answer_click', { source, link: 'car_page' })}>{c.ansPage}</Link></li> : null}
+        </ul>
+        <p className="small">{c.done}</p>
+      </div>
+    );
+  }
   return (
     <form className="lead-form" onSubmit={submit} onFocus={start} noValidate data-lead-form={source}>
       {cars.length > 1 ? (

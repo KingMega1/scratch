@@ -1,6 +1,7 @@
 import { json, log, rateLimit, readJson } from '@/server/http/guard';
 import { leadsEnabled } from '@/server/env';
 import { saveRecord } from '@/server/leads/store';
+import { leadAnswer } from '@/server/leads/answer';
 import { ContactInput, LeadInput } from '@/lib/leads/contract';
 
 export const dynamic = 'force-dynamic';
@@ -23,7 +24,10 @@ export async function POST(req: Request) {
   try {
     const id = await saveRecord(data.kind === 'contact' ? 'contact' : 'buyer', { ...data, ua_mobile: /Mobi/i.test(req.headers.get('user-agent') || '') });
     log('lead_saved', { kind: data.kind, source: data.source, locale: data.locale });
-    return json({ ok: true, id }, 201);
+    // Buyer requests get an instant answer from the published car data (no generated text, no personal data in it).
+    let answer = null;
+    if (data.kind === 'buyer') { try { answer = leadAnswer(data.car_id, data.car_label, data.locale); } catch { answer = null; } }
+    return json({ ok: true, id, answer }, 201);
   } catch (e) {
     log('lead_store_error', { kind: data.kind, code: (e as Error).message.slice(0, 40) });
     return json({ error: 'store_unavailable' }, 503);

@@ -572,6 +572,7 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
 .lead-form .check-line input { width: 20px; height: 20px; flex: none; margin-block-start: 1px; }
 .lead-hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .lead-done { border-inline-start: 4px solid var(--ci-semantic-success); padding: 10px 14px; background: var(--ci-color-fog); margin: 0; font-weight: 600; }
+.lead-answer{margin:.5rem 0;padding-inline-start:1.1rem;display:grid;gap:.35rem}.lead-answer a{text-decoration:underline}
 .about { display: grid; gap: 8px; }
 .about-sec { padding-block: 20px; border-block-start: 1px solid var(--ci-color-line); }
 .about-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }

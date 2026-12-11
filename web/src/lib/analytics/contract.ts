@@ -29,6 +29,7 @@ export const WEB_EVENTS = {
   lead_form_start: ['source'],
   lead_submit: ['source', 'wants'],
   lead_error: ['source', 'code'],
+  lead_answer_click: ['source', 'link'],
   exit: ['last_event'],
 } as const;
 export type WebEvent = keyof typeof WEB_EVENTS;
