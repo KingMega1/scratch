@@ -21,7 +21,7 @@ const phone = z.string().max(24).transform((v, ctx) => {
 });
 const shortText = (max: number) => z.string().trim().max(max);
 const optEmail = z.union([z.literal(''), z.string().trim().max(160).email()]).optional();
-const id = z.string().regex(/^[A-Za-z0-9_.:-]{1,120}$/);
+const id = z.string().regex(/^[A-Za-z0-9_.:\/-]{1,120}$/); // P1 model ids look like "haval/h7"
 
 export const LeadInput = z.object({
   kind: z.literal('buyer'),
