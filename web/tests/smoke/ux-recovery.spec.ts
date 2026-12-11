@@ -135,19 +135,22 @@ for (const l of ['en', 'ar'] as const) {
     for (const p of ['/find-my-car', '/market', '/compare', '/methodology', '/privacy', '/news?type=news']) await expect(f.locator(`a[href="/${l}${p}"]`)).toHaveCount(1);
     await expect(f.locator('a[href*="/market/catalog?brand="]').first()).toBeVisible();
   });
-  test(`${l}: invitation sits at the final recommendation step with its tracking`, async ({ page, request }) => {
+  test(`${l}: result ends with next steps (request, share, feedback), not a disabled sign-up`, async ({ page, request }) => {
     const j = await (await request.post('/api/v1/recommendation', { data: { op: 'execute', locale: l, brief: { budget: 2000000, budgetMode: 'around', body: ['suv'] } } })).json();
     await page.goto(`/${l}/find-my-car?r=${j.result.share.r}`);
-    const inv = page.locator('[data-fmc-invite]');
-    await expect(inv).toBeVisible({ timeout: 20_000 });
-    // sign-in is off in preview: a compact note, not a disabled form (P3 AT-42 item 4)
-    await expect(inv.locator('[data-identity-gated]')).toBeVisible();
-    await expect(inv.locator('input')).toHaveCount(0);
+    const next = page.locator('[data-fmc-next]');
+    await expect(next).toBeVisible({ timeout: 20_000 });
+    // sign-in is off in preview: no account invitation dead end
+    await expect(page.locator('[data-fmc-invite]')).toHaveCount(0);
+    await expect(next.locator('[data-share="whatsapp"]')).toBeVisible();
+    await expect(next.locator('[data-fmc-feedback="open"]')).toBeVisible();
     const ev = await page.evaluate(() => ((window as unknown as { dataLayer?: { event: string }[] }).dataLayer || []).map(e => e.event));
-    expect(ev).toContain('identity_gate_view');
+    expect(ev).toContain('fmc_next_view');
     // it is the last block of the result
-    const last = await page.locator('.fmc-result > *:not(.fmc-sheet):not(.fmc-toast)').last().getAttribute('data-fmc-invite');
+    const last = await page.locator('.fmc-result > *:not(.fmc-sheet):not(.fmc-toast)').last().getAttribute('data-fmc-next');
     expect(last).toBe('true');
+    await next.locator('[data-fmc-feedback] .chip').first().click();
+    await expect(next.locator('[data-fmc-feedback="sent"]')).toBeVisible();
   });
 }
 

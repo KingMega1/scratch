@@ -3,6 +3,7 @@ import ConsentSettings from '@/components/ConsentSettings';
 import type { Locale } from '@/lib/i18n/config';
 import { SOCIAL_LINKS } from '@/lib/social';
 import { dict } from '@/lib/i18n/dictionaries';
+import { growth } from '@/lib/i18n/growth';
 import { vehicles } from '@/server/vehicles/read-model';
 import { brandName, sortBrands } from '@/components/brand';
 
@@ -42,6 +43,7 @@ export default function Footer({ locale, dataVersion }: { locale: Locale; dataVe
           <div><h2>{f.cols.company}</h2><ul>
             <li><Link prefetch={false} href={L('/independence')}>{f.independence}</Link></li>
             <li><Link prefetch={false} href={L('/about')}>{f.about2}</Link></li>
+            <li><Link prefetch={false} href={L('/about#business')}>{growth(locale).footer.business}</Link></li>
             <li><Link prefetch={false} href={L('/contact')}>{f.contact}</Link></li>
             <li><Link prefetch={false} href={L('/privacy')}>{f.privacy}</Link></li>
             <li><Link prefetch={false} href={L('/terms')}>{f.terms}</Link></li>

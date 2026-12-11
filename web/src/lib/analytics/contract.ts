@@ -22,6 +22,13 @@ export const WEB_EVENTS = {
   fmc_adjust: ['kind'],
   fmc_error: ['code'],
   identity_gate_view: [],
+  fmc_next_view: ['result_id'],
+  fmc_feedback: ['useful'],
+  share_click: ['channel'],
+  lead_form_view: ['source'],
+  lead_form_start: ['source'],
+  lead_submit: ['source', 'wants'],
+  lead_error: ['source', 'code'],
   exit: ['last_event'],
 } as const;
 export type WebEvent = keyof typeof WEB_EVENTS;

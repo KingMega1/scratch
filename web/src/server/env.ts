@@ -6,6 +6,9 @@ import { deployEnv } from '@/lib/deploy-env';
 const Env = z.object({
   CI_ENV: z.enum(['local', 'preview', 'staging', 'production']).default('local'),
   FEATURE_CUSTOMER_PII: z.enum(['true', 'false']).default('false'),
+  // Buyer requests / contact form (name + mobile with explicit consent). Separate from FEATURE_CUSTOMER_PII (accounts/OTP).
+  // Off unless set; production turns on only with the owner's approval.
+  FEATURE_LEADS: z.enum(['true', 'false']).default('false'),
   ADMIN_BASIC_AUTH_USER: z.string().optional(),
   ADMIN_BASIC_AUTH_PASS: z.string().optional(),
 });
@@ -17,4 +20,9 @@ export function serverEnv() {
     env = Env.parse(Object.fromEntries(Object.entries(e).filter(([, v]) => v !== '')));
   }
   return env;
+}
+
+/* Lead forms render and accept submissions only when the flag is on AND the private store is connected. */
+export function leadsEnabled(): boolean {
+  return serverEnv().FEATURE_LEADS === 'true' && !!process.env.BLOB_READ_WRITE_TOKEN;
 }

@@ -6,7 +6,8 @@ import { dict } from '@/lib/i18n/dictionaries';
 import { pageMeta } from '@/lib/seo';
 import { vehicles } from '@/server/vehicles/read-model';
 
-const PAGES = ['methodology', 'independence', 'about', 'contact', 'privacy', 'terms'] as const;
+// about and contact have their own routes (app/[locale]/about, app/[locale]/contact).
+const PAGES = ['methodology', 'independence', 'privacy', 'terms'] as const;
 type Slug = (typeof PAGES)[number];
 type P = { params: Promise<{ locale: string; page: string }> };
 

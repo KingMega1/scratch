@@ -5,6 +5,7 @@ import { setAnalyticsContext, track } from '@/lib/analytics/client';
 import { pushFindMyCarComplete } from '@/lib/analytics/fmc-complete';
 import { dict } from '@/lib/i18n/dictionaries';
 import VerifyForm from '@/components/VerifyForm';
+import FmcNextSteps from '@/components/growth/FmcNextSteps';
 
 /* Find My Car client. Every human-facing string inside the tool is P1 engine-owned copy delivered by the server
    (uiCopy / question descriptors / ci.reco.v1 {html,text}); this component adds layout and P5 site links only.
@@ -27,6 +28,7 @@ type SiteCopy = { carPage: string; compareOnSite: string; loading: string; error
 // P1 fragments are rendered as delivered, except P1 dataset photos hosted off-site: they are not P2-accepted and the CSP blocks
 // them, so the <figure> is dropped before rendering (the result object and its hashes are untouched).
 const offsiteFigure = /<figure\b[^>]*>\s*<img\b[^>]*\bsrc="(?:https?:)?\/\/[^"]*"[\s\S]*?<\/figure>/g;
+const plain = (s: string) => String(s).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const H = ({ html, as: As = 'span', className }: { html: string; as?: any; className?: string }) => <As className={className} dangerouslySetInnerHTML={{ __html: (html || '').replace(offsiteFigure, '') }} />;
 
 async function call(body: Record<string, unknown>) {
@@ -36,7 +38,7 @@ async function call(body: Record<string, unknown>) {
   return j;
 }
 
-export default function FindMyCar({ locale, site, shareToken, identityEnabled = false, initialCopy = null }: { locale: 'en' | 'ar'; site: SiteCopy; shareToken: string | null; identityEnabled?: boolean; initialCopy?: Copy | null }) {
+export default function FindMyCar({ locale, site, shareToken, identityEnabled = false, leadsEnabled = false, initialCopy = null }: { locale: 'en' | 'ar'; site: SiteCopy; shareToken: string | null; identityEnabled?: boolean; leadsEnabled?: boolean; initialCopy?: Copy | null }) {
   // P1 UI copy is rendered on the server (same uiCopy() the status op returns) so the first paint is final: no skeleton swap / layout shift.
   const [copy, setCopy] = useState<Copy | null>(initialCopy);
   const [view, setView] = useState<View>({ view: 'welcome' });
@@ -92,7 +94,7 @@ export default function FindMyCar({ locale, site, shareToken, identityEnabled = 
       {view.view === 'q' ? <Question key={view.q.id + view.q.step} copy={copy} v={view} onBack={back} onAnswer={value => { track('fmc_q_answer', { q_id: view.q.id, step: view.q.step }); run({ op: 'answer', brief: view.brief, asked: view.asked, path: view.path, q: view.q.id, value }); }} /> : null}
       {view.view === 'summary' ? <Summary copy={copy} v={view} onBack={back} onConfirm={() => { track('fmc_summary_confirm', { keys: view.rows.map(r => r.key) }); run({ op: 'execute', brief: view.brief }, { matching: true }); }} onEdit={async () => { track('fmc_summary_edit', {}); try { const form = await call({ op: 'edit_form', locale, brief: view.brief }); setStack(s => [...s, view]); setView({ view: 'edit', brief: view.brief, form }); } catch (e: any) { setErr(e.code); } }} /> : null}
       {view.view === 'edit' ? <Edit copy={copy} v={view} locale={locale} onBack={back} onSave={edit => run({ op: 'edit_save', brief: view.brief, edit })} /> : null}
-      {view.view === 'result' ? <Result copy={copy} site={site} locale={locale} v={view} identityEnabled={identityEnabled} onRestart={restart}
+      {view.view === 'result' ? <Result copy={copy} site={site} locale={locale} v={view} identityEnabled={identityEnabled} leadsEnabled={leadsEnabled} onRestart={restart}
         onEdit={async () => { try { const form = await call({ op: 'edit_form', locale, brief: view.brief }); setStack(s => [...s, view]); setView({ view: 'edit', brief: view.brief, form }); } catch (e: any) { setErr(e.code); } }}
         onAdjust={action => { track('fmc_adjust', { kind: action.kind, key: action.key ?? null }); run({ op: 'adjust', brief: view.brief, action }); }} /> : null}
     </div>
@@ -252,7 +254,7 @@ function Edit({ copy, v, locale, onBack, onSave }: { copy: Copy; v: Extract<View
 }
 
 /* Result: renders ci.reco.v1 only. Ties (equal) show hero + alternatives as equal cards in the given order, none leads. */
-function Result({ copy, site, locale, v, identityEnabled, onRestart, onEdit, onAdjust }: { copy: Copy; site: SiteCopy; locale: string; v: Extract<View, { view: 'result' }>; identityEnabled: boolean; onRestart: () => void; onEdit: () => void;
+function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, onRestart, onEdit, onAdjust }: { copy: Copy; site: SiteCopy; locale: string; v: Extract<View, { view: 'result' }>; identityEnabled: boolean; leadsEnabled: boolean; onRestart: () => void; onEdit: () => void;
   onAdjust: (a: { kind: 'budget' | 'fix' | 'relax'; key?: string; to?: number; dir?: number }) => void }) {
   const r = v.result, W = v.website, PH = v.photos ?? {};
   // P2-accepted, same-origin photo for a result car (joined through the audited website mapping), else nothing.
@@ -328,12 +330,15 @@ function Result({ copy, site, locale, v, identityEnabled, onRestart, onEdit, onA
       {onSite.length >= 2 ? <p><Link prefetch={false} className="btn btn-ghost" href={`/${locale}/compare?ids=${onSite.slice(0, 3).join(',')}`}>{site.compareOnSite}</Link></p> : null}
       {r.less ? <section className="note-card"><h3>{r.less.heading}</h3><H as="p" html={r.less.html} /><button className="link-btn" type="button" data-detail={r.less.id}>{copy.details}</button> {siteLink(r.less.id)}</section> : null}
       {r.checks.length ? <section className="note-card"><h3>{copy.check_h}</h3><ul className="checks">{r.checks.map((c: any) => <H key={c.key} as="li" html={c.html} />)}</ul></section> : null}
-      {/* Final step: the account invitation (moved from the My CarIndex shell). Same form, same identity_gate_view tracking. */}
-      <section className="note-card fmc-invite" aria-labelledby="fmc-inv-h" data-fmc-invite="true">
+      {/* Account invitation only where sign-in works; with it off it was a dead end (a disabled sign-up as the last step). */}
+      {identityEnabled ? <section className="note-card fmc-invite" aria-labelledby="fmc-inv-h" data-fmc-invite="true">
         <h3 id="fmc-inv-h">{dict(locale as 'en' | 'ar').account.verifyH}</h3>
-        {identityEnabled ? <p className="small">{dict(locale as 'en' | 'ar').account.verifyBody}</p> : null}
+        <p className="small">{dict(locale as 'en' | 'ar').account.verifyBody}</p>
         <VerifyForm locale={locale as 'en' | 'ar'} enabled={identityEnabled} compact />
-      </section>
+      </section> : null}
+      {/* Final step (site-owned): request official price / brochure / test drive, keep or share, feedback. */}
+      <FmcNextSteps locale={locale as 'en' | 'ar'} leadsOn={leadsEnabled} mode={r.mode ?? null} resultId={r.result_id ?? null} shareR={r.share?.r ?? null}
+        cars={cars.filter((c: any) => c?.id).map((c: any) => ({ id: c.id, label: plain(c.name?.text || c.name?.html || [c.brand, c.model].filter(Boolean).join(' ') || c.id), slug: W[c.id] ?? null }))} />
 
       {sheet && sheetHtml ? (
         <div className="fmc-sheet" role="dialog" aria-modal="true" aria-labelledby="fmc-sheet-h" onKeyDown={e => { if (e.key === 'Escape') setSheet(null); }}>

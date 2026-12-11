@@ -13,6 +13,9 @@ import { P2Brochures, P2Gallery, P2Specs, P2Warranty } from '@/components/p2cont
 import { CarCard, CarMedia, CarName, OfficialFigure, PriceFrom, PriceState, carNameText } from '@/components/car';
 import brochures from '@data/registry/brochure-serving.release.json';
 import TrackOnMount from '@/components/TrackOnMount';
+import CarLeadCta from '@/components/growth/CarLeadCta';
+import { growth } from '@/lib/i18n/growth';
+import { leadsEnabled } from '@/server/env';
 import type { PublicTrim } from '@/lib/vehicles/types';
 
 type P = { params: Promise<{ locale: string; slug: string }> };
@@ -60,6 +63,7 @@ export default async function CarDetail({ params }: P) {
   const t = dict(locale), c = t.car, v2 = t.v2;
   const meta = vehicles().meta();
   const brochure = brochures.entries.find(b => b.p1_id === car.p1Id);
+  const leadsOn = leadsEnabled();
   const take = await takes().forModel(car.id);
   const alts = alternatives(car);
   const related = (await content().relatedTo(car.id)).slice(0, 3);
@@ -114,9 +118,11 @@ export default async function CarDetail({ params }: P) {
           <div className="cd-ctas">
             <Link prefetch={false} className="btn btn-primary" href={L(`/find-my-car?model=${encodeURIComponent(car.p1Id ?? car.id)}`)}>{c.fits}</Link>
             <Link prefetch={false} className="btn btn-ghost" href={L(`/compare?ids=${encodeURIComponent(car.id)}`)}>{c.compare}</Link>
+            {leadsOn ? <a className="btn btn-ghost" href="#request" data-cta="car_request_jump">{growth(locale).carCta.cta}</a> : null}
           </div>
         </div>
       </section>
+      {leadsOn ? <CarLeadCta locale={locale} carId={car.id} label={carNameText(car, 'en')} /> : null}
       {car.image ? <p className="small" style={{ marginBlockStart: 8 }}>{c.photoNote}{car.image.credit ? <> <bdi>{car.image.credit}</bdi></> : null}</p> : null}
       {car.p2 ? <P2Gallery c={car.p2} locale={locale} name={carNameText(car, locale)} /> : null}
 
