@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return pageMeta(locale, '/about', a.title, a.desc);
 }
 
-/* About: why we exist, what we offer buyers (B2C) and brands/dealers (B2B), how we differ, how we make money. */
+/* About: why we exist, what we offer buyers (B2C) and brands/dealers (B2B), how we differ. Money section hidden on Mega's call (Dec 11); copy kept in growth.ts. */
 export default async function AboutPage({ params }: P) {
   const { locale: l } = await params;
   if (!isLocale(l)) notFound();
@@ -40,9 +40,6 @@ export default async function AboutPage({ params }: P) {
 
       <section className="about-sec" aria-labelledby="ab-diff"><h2 id="ab-diff" className="h-section">{a.diffH}</h2>
         <div className="about-grid">{a.diff.map(([h, b]) => <div key={h} className="card"><h3 className="h3">{h}</h3><p>{b}</p></div>)}</div></section>
-
-      <section className="about-sec" aria-labelledby="ab-money"><h2 id="ab-money" className="h-section">{a.moneyH}</h2>
-        <div className="prose"><p>{a.money}</p></div></section>
 
       <section className="about-sec" aria-labelledby="ab-more"><h2 id="ab-more" className="h-section">{a.linksH}</h2>
         <div className="chips">
