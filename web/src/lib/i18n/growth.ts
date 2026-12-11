@@ -62,7 +62,7 @@ const ar = {
   },
   carCta: {
     h: 'عايز تعرف أكتر عن العربية دي؟',
-    body: 'نبعتلك السعر الرسمي والكتالوج أو نرتبلك تجربة قيادة.',
+    body: 'اعرف السعر على طول، والكتالوج لو متاح، أو اطلب تجربة قيادة.',
     cta: 'اطلب السعر الرسمي أو تجربة قيادة',
   },
   about: {
@@ -79,7 +79,7 @@ const ar = {
       ['اعرف عربيتي', 'تجاوب على أسئلة بسيطة عن ميزانيتك واستخدامك، وناخد اختيارك من العربيات الجديدة المعروضة في مصر لكام عربية تناسبك، مع السبب.'],
       ['الأسعار وحالتها', 'كل سعر جنبه حالته: سعر رسمي، سعر سوق، المصادر مختلفة، أو لسه مش متاح. ومعاه مصدره وتاريخه.'],
       ['المقارنة', 'قارن الموديلات جنب بعض في السعر والمقاسات والمواصفات.'],
-      ['الخطوة الجاية', 'لما تختار، نقدر نبعتلك السعر الرسمي والكتالوج أو نرتبلك تجربة قيادة، بموافقتك.'],
+      ['الخطوة الجاية', 'لما تختار، تقدر تشوف السعر على طول، والكتالوج لو متاح، أو تطلب تجربة قيادة.'],
     ],
     b2bH: 'للماركات والموزعين',
     b2bLede: 'المشترين بيوصلولنا وهم بيقرروا. بنقدم للماركات والموزعين:',
@@ -106,7 +106,7 @@ const ar = {
   contact: {
     title: 'تواصل معانا',
     desc: 'ابعتلنا سؤال، تصحيح لمعلومة، أو طلب شراكة.',
-    lede: 'ابعتلنا رسالة وهنرد عليك على الرقم أو الإيميل اللي هتكتبه.',
+    lede: 'ابعتلنا رسالتك، وهتوصلنا وتتسجل عندنا.',
     topic: 'الموضوع',
     topics: { buyer: 'سؤال عن عربية', business: 'شراكة لماركة أو موزع', correction: 'تصحيح معلومة', press: 'صحافة وإعلام', other: 'حاجة تانية' },
     company: 'الشركة (للشراكات)',
@@ -182,7 +182,7 @@ const en: Copy = {
   },
   carCta: {
     h: 'Want to know more about this car?',
-    body: 'We can send you the official price and brochure, or arrange a test drive.',
+    body: 'See the price straight away, plus the brochure if we have it, or ask for a test drive.',
     cta: 'Request official price or test drive',
   },
   about: {
@@ -199,7 +199,7 @@ const en: Copy = {
       ['Find My Car', 'Answer a few simple questions about your budget and how you will use the car, and we narrow the new cars on sale in Egypt to a few that fit, with the reasons.'],
       ['Prices with their status', 'Every price shows its state: official price, market price, sources disagree or not available yet, with its source and date.'],
       ['Compare', 'Put models side by side on price, size and specs.'],
-      ['Next step', 'When you have chosen, we can send you the official price and brochure or arrange a test drive, with your consent.'],
+      ['Next step', 'When you have chosen, you can see the price straight away, plus the brochure if we have it, or ask for a test drive.'],
     ],
     b2bH: 'For brands and dealers',
     b2bLede: 'Buyers reach us while they are deciding. For brands and dealers we offer:',
@@ -226,7 +226,7 @@ const en: Copy = {
   contact: {
     title: 'Contact us',
     desc: 'Send us a question, a correction or a partnership request.',
-    lede: 'Send us a message and we will reply on the number or email you give.',
+    lede: 'Send us your message and it will reach us and be saved.',
     topic: 'Topic',
     topics: { buyer: 'A question about a car', business: 'Brand or dealer partnership', correction: 'A correction', press: 'Press and media', other: 'Something else' },
     company: 'Company (for partnerships)',
