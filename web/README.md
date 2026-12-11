@@ -40,6 +40,7 @@ GitHub accepted view --(scripts/sync-vehicle-data.mjs, deterministic)--> data/re
 ## Gates
 - **Find My Car**: P1-RELEASE-T1 is bound in the protected preview (commit `ea2183004d6a6aa57fea6e092b3e461e8269dbf2`). CI `37633003449` and deployed integration/smoke `37633310225` passed 7 Oct 2026. Preserve P1's 283-model recommendation universe and exact output/copy; the 24-model website browse view must never filter recommendation results. Recommended cars without a browse page remain visible with no model-detail link. Contract: `ci.reco.v1`; integration test: `tests/integration/fmc.api.test.mjs`. **This is not production launch acceptance.**
 - **Customer PII**: `FEATURE_CUSTOMER_PII` stays false until legal/security/provider sign-off.
+- **Buyer requests**: `FEATURE_LEADS` (with `BLOB_READ_WRITE_TOKEN`) turns on the consented request and contact forms, which store name and mobile in the private Blob store `carindexed-leads`. On in production since 11 Dec 2026 (owner approval). `/api/health` reports it as `features.buyer_requests`.
 - **Admin** (`/admin`): 404 unless `ADMIN_BASIC_AUTH_USER/PASS` are set; then Basic auth, noindex.
 
 ## Environments
