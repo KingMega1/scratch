@@ -215,15 +215,16 @@ export function guardResult(r: any, brief: Brief, locale: Locale) {
 
 /* Website browse projection (24 models) vs P1 universe (283). The result is never filtered or reordered here;
    only P5's own downstream links are attached when the car has a page in the projection (P5-INTEGRATION §8). */
+/* Audited display-only mapping from a P1 id to a site car page: only when the names agree; P2 canonical promotion remains separate. */
+export function siteSlugFor(id: string, locale: Locale): string | null {
+  const key = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  const slug = p1DisplaySlug(id), car = slug ? vehicles().get(slug) : null, m = presenter(locale).byId[id];
+  return slug && car && m?.u === true && key(`${car.brand.en} ${car.model.en}`) === key(`${m.brand} ${m.model}`) ? slug : null;
+}
 export function websiteLinks(r: any): Record<string, string | null> {
   const ids = new Set<string>([r.hero?.id, ...(r.alternatives || []).map((a: any) => a.id), r.less?.id, ...(r.no_match?.nearest_above || []).map((x: any) => x.id)].filter(Boolean));
-  const V = vehicles(), byId = presenter(r.locale).byId, out: Record<string, string | null> = {};
-  // Audited display-only mapping; P2 canonical promotion remains separate.
-  const key = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
-  for (const id of ids) {
-    const slug = p1DisplaySlug(id), car = slug ? V.get(slug) : null, m = byId[id];
-    out[id] = slug && car && m?.u === true && key(`${car.brand.en} ${car.model.en}`) === key(`${m.brand} ${m.model}`) ? slug : null;
-  }
+  const out: Record<string, string | null> = {};
+  for (const id of ids) out[id] = siteSlugFor(id, r.locale);
   return out;
 }
 

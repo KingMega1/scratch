@@ -1,5 +1,7 @@
 import 'server-only';
-import { vehicles, p1DisplaySlug } from '@/server/vehicles/read-model';
+import { vehicles } from '@/server/vehicles/read-model';
+import { siteSlugFor } from '@/server/recommendation/fmc';
+import { carNameText } from '@/components/car';
 import brochures from '@data/registry/brochure-serving.release.json';
 import type { Locale } from '@/lib/i18n/config';
 
@@ -17,7 +19,9 @@ const https = (u: unknown): u is string => typeof u === 'string' && /^https:\/\/
 
 export function leadAnswer(carId: string, label: string, locale: Locale): LeadAnswer | null {
   const v = vehicles();
-  const car = v.get(carId) ?? (p1DisplaySlug(carId) ? v.get(p1DisplaySlug(carId)!) : null);
+  // Car pages send the site slug; Find My Car sends a P1 id, mapped only through the same name-checked bridge its result links use.
+  const slug = v.get(carId) ? carId : siteSlugFor(carId, locale);
+  const car = slug ? v.get(slug) : null;
   if (!car) return null;
   const f = car.priceFrom;
   const price: LeadAnswer['price'] =
@@ -28,5 +32,5 @@ export function leadAnswer(carId: string, label: string, locale: Locale): LeadAn
   const p1Id = car.p1Id ?? carId;
   const legacy = (brochures.entries as { p1_id: string; url: string; issuer?: string }[]).find(b => b.p1_id === p1Id && https(b.url));
   const brochure = p2b ? { url: p2b.url, issuer: p2b.issuer || null } : legacy ? { url: legacy.url, issuer: legacy.issuer ?? null } : null;
-  return { label, href: `/${locale}/cars/${car.id}`, price, brochure };
+  return { label: carNameText(car, locale) || label, href: `/${locale}/cars/${car.id}`, price, brochure };
 }
