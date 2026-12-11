@@ -67,7 +67,7 @@ const ar = {
   },
   about: {
     title: 'عن كار إندكسد',
-    desc: 'ليه عملنا كار إندكسد، بنقدم إيه للمشتري وللماركات والموزعين، وإزاي بنختلف.',
+    desc: 'ليه عملنا كار إندكسد، وبنقدم إيه للمشتري وللماركات والموزعين.',
     lede: 'كار إندكسد بيساعد الناس في مصر يختاروا عربيتهم الجديدة بمعلومات واضحة ومن غير انحياز لأي ماركة.',
     whyH: 'ليه موجودين',
     why: [
@@ -187,7 +187,7 @@ const en: Copy = {
   },
   about: {
     title: 'About CarIndexed',
-    desc: 'Why CarIndexed exists, what we offer buyers, brands and dealers, and how we are different.',
+    desc: 'Why CarIndexed exists, and what we offer buyers, brands and dealers.',
     lede: 'CarIndexed helps people in Egypt choose their new car with clear information and no bias towards any brand.',
     whyH: 'Why we exist',
     why: [
