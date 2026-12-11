@@ -7,7 +7,8 @@ import type { Locale } from './config';
 const ar = {
   next: {
     h: 'الخطوة الجاية',
-    sub: 'اختار اللي يناسبك: نبعتلك السعر الرسمي والكتالوج، تحجز تجربة قيادة، أو تحتفظ بالنتيجة.',
+    sub: 'اختار اللي يناسبك: السعر الرسمي والكتالوج، تجربة قيادة، أو تحتفظ بالنتيجة.',
+    subOff: 'اختار اللي يناسبك: تعرف تطلب السعر الرسمي والكتالوج منين، أو تحتفظ بالنتيجة.',
     requestH: 'عايز السعر الرسمي أو الكتالوج أو تجربة قيادة؟',
     requestBody: 'سيب رقمك ونرجعلك على نفس الرقم بخصوص العربية اللي تختارها.',
     requestCta: 'ابعت طلبي',
@@ -118,6 +119,7 @@ const en: Copy = {
   next: {
     h: 'Next steps',
     sub: 'Pick what helps: get the official price and brochure, book a test drive, or keep these results.',
+    subOff: 'Pick what helps: where to get the official price and brochure, or keep these results.',
     requestH: 'Want the official price, the brochure or a test drive?',
     requestBody: 'Leave your number and we will get back to you about the car you choose.',
     requestCta: 'Send my request',

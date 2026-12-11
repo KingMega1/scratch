@@ -29,7 +29,7 @@ export default function FmcNextSteps({ locale, leadsOn, cars, resultId, shareR, 
   return (
     <section className="fmc-next" aria-labelledby="fmc-next-h" data-fmc-next="true">
       <h2 id="fmc-next-h" className="h3">{g.h}</h2>
-      <p className="small">{g.sub}</p>
+      <p className="small">{leadsOn ? g.sub : g.subOff}</p>
 
       <div className="note-card fmc-next-request" data-fmc-request={leadsOn ? 'on' : 'off'}>
         <h3>{g.requestH}</h3>
