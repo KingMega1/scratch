@@ -1,0 +1,119 @@
+{
+ "package_id": "AT-174-INTEGRATION-20261212",
+ "decision": "P2_INTEGRATED_PENDING_OWNER_MERGE",
+ "integrated_on": "2026-12-12",
+ "reviewer_acceptance": "Claude P2 reviewer, 2026-12-12 (reviewed and ACCEPTED before integration; not re-reviewed here)",
+ "baseline": {
+  "commit": "62f6cbb7d701f84992ff0e3304ff5d85be7a9fa1",
+  "serving_revision": "765bc533ee0a"
+ },
+ "not_done": [
+  "no freeze/tag",
+  "no releases/ or web/ change",
+  "no deploy or publish",
+  "no merge"
+ ],
+ "change_A": {
+  "id": "C14-REWORK-COROLLA-POWER-SEPARATION",
+  "spec": "vehicle-data/review/owner-disposition-c14-recovery-20261129.json@845bb9edcf892bcf3c7b29abf1cc34c733a8aa6f",
+  "action": "remove hybrid-labelled row from petrol toyota/corolla in registry/u11_spec_facts.csv",
+  "mechanism": "registry/spec_fact_corrections.csv (SC-1, applied by scripts/canonical.py; keeps the full original row as history; build refuses if a correction matches nothing)",
+  "removed_row": "toyota/corolla,power_hp,96 HP(Engine) & 93 HP(HEV Motor),hp,Corolla Hybrid,toyota_eg_web,A,https://toyota.com.eg/en/models/toyota-corolla-hybrid,ACCEPT,SP-1 official Egypt page",
+  "source_evidence_kept": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv line 299 (unchanged)",
+  "kept": [
+   "power_hp 120 (ContactCars+Hatla2ee, SP-2)",
+   "power_hp 120 HP/ 6000 RPM (toyota.com.eg/en/models/corolla, SP-1)"
+  ],
+  "not_done": [
+   "no summed 189 HP claim",
+   "not copied to toyota/corolla-hybrid (m_000413): it has no existing power_hp row to compare"
+  ]
+ },
+ "change_B": {
+  "id": "R1-SLOT2-SOUEAST",
+  "spec": "vehicle-data/review/recovery-r1-slot2-soueast-20261129.json@17d9f15c1952edd6f615a1201d08df4ebf4ec440",
+  "source": {
+   "url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+   "bytes": 263366,
+   "sha256": "ac11c69b8316a1bc59ab17515eced97728c8d17f6f50720e199efac83c88f200",
+   "hash_basis": "AT-136 prior original download; current metadata size matched",
+   "page": 1,
+   "source_date": "2026-11-18",
+   "effective_date": null,
+   "issuer": "MANEAST / SOUEAST CEO-supplied list",
+   "tier": "A",
+   "public_provenance": "Official Pricelist"
+  },
+  "mechanism": "9 rows appended to registry/price_evidence_manual.csv (issuer 'MANEAST / SOUEAST CEO-supplied list', date_basis SOURCE_PRINTED_DATE, effective_date empty, as_of 2026-11-18); canonical.py PS-3 now orders documents by printed list date as well (docdate), so the 2026-11-18 list is served and the 2026-10-18 rows become CORROBORATES_TIER_A_DOC (history kept, ids unchanged)",
+  "refreshes": [
+   {
+    "price_id": "d8ec51473826",
+    "p1_id": "soueast/s-05",
+    "trim": "Highline 1.5L Turbo",
+    "price_egp": 1090000
+   },
+   {
+    "price_id": "ffbd95483129",
+    "p1_id": "soueast/s-06",
+    "trim": "Highline 1.5L Turbo",
+    "price_egp": 1370000
+   },
+   {
+    "price_id": "4df0c9037b86",
+    "p1_id": "soueast/s-06",
+    "trim": "Premium 1.6L Turbo",
+    "price_egp": 1510000
+   },
+   {
+    "price_id": "56da3a73ba02",
+    "p1_id": "soueast/s-06",
+    "trim": "DM Intelligent 1.5L Turbo PHEV",
+    "price_egp": 1689000
+   },
+   {
+    "price_id": "98d068262f65",
+    "p1_id": "soueast/s-07",
+    "trim": "Highline 1.5L Turbo",
+    "price_egp": 1415000
+   },
+   {
+    "price_id": "eae0de5d8c13",
+    "p1_id": "soueast/s-07",
+    "trim": "Premium 1.6L Turbo",
+    "price_egp": 1555000
+   },
+   {
+    "price_id": "a9f460462c28",
+    "p1_id": "soueast/s-08-dm",
+    "trim": "DM Intelligent 1.5L Turbo PHEV",
+    "price_egp": 1849000
+   },
+   {
+    "price_id": "bf0efe9fa10a",
+    "p1_id": "soueast/s-09",
+    "trim": "Flagship 1.6L Turbo",
+    "price_egp": 1620000
+   }
+  ],
+  "new_trim": {
+   "p1_id": "soueast/s-06",
+   "model_id": "m_000019",
+   "model_year": 2027,
+   "trim": "Highline Plus 1.5L Turbo",
+   "price_egp": 1390000,
+   "price_id": "be8698176c21"
+  },
+  "excluded": [
+   "warranty",
+   "offer",
+   "colour surcharge",
+   "equipment inheritance",
+   "watermarked images"
+  ]
+ },
+ "receipt": {
+  "attempted": 10,
+  "applied": 10,
+  "blocked": 0
+ }
+}

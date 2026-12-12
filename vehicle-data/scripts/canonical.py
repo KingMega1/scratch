@@ -6,6 +6,7 @@
 Reads   inputs/u11/{p11_universe.json, catalogue-serving.RC1.json, official/*.official_observations.csv}
         registry/models.csv (existing P2 IDs, never changed), registry/u11_models.csv (previous assignments, kept)
         registry/price_evidence_manual.csv (Tier A/C documents supplied outside the crawler)
+        registry/spec_fact_corrections.csv (SC-1 owner-accepted removals of mis-attributed facts, original row kept)
         <snap>/observations_parsed.csv, contactcars_pricetable_cells.csv, price_changes_stated.csv (market pages)
 Writes  registry/u11_models.csv          canonical identity, one row per model (283 on sale + retained off-sale)
         registry/u11_prices.csv          every price observation with tier, status (ACCEPT/REWORK/...), reason, dates
@@ -402,24 +403,30 @@ def price_channels():
     return json.load(open(p))["channels"] if os.path.exists(p) else {}
 
 
+def docdate(r):
+    """Date a Tier A document is ordered by in PS-3: its source-stated effective date, else (SOURCE_PRINTED_DATE) the list date printed
+    on the document. A printed date orders documents only; it is never served as an effective date."""
+    return r["effective_date"] or (r["as_of"] if r["date_basis"] == "SOURCE_PRINTED_DATE" else "")
+
+
 def supersede(a_rows, b_rows):
     docs = collections.defaultdict(list)  # PS-3
     for r in a_rows:
-        if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A" and r["date_basis"] == "SOURCE_STATED" and r["effective_date"] \
+        if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A" and docdate(r) \
                 and not r["issuer"].endswith("_eg_web"):
             docs[r["p1_id"]].append(r)
     for r in a_rows:
         if r["status"] != "ACCEPT" or r["tier"] != "A" or r["p1_id"] not in docs:
             continue
         chan = set(price_channels().get(r["p1_id"], []))  # PS-3c: complementary distributor channels never supersede each other
-        newer = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and d["effective_date"] > (r["effective_date"] or "")
+        newer = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and docdate(d) > docdate(r)
                  and not (r["issuer"] in chan and d["issuer"] in chan)
                  and (not str(r["model_year"]) or str(d["model_year"]) == str(r["model_year"]))]
         if not newer:
             continue
-        top = max(d["effective_date"] for d in newer)
-        vals = {d["price_egp"] for d in newer if d["effective_date"] == top}
-        iss = next(d["issuer"] for d in newer if d["effective_date"] == top)
+        top = max(docdate(d) for d in newer)
+        vals = {d["price_egp"] for d in newer if docdate(d) == top}
+        iss = next(d["issuer"] for d in newer if docdate(d) == top)
         r["status"] = "CORROBORATES_TIER_A_DOC" if r["price_egp"] in vals else "SUPERSEDED_BY_NEWER_TIER_A"
         r["reason"] += f"; PS-3 newer dated document {iss} ({top})"
     a_ok = collections.defaultdict(set)
@@ -461,6 +468,22 @@ CORE_SPECS = {"power_hp", "system_power_hp", "motor_power_hp", "motor_power_kw",
               "battery_kwh", "ev_range_km", "ground_clearance_mm", "airbags", "drive", "boot_l", "fuel_consumption_l100"}
 
 
+def apply_spec_fact_corrections(f):
+    """SC-1: owner-accepted removals of a fact from a model it was attributed to by mistake (registry/spec_fact_corrections.csv).
+    The corrections file keeps the full original row (value, applicability, issuer, source, original status); the source evidence
+    is untouched. A correction that matches no generated fact stops the build, so a stale or mistyped correction cannot pass silently."""
+    keys = ("p1_id", "field", "value", "unit", "applicability", "issuer", "tier")
+    out = list(f)
+    for c in read(os.path.join(ROOT, "registry", "spec_fact_corrections.csv")):
+        if c["action"] != "REMOVE_FROM_MODEL":
+            raise SystemExit(f"spec_fact_corrections: unknown action {c['action']!r} for {c['correction_id']}")
+        hit = [x for x in out if all(x[k] == c[k] for k in keys) and x["source"] == c["source"]]
+        if not hit:
+            raise SystemExit(f"spec_fact_corrections: {c['correction_id']} matches no generated spec fact; build refused")
+        out = [x for x in out if x not in hit]
+    return out
+
+
 def spec_facts():
     """SP-1: official Egypt page (O4, HIGH) or accepted Egypt brochure/price-list facts; differing values for the same
     model+field+applicability -> REWORK (CONFLICT)."""
@@ -481,6 +504,7 @@ def spec_facts():
                           source=r["source_url"], issuer=r["source"], tier="A", status="ACCEPT" if ok else "REWORK",
                           reason="SP-1 official Egypt page" if ok else f'SP-1 confidence {r["confidence"]}'))
     f += market_spec_facts()
+    f = apply_spec_fact_corrections(f)
     seen = {}
     for x in f:  # same fact from two pages (e.g. page variants) collapses; different values conflict
         seen.setdefault((x["p1_id"], x["field"], x["applicability"]), set()).add(x["value"].strip().lower())
