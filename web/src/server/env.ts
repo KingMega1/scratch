@@ -9,6 +9,8 @@ const Env = z.object({
   // Buyer requests / contact form (name + mobile with explicit consent). Separate from FEATURE_CUSTOMER_PII (accounts/OTP).
   // Off unless set; production turns on only with the owner's approval.
   FEATURE_LEADS: z.enum(['true', 'false']).default('false'),
+  // Email copy of the instant answer to buyers who ask for it. Off unless set; needs the sending account's API key too.
+  FEATURE_LEAD_EMAIL: z.enum(['true', 'false']).default('false'),
   ADMIN_BASIC_AUTH_USER: z.string().optional(),
   ADMIN_BASIC_AUTH_PASS: z.string().optional(),
 });
@@ -25,4 +27,9 @@ export function serverEnv() {
 /* Lead forms render and accept submissions only when the flag is on AND the private store is connected. */
 export function leadsEnabled(): boolean {
   return serverEnv().FEATURE_LEADS === 'true' && !!process.env.BLOB_READ_WRITE_TOKEN;
+}
+
+/* Email answer: leads on, flag on, and the sending service key present (Resend; key is never logged or sent to the client). */
+export function leadEmailEnabled(): boolean {
+  return leadsEnabled() && serverEnv().FEATURE_LEAD_EMAIL === 'true' && !!process.env.RESEND_API_KEY;
 }

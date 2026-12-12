@@ -17,8 +17,8 @@ type Answer = {
    Name, mobile and email never go to analytics (only source, wants and error codes). Consent to be contacted is
    required and unticked by default; passing the request to a dealer is a separate optional consent. */
 type Car = { id: string; label: string };
-export default function LeadForm({ locale, source, cars, resultId = null, shareR = null }: {
-  locale: Locale; source: 'fmc' | 'car_page'; cars: Car[]; resultId?: string | null; shareR?: string | null;
+export default function LeadForm({ locale, source, cars, resultId = null, shareR = null, emailOn = false }: {
+  locale: Locale; source: 'fmc' | 'car_page'; cars: Car[]; resultId?: string | null; shareR?: string | null; emailOn?: boolean;
 }) {
   const c = growth(locale).lead;
   const [carId, setCarId] = useState(cars[0]?.id ?? '');
@@ -26,6 +26,7 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
   const [err, setErr] = useState<Record<string, string>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'failed'>('idle');
   const [answer, setAnswer] = useState<Answer | null>(null);
+  const [emailed, setEmailed] = useState(false);
   const started = useRef(false);
   useEffect(() => { track('lead_form_view', { source }); }, [source]);
   const start = () => { if (!started.current) { started.current = true; track('lead_form_start', { source }); } };
@@ -40,6 +41,8 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
     if (!normalizeEgMobile(phone)) errs.phone = c.errPhone;
     if (!wants.length) errs.wants = c.errWant;
     if (!fd.get('consent_contact')) errs.consent = c.errConsent;
+    const wantsEmail = emailOn && !!fd.get('consent_email');
+    if (wantsEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(fd.get('email') || '').trim())) errs.email = c.errEmail;
     setErr(errs);
     if (Object.keys(errs).length) { track('lead_error', { source, code: Object.keys(errs)[0] }); return; }
     setState('sending');
@@ -47,15 +50,15 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
     const body = {
       kind: 'buyer', source, locale, car_id: car.id, car_label: car.label, wants, name, phone,
       email: String(fd.get('email') || ''), city: String(fd.get('city') || ''), timing: (fd.get('timing') as string) || undefined,
-      consent_contact: true, consent_dealer: !!fd.get('consent_dealer'), consent_version: CONSENT_VERSION,
+      consent_contact: true, consent_dealer: !!fd.get('consent_dealer'), consent_email: wantsEmail, consent_version: CONSENT_VERSION,
       result_id: resultId, share_r: shareR, other_ids: cars.filter(x => x.id !== car.id).map(x => x.id).slice(0, 6),
       page: location.pathname, hp: String(fd.get('company_website') || ''),
     };
     const res = await fetch('/api/v1/leads', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
     if (res?.ok) {
-      const j = await res.json().catch(() => ({})) as { answer?: Answer | null };
-      setAnswer(j.answer ?? null); setState('done');
-      track('lead_submit', { source, wants, timing: body.timing ?? null, dealer_ok: body.consent_dealer, model_id: car.id, answered: !!j.answer });
+      const j = await res.json().catch(() => ({})) as { answer?: Answer | null; emailed?: boolean };
+      setAnswer(j.answer ?? null); setEmailed(!!j.emailed); setState('done');
+      track('lead_submit', { source, wants, timing: body.timing ?? null, dealer_ok: body.consent_dealer, model_id: car.id, answered: !!j.answer, email_ok: wantsEmail, emailed: !!j.emailed });
     } else { setState('failed'); const j = res ? await res.json().catch(() => ({})) : {}; track('lead_error', { source, code: (j as { field?: string; error?: string }).field || (j as { error?: string }).error || 'network' }); }
   }
 
@@ -76,6 +79,7 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
             : c.ansNoBrochure}</li>
           {answer.href ? <li><Link prefetch={false} href={answer.href} onClick={() => track('lead_answer_click', { source, link: 'car_page' })}>{c.ansPage}</Link></li> : null}
         </ul>
+        {emailed ? <p className="small" data-lead-emailed="true">{c.mailSent}</p> : null}
         <p className="small">{c.done}</p>
       </div>
     );
@@ -99,7 +103,8 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
           <input id={`lf-phone-${source}`} name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01XXXXXXXXX" maxLength={24} aria-invalid={!!err.phone} aria-describedby={err.phone ? `lf-phone-e-${source}` : undefined} />
           {err.phone ? <p id={`lf-phone-e-${source}`} className="field-err">{err.phone}</p> : null}</div>
         <div className="field"><label htmlFor={`lf-email-${source}`}>{c.email}</label>
-          <input id={`lf-email-${source}`} name="email" type="email" autoComplete="email" dir="ltr" maxLength={160} /></div>
+          <input id={`lf-email-${source}`} name="email" type="email" autoComplete="email" dir="ltr" maxLength={160} aria-invalid={!!err.email} aria-describedby={err.email ? `lf-email-e-${source}` : undefined} />
+          {err.email ? <p id={`lf-email-e-${source}`} className="field-err">{err.email}</p> : null}</div>
         <div className="field"><label htmlFor={`lf-city-${source}`}>{c.city}</label>
           <input id={`lf-city-${source}`} name="city" autoComplete="address-level2" maxLength={60} /></div>
         <div className="field"><label htmlFor={`lf-timing-${source}`}>{c.timing}</label>
@@ -108,6 +113,7 @@ export default function LeadForm({ locale, source, cars, resultId = null, shareR
       <div className="lead-hp" aria-hidden="true"><label>Website<input name="company_website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="check-line"><input type="checkbox" name="consent_contact" aria-invalid={!!err.consent} /> <span>{c.consent}</span></label>
       {err.consent ? <p className="field-err">{err.consent}</p> : null}
+      {emailOn ? <label className="check-line"><input type="checkbox" name="consent_email" /> <span>{c.consentEmail}</span></label> : null}
       <label className="check-line"><input type="checkbox" name="consent_dealer" /> <span>{c.consentDealer}</span></label>
       <p className="small">{c.privacy} <Link prefetch={false} className="link" href={`/${locale}/privacy`}>{c.privacyLink}</Link>.</p>
       <div><button className="btn btn-primary" type="submit" disabled={state === 'sending'}>{state === 'sending' ? c.sending : c.submit}</button></div>

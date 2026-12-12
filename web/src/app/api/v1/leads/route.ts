@@ -1,7 +1,9 @@
 import { json, log, rateLimit, readJson } from '@/server/http/guard';
-import { leadsEnabled } from '@/server/env';
+import { leadEmailEnabled, leadsEnabled } from '@/server/env';
 import { saveRecord } from '@/server/leads/store';
 import { leadAnswer } from '@/server/leads/answer';
+import { buildAnswerEmail, sendAnswerEmail } from '@/server/leads/email';
+import { SITE_URL } from '@/lib/seo';
 import { ContactInput, LeadInput } from '@/lib/leads/contract';
 
 export const dynamic = 'force-dynamic';
@@ -27,7 +29,13 @@ export async function POST(req: Request) {
     // Buyer requests get an instant answer from the published car data (no generated text, no personal data in it).
     let answer = null;
     if (data.kind === 'buyer') { try { answer = leadAnswer(data.car_id, data.car_label, data.locale); } catch { answer = null; } }
-    return json({ ok: true, id, answer }, 201);
+    // Email copy only on the buyer's separate consent, to the address they typed. Logs carry no address or name.
+    let emailed = false;
+    if (data.kind === 'buyer' && answer && data.consent_email === true && data.email && leadEmailEnabled()) {
+      try { emailed = await sendAnswerEmail(data.email, buildAnswerEmail(answer, data.locale, data.name, SITE_URL)); } catch { emailed = false; }
+      log(emailed ? 'lead_email_sent' : 'lead_email_error', { source: data.source, locale: data.locale });
+    }
+    return json({ ok: true, id, answer, emailed }, 201);
   } catch (e) {
     log('lead_store_error', { kind: data.kind, code: (e as Error).message.slice(0, 40) });
     return json({ error: 'store_unavailable' }, 503);

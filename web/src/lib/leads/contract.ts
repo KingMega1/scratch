@@ -2,7 +2,9 @@ import { z } from 'zod';
 
 /* Buyer requests, contact messages and result feedback. Shared by the forms (client) and the API (server).
    consent_version is bumped whenever the consent wording in growth.ts changes, so every stored record says what was agreed to. */
-export const CONSENT_VERSION = 'C1-2026-12-11';
+export const CONSENT_VERSION = 'C2-2026-12-13'; // C2 adds the optional 'email me the answer' consent
+// Pages cached before a bump still post the previous version; both stay accepted and stored as sent.
+export const ACCEPTED_CONSENT_VERSIONS = ['C1-2026-12-11', CONSENT_VERSION] as const;
 export const WANTS = ['price', 'test_drive', 'finance'] as const;
 export const TIMINGS = ['now', 'soon', 'later'] as const;
 export const TOPICS = ['buyer', 'business', 'correction', 'press', 'other'] as const;
@@ -37,7 +39,8 @@ export const LeadInput = z.object({
   timing: z.enum(TIMINGS).optional(),
   consent_contact: z.literal(true),
   consent_dealer: z.boolean(),
-  consent_version: z.literal(CONSENT_VERSION),
+  consent_email: z.boolean().optional(), // separate, optional: email the instant answer to the address given
+  consent_version: z.enum(ACCEPTED_CONSENT_VERSIONS),
   result_id: z.string().max(120).nullable().optional(),
   share_r: z.string().regex(/^[A-Za-z0-9_-]{1,4000}$/).nullable().optional(),
   other_ids: z.array(id).max(6).optional(),
@@ -56,7 +59,7 @@ export const ContactInput = z.object({
   company: shortText(120).optional(),
   message: shortText(2000).min(5),
   consent_contact: z.literal(true),
-  consent_version: z.literal(CONSENT_VERSION),
+  consent_version: z.enum(ACCEPTED_CONSENT_VERSIONS),
   page: z.string().max(200).regex(/^\/[A-Za-z0-9/_\-.]*$/),
   hp: z.string().max(0).optional(),
 }).refine(v => !!v.phone || !!v.email, { message: 'contact', path: ['phone'] });

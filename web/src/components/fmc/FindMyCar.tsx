@@ -38,7 +38,7 @@ async function call(body: Record<string, unknown>) {
   return j;
 }
 
-export default function FindMyCar({ locale, site, shareToken, identityEnabled = false, leadsEnabled = false, initialCopy = null }: { locale: 'en' | 'ar'; site: SiteCopy; shareToken: string | null; identityEnabled?: boolean; leadsEnabled?: boolean; initialCopy?: Copy | null }) {
+export default function FindMyCar({ locale, site, shareToken, identityEnabled = false, leadsEnabled = false, leadEmail = false, initialCopy = null }: { locale: 'en' | 'ar'; site: SiteCopy; shareToken: string | null; identityEnabled?: boolean; leadsEnabled?: boolean; leadEmail?: boolean; initialCopy?: Copy | null }) {
   // P1 UI copy is rendered on the server (same uiCopy() the status op returns) so the first paint is final: no skeleton swap / layout shift.
   const [copy, setCopy] = useState<Copy | null>(initialCopy);
   const [view, setView] = useState<View>({ view: 'welcome' });
@@ -94,7 +94,7 @@ export default function FindMyCar({ locale, site, shareToken, identityEnabled = 
       {view.view === 'q' ? <Question key={view.q.id + view.q.step} copy={copy} v={view} onBack={back} onAnswer={value => { track('fmc_q_answer', { q_id: view.q.id, step: view.q.step }); run({ op: 'answer', brief: view.brief, asked: view.asked, path: view.path, q: view.q.id, value }); }} /> : null}
       {view.view === 'summary' ? <Summary copy={copy} v={view} onBack={back} onConfirm={() => { track('fmc_summary_confirm', { keys: view.rows.map(r => r.key) }); run({ op: 'execute', brief: view.brief }, { matching: true }); }} onEdit={async () => { track('fmc_summary_edit', {}); try { const form = await call({ op: 'edit_form', locale, brief: view.brief }); setStack(s => [...s, view]); setView({ view: 'edit', brief: view.brief, form }); } catch (e: any) { setErr(e.code); } }} /> : null}
       {view.view === 'edit' ? <Edit copy={copy} v={view} locale={locale} onBack={back} onSave={edit => run({ op: 'edit_save', brief: view.brief, edit })} /> : null}
-      {view.view === 'result' ? <Result copy={copy} site={site} locale={locale} v={view} identityEnabled={identityEnabled} leadsEnabled={leadsEnabled} onRestart={restart}
+      {view.view === 'result' ? <Result copy={copy} site={site} locale={locale} v={view} identityEnabled={identityEnabled} leadsEnabled={leadsEnabled} leadEmail={leadEmail} onRestart={restart}
         onEdit={async () => { try { const form = await call({ op: 'edit_form', locale, brief: view.brief }); setStack(s => [...s, view]); setView({ view: 'edit', brief: view.brief, form }); } catch (e: any) { setErr(e.code); } }}
         onAdjust={action => { track('fmc_adjust', { kind: action.kind, key: action.key ?? null }); run({ op: 'adjust', brief: view.brief, action }); }} /> : null}
     </div>
@@ -254,7 +254,7 @@ function Edit({ copy, v, locale, onBack, onSave }: { copy: Copy; v: Extract<View
 }
 
 /* Result: renders ci.reco.v1 only. Ties (equal) show hero + alternatives as equal cards in the given order, none leads. */
-function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, onRestart, onEdit, onAdjust }: { copy: Copy; site: SiteCopy; locale: string; v: Extract<View, { view: 'result' }>; identityEnabled: boolean; leadsEnabled: boolean; onRestart: () => void; onEdit: () => void;
+function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, leadEmail, onRestart, onEdit, onAdjust }: { copy: Copy; site: SiteCopy; locale: string; v: Extract<View, { view: 'result' }>; identityEnabled: boolean; leadsEnabled: boolean; leadEmail: boolean; onRestart: () => void; onEdit: () => void;
   onAdjust: (a: { kind: 'budget' | 'fix' | 'relax'; key?: string; to?: number; dir?: number }) => void }) {
   const r = v.result, W = v.website, PH = v.photos ?? {};
   // P2-accepted, same-origin photo for a result car (joined through the audited website mapping), else nothing.
@@ -337,7 +337,7 @@ function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, onRestar
         <VerifyForm locale={locale as 'en' | 'ar'} enabled={identityEnabled} compact />
       </section> : null}
       {/* Final step (site-owned): request official price / brochure / test drive, keep or share, feedback. */}
-      <FmcNextSteps locale={locale as 'en' | 'ar'} leadsOn={leadsEnabled} mode={r.mode ?? null} resultId={r.result_id ?? null} shareR={r.share?.r ?? null}
+      <FmcNextSteps locale={locale as 'en' | 'ar'} leadsOn={leadsEnabled} emailOn={leadEmail} mode={r.mode ?? null} resultId={r.result_id ?? null} shareR={r.share?.r ?? null}
         cars={cars.filter((c: any) => c?.id).map((c: any) => ({ id: c.id, label: plain(c.name?.text || c.name?.html || [c.brand, c.model].filter(Boolean).join(' ') || c.id), slug: W[c.id] ?? null }))} />
 
       {sheet && sheetHtml ? (

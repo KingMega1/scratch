@@ -10,8 +10,8 @@ import LeadForm from './LeadForm';
 /* The last block of a Find My Car result: request (official price, brochure, test drive), keep/share, feedback.
    Site-owned (P5) copy; the P1 result above it is unchanged. */
 type Car = { id: string; label: string; slug: string | null };
-export default function FmcNextSteps({ locale, leadsOn, cars, resultId, shareR, mode }: {
-  locale: Locale; leadsOn: boolean; cars: Car[]; resultId: string | null; shareR: string | null; mode: string | null;
+export default function FmcNextSteps({ locale, leadsOn, emailOn = false, cars, resultId, shareR, mode }: {
+  locale: Locale; leadsOn: boolean; emailOn?: boolean; cars: Car[]; resultId: string | null; shareR: string | null; mode: string | null;
 }) {
   const g = growth(locale).next;
   const [open, setOpen] = useState(false);
@@ -36,7 +36,7 @@ export default function FmcNextSteps({ locale, leadsOn, cars, resultId, shareR, 
         {leadsOn ? <>
           <p className="small">{g.requestBody}</p>
           {open
-            ? <LeadForm locale={locale} source="fmc" cars={cars.map(c => ({ id: c.id, label: c.label }))} resultId={resultId} shareR={shareR} />
+            ? <LeadForm locale={locale} source="fmc" cars={cars.map(c => ({ id: c.id, label: c.label }))} resultId={resultId} shareR={shareR} emailOn={emailOn} />
             : <div><button className="btn btn-primary" type="button" onClick={() => { setOpen(true); track('cta_click', { cta: 'fmc_request' }); }}>{g.requestCta}</button></div>}
         </> : <p className="small">{g.requestOff}</p>}
         {hero?.slug ? <p className="small"><Link prefetch={false} className="link" href={`/${locale}/cars/${hero.slug}`} onClick={() => track('cta_click', { cta: 'fmc_next_car_page' })}>{hero.label}</Link>: {g.carPage}</p> : null}

@@ -2,7 +2,7 @@ import { json } from '@/server/http/guard';
 import { vehicles } from '@/server/vehicles/read-model';
 import { recommendationStatus } from '@/server/recommendation/provider';
 import { selectedBinding } from '@/server/p1/release';
-import { serverEnv, leadsEnabled } from '@/server/env';
+import { serverEnv, leadsEnabled, leadEmailEnabled } from '@/server/env';
 import manifest from '@data/registry/sync-manifest.json';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +22,6 @@ export function GET() {
       engine_version: st.engine_version, transport_version: st.status === 'ready' ? st.transport_version : null, universe_version: st.universe_version,
       dataset_sha256: st.status === 'ready' ? st.dataset_sha256 : null, p3_artifact: BOUND.p3_artifact, integrity: st.status === 'ready' },
     // customer_pii = accounts/OTP (still off). buyer_requests = consented request/contact forms that store name + mobile.
-    features: { customer_pii: serverEnv().FEATURE_CUSTOMER_PII === 'true', buyer_requests: leadsEnabled() },
+    features: { customer_pii: serverEnv().FEATURE_CUSTOMER_PII === 'true', buyer_requests: leadsEnabled(), lead_email: leadEmailEnabled() },
   });
 }

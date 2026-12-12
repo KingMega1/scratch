@@ -15,7 +15,7 @@ import brochures from '@data/registry/brochure-serving.release.json';
 import TrackOnMount from '@/components/TrackOnMount';
 import CarLeadCta from '@/components/growth/CarLeadCta';
 import { growth } from '@/lib/i18n/growth';
-import { leadsEnabled } from '@/server/env';
+import { leadEmailEnabled, leadsEnabled } from '@/server/env';
 import type { PublicTrim } from '@/lib/vehicles/types';
 
 type P = { params: Promise<{ locale: string; slug: string }> };
@@ -122,7 +122,7 @@ export default async function CarDetail({ params }: P) {
           </div>
         </div>
       </section>
-      {leadsOn ? <CarLeadCta locale={locale} carId={car.id} label={carNameText(car, 'en')} /> : null}
+      {leadsOn ? <CarLeadCta locale={locale} carId={car.id} label={carNameText(car, 'en')} emailOn={leadEmailEnabled()} /> : null}
       {car.image ? <p className="small" style={{ marginBlockStart: 8 }}>{c.photoNote}{car.image.credit ? <> <bdi>{car.image.credit}</bdi></> : null}</p> : null}
       {car.p2 ? <P2Gallery c={car.p2} locale={locale} name={carNameText(car, locale)} /> : null}
 
