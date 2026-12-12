@@ -17,7 +17,9 @@
     "test:unit": "node --test tests/unit/*.mjs",
     "test:smoke": "playwright test",
     "test:fmc": "node --test --test-concurrency=1 tests/integration/fmc.api.test.mjs",
-    "audit:deps": "npm audit --omit=dev --audit-level=high"
+    "audit:deps": "npm audit --omit=dev --audit-level=high",
+    "build:verified-powertrains": "node scripts/build-verified-powertrains.mjs",
+    "test:ev": "node --test --test-concurrency=1 tests/integration/ev-category.api.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

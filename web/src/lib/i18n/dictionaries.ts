@@ -75,7 +75,15 @@ const ar = {
     slice: (n: number) => `الشريحة الحالية: عربيات SUV في حدود 2 مليون ج.م (${n} موديل).`,
   },
   body: { suv: 'SUV', sedan: 'سيدان', hatch: 'هاتشباك', mpv: 'ميني فان', any: 'كل الأنواع' } as Record<string, string>,
-  pt: { petrol: 'بنزين', diesel: 'ديزل', ice: 'بنزين أو ديزل', hybrid: 'هجين', phev: 'هجين قابل للشحن', reev: 'كهرباء بمدى ممتد', ev: 'كهرباء' } as Record<string, string>,
+  pt: { petrol: 'بنزين', diesel: 'ديزل', ice: 'بنزين أو ديزل', hybrid: 'هجين', phev: 'هجين قابل للشحن', reev: 'كهرباء بمدى ممتد', ev: 'كهرباء بالكامل' } as Record<string, string>,
+  /* Fully electric (EV) category: verified battery-electric versions only (see lib/vehicles/verified-powertrain.ts) */
+  ev: {
+    h: 'كهرباء بالكامل',
+    sub: 'عربيات بالبطارية بس. كل نسخة معروضة مؤكدة في بياناتنا إنها كهرباء بالكامل، ومفيهاش هايبرد ولا هجين قابل للشحن ولا مدى ممتد.',
+    cta: (n: string) => `شوف ${n} موديل كهرباء بالكامل`,
+    only: (n: string, m: string) => `${n} من ${m} نسخ كهرباء بالكامل`,
+    note: 'بنعرض النسخ الكهرباء بالكامل المؤكدة بس.',
+  },
   cars: {
     h1: (_n: string) => 'تصفّح العربيات', filters: 'فلترة', price: 'السعر', all: 'الكل',
     results: (n: string) => `${n} نتيجة`, empty: 'مفيش عربيات بالفلتر ده. جرّب توسّع السعر أو تشيل فلتر.',
@@ -236,7 +244,14 @@ const en: Dict = {
     slice: (n: number) => `Current slice: SUVs around EGP 2M (${n} models).`,
   },
   body: { suv: 'SUV', sedan: 'Sedan', hatch: 'Hatchback', mpv: 'Minivan', any: 'All types' },
-  pt: { petrol: 'Petrol', diesel: 'Diesel', ice: 'Petrol or diesel', hybrid: 'Hybrid', phev: 'Plug-in Hybrid', reev: 'Range-extended electric', ev: 'Electric' } as Record<string, string>,
+  pt: { petrol: 'Petrol', diesel: 'Diesel', ice: 'Petrol or diesel', hybrid: 'Hybrid', phev: 'Plug-in Hybrid', reev: 'Range-extended electric', ev: 'Fully electric (EV)' } as Record<string, string>,
+  ev: {
+    h: 'Fully electric (EV)',
+    sub: 'Battery-electric cars only. Every version listed is confirmed as fully electric in our data; hybrid, plug-in and range-extender versions are not included.',
+    cta: (n: string) => `See ${n} fully electric models`,
+    only: (n: string, m: string) => `${n} of ${m} versions are fully electric`,
+    note: 'Showing verified fully electric versions only.',
+  },
   cars: {
     h1: (_n: string) => 'Browse cars', filters: 'Filters', price: 'Price', all: 'All',
     results: (n: string) => `${n} results`, empty: 'No cars match these filters. Widen the price range or remove a filter.',

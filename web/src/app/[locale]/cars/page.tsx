@@ -42,7 +42,8 @@ export default async function Cars({ params, searchParams }: P) {
   const all = vehicles().all().length;
   const bandOn = (b: { min?: number; max?: number }) => q.min === b.min && q.max === b.max;
   const hasFilters = q.body || q.brand || q.min != null || q.max != null || q.pt;
-  const fuels = PTS.filter(p => p !== 'ice' && vehicles().all().some(x => x.powertrains.includes(p)));
+  const fuels = PTS.filter(p => p !== 'ice' && vehicles().all().some(x => (p === 'ev' ? !!x.bev : x.powertrains.includes(p))))
+    .sort((a, b) => (a === 'ev' ? -1 : 0) - (b === 'ev' ? -1 : 0)); // Fully electric (EV) is the first fuel option
 
   return (
     <div className="wrap section" style={{ paddingBlockStart: 32 }}>
@@ -78,6 +79,7 @@ export default async function Cars({ params, searchParams }: P) {
           {hasFilters ? <Link prefetch={false} className="link" href={`/${locale}/cars`}>{c.clear}</Link> : null}
         </div>
       </div>
+      {q.pt === 'ev' ? <p className="small" data-ev-note="true">{t.ev.note}</p> : null}
       <p className="small" aria-live="polite">{c.results(num(total))}</p>
       {items.length ? (
         <div className="grid grid-4" style={{ marginBlockStart: 12 }}>{items.map((car, i) => <CarCard key={car.id} car={car} locale={locale} eager={i < 4} />)}</div>

@@ -3,6 +3,8 @@ import snapshot from '@data/registry/universe.snapshot.json';
 import crosswalk from '@data/registry/display-crosswalk.TEMP.json';
 import serving from '@data/registry/catalogue-serving.release.json';
 import media from '@data/registry/media-verified.json';
+import verifiedPt from '@data/registry/verified-powertrains.json';
+import { classifyTrim, type PtIndex, type Pt } from '@/lib/vehicles/verified-powertrain';
 import arabicNames from '@data/registry/arabic-names.p2.json';
 import type { P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
 import ceoOverrides from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json';
@@ -295,6 +297,37 @@ function typeFromVersionLabels(car: PublicCar, e: Raw): void {
   car.powertrains = [...new Set<Powertrain>([...keep, ...hits])];
 }
 
+/* Fully electric (BEV): one rule for the catalogue and Find My Car (lib/vehicles/verified-powertrain.ts). */
+const PT_INDEX = (verifiedPt as unknown as { models: PtIndex }).models;
+const trimYear = (t: PublicTrim) => t.modelYear;
+function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined): void {
+  const im = key ? PT_INDEX[key] : undefined;
+  if (!im) { car.bev = null; return; }
+  const labels = [...car.trims, ...car.otherCohorts.flatMap(c => c.trims)].map(t => t.label);
+  const bevTrims = car.trims.filter(t => classifyTrim(im, { year: trimYear(t), label: t.label }, labels).bev);
+  const listed = car.trims.length + car.otherCohorts.reduce((n, c) => n + c.trims.length, 0);
+  // no listed version: the model-level single-powertrain rule decides (same rule Find My Car applies to versions without their own typing)
+  const modelLevel = listed === 0 && classifyTrim(im, { label: '' }).bev;
+  car.bev = bevTrims.length || modelLevel ? { trims: bevTrims, total: car.trims.length, modelLevel } : null;
+  // A model typed 'ev' whose accepted versions are all another known powertrain (e.g. REEV) is shown as that powertrain, never as fully electric.
+  const known = [...new Set(im.trims.map(t => t.pt).filter((p): p is Pt => !!p && p !== 'ev'))] as Powertrain[];
+  if (!car.bev && car.powertrains.includes('ev') && known.length && !im.trims.some(t => t.pt === 'ev')) {
+    car.powertrains = [...new Set<Powertrain>([...car.powertrains.filter(p => p !== 'ev'), ...known])];
+  }
+}
+/* Copy of a car for the Fully electric (EV) category list: verified BEV versions only, price from those versions only. */
+export function bevView(car: PublicCar): PublicCar {
+  if (!car.bev) return car;
+  const t = car.bev.trims;
+  if (!t.length) return { ...car, powertrains: ['ev'], bevOnly: null };
+  const vals = t.map(x => x.official.value ?? x.official.min).filter((v): v is number => typeof v === 'number');
+  const lo = vals.length ? Math.min(...vals) : null;
+  const at = lo == null ? undefined : t.find(x => (x.official.value ?? x.official.min) === lo);
+  const priceFrom = lo == null ? { ...car.priceFrom, state: 'unknown' as PriceState, value: null, min: null, max: null, sortValue: null, isOfficial: undefined }
+    : { state: 'checked' as PriceState, value: lo, min: null, max: null, sortValue: lo, modelYear: at?.modelYear ?? car.priceFrom.modelYear, isOfficial: at?.official.isOfficial };
+  return { ...car, trims: t, otherCohorts: [], priceFrom, powertrains: ['ev'], bevOnly: { shown: t.length, total: car.trims.length } };
+}
+
 const verifiedLaunchDate = (e: Raw): string | null => {
   const d = e?.accepted?.egypt_launch_date;
   return typeof d === 'string' && /^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(d) ? d : null;
@@ -348,6 +381,7 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         } : null;
       }
       typeFromVersionLabels(car, e as Raw);
+      applyVerifiedPowertrain(car, (e as Raw).p1_id ?? (e as Raw).identity);
       car.launchDate = verifiedLaunchDate(e);
       return car;
     });

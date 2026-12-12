@@ -2,6 +2,11 @@ import 'server-only';
 import { selectedBinding, release, type Dataset, type Transport } from '../p1/release';
 import { vehicles, p1DisplaySlug } from '../vehicles/read-model';
 import { log } from '../http/guard';
+import { createHash } from 'node:crypto';
+import verifiedPt from '@data/registry/verified-powertrains.json';
+import type { PtIndex } from '@/lib/vehicles/verified-powertrain';
+import { BEV_PT, bevDataset, bevModelIds, engineBrief, isBevBrief } from '@/lib/recommendation/bev-dataset';
+import { bevCopy } from '@/lib/recommendation/bev-copy';
 
 /* Find My Car service: drives the P1 transport (P1-RELEASE-T1) exactly as P5-INTEGRATION.md §3 describes.
    P5 adds NO semantics: questions, answers, edits, ranking, copy and the result come from the released P1 code.
@@ -27,9 +32,21 @@ function presenter(locale: Locale) {
   const { T, ds } = bound();
   pr ??= T._internals.Present.create(ds.U, T._internals.E, T._internals.I);
   pr.setLang(locale);
-  return pr;
+  return withBevCopy(pr, locale);
 }
 const S = (locale: Locale) => presenter(locale).S;
+
+/* ---------- Fully electric (EV): P5-owned filter over the released engine (see lib/recommendation/bev-dataset.ts) ---------- */
+const PT_INDEX = (verifiedPt as unknown as { models: PtIndex }).models;
+let dsBev: Dataset | null = null;
+const bevDs = (): Dataset => (dsBev ??= bevDataset(bound().ds as any, PT_INDEX) as Dataset);
+// The released presenter's copy has no fully-electric answer; it is added once per language (idempotent), never replacing P1 text.
+function withBevCopy(pr: any, locale: Locale) {
+  const c = bevCopy(locale), S0 = pr.S;
+  if (S0?.q?.pt?.o && !S0.q.pt.o[BEV_PT]) S0.q.pt.o = { ...S0.q.pt.o, [BEV_PT]: [c.option, c.optionSub] };
+  if (S0?.pt_v && !S0.pt_v[BEV_PT]) S0.pt_v = { ...S0.pt_v, [BEV_PT]: c.summary };
+  return pr;
+}
 
 /* ---------- brief guard: shape only (the engine owns meaning) ---------- */
 const MAX_BRIEF = 12_000;
@@ -243,13 +260,31 @@ export function resultPhotos(website: Record<string, string | null>, locale: Loc
 export function execute(briefIn: unknown, locale: Locale) {
   const { T, ds } = bound();
   const nb = T.normalize(checkBrief(briefIn), ds); // mandatory: normalize() before execute() (P5-INTEGRATION §3)
-  const r = T.execute(nb, ds, { locale });
+  const bev = isBevBrief(nb);
+  // Fully electric only: the engine runs on the verified-BEV view of the SAME released dataset with its own hard powertrain
+  // exclusion; the buyer's brief, share token, brief bar and result id are then restated from the buyer's own brief (pt 'bev').
+  const r = bev ? executeBev(T, ds, nb, locale) : T.execute(nb, ds, { locale });
   guardResult(r, nb, locale);
   // §5 audit set; share.r carries SHARE_KEYS only (no free text / PII).
   log('reco_result', { result_id: r.result_id, engine_version: r.engine_version, universe_version: r.universe_version, dataset_sha256: r.dataset.sha256,
     transport_version: r.transport_version, locale: r.locale, share_r: r.share.r, mode: r.mode });
   const website = websiteLinks(r);
   return { view: 'result' as const, brief: nb, result: r, website, photos: resultPhotos(website, locale) };
+}
+
+function executeBev(T: Transport, ds: Dataset, nb: Brief, locale: Locale) {
+  const P = presenter(locale);
+  const r = T.execute(engineBrief(nb), bevDs(), { locale });
+  const token = P.enc(P.slim(nb));
+  r.share = { r: token, brief: P.slim(nb) };
+  r.result_id = 'cr1_' + createHash('sha256').update(JSON.stringify([r.schema, r.engine_version, ds.sha256, locale, token])).digest('hex').slice(0, 32);
+  r.brief_bar = P.summaryRows(nb).filter((x: any) => !['budget', 'notes', 'unresolved'].includes(x.key))
+    .map((x: any) => ({ key: x.key, label: x.label, value: { html: x.value, text: String(x.value).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() } }));
+  const empty = !r.hero;
+  // Count of cars that would fit if the powertrain choice were opened (same brief, nothing else changed): a choice the buyer makes, never applied here.
+  const open = empty ? T._internals.E.count(ds.U, { ...nb, pt: 'open', ptNo: [] }) as number : null;
+  r.p5_bev = { only: true, empty, verified_models: bevModelIds(ds as any, PT_INDEX).length, open_n: open };
+  return r;
 }
 
 export function executeShared(token: unknown, locale: Locale) {
@@ -283,7 +318,7 @@ export function adjust(briefIn: unknown, action: { kind: string; key?: string; t
     if (k === 'seats') nb.seats = null; if (k === 'chinese') nb.chinese = 'open'; if (k === 'drive') nb.drive4 = null;
     if (k === 'body') { nb.body = null; nb.bodyAny = true; } if (k === 'brand') nb.brandsExclude = [];
     if (k === 'budget') {
-      const r0 = E.recommend(ds.U, b);
+      const r0 = isBevBrief(b) ? E.recommend(bevDs().U, engineBrief(b)) : E.recommend(ds.U, b); // BEV-only: the nearest budget that fits a verified fully electric car
       if (!r0.shortlist) throw new FmcError('invalid_answer');
       const e = Math.min(...r0.shortlist.rows.map((z: any) => z.entry || Infinity));
       nb.budget = Math.ceil(e / E.STEP) * E.STEP;
@@ -308,6 +343,7 @@ export function uiCopy(locale: Locale) {
     e_save: s.e_save, e_budget_mode: s.e_budget_mode as Record<string, string>, e_stretch: s.e_stretch, s_rows: s.s_rows as Record<string, string>, unresolved_hint: s.unresolved_hint,
     r_based: s.r_based, r_edit: s.r_edit, share: s.share, r_restart: s.r_restart, r_budget: s.r_budget, minus: s.minus, plus: s.plus,
     alts_h: s.alts_h, compare: s.compare, compare_hide: s.compare_hide, details: s.details, check_h: s.check_h, in_range: s.in_range,
+    bev: (({ noneH, noneP, noneOpen, noneKeep, verifiedNote }) => ({ noneH, noneP, noneOpen, noneKeep, verifiedNote }))(bevCopy(locale)),
     matching: s.matching(P.num(onSale)), copied: s.copied, step_amount: T_STEP(), egp: split(s.egp), mill: split(s.mill),
   };
 }

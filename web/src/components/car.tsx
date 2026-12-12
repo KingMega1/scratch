@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
-import { date, price } from '@/lib/format';
+import { date, num, price } from '@/lib/format';
 import type { OfficialPrice, PriceState as PS, PublicCar } from '@/lib/vehicles/types';
 
 export const carHref = (locale: Locale, id: string) => `/${locale}/cars/${id}`;
@@ -87,6 +87,7 @@ export function CarCard({ car, locale, eager = false }: { car: PublicCar; locale
       <div className="cc-body">
         <span className="cc-name"><CarName car={car} locale={locale} /></span>
         {meta ? <span className="cc-meta">{meta}</span> : null}
+        {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="cc-meta" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
         <span className="cc-price"><PriceFrom car={car} locale={locale} /></span>
       </div>
     </Link>

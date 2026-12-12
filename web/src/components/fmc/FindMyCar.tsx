@@ -291,6 +291,18 @@ function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, onRestar
       </section>
       {r.notices.map((n: Frag, i: number) => <H key={i} html={n.html} as="div" className="fmc-notice-wrap" />)}
 
+      {r.p5_bev?.only && r.hero ? <p className="small" data-fmc-bev-note="true">{copy.bev.verifiedNote}</p> : null}
+      {r.p5_bev?.only && r.p5_bev.empty ? (
+        <section className="fmc-bev-none" role="status" aria-labelledby="fmc-bev-h" data-fmc-bev-empty="true">
+          <h2 id="fmc-bev-h" className="h3">{copy.bev.noneH}</h2>
+          <p>{copy.bev.noneP}</p>
+          <div className="row">
+            {typeof r.p5_bev.open_n === 'number' && r.p5_bev.open_n > 0
+              ? <button className="btn btn-ghost" type="button" data-fmc-bev-open="true" onClick={() => onAdjust({ kind: 'fix', key: 'powertrain' })}>{String(copy.bev.noneOpen).replace('{n}', String(r.p5_bev.open_n))}</button> : null}
+            <button className="btn btn-ghost" type="button" data-fmc-bev-keep="true" onClick={onEdit}>{copy.bev.noneKeep}</button>
+          </div>
+        </section>
+      ) : null}
       {r.mode === 'no_match' && r.no_match ? <>
         {r.no_match.nearest_html ? <H as="div" html={r.no_match.nearest_html} /> : null}
         <section className="nomatch">{r.no_match.head_html ? <H as="div" html={r.no_match.head_html} /> : null}<H as="div" html={r.no_match.fixes_html} /></section>
