@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
+import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
 import { showDrafts } from '@/lib/deploy-env';
 import { vehicles } from '@/server/vehicles/read-model';
@@ -32,6 +33,7 @@ export default async function Home({ params }: P) {
   const t = dict(locale), h = t.home;
   const V = vehicles();
   const cars = V.all();
+  const evCount = cars.filter(c => c.bev).length; // verified fully electric (BEV) models only
   const reg = (c: (typeof cars)[number]) => c.registrations?.inWindow ?? -1;
   // "Car prices" shows cars that actually have a price (most registered first); unknown prices are not featured.
   const marketNow = [...cars].filter(c => c.priceFrom.state !== 'unknown').sort((a, b) => reg(b) - reg(a)).slice(0, 4);
@@ -85,6 +87,16 @@ export default async function Home({ params }: P) {
           <p className="sub">{h.marketSub}</p>
           <div className="grid grid-4">{marketNow.map(c => <CarCard key={c.id} car={c} locale={locale} />)}</div>
           <p style={{ marginBlockStart: 20 }}><Link prefetch={false} className="link" href={`/${locale}/market/catalog`}>{t.market.catalogCta} →</Link></p>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="ev-h" data-category="ev">
+        <div className="wrap">
+          <div className="card ev-band">
+            <h2 id="ev-h" className="h-section">{t.ev.h}</h2>
+            <p className="sub">{t.ev.sub}</p>
+            <p><Link prefetch={false} className="btn btn-primary" href={`/${locale}/cars?pt=ev`} data-cta="home_ev_category">{t.ev.cta(num(evCount))}</Link></p>
+          </div>
         </div>
       </section>
 

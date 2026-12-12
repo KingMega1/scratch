@@ -27,7 +27,7 @@ for (const l of ['en', 'ar'] as const) {
   test(`${l}: fuel terminology uses the canonical labels`, async ({ page }) => {
     await page.goto(`/${l}/market/catalog?fuel=petrol`);
     const labels = await page.locator('[data-fuel]').allTextContents();
-    const allowed = l === 'ar' ? ['بنزين', 'ديزل', 'هجين', 'هجين قابل للشحن', 'كهرباء بمدى ممتد', 'كهرباء'] : ['Petrol', 'Diesel', 'Hybrid', 'Plug-in Hybrid', 'Range-extended electric', 'Electric'];
+    const allowed = l === 'ar' ? ['بنزين', 'ديزل', 'هجين', 'هجين قابل للشحن', 'كهرباء بمدى ممتد', 'كهرباء بالكامل'] : ['Petrol', 'Diesel', 'Hybrid', 'Plug-in Hybrid', 'Range-extended electric', 'Fully electric (EV)'];
     expect(labels.length).toBeGreaterThan(2);
     for (const x of labels) expect(allowed).toContain(x.trim());
     for (const path of ['', '/cars', '/market', '/market/catalog', '/cars/kia-sportage', '/compare?ids=kia-sportage,hyundai-tucson'])

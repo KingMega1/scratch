@@ -586,3 +586,11 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
   .fmc-shell { padding: 0 !important; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Fully electric (EV) category band (home) and empty-state notice (Find My Car) */
+.ev-band { display: grid; gap: 8px; justify-items: start; border-inline-start: 4px solid var(--ci-semantic-action-primary-bg); }
+.ev-band p { margin: 0; }
+.fmc-bev-none { background: var(--ci-color-white); border: 1px solid var(--ci-color-line); border-inline-start: 4px solid var(--ci-semantic-action-primary-bg); border-radius: var(--radius-card); padding: var(--ci-space-5); display: grid; gap: 10px; }
+.fmc-bev-none h2 { margin: 0; }
+.fmc-bev-none p { margin: 0; }
+.fmc-bev-none .row { display: flex; flex-wrap: wrap; gap: 10px; }

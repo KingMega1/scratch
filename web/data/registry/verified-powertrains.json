@@ -1,0 +1,7713 @@
+{
+ "schema": "carindex.verified_powertrains/v1",
+ "source": {
+  "serving_path": "vehicle-data/views/catalogue-serving.release.json",
+  "serving_sha256": "ddb02dbc8241233e02405288669fb089bc32cc19270c4c86787718cbac477b98",
+  "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "serving_revision": "765bc533ee0a",
+  "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
+  "vp1_sha256": "2ab988273721b4ba69b794cf3f068ee556798740d8a4450d09a4949ff9e18cb8",
+  "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
+ },
+ "rule": "bev only when the version (basis trim) or a single-powertrain ev model with no non-ev version (basis model_single) is accepted as ev; unknown/conflict are never bev",
+ "audit": {
+  "r5_trims": 807,
+  "bev_trim": 57,
+  "bev_model_single": 117,
+  "other_known": 273,
+  "unknown": 358,
+  "conflict": 2,
+  "r5_typed_ev_but_not_bev": [
+   "avatr/06 | Unspecified trim | 2026 | verdict unknown",
+   "byd/atto-8 | DMi Ultra | 2027 | verdict other:phev",
+   "cadillac/escalade | Luxury IQ | 2026 | verdict unknown",
+   "cadillac/escalade | Premium IQL | 2026 | verdict unknown",
+   "forthing/friday | EV | 2026 | verdict unknown",
+   "forthing/friday | REEV | 2026 | verdict unknown",
+   "forthing/friday | EV | 2027 | verdict unknown",
+   "forthing/friday | REEV | 2027 | verdict unknown",
+   "xpeng/g7 | RWD Flagship Super REEV | - | verdict other:reev",
+   "xpeng/gx | Flagship Super REEV | - | verdict other:reev",
+   "xpeng/p7-plus | REEV-RWD Flagship Super REEV | - | verdict other:reev",
+   "xpeng/x9 | Flagship Super REEV | - | verdict other:reev"
+  ],
+  "models_with_bev": 95,
+  "mixed_models_with_bev": [
+   "deepal/s-05",
+   "deepal/s-07",
+   "forthing/s7",
+   "forthing/t5",
+   "geely/ex5",
+   "xpeng/p7-plus"
+  ]
+ },
+ "website_category": {
+  "models_in_category": 103,
+  "by_trim": 37,
+  "by_model_single_version": 16,
+  "by_model_only_no_versions": 50,
+  "ev_typed_models_excluded": [
+   "byd/atto-8",
+   "byd/sealion-6",
+   "cadillac/escalade",
+   "forthing/t5-evo",
+   "lynk-co/900",
+   "mercedes/c-class",
+   "mercedes/cla",
+   "mercedes/glc",
+   "xpeng/g7",
+   "xpeng/x9",
+   "avatr/06",
+   "forthing/friday",
+   "mini/cooper",
+   "dodge/charger"
+  ]
+ },
+ "models": {
+  "alfa-romeo/giulia": {
+   "slug": "alfa-romeo-giulia",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Veloce",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Veloce"
+   ]
+  },
+  "alfa-romeo/stelvio": {
+   "slug": "alfa-romeo-stelvio",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Sprint",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "Veloce",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Sprint",
+    "Veloce"
+   ]
+  },
+  "alfa-romeo/tonale": {
+   "slug": "alfa-romeo-tonale",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Sprint",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "A/T / TI",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "Veloce",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "A/T / TI",
+    "Sprint",
+    "Veloce"
+   ]
+  },
+  "arcfox/alpha-s5": {
+   "slug": "arcfox-alpha-s5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Air",
+    "Pro"
+   ]
+  },
+  "arcfox/alpha-t5": {
+   "slug": "arcfox-alpha-t5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Air",
+    "Pro"
+   ]
+  },
+  "arcfox/t1": {
+   "slug": "arcfox-t1",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Plus",
+    "Pro"
+   ]
+  },
+  "audi/a3": {
+   "slug": "audi-a3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "S-Line",
+    "Sportback"
+   ]
+  },
+  "audi/a5": {
+   "slug": "audi-a5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "A/T / Advanced",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Advanced",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "S-Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "A/T / Advanced",
+    "Advanced",
+    "S-Line"
+   ]
+  },
+  "audi/a6": {
+   "slug": "audi-a6",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "S-Line Plus",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "S-Line Plus"
+   ]
+  },
+  "audi/a8": {
+   "slug": "audi-a8",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "A/T / S-Line Long",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "A/T / S-Line Long"
+   ]
+  },
+  "audi/q2": {
+   "slug": "audi-q2",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "S-line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "S-line"
+   ]
+  },
+  "audi/q3": {
+   "slug": "audi-q3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "S-Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "S-Line"
+   ]
+  },
+  "audi/q4-e-tron": {
+   "slug": "audi-q4-e-tron",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "audi/q5": {
+   "slug": "audi-q5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "audi/q7": {
+   "slug": "audi-q7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "S-line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "S line Plus",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "S line Plus",
+    "S-line"
+   ]
+  },
+  "audi/q8": {
+   "slug": "audi-q8",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "3.0 A/T S-Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2025,
+     "label": "3.0 A/T S-Line Plus",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "S-line plus",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "3.0 A/T S-Line",
+    "3.0 A/T S-Line Plus",
+    "S-line plus"
+   ]
+  },
+  "avatr/07": {
+   "slug": "avatr-07",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "RWD Luxury",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "AWD Premium",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "AWD Premium Vision",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "AWD Premium",
+    "AWD Premium Vision",
+    "RWD Luxury"
+   ]
+  },
+  "avatr/11": {
+   "slug": "avatr-11",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Luxury",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "avatr/12": {
+   "slug": "avatr-12",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Luxury",
+     "pt": "ev"
+    },
+    {
+     "year": 2026,
+     "label": "GT",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "GT",
+    "Luxury"
+   ]
+  },
+  "baic/bj30": {
+   "slug": "baic-bj30",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Pro",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Ultra - Hybrid",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "Pro",
+    "Ultra - Hybrid"
+   ]
+  },
+  "baic/u5-plus": {
+   "slug": "baic-u5-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Manual",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Top Line",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Manual",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort",
+    "Manual",
+    "Top Line"
+   ]
+  },
+  "baic/x3": {
+   "slug": "baic-x3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "(1 class)"
+   ]
+  },
+  "baic/x35": {
+   "slug": "baic-x35",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "baic/x55": {
+   "slug": "baic-x55",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "High Line",
+    "Premium",
+    "Top Line"
+   ]
+  },
+  "baic/x7": {
+   "slug": "baic-x7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "High Line",
+    "Premium",
+    "Top Line"
+   ]
+  },
+  "baw/m7": {
+   "slug": "baw-m7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.6 M/T",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6 M/T"
+   ]
+  },
+  "bestune/b70": {
+   "slug": "bestune-b70",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Deluxe"
+   ]
+  },
+  "bestune/b70s": {
+   "slug": "bestune-b70s",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Premium"
+   ]
+  },
+  "bestune/t55": {
+   "slug": "bestune-t55",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Premium Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Premium Plus"
+   ]
+  },
+  "bmw/5-series": {
+   "slug": "bmw-5-series",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "2.0 A/T Luxury",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Executive",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "2.0 A/T Luxury",
+    "Executive"
+   ]
+  },
+  "bmw/i7": {
+   "slug": "bmw-i7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "xDrive60",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "xDrive60"
+   ]
+  },
+  "bmw/ix": {
+   "slug": "bmw-ix",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "xDrive50"
+   ]
+  },
+  "bmw/ix1": {
+   "slug": "bmw-ix1",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "A/T / Elc",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "A/T / Elc"
+   ]
+  },
+  "bmw/ix2": {
+   "slug": "bmw-ix2",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "eDrive20 M Sport"
+   ]
+  },
+  "bmw/ix3": {
+   "slug": "bmw-ix3",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": " A/T / 50 xDrive",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    " A/T / 50 xDrive",
+    "A/T / 50 xDrive"
+   ]
+  },
+  "bmw/x1": {
+   "slug": "bmw-x1",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "1.5 A/T sDrive18i M Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5 A/T sDrive18i M Sport"
+   ]
+  },
+  "bmw/x2": {
+   "slug": "bmw-x2",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "M35i Sport",
+    "sDrive18i - M Sport X"
+   ]
+  },
+  "bmw/x5": {
+   "slug": "bmw-x5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "xDrive40i - xLine"
+   ]
+  },
+  "bmw/x6": {
+   "slug": "bmw-x6",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "3.0 A/T X6 xDrive40i - M Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "3.0 A/T X6 xDrive40i - M Sport"
+   ]
+  },
+  "bmw/x7": {
+   "slug": "bmw-x7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "M60i",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "M60i"
+   ]
+  },
+  "byd/atto-8": {
+   "slug": "byd-atto-8",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DMi Ultra",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "DMi Ultra"
+   ]
+  },
+  "byd/f3": {
+   "slug": "byd-f3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Manual",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "Automtic",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Automtic",
+    "Manual"
+   ]
+  },
+  "byd/m9": {
+   "slug": "byd-m9",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DMi Ultra",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "DMi Luxury",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "DMi Luxury",
+    "DMi Ultra"
+   ]
+  },
+  "byd/seagull": {
+   "slug": "byd-seagull",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "byd/sealion-5": {
+   "slug": "byd-sealion-5",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DMi Ultra",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2027,
+     "label": "DMi Luxury",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "DMi Luxury",
+    "DMi Ultra"
+   ]
+  },
+  "byd/sealion-6": {
+   "slug": "byd-sealion-6",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DMi Ultra",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "DMi Luxury",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "DMi Luxury",
+    "DMi Ultra"
+   ]
+  },
+  "byd/ti-7": {
+   "slug": "byd-ti-7",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DMi Ultra FWD",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "DMi Luxury AWD",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "DMi Luxury AWD",
+    "DMi Ultra FWD"
+   ]
+  },
+  "cadillac/escalade": {
+   "slug": "cadillac-escalade",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury IQ",
+    "Premium IQL"
+   ]
+  },
+  "cadillac/escalade-iq": {
+   "slug": "cadillac-escalade-iq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Premium Sport AWD"
+   ]
+  },
+  "cadillac/vistiq": {
+   "slug": "cadillac-vistiq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Luxury AWD",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Luxury AWD"
+   ]
+  },
+  "changan/cs35-plus": {
+   "slug": "changan-cs35-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Elite",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Premium",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "changan/cs55": {
+   "slug": "changan-cs55",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "changan/cs55-plus": {
+   "slug": "changan-cs55-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Elite",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "changan/cs75-plus": {
+   "slug": "changan-cs75-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "changan/eado": {
+   "slug": "changan-eado",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Elite",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Flagship"
+   ]
+  },
+  "changan/eado-plus": {
+   "slug": "changan-eado-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Elite",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Premium",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "changan/uni-t": {
+   "slug": "changan-uni-t",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Premium",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "changan/uni-v": {
+   "slug": "changan-uni-v",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship"
+   ]
+  },
+  "chery/arrizo-5": {
+   "slug": "chery-arrizo-5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5 MT Basic",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "1.5 CVT Basic",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "1.5 CVT Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5 MT Basic",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5 CVT Basic",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5 CVT Comfort",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5 CVT Basic",
+    "1.5 CVT Comfort",
+    "1.5 MT Basic"
+   ]
+  },
+  "chery/arrizo-6-gt": {
+   "slug": "chery-arrizo-6-gt",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5T DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.5T DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T DCT Luxury",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5T DCT Comfort",
+    "1.5T DCT Luxury"
+   ]
+  },
+  "chery/arrizo-8": {
+   "slug": "chery-arrizo-8",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.6T 7DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.6T 7DCT Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6T 7DCT Flagship",
+    "1.6T 7DCT Luxury"
+   ]
+  },
+  "chery/eq7": {
+   "slug": "chery-eq7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Luxury",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "chery/tiggo-4-pro": {
+   "slug": "chery-tiggo-4-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5 CVT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.5 CVT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.5T CVT Luxury Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5 CVT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5 CVT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T CVT Luxury Turbo",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5 CVT Comfort",
+    "1.5 CVT Luxury",
+    "1.5T CVT Luxury Turbo"
+   ]
+  },
+  "chery/tiggo-7": {
+   "slug": "chery-tiggo-7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "FL 1.5T 6DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "FL 1.5T 6DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "FL 1.5T 6DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "FL 1.5T 6DCT Luxury",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "FL 1.5T 6DCT Comfort",
+    "FL 1.5T 6DCT Luxury"
+   ]
+  },
+  "chery/tiggo-7-pro": {
+   "slug": "chery-tiggo-7-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.5T CVT Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T CVT Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5T CVT Comfort",
+    "1.5T CVT Luxury"
+   ]
+  },
+  "chery/tiggo-8": {
+   "slug": "chery-tiggo-8",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5T 6DCT Comfort 7 Seat",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "1.5T 6DCT Luxury 5 Seat",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "1.5T 6DCT Luxury 7 Seat",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 6DCT Comfort 7 Seat",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 6DCT Luxury 5 Seat",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 6DCT Luxury 7 Seat",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5T 6DCT Comfort 7 Seat",
+    "1.5T 6DCT Luxury 5 Seat",
+    "1.5T 6DCT Luxury 7 Seat"
+   ]
+  },
+  "chery/tiggo-8-pro": {
+   "slug": "chery-tiggo-8-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "1.6T 6DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2025,
+     "label": "1.6T 6DCT Flagship",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.6T 6DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.6T 6DCT Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6T 6DCT Flagship",
+    "1.6T 6DCT Luxury"
+   ]
+  },
+  "chery/tiggo-8-pro-max": {
+   "slug": "chery-tiggo-8-pro-max",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.6T 6DCT Luxury 7 Seat",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.6T 6DCT Flagship 7 Seat",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.6T 6DCT Luxury 7 Seat",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.6T 6DCT Flagship 7 Seat",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6T 6DCT Flagship 7 Seat",
+    "1.6T 6DCT Luxury 7 Seat"
+   ]
+  },
+  "chery/tiggo-9": {
+   "slug": "chery-tiggo-9",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5T DHT Luxury 7 Seat",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5T DHT Luxury 7 Seat"
+   ]
+  },
+  "chevrolet/captiva": {
+   "slug": "chevrolet-captiva",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "chevrolet/captiva-ev": {
+   "slug": "chevrolet-captiva-ev",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Premier",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Premier"
+   ]
+  },
+  "chevrolet/optra": {
+   "slug": "chevrolet-optra",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "LS",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "LT",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "LS",
+    "LT"
+   ]
+  },
+  "citroen/c3": {
+   "slug": "citroen-c3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Shine"
+   ]
+  },
+  "citroen/c3-aircross": {
+   "slug": "citroen-c3-aircross",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Plus"
+   ]
+  },
+  "citroen/c4": {
+   "slug": "citroen-c4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "FL Shine",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "FL Shine"
+   ]
+  },
+  "citroen/c4-x": {
+   "slug": "citroen-c4-x",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "SKD Feel",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "SKD Shine",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "SKD Feel",
+    "SKD Shine"
+   ]
+  },
+  "citroen/c5": {
+   "slug": "citroen-c5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Other Trims"
+   ]
+  },
+  "cupra/formentor": {
+   "slug": "cupra-formentor",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "V1 1.5L 150HP",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "VZ 2.0L 265HP",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "V1 1.5L 150HP",
+    "VZ 2.0L 265HP"
+   ]
+  },
+  "cupra/leon": {
+   "slug": "cupra-leon",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "V1 1.4L 150HP",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "V1 1.4L 150HP"
+   ]
+  },
+  "cupra/terramar": {
+   "slug": "cupra-terramar",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Impulse 1.4L 150HP (with HUD)",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Control 1.4L 150HP (with HUD)",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Control 1.4L 150HP (with HUD)",
+    "Impulse 1.4L 150HP (with HUD)"
+   ]
+  },
+  "deepal/g318": {
+   "slug": "deepal-g318",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Premium REEV",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Adventure REEV",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Adventure REEV",
+    "Premium REEV"
+   ]
+  },
+  "deepal/s-05": {
+   "slug": "deepal-s05",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "SUV REEV",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "SUV BEV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "SUV BEV",
+    "SUV REEV"
+   ]
+  },
+  "deepal/s-07": {
+   "slug": "deepal-s-07",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "SUV REEV",
+     "pt": "reev"
+    },
+    {
+     "year": 2026,
+     "label": "SUV BEV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "SUV BEV",
+    "SUV REEV"
+   ]
+  },
+  "dfsk/600": {
+   "slug": "dfsk-600",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5 A/T",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5 A/T"
+   ]
+  },
+  "dfsk/e5": {
+   "slug": "dfsk-e5",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "REEV",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "REEV"
+   ]
+  },
+  "dfsk/e5-plus": {
+   "slug": "dfsk-e5-plus",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "REEV",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "REEV"
+   ]
+  },
+  "dongfeng/007": {
+   "slug": "dongfeng-007",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "REEV",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "REEV"
+   ]
+  },
+  "dongfeng/008": {
+   "slug": "dongfeng-008",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "dongfeng/box": {
+   "slug": "dongfeng-box",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "330",
+     "pt": "ev"
+    },
+    {
+     "year": 2026,
+     "label": "430",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "330",
+    "430"
+   ]
+  },
+  "dongfeng/mage": {
+   "slug": "dongfeng-mage",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Highline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Signature",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline",
+    "Signature"
+   ]
+  },
+  "ds/ds4": {
+   "slug": "ds-ds4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Performance Line",
+    "Trocadero"
+   ]
+  },
+  "ds/ds7": {
+   "slug": "ds-ds7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Etoile",
+    "pallas"
+   ]
+  },
+  "exeed/es": {
+   "slug": "exeed-es",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort",
+    "Flagship"
+   ]
+  },
+  "exeed/et": {
+   "slug": "exeed-et",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Luxury",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Luxury"
+   ]
+  },
+  "exeed/lx": {
+   "slug": "exeed-lx",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Luxury",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "exeed/rx": {
+   "slug": "exeed-rx",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship"
+   ]
+  },
+  "exeed/vx": {
+   "slug": "exeed-vx",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Luxury"
+   ]
+  },
+  "fiat/500": {
+   "slug": "fiat-500",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "fiat/500x": {
+   "slug": "fiat-500x",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Cross"
+   ]
+  },
+  "fiat/tipo": {
+   "slug": "fiat-tipo",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Standard",
+    "manual / Entry Plus"
+   ]
+  },
+  "forthing/s7": {
+   "slug": "forthing-s7",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EV Exclusive",
+     "pt": "ev"
+    },
+    {
+     "year": 2027,
+     "label": "REEV Exclusive",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "EV Exclusive",
+    "REEV Exclusive"
+   ]
+  },
+  "forthing/t5": {
+   "slug": "forthing-t5",
+   "modelPts": [
+    "ev",
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EV Exclusive",
+     "pt": "ev"
+    },
+    {
+     "year": 2027,
+     "label": "REEV Exclusive",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "EV Exclusive",
+    "REEV Exclusive"
+   ]
+  },
+  "forthing/t5-evo": {
+   "slug": "forthing-t5-evo",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Exclusive",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Exclusive"
+   ]
+  },
+  "forthing/u-tour": {
+   "slug": "forthing-u-tour",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Exclusive",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Exclusive"
+   ]
+  },
+  "forthing/v9": {
+   "slug": "forthing-v9",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Exclusive",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Exclusive"
+   ]
+  },
+  "gac/emkoo": {
+   "slug": "gac-emkoo",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "GE",
+    "GL",
+    "Gs"
+   ]
+  },
+  "gac/empow": {
+   "slug": "gac-empow",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Elegance",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "S-Style",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elegance",
+    "Premium",
+    "S-Style"
+   ]
+  },
+  "gac/emzoom": {
+   "slug": "gac-emzoom",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Elegance",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "R-Style",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort",
+    "Elegance",
+    "Premium",
+    "R-Style"
+   ]
+  },
+  "gac/gs4": {
+   "slug": "gac-gs4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Automtic / GS",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "Automtic / GB",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Automtic / GB",
+    "Automtic / GS"
+   ]
+  },
+  "gac/gs4-max": {
+   "slug": "gac-gs4-max",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Premium"
+   ]
+  },
+  "geely/city-ray": {
+   "slug": "geely-city-ray",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort GL",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Premium GK",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Sport GF Plus",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Comfort GL",
+    "Premium GK",
+    "Sport GF Plus"
+   ]
+  },
+  "geely/cool-ray": {
+   "slug": "geely-cool-ray",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort GL",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Comfort (Auto Mobility CKD)",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Premium GK",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Sport (Auto Mobility CKD)",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Sport GF Plus",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Sport + (Auto Mobility CKD)",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort (Auto Mobility CKD)",
+    "Comfort GL",
+    "Premium GK",
+    "Sport (Auto Mobility CKD)",
+    "Sport + (Auto Mobility CKD)",
+    "Sport GF Plus"
+   ]
+  },
+  "geely/emgrand-7": {
+   "slug": "geely-emgrand-7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "geely/ex2": {
+   "slug": "geely-ex2",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Max",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Max",
+    "Pro"
+   ]
+  },
+  "geely/ex5": {
+   "slug": "geely-ex5",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": "ev"
+    },
+    {
+     "year": 2027,
+     "label": "Max",
+     "pt": "ev"
+    },
+    {
+     "year": 2027,
+     "label": "Max Plus",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Max",
+    "Max Plus",
+    "Pro"
+   ]
+  },
+  "geely/gx3-pro": {
+   "slug": "geely-gx3-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "1.5 A/T Premium",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5 A/T Premium"
+   ]
+  },
+  "geely/monjaro": {
+   "slug": "geely-monjaro",
+   "modelPts": [],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "Max",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "Ultra AWD",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "Ultra Plus AWD",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Max",
+    "Pro",
+    "Ultra AWD",
+    "Ultra Plus AWD"
+   ]
+  },
+  "geely/okavango": {
+   "slug": "geely-okavango",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Premium (AUTO MOBILITY)",
+    "Premium (Abou Ghaly)"
+   ]
+  },
+  "geely/starray": {
+   "slug": "geely-starray",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Comfort (AUTO MOBILITY)",
+    "Comfort (Abou Ghaly)",
+    "Premium (AUTO MOBILITY)",
+    "Premium (Abou Ghaly)",
+    "Sport + (AUTO MOBILITY)",
+    "Sport + (Abou Ghaly)"
+   ]
+  },
+  "genesis/g80": {
+   "slug": "genesis-g80",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Advanced",
+    "Dynamic",
+    "Performance"
+   ]
+  },
+  "genesis/gv60": {
+   "slug": "genesis-gv60",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Advanced",
+    "Dynamic",
+    "Performance"
+   ]
+  },
+  "genesis/gv70": {
+   "slug": "genesis-gv70",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Advanced",
+    "Dynamic"
+   ]
+  },
+  "gmc/terrain": {
+   "slug": "gmc-terrain",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "gmc/yukon": {
+   "slug": "gmc-yukon",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "haval/h6": {
+   "slug": "haval-h6",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5T 7DCT Platinum",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "1.5T 7DCT Ultra",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5T 7DCT Platinum",
+    "1.5T 7DCT Ultra"
+   ]
+  },
+  "haval/h7": {
+   "slug": "haval-h7",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.5T 2DHT HEV Ultra Black Edition",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "1.5T 2DHT HEV Ultra Black Edition"
+   ]
+  },
+  "haval/jolion": {
+   "slug": "haval-jolion",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.5T 7DCT Standard",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 7DCT Deluxe",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 7DCT High Deluxe",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.5T 7DCT Deluxe",
+    "1.5T 7DCT High Deluxe",
+    "1.5T 7DCT Standard"
+   ]
+  },
+  "honda/zr-v": {
+   "slug": "honda-zr-v",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Automatic",
+    "Unspecified"
+   ]
+  },
+  "hongqi/e-hs9": {
+   "slug": "hongqi-e-hs9",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Executive",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Executive"
+   ]
+  },
+  "hongqi/hs3": {
+   "slug": "hongqi-hs3",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "1.5T Luxury",
+    "Luxury"
+   ]
+  },
+  "hongqi/ousado": {
+   "slug": "hongqi-ousado",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Comfort",
+    "Luxury"
+   ]
+  },
+  "hyundai/accent-rb": {
+   "slug": "hyundai-accent-rb",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / DAB ABS",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "A/T / DAB ABS"
+   ]
+  },
+  "hyundai/elantra": {
+   "slug": "hyundai-elantra",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Baseline",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Modern",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Modern Sunroof",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Topline",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Baseline",
+    "Modern",
+    "Modern Sunroof",
+    "Topline"
+   ]
+  },
+  "hyundai/i30": {
+   "slug": "hyundai-i30",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Hatchback Blaze",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Fastback Blaze",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Wagon Blaze",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Hatchback Redline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Fastback Redline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Wagon Redline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Hatchback Nline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Fastback Nline",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Fastback Blaze",
+    "Fastback Nline",
+    "Fastback Redline",
+    "Hatchback Blaze",
+    "Hatchback Nline",
+    "Hatchback Redline",
+    "Wagon Blaze",
+    "Wagon Redline"
+   ]
+  },
+  "hyundai/ioniq": {
+   "slug": "hyundai-ioniq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "hyundai/ioniq-5": {
+   "slug": "hyundai-ioniq-5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "FL NE Connect Plus RWD",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "FL NE Extreme LR RWD",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "FL NE Extreme LR AWD",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "N Boost (AWD)",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "FL NE Connect Plus RWD",
+    "FL NE Extreme LR AWD",
+    "FL NE Extreme LR RWD",
+    "N Boost (AWD)"
+   ]
+  },
+  "hyundai/ioniq-6": {
+   "slug": "hyundai-ioniq-6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "CE Connect Plus RWD",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "CE Extreme LR RWD",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "CE Extreme LR AWD",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "CE Connect Plus RWD",
+    "CE Extreme LR AWD",
+    "CE Extreme LR RWD"
+   ]
+  },
+  "hyundai/ioniq-9": {
+   "slug": "hyundai-ioniq-9",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Connect 110kWh AWD",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Extreme 110kWh AWD",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Calligraphy 110kWh",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Calligraphy 110kWh",
+    "Connect 110kWh AWD",
+    "Extreme 110kWh AWD"
+   ]
+  },
+  "hyundai/santa-fe": {
+   "slug": "hyundai-santa-fe",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "1.6T Executive HEV RWD",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2025,
+     "label": "1.6T Calligraphy HEV AWD",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "1.6T Calligraphy HEV AWD",
+    "1.6T Executive HEV RWD"
+   ]
+  },
+  "hyundai/tucson": {
+   "slug": "hyundai-tucson",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Shadow",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Blaze",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Redline",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Redline (N Pack)",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Night",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Black Diamond",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Nline (AWD)",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Black Diamond",
+    "Blaze",
+    "Night",
+    "Nline (AWD)",
+    "Redline",
+    "Redline (N Pack)",
+    "Shadow"
+   ]
+  },
+  "im/im-5": {
+   "slug": "im-im-5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "75 KW RWD",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "100KW RWD",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "100KW AWD",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "100KW AWD",
+    "100KW RWD",
+    "75 KW RWD"
+   ]
+  },
+  "im/im-6": {
+   "slug": "im-im-6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Ultra Range"
+   ]
+  },
+  "im/ls7": {
+   "slug": "im-ls7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / Ultra Performance",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "A/T / Ultra Performance"
+   ]
+  },
+  "jac/j7": {
+   "slug": "jac-j7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Ultimate",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Ultimate"
+   ]
+  },
+  "jac/js6": {
+   "slug": "jac-js6",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Limited",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Limited"
+   ]
+  },
+  "jac/js8-pro": {
+   "slug": "jac-js8-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Limited",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Limited"
+   ]
+  },
+  "jac/s2": {
+   "slug": "jac-s2",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Smart"
+   ]
+  },
+  "jeep/grand-cherokee": {
+   "slug": "jeep-grand-cherokee",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "3.6 A/T Limited L 4x4",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "3.6 A/T Limited L 4x4"
+   ]
+  },
+  "jetour/dashing": {
+   "slug": "jetour-dashing",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort",
+    "Luxury"
+   ]
+  },
+  "jetour/t1": {
+   "slug": "jetour-t1",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Matte Color",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Luxury",
+    "Matte Color"
+   ]
+  },
+  "jetour/t2": {
+   "slug": "jetour-t2",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Matte Color",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Luxury",
+    "Matte Color"
+   ]
+  },
+  "jetour/x70": {
+   "slug": "jetour-x70",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "FL Comfort",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "FL Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "FL Comfort",
+    "FL Luxury"
+   ]
+  },
+  "jetour/x70-plus-ckd": {
+   "slug": "jetour-x70-plus-ckd",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "FL Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "FL Luxury"
+   ]
+  },
+  "jetour/x90-plus": {
+   "slug": "jetour-x90-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "FL Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "FL Luxury"
+   ]
+  },
+  "kaiyi/e5": {
+   "slug": "kaiyi-e5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": " A/T / Premium",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    " A/T / Premium",
+    "A/T / Premium"
+   ]
+  },
+  "kaiyi/x3": {
+   "slug": "kaiyi-x3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "kaiyi/x7": {
+   "slug": "kaiyi-x7",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": " A/T / Highline",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    " A/T / Highline",
+    "A/T / Highline"
+   ]
+  },
+  "kgm/actyon": {
+   "slug": "kgm-actyon",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Highline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Topline",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline",
+    "Topline"
+   ]
+  },
+  "kgm/torres": {
+   "slug": "kgm-torres",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Advanced",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Luxury",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Black Edition",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Advanced",
+    "Black Edition",
+    "Comfort",
+    "Luxury",
+    "Premium"
+   ]
+  },
+  "kia/carens": {
+   "slug": "kia-carens",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "kia/ev3": {
+   "slug": "kia-ev3",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Air",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Earth",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "GT-line",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Air",
+    "Earth",
+    "GT-line"
+   ]
+  },
+  "kia/ev5": {
+   "slug": "kia-ev5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Air",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Earth",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "GT-line",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Air",
+    "Earth",
+    "GT-line"
+   ]
+  },
+  "kia/ev6": {
+   "slug": "kia-ev6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Earth",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "GT-line",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "GT",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Earth",
+    "GT",
+    "GT-line"
+   ]
+  },
+  "kia/ev9": {
+   "slug": "kia-ev9",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "GT-line 7-Seats",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "GT-line 6-Seats Swiveling",
+     "pt": null
+    },
+    {
+     "year": 2025,
+     "label": "GT-line 6-Seats Relaxing",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GT-line 6-Seats Relaxing",
+    "GT-line 6-Seats Swiveling",
+    "GT-line 7-Seats"
+   ]
+  },
+  "kia/k4": {
+   "slug": "kia-k4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Highline",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "GT-line",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "GT-line Black Edition",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GT-line",
+    "GT-line Black Edition",
+    "Highline"
+   ]
+  },
+  "kia/seltos": {
+   "slug": "kia-seltos",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EX",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Highline Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Topline Turbo",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "EX",
+    "Highline Turbo",
+    "Topline Turbo"
+   ]
+  },
+  "kia/sorento": {
+   "slug": "kia-sorento",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "HEV 7-Seats Topline",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "HEV 7-Seats Topline"
+   ]
+  },
+  "kia/sportage": {
+   "slug": "kia-sportage",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "LX",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "EX",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Highline",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "GT-line",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "EX",
+    "GT-line",
+    "Highline",
+    "LX",
+    "Premium"
+   ]
+  },
+  "lexus/lx600": {
+   "slug": "lexus-lx600",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "LX700h AWD 7 Seats - Hybrid",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2027,
+     "label": "LX700h AWD 4 Seats - Hybrid",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2027,
+     "label": "LX600 AWD 7 Seats",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "LX600 AWD 4 Seats",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "LX600 AWD 4 Seats",
+    "LX600 AWD 7 Seats",
+    "LX700h AWD 4 Seats - Hybrid",
+    "LX700h AWD 7 Seats - Hybrid"
+   ]
+  },
+  "lexus/rz": {
+   "slug": "lexus-rz",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "RZ550e AWD F-Sport",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "RZ550e AWD F-Sport"
+   ]
+  },
+  "li-auto/l6": {
+   "slug": "li-auto-l6",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Pro",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Pro"
+   ]
+  },
+  "li-auto/l7": {
+   "slug": "li-auto-l7",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Ultra",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Ultra"
+   ]
+  },
+  "li-auto/l9": {
+   "slug": "li-auto-l9",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Ultra",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Ultra"
+   ]
+  },
+  "lynk-co/06": {
+   "slug": "lynk-co-06",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Core plus",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Hyper Pro",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Hyper Halo",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Core plus",
+    "Hyper Halo",
+    "Hyper Pro"
+   ]
+  },
+  "lynk-co/08": {
+   "slug": "lynk-co-08",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "Halo",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Halo",
+    "Pro"
+   ]
+  },
+  "lynk-co/900": {
+   "slug": "lynk-co-900",
+   "modelPts": [
+    "ev",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Ultra",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Ultra"
+   ]
+  },
+  "mazda/3": {
+   "slug": "mazda-3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Highline 1.5L Skyactiv AT Sedan",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Highline 1.5L Skyactiv AT Hatchback",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Skyactiv AT Sedan",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Skyactiv AT Hatchback",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline 1.5L Skyactiv AT Hatchback",
+    "Highline 1.5L Skyactiv AT Sedan"
+   ]
+  },
+  "mazda/cx-3": {
+   "slug": "mazda-cx-3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Highline 1.5L Skyactiv AT",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Skyactiv AT",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline 1.5L Skyactiv AT"
+   ]
+  },
+  "mercedes/a-class": {
+   "slug": "mercedes-a-class",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Progressive",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Progressive"
+   ]
+  },
+  "mercedes/b-class": {
+   "slug": "mercedes-b-class",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Progressive",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Progressive"
+   ]
+  },
+  "mercedes/c-class": {
+   "slug": "mercedes-c-class",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "C 180 Saloon / Avantgarde",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "C 180 Saloon / Sport",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "C 200 Saloon / Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "C 180 Saloon / Avantgarde",
+    "C 180 Saloon / Sport",
+    "C 200 Saloon / Sport"
+   ]
+  },
+  "mercedes/cla": {
+   "slug": "mercedes-cla",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "CLA 180 / Progressive",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "CLA 200 / Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "CLA 180 / Progressive",
+    "CLA 200 / Sport"
+   ]
+  },
+  "mercedes/e-class": {
+   "slug": "mercedes-e-class",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "E 200 Saloon / Premium",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "E 200 Saloon / Avantgarde",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "E 200 Saloon / Sport",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "E 200 Saloon / Exclusive",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "E 200 Saloon / Avantgarde",
+    "E 200 Saloon / Exclusive",
+    "E 200 Saloon / Premium",
+    "E 200 Saloon / Sport"
+   ]
+  },
+  "mercedes/eqa": {
+   "slug": "mercedes-eqa",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "EQA 250+ / Progressive",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "EQA 250+ / Progressive"
+   ]
+  },
+  "mercedes/eqb": {
+   "slug": "mercedes-eqb",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "EQB 250+"
+   ]
+  },
+  "mercedes/eqs-suv": {
+   "slug": "mercedes-eqs-suv",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "EQS 500 4M SUV",
+    "EQS 680 4M SUV Maybach",
+    "EQS 680 4M SUV Maybach Night Series"
+   ]
+  },
+  "mercedes/gla": {
+   "slug": "mercedes-gla",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "GLA 200 / Progressive",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "GLA 200 / Progressive"
+   ]
+  },
+  "mercedes/glc": {
+   "slug": "mercedes-glc",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "GLC 200 4M SUV / Avantgarde",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "GLC 200 4M Coupé / Avantgarde",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "GLC 200 4M SUV / Sport",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "GLC 200 4M Coupé / Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "GLC 200 4M Coupé / Avantgarde",
+    "GLC 200 4M Coupé / Sport",
+    "GLC 200 4M SUV / Avantgarde",
+    "GLC 200 4M SUV / Sport"
+   ]
+  },
+  "mercedes/gle": {
+   "slug": "mercedes-gle",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "GLE 450 4M SUV / AMG",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "Mercedes-AMG GLE 53 4M+ / AMG",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "GLE 450 4M SUV / AMG",
+    "Mercedes-AMG GLE 53 4M+ / AMG"
+   ]
+  },
+  "mercedes/gls": {
+   "slug": "mercedes-gls",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "GLS 580 4M SUV / AMG",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "GLS 580 4M SUV / AMG"
+   ]
+  },
+  "mg/5": {
+   "slug": "mg-5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Comfort",
+    "Luxury"
+   ]
+  },
+  "mg/6": {
+   "slug": "mg-6",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / LUX / Black interior",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "A/T / LUX / Red Interior",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "A/T / LUX / Black interior",
+    "A/T / LUX / Red Interior"
+   ]
+  },
+  "mg/7": {
+   "slug": "mg-7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Trophy",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Trophy"
+   ]
+  },
+  "mg/g50-plus": {
+   "slug": "mg-g50-plus",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "G50 Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "G50 Plus"
+   ]
+  },
+  "mg/gt": {
+   "slug": "mg-gt",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "mg/hs": {
+   "slug": "mg-hs",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "HS AS33 LUX",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "HS HEV",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "HS AS33 LUX",
+    "HS HEV"
+   ]
+  },
+  "mg/one": {
+   "slug": "mg-one",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Luxury",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "mg/rx9": {
+   "slug": "mg-rx9",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RX9",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "RX9"
+   ]
+  },
+  "mg/zs": {
+   "slug": "mg-zs",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "ZS Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "ZS Plus"
+   ]
+  },
+  "mini/countryman": {
+   "slug": "mini-countryman",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "C",
+    "E-Favoured",
+    "E-JWC",
+    "JCW ALL 4"
+   ]
+  },
+  "mitsubishi/attrage": {
+   "slug": "mitsubishi-attrage",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Highline"
+   ]
+  },
+  "mitsubishi/destinator": {
+   "slug": "mitsubishi-destinator",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.5 A/T MIDLINE",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5 A/T Highline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5 A/T Premium Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5 A/T Highline",
+    "1.5 A/T MIDLINE",
+    "1.5 A/T Premium Line"
+   ]
+  },
+  "mitsubishi/eclipse-cross": {
+   "slug": "mitsubishi-eclipse-cross",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Inspire HL",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Instyle TL",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Infinity PL AWD",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Infinity PL AWD",
+    "Inspire HL",
+    "Instyle TL"
+   ]
+  },
+  "mitsubishi/mirage": {
+   "slug": "mitsubishi-mirage",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Highline"
+   ]
+  },
+  "mitsubishi/outlander": {
+   "slug": "mitsubishi-outlander",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "mitsubishi/xpander": {
+   "slug": "mitsubishi-xpander",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Mid Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "High Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Premium Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "High Line",
+    "Mid Line",
+    "Premium Line"
+   ]
+  },
+  "nissan/juke": {
+   "slug": "nissan-juke",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Acenta",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Tekna",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Tekna N-design",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Acenta",
+    "Tekna",
+    "Tekna N-design"
+   ]
+  },
+  "nissan/magnite": {
+   "slug": "nissan-magnite",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Visia",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Accenta",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Tekna",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Tekna +",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Accenta",
+    "Tekna",
+    "Tekna +",
+    "Visia"
+   ]
+  },
+  "nissan/patrol": {
+   "slug": "nissan-patrol",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "3.8L V6 XE",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.8L V6 SE T2",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.8L V6 SE TITANIUM",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.5L V6TT LE T1",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.8L V6 SE PLATINUM CITY",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.5L V6TT LE T2",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.5L V6TT LE TITANIUM",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "3.5L V6TT LE PLATINUM CITY",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "3.5L V6TT LE PLATINUM CITY",
+    "3.5L V6TT LE T1",
+    "3.5L V6TT LE T2",
+    "3.5L V6TT LE TITANIUM",
+    "3.8L V6 SE PLATINUM CITY",
+    "3.8L V6 SE T2",
+    "3.8L V6 SE TITANIUM",
+    "3.8L V6 XE"
+   ]
+  },
+  "nissan/qashqai": {
+   "slug": "nissan-qashqai",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "N-connecta",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "N-connecta+ 2T",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Tekna 2T",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "N-Design e-PWR",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "N-Design e-PWR",
+    "N-connecta",
+    "N-connecta+ 2T",
+    "Tekna 2T"
+   ]
+  },
+  "nissan/sentra": {
+   "slug": "nissan-sentra",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Premium",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Premium"
+   ]
+  },
+  "nissan/sunny": {
+   "slug": "nissan-sunny",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "AT Base",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "AT Mid",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "AT Super salon",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "AT Base",
+    "AT Mid",
+    "AT Super salon"
+   ]
+  },
+  "nissan/x-trail": {
+   "slug": "nissan-x-trail",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Tekna",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Tekna"
+   ]
+  },
+  "opel/corsa": {
+   "slug": "opel-corsa",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Topline +",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Topline +"
+   ]
+  },
+  "opel/crossland": {
+   "slug": "opel-crossland",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Top Line"
+   ]
+  },
+  "opel/frontera": {
+   "slug": "opel-frontera",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "GS Line 7 Seater",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GS Line 7 Seater"
+   ]
+  },
+  "opel/grandland": {
+   "slug": "opel-grandland",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Topline",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Topline +",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Topline",
+    "Topline +"
+   ]
+  },
+  "opel/mokka": {
+   "slug": "opel-mokka",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "GS Line",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GS Line"
+   ]
+  },
+  "peugeot/2008": {
+   "slug": "peugeot-2008",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Allure",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "GT",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Allure",
+    "GT"
+   ]
+  },
+  "peugeot/3008": {
+   "slug": "peugeot-3008",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Allure",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "GT",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Allure",
+    "GT"
+   ]
+  },
+  "peugeot/408": {
+   "slug": "peugeot-408",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Allure",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "GT",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Allure",
+    "GT"
+   ]
+  },
+  "peugeot/5008": {
+   "slug": "peugeot-5008",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Allure",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "GT",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Allure",
+    "GT"
+   ]
+  },
+  "porsche/cayenne": {
+   "slug": "porsche-cayenne",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Automatic",
+    "Automatic / S",
+    "Coupe",
+    "Coupe Turbo GT",
+    "GTS",
+    "GTS Coupe",
+    "S Coupe"
+   ]
+  },
+  "porsche/macan": {
+   "slug": "porsche-macan",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Automatic",
+    "GTS",
+    "S",
+    "T"
+   ]
+  },
+  "proton/saga": {
+   "slug": "proton-saga",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Premium"
+   ]
+  },
+  "renault/austral": {
+   "slug": "renault-austral",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Evolution Facelift",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Evolution",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Techno Facelift",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Techno",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Iconic Facelift",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Iconic",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Espirit Alpine",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Esprit Alpine",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Espirit Alpine",
+    "Esprit Alpine",
+    "Evolution",
+    "Evolution Facelift",
+    "Iconic",
+    "Iconic Facelift",
+    "Techno",
+    "Techno Facelift"
+   ]
+  },
+  "renault/duster": {
+   "slug": "renault-duster",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / H1",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "A/T / H2",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "A/T / H3",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "A/T / H1",
+    "A/T / H2",
+    "A/T / H3"
+   ]
+  },
+  "renault/kardian": {
+   "slug": "renault-kardian",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Evolution",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Techno",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Iconic",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Evolution",
+    "Iconic",
+    "Techno"
+   ]
+  },
+  "renault/megane": {
+   "slug": "renault-megane",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.6 Dynamic",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.6 Signature",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6 Dynamic",
+    "1.6 Signature"
+   ]
+  },
+  "renault/taliant": {
+   "slug": "renault-taliant",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Evolution",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Techno",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Evolution",
+    "Techno"
+   ]
+  },
+  "rox/01": {
+   "slug": "rox-01",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Family 7 Seats",
+     "pt": "ev"
+    },
+    {
+     "year": 2026,
+     "label": "Aviation 6 Seats",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Aviation 6 Seats",
+    "Family 7 Seats"
+   ]
+  },
+  "rox/adamas": {
+   "slug": "rox-adamas",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Couch",
+    "First Class"
+   ]
+  },
+  "seat/arona": {
+   "slug": "seat-arona",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Style Plus 1.6L",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "FR 1.6L",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "FR 1.6L",
+    "Style Plus 1.6L"
+   ]
+  },
+  "seat/ateca": {
+   "slug": "seat-ateca",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Style Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Style Plus"
+   ]
+  },
+  "seat/ibiza": {
+   "slug": "seat-ibiza",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Edge 1.6L",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "FR 1.6L",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Edge 1.6L",
+    "FR 1.6L"
+   ]
+  },
+  "seat/leon": {
+   "slug": "seat-leon",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Advance 1.4L",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Advance 1.4L"
+   ]
+  },
+  "skoda/karoq": {
+   "slug": "skoda-karoq",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / Suite",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "A/T / Suite"
+   ]
+  },
+  "skoda/kodiaq": {
+   "slug": "skoda-kodiaq",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Selection Loft",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Selection Suite",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Sportline",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Selection Loft",
+    "Selection Suite",
+    "Sportline"
+   ]
+  },
+  "skoda/octavia": {
+   "slug": "skoda-octavia",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Selection Loft",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Selection Lounge",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Selection Suite",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Selection Loft",
+    "Selection Lounge",
+    "Selection Suite"
+   ]
+  },
+  "skoda/superb": {
+   "slug": "skoda-superb",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Selection Suite",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "L&K",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "L&K",
+    "Selection Suite"
+   ]
+  },
+  "soueast/s-05": {
+   "slug": "soueast-s-05",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Turbo",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline 1.5L Turbo"
+   ]
+  },
+  "soueast/s-06": {
+   "slug": "soueast-s06",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Premium 1.6L Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "DM Intelligent 1.5L Turbo PHEV",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "DM Intelligent 1.5L Turbo PHEV",
+    "Highline 1.5L Turbo",
+    "Premium 1.6L Turbo"
+   ]
+  },
+  "soueast/s-07": {
+   "slug": "soueast-s-07",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Highline 1.5L Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Premium 1.6L Turbo",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Highline 1.5L Turbo",
+    "Premium 1.6L Turbo"
+   ]
+  },
+  "soueast/s-08-dm": {
+   "slug": "soueast-s-08-dm",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "DM Intelligent 1.5L Turbo PHEV",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "DM Intelligent 1.5L Turbo PHEV"
+   ]
+  },
+  "soueast/s-09": {
+   "slug": "soueast-s09",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Flagship 1.6L Turbo",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Flagship 1.6L Turbo"
+   ]
+  },
+  "soueast/s08": {
+   "slug": "soueast-s08",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "(1 class)",
+    "Intelligent (DM-i)"
+   ]
+  },
+  "suzuki/alto": {
+   "slug": "suzuki-alto",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.0L Manual (Standard / 1000 M/T)",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.0L Manual (Standard / 1000 M/T)"
+   ]
+  },
+  "suzuki/baleno": {
+   "slug": "suzuki-baleno",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "AMT GLX",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "AMT GLX"
+   ]
+  },
+  "suzuki/ertiga": {
+   "slug": "suzuki-ertiga",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "GLX"
+   ]
+  },
+  "suzuki/fronx": {
+   "slug": "suzuki-fronx",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "GL"
+   ]
+  },
+  "suzuki/jimny": {
+   "slug": "suzuki-jimny",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "One tone"
+   ]
+  },
+  "suzuki/s-presso": {
+   "slug": "suzuki-s-presso",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified"
+   ]
+  },
+  "suzuki/swift": {
+   "slug": "suzuki-swift",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "GLX",
+    "GLX / Two tone"
+   ]
+  },
+  "suzuki/swift-dzire": {
+   "slug": "suzuki-swift-dzire",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "GLX",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GLX"
+   ]
+  },
+  "tesla/model-y": {
+   "slug": "tesla-model-y",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "toyota/bz4x": {
+   "slug": "toyota-bz4x",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Sport - FWD",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Premier - AWD",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Premier - AWD",
+    "Sport - FWD"
+   ]
+  },
+  "toyota/corolla": {
+   "slug": "toyota-corolla",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Active",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Comfort",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Smart",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Elegance",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Active",
+    "Comfort",
+    "Elegance",
+    "Smart"
+   ]
+  },
+  "toyota/fortuner": {
+   "slug": "toyota-fortuner",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Sport",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Sport"
+   ]
+  },
+  "toyota/urban-cruiser": {
+   "slug": "toyota-urban-cruiser",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Active",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Comfort",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Active",
+    "Comfort"
+   ]
+  },
+  "volkswagen/golf": {
+   "slug": "volkswagen-golf",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Life",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Life"
+   ]
+  },
+  "volkswagen/passat": {
+   "slug": "volkswagen-passat",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "volkswagen/t-roc": {
+   "slug": "volkswagen-t-roc",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "R-line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "R-line"
+   ]
+  },
+  "volkswagen/tayron": {
+   "slug": "volkswagen-tayron",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "R-Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "R-Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "R-Line"
+   ]
+  },
+  "volkswagen/tiguan": {
+   "slug": "volkswagen-tiguan",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "R-Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "R-Line"
+   ]
+  },
+  "volvo/es90": {
+   "slug": "volvo-es90",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Ultra",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Ultra"
+   ]
+  },
+  "volvo/ex30": {
+   "slug": "volvo-ex30",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Plus",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Ultra",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Ultra Performance",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Plus",
+    "Ultra",
+    "Ultra Performance"
+   ]
+  },
+  "volvo/ex90": {
+   "slug": "volvo-ex90",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Plus",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Plus"
+   ]
+  },
+  "volvo/xc-40": {
+   "slug": "volvo-xc-40",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Essential",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Ultra Dark",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Black Edition",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Black Edition",
+    "Essential",
+    "Ultra Dark"
+   ]
+  },
+  "volvo/xc60": {
+   "slug": "volvo-xc60",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Essential",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Ultimate Dark",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "Black Edition",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Black Edition",
+    "Essential",
+    "Ultimate Dark"
+   ]
+  },
+  "volvo/xc90": {
+   "slug": "volvo-xc90",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Ultra Bright",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Ultra Bright"
+   ]
+  },
+  "voyah/dream": {
+   "slug": "voyah-dream",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Signature",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Signature"
+   ]
+  },
+  "voyah/free": {
+   "slug": "voyah-free",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "REEV",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "REEV"
+   ]
+  },
+  "xiaomi/su7": {
+   "slug": "xiaomi-su7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "xiaomi/yu7": {
+   "slug": "xiaomi-yu7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "xpeng/g6": {
+   "slug": "xpeng-g6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RWD Flagship EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "RWD Flagship EV"
+   ]
+  },
+  "xpeng/g7": {
+   "slug": "xpeng-g7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RWD Flagship Super REEV",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "RWD Flagship Super REEV"
+   ]
+  },
+  "xpeng/g9": {
+   "slug": "xpeng-g9",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RWD Premium EV",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "RWD Flagship EV",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "AWD Performance EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "AWD Performance EV",
+    "RWD Flagship EV",
+    "RWD Premium EV"
+   ]
+  },
+  "xpeng/m03": {
+   "slug": "xpeng-m03",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "M03+ FWD EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "M03+ FWD EV"
+   ]
+  },
+  "xpeng/p7": {
+   "slug": "xpeng-p7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "AWD Performance EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "AWD Performance EV"
+   ]
+  },
+  "xpeng/x9": {
+   "slug": "xpeng-x9",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Flagship Super REEV",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Flagship Super REEV"
+   ]
+  },
+  "zeekr/9x": {
+   "slug": "zeekr-9x",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "zeekr/x": {
+   "slug": "zeekr-x",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Premium",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "Flagship",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Premium"
+   ]
+  },
+  "citroen/c5-aircross": {
+   "slug": "citroen-c5-aircross",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Advanced",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Ultimate",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Advanced",
+    "Ultimate"
+   ]
+  },
+  "hyundai/elantra-cn7": {
+   "slug": "hyundai-elantra-cn7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "A/T / Blaze",
+     "pt": "petrol"
+    },
+    {
+     "year": 2025,
+     "label": "A/T / Redline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2025,
+     "label": "1.6 A/T Black Diamond",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6 A/T Black Diamond",
+    "A/T / Blaze",
+    "A/T / Redline"
+   ]
+  },
+  "baic/x55e": {
+   "slug": "baic-x55e",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Top Line",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Top Line"
+   ]
+  },
+  "kaiyi/x7-phev": {
+   "slug": "kaiyi-x7-phev",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / Flagship (PHEV)",
+    "PHEV"
+   ]
+  },
+  "jetour/t2-i-dm": {
+   "slug": "jetour-t2-i-dm",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "2WD",
+     "pt": "phev"
+    },
+    {
+     "year": null,
+     "label": "4WD",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "2WD",
+    "4WD"
+   ]
+  },
+  "byd/sealion-6-ev": {
+   "slug": "byd-sealion-6-ev",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EV Luxury 520 km 87 kWh",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "EV Luxury 520 km 87 kWh"
+   ]
+  },
+  "toyota/corolla-hybrid": {
+   "slug": "toyota-corolla-hybrid",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Hybrid"
+   ]
+  },
+  "mercedes/glc-eq": {
+   "slug": "mercedes-glc-eq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "GLC 400 4M Electric / Sport",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "GLC 400 4M Electric / Sport"
+   ]
+  },
+  "mg/rx5": {
+   "slug": "mg-rx5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RX5+ Luxury",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "RX5+ Luxury"
+   ]
+  },
+  "byd/song-l": {
+   "slug": "byd-song-l",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "bmw/3-series": {
+   "slug": "bmw-3-series",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2024,
+     "label": "1.6 A/T M Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.6 A/T M Sport"
+   ]
+  },
+  "honda/cr-v": {
+   "slug": "honda-cr-v",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Automatic",
+    "Unspecified"
+   ]
+  },
+  "kia/carnival": {
+   "slug": "kia-carnival",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "HEV 8-Seats Topline",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "HEV 8-Seats Topline"
+   ]
+  },
+  "bmw/x3": {
+   "slug": "bmw-x3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "xDrive30i - xLine"
+   ]
+  },
+  "toyota/land-cruiser": {
+   "slug": "toyota-land-cruiser",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "GXR - 4.0 L",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "VX - 3.5 L Turbo",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "VX - 3.4 L Diesel",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "GXR - 4.0 L",
+    "VX - 3.4 L Diesel",
+    "VX - 3.5 L Turbo"
+   ]
+  },
+  "byd/tang-l": {
+   "slug": "byd-tang-l",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/range-rover": {
+   "slug": "land-rover-range-rover",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/range-rover-vogue": {
+   "slug": "land-rover-range-rover-vogue",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/range-rover-sport": {
+   "slug": "land-rover-range-rover-sport",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/range-rover-evoque": {
+   "slug": "land-rover-range-rover-evoque",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/velar": {
+   "slug": "land-rover-velar",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "land-rover/defender": {
+   "slug": "land-rover-defender",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "jaguar/f-pace": {
+   "slug": "jaguar-f-pace",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "nissan/n7": {
+   "slug": "nissan-n7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "nissan/armada": {
+   "slug": "nissan-armada",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "byd/dolphin-surf": {
+   "slug": "byd-dolphin-surf",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "EV"
+   ]
+  },
+  "byd/atto-2": {
+   "slug": "byd-atto-2",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "EV",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "EV"
+   ]
+  },
+  "byd/seal": {
+   "slug": "byd-seal",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "byd/leopard-8": {
+   "slug": "byd-leopard-8",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "bmw/x4": {
+   "slug": "bmw-x4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "2.0 A/T xDrive30i - M Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "2.0 A/T xDrive30i - M Sport"
+   ]
+  },
+  "bmw/i5": {
+   "slug": "bmw-i5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "eDrive40 - Luxury Bronze",
+    "eDrive40 - Luxury line",
+    "eDrive40 - M Sport"
+   ]
+  },
+  "bmw/7-series": {
+   "slug": "bmw-7-series",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "bmw/1-series": {
+   "slug": "bmw-1-series",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Sport line"
+   ]
+  },
+  "bmw/2-series-gran-coupe": {
+   "slug": "bmw-2-series-gran-coupe",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T /  M SPORT",
+    "M Sport",
+    "Sportline"
+   ]
+  },
+  "bmw/4-series": {
+   "slug": "bmw-4-series",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "2.0 A/T 420i Conv. M Sport",
+    "3.0 A/T M440i xDrive",
+    "A/T / Convertible",
+    "A/T / M SPORT",
+    "Gran Coupe - M Sport",
+    "M Sport",
+    "xDrive"
+   ]
+  },
+  "bmw/i4": {
+   "slug": "bmw-i4",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / i4 e40 GC",
+    "GC eDrive40 - M Sport",
+    "M Sport",
+    "eDrive40 M Sport"
+   ]
+  },
+  "bmw/i3-sedan": {
+   "slug": "bmw-i3-sedan",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "bmw/ix3-neue-klasse": {
+   "slug": "bmw-ix3-neue-klasse",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Available Models catalogue (1 trim)"
+   ]
+  },
+  "bmw/m3": {
+   "slug": "bmw-m3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Base",
+    "Competition",
+    "Competition M xDrive"
+   ]
+  },
+  "bmw/m4": {
+   "slug": "bmw-m4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Competition M xDrive"
+   ]
+  },
+  "bmw/m5": {
+   "slug": "bmw-m5",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "Competition"
+   ]
+  },
+  "bmw/m8": {
+   "slug": "bmw-m8",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "bmw/z4": {
+   "slug": "bmw-z4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "mercedes/s-class": {
+   "slug": "mercedes-s-class",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "mercedes/maybach-s-580": {
+   "slug": "mercedes-maybach-s-580",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified (1 trim)"
+   ]
+  },
+  "mercedes/maybach-eqs-680": {
+   "slug": "mercedes-maybach-eqs-680",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / 4M SUV",
+    "A/T / Night Series"
+   ]
+  },
+  "mercedes/eqs": {
+   "slug": "mercedes-eqs",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / 500 4M SUV",
+    "A/T / AMG",
+    "A/T / Sport"
+   ]
+  },
+  "mercedes/eqe": {
+   "slug": "mercedes-eqe",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / SUV"
+   ]
+  },
+  "mercedes/eqe-suv": {
+   "slug": "mercedes-eqe-suv",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified (1 trim)"
+   ]
+  },
+  "mercedes/cle": {
+   "slug": "mercedes-cle",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "CLE 200 Sport Coupé / Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "CLE 200 Sport Coupé / Sport"
+   ]
+  },
+  "mercedes/sl": {
+   "slug": "mercedes-sl",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Mercedes-AMG SL 43 / AMG",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Mercedes-AMG SL 43 / AMG"
+   ]
+  },
+  "mercedes/amg-gt": {
+   "slug": "mercedes-amg-gt",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Mercedes-AMG GT 43 Coupé / AMG",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Mercedes-AMG GT 43 Coupé / AMG"
+   ]
+  },
+  "mercedes/g-class": {
+   "slug": "mercedes-g-class",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "G 500 AMG / Night Edition",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "G 500 AMG / Night Edition"
+   ]
+  },
+  "mercedes/g-580-eq": {
+   "slug": "mercedes-g-580-eq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "G 580 Electric / Night Edition",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "G 580 Electric / Night Edition"
+   ]
+  },
+  "mercedes/v-class": {
+   "slug": "mercedes-v-class",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "V 300 Long / Avantgarde",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "V 300 Long / Avantgarde"
+   ]
+  },
+  "porsche/911": {
+   "slug": "porsche-911",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "4.0 M/T  GT3 model",
+    "4.0 M/T with Touring Package",
+    "A/T /  Carrera Cabriolet",
+    "A/T / Carrera",
+    "A/T / Carrera 4 GTS",
+    "A/T / Carrera 4 GTS Cabriolet",
+    "A/T / Carrera GTS",
+    "A/T / Carrera GTS Cabriolet",
+    "RS",
+    "manual‏",
+    "manual‏ / Cabriolet"
+   ]
+  },
+  "porsche/718": {
+   "slug": "porsche-718",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T /  Cayman GTS 4.0",
+    "A/T / Boxster",
+    "A/T / Boxster GTS 4.0",
+    "A/T / Boxster S",
+    "A/T / Boxster Style Edition",
+    "A/T / Cayman",
+    "A/T / Cayman GT4 RS",
+    "A/T / Cayman S",
+    "A/T / Cayman Style Edition",
+    "A/T / Spyder RS"
+   ]
+  },
+  "porsche/taycan": {
+   "slug": "porsche-taycan",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "4 Cross Turismo",
+    "4S Cross Turismo",
+    "Automatic",
+    "Highli Turbo GT with Weissach Packagene",
+    "Taycan 4S",
+    "Turbo",
+    "Turbo Cross Turismo",
+    "Turbo GT",
+    "Turbo S"
+   ]
+  },
+  "porsche/panamera": {
+   "slug": "porsche-panamera",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "4",
+    "4 E-Hybrid",
+    "4 E-Hybrid Executive",
+    "4S E-Hybrid",
+    "Automatic",
+    "GTS",
+    "Turbo E-Hybrid",
+    "Turbo S E-Hybrid"
+   ]
+  },
+  "porsche/macan-electric": {
+   "slug": "porsche-macan-electric",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "4",
+    "4S Electric",
+    "Automatic",
+    "Turbo"
+   ]
+  },
+  "rolls-royce/cullinan": {
+   "slug": "rolls-royce-cullinan",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "rolls-royce/spectre": {
+   "slug": "rolls-royce-spectre",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "maserati/grecale": {
+   "slug": "maserati-grecale",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Modena"
+   ]
+  },
+  "maserati/ghibli": {
+   "slug": "maserati-ghibli",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "lotus/emeya": {
+   "slug": "lotus-emeya",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Emeya",
+    "Emeya R",
+    "Emeya S"
+   ]
+  },
+  "smart/1": {
+   "slug": "smart-1",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Brabus",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Brabus"
+   ]
+  },
+  "smart/3": {
+   "slug": "smart-3",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Pro+",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "Premium",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "Brabus",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Brabus",
+    "Premium",
+    "Pro+"
+   ]
+  },
+  "smart/5": {
+   "slug": "smart-5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Pro+",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "Premium",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "Brabus",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Brabus",
+    "Premium",
+    "Pro+"
+   ]
+  },
+  "im/ls9": {
+   "slug": "im-ls9",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Ultra 21” Wheels",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": " A/T / Ultra",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Opulent 22\" wheels",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": " A/T / Opulent",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    " A/T / Opulent",
+    " A/T / Ultra",
+    "A/T / Opulent",
+    "A/T / Ultra",
+    "Opulent 22\" wheels",
+    "Ultra 21” Wheels"
+   ]
+  },
+  "vgv/u70-pro": {
+   "slug": "vgv-u70-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Top Line"
+   ]
+  },
+  "bestune/t77-pro": {
+   "slug": "bestune-t77-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Premium"
+   ]
+  },
+  "mhero/1": {
+   "slug": "mhero-1",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Signature",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Signature"
+   ]
+  },
+  "arcfox/kaola-s": {
+   "slug": "arcfox-kaola-s",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Air",
+    "Pro"
+   ]
+  },
+  "audi/rs-e-tron-gt": {
+   "slug": "audi-rs-e-tron-gt",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "S-Line",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "S-Line"
+   ]
+  },
+  "avatr/06": {
+   "slug": "avatr-06",
+   "modelPts": [
+    "ev",
+    "reev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "baic/beijing-x7": {
+   "slug": "baic-beijing-x7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "A/T / Highline",
+    "A/T / Premium",
+    "A/T / Top Line"
+   ]
+  },
+  "cadillac/lyriq": {
+   "slug": "cadillac-lyriq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Signature"
+   ]
+  },
+  "cadillac/optiq": {
+   "slug": "cadillac-optiq",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury"
+   ]
+  },
+  "chery/tiggo-7-pro-max": {
+   "slug": "chery-tiggo-7-pro-max",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "1.5T DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "1.5T DCT Luxury",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T DCT Comfort",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T DCT Luxury",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5T DCT Comfort",
+    "1.5T DCT Luxury"
+   ]
+  },
+  "chevrolet/spark-euv": {
+   "slug": "chevrolet-spark-euv",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "ACTIV"
+   ]
+  },
+  "dongfeng/huge": {
+   "slug": "dongfeng-huge",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": [
+    "1.5 A/T Hybrid",
+    "1.5 A/T Hybrid Special Color",
+    "Hybrid",
+    "Hybrid Special Color"
+   ]
+  },
+  "dongfeng/shine": {
+   "slug": "dongfeng-shine",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Advance",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Sport",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Advance",
+    "Sport"
+   ]
+  },
+  "dongfeng/l7": {
+   "slug": "dongfeng-l7",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "fiat/e-ulysse": {
+   "slug": "fiat-e-ulysse",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Lounge"
+   ]
+  },
+  "forthing/friday": {
+   "slug": "forthing-friday",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "EV",
+    "REEV"
+   ]
+  },
+  "gac/aion-y": {
+   "slug": "gac-aion-y",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "BEV AION Y PLUS"
+   ]
+  },
+  "gac/aion-lx": {
+   "slug": "gac-aion-lx",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Comfort"
+   ]
+  },
+  "gac/gs3-emzoom": {
+   "slug": "gac-gs3-emzoom",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "geely/emgrand": {
+   "slug": "geely-emgrand",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Comfort GS",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Comfort (Auto Mobility CKD)",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Luxury GF",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Luxury (Auto Mobility CKD)",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Comfort (Auto Mobility CKD)",
+    "Comfort GS",
+    "Luxury (Auto Mobility CKD)",
+    "Luxury GF"
+   ]
+  },
+  "geely/ex5-em-i": {
+   "slug": "geely-ex5-em-i",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": "phev"
+    },
+    {
+     "year": 2027,
+     "label": "Max",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Max",
+    "Pro"
+   ]
+  },
+  "genesis/electrified-g80": {
+   "slug": "genesis-electrified-g80",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Advanced",
+    "Dynamic",
+    "Performance"
+   ]
+  },
+  "haval/h6-hev": {
+   "slug": "haval-h6-hev",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "High Deluxe",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2026,
+     "label": "High Deluxe",
+     "pt": "hybrid"
+    }
+   ],
+   "siblings": [
+    "High Deluxe"
+   ]
+  },
+  "haval/jolion-pro": {
+   "slug": "haval-jolion-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "High Deluxe",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "High Deluxe"
+   ]
+  },
+  "haval/v7": {
+   "slug": "haval-v7",
+   "modelPts": [
+    "hybrid",
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.5T 2DHT HEV FWD Ultra",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2027,
+     "label": "1.5T 4DHT PHEV Hi4 Ultra",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "1.5T 2DHT HEV FWD Ultra",
+    "1.5T 4DHT PHEV Hi4 Ultra"
+   ]
+  },
+  "hongqi/eh7": {
+   "slug": "hongqi-eh7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "BEV"
+   ]
+  },
+  "hongqi/ehs7": {
+   "slug": "hongqi-ehs7",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "BEV"
+   ]
+  },
+  "gmc/hummer-ev": {
+   "slug": "gmc-hummer-ev",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "hyundai/staria": {
+   "slug": "hyundai-staria",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "HEV Premium Lounge 7 Seats"
+   ]
+  },
+  "hyundai/venue": {
+   "slug": "hyundai-venue",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "1.6 Blaze",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "1.6 Redline",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "1.6 Blaze",
+    "1.6 Redline"
+   ]
+  },
+  "icaur/v27": {
+   "slug": "icaur-v27",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Play",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Wild",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Play",
+    "Wild"
+   ]
+  },
+  "jac/js2": {
+   "slug": "jac-js2",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Smart",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Smart"
+   ]
+  },
+  "jac/js4": {
+   "slug": "jac-js4",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Ultimate",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Ultimate"
+   ]
+  },
+  "jeep/grand-cherokee-l": {
+   "slug": "jeep-grand-cherokee-l",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Automatic"
+   ]
+  },
+  "kaiyi/x3-pro": {
+   "slug": "kaiyi-x3-pro",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "A/T / Top Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "A/T / Flagship",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "A/T / Flagship",
+    "A/T / Top Line"
+   ]
+  },
+  "kia/k3": {
+   "slug": "kia-k3",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "lynk-co/02": {
+   "slug": "lynk-co-02",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Halo",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Halo"
+   ]
+  },
+  "lynk-co/03": {
+   "slug": "lynk-co-03",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Plus",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Plus",
+    "Pro"
+   ]
+  },
+  "mg/4": {
+   "slug": "mg-4",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Standard",
+     "pt": "ev"
+    },
+    {
+     "year": 2026,
+     "label": "Luxury",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Luxury",
+    "Standard"
+   ]
+  },
+  "mg/cyberster": {
+   "slug": "mg-cyberster",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Cyberster",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Cyberster"
+   ]
+  },
+  "mini/cooper": {
+   "slug": "mini-cooper",
+   "modelPts": [
+    "petrol",
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "1.5 A/T C 5 Drs - Classic",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "1.5 A/T C 5 Drs - Classic"
+   ]
+  },
+  "mitsubishi/outlander-sport": {
+   "slug": "mitsubishi-outlander-sport",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "A/T / Midline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Spark High Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2026,
+     "label": "Premium Line",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "A/T / Midline",
+    "Premium Line",
+    "Spark High Line"
+   ]
+  },
+  "rehigh/rh6": {
+   "slug": "rehigh-rh6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury Version AWD",
+    "Nobel Version RWD"
+   ]
+  },
+  "rehigh/rh8": {
+   "slug": "rehigh-rh8",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Luxury Version AWD",
+    "Nobel Version RWD"
+   ]
+  },
+  "rely/r8": {
+   "slug": "rely-r8",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Comfort",
+    "Standard"
+   ]
+  },
+  "subaru/crosstrek": {
+   "slug": "subaru-crosstrek",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "2.0 A/T"
+   ]
+  },
+  "volkswagen/touareg": {
+   "slug": "volkswagen-touareg",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": [
+    "R-Line"
+   ]
+  },
+  "volkswagen/id-era-9x": {
+   "slug": "volkswagen-id-era-9x",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "xpeng/gx": {
+   "slug": "xpeng-gx",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Flagship Super REEV",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Flagship Super REEV"
+   ]
+  },
+  "xpeng/mona-m03": {
+   "slug": "xpeng-mona-m03",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "FWD Premium",
+    "FWD Premium Plus"
+   ]
+  },
+  "xpeng/p7-plus": {
+   "slug": "xpeng-p7-plus",
+   "modelPts": [
+    "reev",
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "RWD Flagship EV",
+     "pt": "ev"
+    },
+    {
+     "year": null,
+     "label": "REEV-RWD Flagship Super REEV",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "REEV-RWD Flagship Super REEV",
+    "RWD Flagship EV"
+   ]
+  },
+  "zeekr/001": {
+   "slug": "zeekr-001",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2025,
+     "label": "Long Range",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "Performance",
+     "pt": "ev"
+    },
+    {
+     "year": 2025,
+     "label": "Flagship",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "Flagship",
+    "Long Range",
+    "Performance"
+   ]
+  },
+  "zeekr/007": {
+   "slug": "zeekr-007",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": [
+    "Unspecified trim"
+   ]
+  },
+  "zeekr/7x": {
+   "slug": "zeekr-7x",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "RWD Long Range",
+     "pt": "ev"
+    },
+    {
+     "year": 2026,
+     "label": "AWD Performance",
+     "pt": "ev"
+    }
+   ],
+   "siblings": [
+    "AWD Performance",
+    "RWD Long Range"
+   ]
+  },
+  "ford/mustang": {
+   "slug": "ford-mustang",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "dodge/charger": {
+   "slug": "dodge-charger",
+   "modelPts": [
+    "ev",
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "changan/cs35": {
+   "slug": "changan-cs35",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "toyota/camry": {
+   "slug": "toyota-camry",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Smart",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Smart"
+   ]
+  },
+  "toyota/rav4": {
+   "slug": "toyota-rav4",
+   "modelPts": [
+    "hybrid",
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Adventure",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Adventure"
+   ]
+  },
+  "toyota/land-cruiser-prado": {
+   "slug": "toyota-land-cruiser-prado",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "All Rounder - 2.7 L",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "All Rounder - 2.8 L Diesel",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Adventure - 2.4 L Turbo",
+     "pt": null
+    },
+    {
+     "year": 2027,
+     "label": "Adventure - 2.8 L Diesel",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Adventure - 2.4 L Turbo",
+    "Adventure - 2.8 L Diesel",
+    "All Rounder - 2.7 L",
+    "All Rounder - 2.8 L Diesel"
+   ]
+  },
+  "venucia/v-online": {
+   "slug": "venucia-v-online",
+   "modelPts": [
+    "hybrid"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "denza/b3": {
+   "slug": "denza-b3",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "denza/b5": {
+   "slug": "denza-b5",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "denza/b8": {
+   "slug": "denza-b8",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "geely/ex5-em-r": {
+   "slug": "geely-ex5-em-r",
+   "modelPts": [
+    "reev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Pro",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Max",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Max Plus",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Max",
+    "Max Plus",
+    "Pro"
+   ]
+  },
+  "kia/pv5": {
+   "slug": "kia-pv5",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Elite",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Elite"
+   ]
+  },
+  "deepal/s09": {
+   "slug": "deepal-s09",
+   "modelPts": [],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Premium",
+     "pt": "reev"
+    },
+    {
+     "year": 2027,
+     "label": "Signature",
+     "pt": "reev"
+    }
+   ],
+   "siblings": [
+    "Premium",
+    "Signature"
+   ]
+  },
+  "jaecoo/j5": {
+   "slug": "jaecoo-j5",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Urban",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "Elite",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Urban"
+   ]
+  },
+  "jaecoo/j7": {
+   "slug": "jaecoo-j7",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Elite",
+     "pt": "petrol"
+    },
+    {
+     "year": null,
+     "label": "Premium",
+     "pt": "petrol"
+    }
+   ],
+   "siblings": [
+    "Elite",
+    "Premium"
+   ]
+  },
+  "jaecoo/j7-phev": {
+   "slug": "jaecoo-j7-phev",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Smart",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Smart"
+   ]
+  },
+  "jaecoo/j8-phev": {
+   "slug": "jaecoo-j8-phev",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Flagship AWD",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Flagship AWD"
+   ]
+  },
+  "jac/rf8-phev": {
+   "slug": "jac-rf8-phev",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": null,
+     "label": "Flagship",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Flagship"
+   ]
+  },
+  "lexus/rx": {
+   "slug": "lexus-rx",
+   "modelPts": [
+    "petrol",
+    "hybrid"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "RX350h AWD - Hybrid",
+     "pt": "hybrid"
+    },
+    {
+     "year": 2027,
+     "label": "RX350 AWD F-Sport",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "RX350 AWD F-Sport",
+    "RX350h AWD - Hybrid"
+   ]
+  }
+ }
+}

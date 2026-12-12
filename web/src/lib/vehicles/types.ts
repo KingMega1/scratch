@@ -76,6 +76,11 @@ export interface PublicCar {
   changes: PriceChange[];
   specs: Record<string, SpecValue>;
   powertrains: Powertrain[]; // from registrations actually recorded
+  /* Verified fully electric (BEV) versions (lib/vehicles/verified-powertrain.ts). Present only when at least one listed version is
+     verified BEV, or the model has no listed version and is a single-powertrain ev model. Never inferred from a name or from missing data. */
+  bev?: { trims: PublicTrim[]; total: number; modelLevel: boolean } | null;
+  /* Set on the copy used by the Fully electric (EV) category list: only the verified BEV versions are shown. */
+  bevOnly?: { shown: number; total: number } | null;
   registrations: {
     inWindow: number | null; rank: number | null; ranked: number | null; share: number | null;
     yoy: number | null; yoyCaveat: string | null; firstSeen: string | null;

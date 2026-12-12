@@ -5,7 +5,7 @@ import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
-import { brandSlug, vehicles } from '@/server/vehicles/read-model';
+import { bevView, brandSlug, vehicles } from '@/server/vehicles/read-model';
 import { PriceFrom, arModel, photoSrcSet } from '@/components/car';
 import { BrandGrid, BrandMark, brandName } from '@/components/brand';
 import type { Powertrain, PublicCar } from '@/lib/vehicles/types';
@@ -43,6 +43,7 @@ function ModelCard({ car, locale, withBrand }: { car: PublicCar; locale: Locale;
         </span>
         <span className="mc-price"><span className="mc-label">{t.catalog.price}</span>{car.priceFrom.state === 'unknown' ? <span className="price-na">{t.catalog.na}</span> : <PriceFrom car={car} locale={locale} />}</span>
         {specs ? <span className="mc-specs">{specs}</span> : null}
+        {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="mc-specs" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
       </Link>
     </li>
   );
@@ -66,7 +67,7 @@ export default async function Catalog({ params, searchParams }: P) {
   const V = vehicles(), all = V.all();
   const brands = V.brands();
   const brandP = one(sp.brand), brand = brandP ? brands.find(b => b.id === brandP) ?? null : null;
-  const present = FUELS.filter(f => all.some(x => x.powertrains.includes(f)));
+  const present = FUELS.filter(f => all.some(x => (f === 'ev' ? !!x.bev : x.powertrains.includes(f)))).sort((a, b) => (a === 'ev' ? -1 : 0) - (b === 'ev' ? -1 : 0));
   const filtering = Boolean(q || fuel || body || min != null || max != null);
   const mode: 'brands' | 'brand' | 'results' = brand ? 'brand' : filtering ? 'results' : 'brands';
 
@@ -75,7 +76,9 @@ export default async function Catalog({ params, searchParams }: P) {
   const terms = norm(q).split(' ').filter(Boolean);
   const hay = (x: PublicCar) => norm([x.brand.en, x.brand.ar ?? '', x.model.en, x.model.ar ?? '', x.id].join(' '));
   const p = (x: PublicCar) => x.priceFrom.sortValue;
-  let rows = all.filter(x => (!brand || brandSlug(x.brand.en) === brand.id) && (!fuel || x.powertrains.includes(fuel)) && (!body || x.body === body) &&
+  // Fully electric (EV): verified BEV versions only; price, sort and display use those versions (never a hybrid sibling's price).
+  const pool = fuel === 'ev' ? all.filter(x => x.bev).map(bevView) : all;
+  let rows = pool.filter(x => (!brand || brandSlug(x.brand.en) === brand.id) && (!fuel || fuel === 'ev' || x.powertrains.includes(fuel)) && (!body || x.body === body) &&
     (!terms.length || terms.every(w => hay(x).includes(w))) &&
     (min == null || (p(x) != null && p(x)! >= min)) && (max == null || (p(x) != null && p(x)! < max)));
   rows = [...rows].sort((x, y) => {
@@ -153,6 +156,7 @@ export default async function Catalog({ params, searchParams }: P) {
         </section>
       ) : (
         <section aria-live="polite">
+          {fuel === 'ev' ? <p className="small" data-ev-note="true">{t.ev.note}</p> : null}
           <p className="small tnum" data-result-count={rows.length}>{c.results(num(rows.length))}</p>
           {shown.length ? <ul className="mc-grid">{shown.map(x => <ModelCard key={x.id} car={x} locale={locale} withBrand={mode !== 'brand'} />)}</ul> : <p className="notice">{c.empty}</p>}
           {mode === 'results' && pages > 1 ? (

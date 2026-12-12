@@ -1,12 +1,13 @@
 import 'server-only';
 import type { Powertrain, PublicCar } from '@/lib/vehicles/types';
-import { brandSlug, vehicles } from './read-model';
+import { bevView, brandSlug, vehicles } from './read-model';
 
 export interface CarQuery { body?: string; brand?: string; min?: number; max?: number; pt?: Powertrain; sort?: 'popular' | 'price_asc' | 'price_desc' | 'newest'; page?: number }
 export const PAGE_SIZE = 24;
 export const PTS: Powertrain[] = ['petrol', 'diesel', 'hybrid', 'phev', 'reev', 'ev', 'ice'];
 /* Legacy ?pt=ice links keep working: they match every combustion model. */
-const ptMatch = (c: PublicCar, pt: Powertrain) => pt === 'ice' ? c.powertrains.some(p => p === 'ice' || p === 'petrol' || p === 'diesel') : c.powertrains.includes(pt);
+/* 'ev' = fully electric (BEV): only models with a verified BEV version (c.bev). A model typed ev, hybrid, plug-in or range-extender without one is not in it. */
+const ptMatch = (c: PublicCar, pt: Powertrain) => pt === 'ev' ? !!c.bev : pt === 'ice' ? c.powertrains.some(p => p === 'ice' || p === 'petrol' || p === 'diesel') : c.powertrains.includes(pt);
 const int = (v: unknown) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 1e9 ? Math.round(n) : undefined; };
 
 /* Parse untrusted query params into a closed set of values (server-side validation). */
@@ -38,7 +39,8 @@ function newest(a: PublicCar, b: PublicCar): number {
 
 /* Price filters use the lowest figure the sources give (priceFrom.sortValue). Unknown prices are excluded from price filters. */
 export function queryCars(q: CarQuery): { items: PublicCar[]; total: number; pages: number } {
-  let list = vehicles().all().filter(c => {
+  // Fully electric: price filters, sorting and display all use the verified BEV versions only (a mixed model's hybrid trim never sets its price).
+  let list = (q.pt === 'ev' ? vehicles().all().filter(c => c.bev).map(bevView) : vehicles().all()).filter(c => {
     const p = c.priceFrom.sortValue;
     return (!q.body || c.body === q.body) && (!q.brand || brandSlug(c.brand.en) === q.brand) && (!q.pt || ptMatch(c, q.pt)) &&
       (q.min == null || (p != null && p >= q.min)) && (q.max == null || (p != null && p <= q.max));

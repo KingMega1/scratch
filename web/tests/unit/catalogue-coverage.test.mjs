@@ -4,6 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import ts from 'typescript';
 const ARABIC=JSON.parse((await import('node:fs')).readFileSync('data/registry/arabic-names.p2.json','utf8'));
 import {buildCatalogue,loadInputs} from '../../scripts/build-catalogue-release.mjs';
+import { evMocks } from './helpers/ev-modules.mjs';
 const [snap,u,cw]=loadInputs(), release=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8'));
 // The served release is P2's RC2 (canonical; P5 never regenerates it). Its website identity layer must stay identical
 // to the pinned P5 projection: same 283 IDs, routes, names, Arabic names, body, powertrains and exclusions.
@@ -35,12 +36,14 @@ test('identity mismatch, slug collision and denominator drift fail closed',()=>{
  const drift=structuredClone(u);drift.meta.models_in_universe++;
  assert.throws(()=>buildCatalogue(snap,drift,cw),/denominator drift/);
 });
+const EV=evMocks();
 function runtime(path, dependencies){
  const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
  const module={exports:{}};
  new Function('require','module','exports',code)(id=>{
    if(id==='server-only')return {};
    if(id in dependencies)return dependencies[id];
+   if(id in EV)return EV[id];
    // the vendored, hash-checked P1 R5 never-official brand list (read-model official/market label rule)
    if(id==='../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_fact_decisions.json')return JSON.parse(readFileSync('p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_fact_decisions.json','utf8'));
    if(id==='../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json')return JSON.parse(readFileSync('p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json','utf8'));
