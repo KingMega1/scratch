@@ -56154,7 +56154,19 @@
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
               "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
-              "powertrain": "Petrol"
+              "powertrain": "petrol",
+              "plug_in": false,
+              "powertrain_source": {
+                "rule": "OC-1",
+                "provenance": "owner_confirmed",
+                "confirmed_by": "CEO Mega",
+                "confirmed_on": "2026-12-13",
+                "channel": "Ops/Suzy relay",
+                "price_id": "be8698176c21",
+                "statement": "owner_confirmed, CEO Mega, 2026-12-13, via Ops/Suzy relay",
+                "printed_on_price_list": false,
+                "inferred": false
+              }
             },
             {
               "model_year": 2027,
@@ -63903,7 +63915,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "83af234b1d37",
+  "revision": "c2cab6a018d3",
   "market_additions": [
     {
       "p1_id": null,

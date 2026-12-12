@@ -821,6 +821,7 @@ def main():
             pv = dict(pv, trims=[dict(t, powertrain=next(iter(pts))) for t in pv.get("trims", [])], powertrain_basis=
                       "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)")
         pv = apply_version_powertrains(m["p1_id"], pv)
+        pv = apply_owner_confirmed_powertrains(m["p1_id"], pv)
         def asset(x):  # IM-1: P5 serves local files only; src is set once the verified bytes are materialized
             d = {k: x[k] for k in ("asset_id", "sha256", "width", "height", "quality_class", "url", "page", "rights_basis", "status")}
             d["src"] = SERVE_PREFIX + x["local_path"].split("media/", 1)[1] if x.get("local_path") and os.path.exists(os.path.join(ROOT, x["local_path"])) else None
@@ -925,6 +926,43 @@ def apply_version_powertrains(p1_id, pv):
     missing = set(key) - hit
     if missing:
         raise SystemExit(f"VP-1 rows do not match a served version of {p1_id}: {sorted(missing)}. Build refused.")
+    return dict(pv, trims=trims)
+
+
+OC_FILE = os.path.join(ROOT, "registry", "owner_confirmed_powertrains.csv")
+
+
+def apply_owner_confirmed_powertrains(p1_id, pv):
+    """OC-1 (AT-174, 13 Dec 2026): a version powertrain confirmed by the owner (registry/owner_confirmed_powertrains.csv), for a
+    trim whose accepted price list does not print one. Sets powertrain/plug_in and powertrain_source{rule: OC-1, provenance:
+    owner_confirmed, ...} on exactly that served version (matched on model year + label + price_id); price, date and every other
+    trim are untouched. It is never recorded as printed wording (VP-1) or single-powertrain inference. Build refuses if a row
+    matches no served version or its price_id/price disagrees with the accepted price registry."""
+    rows = [r for r in (read(OC_FILE) if os.path.exists(OC_FILE) else []) if r["p1_id"] == p1_id and r["status"] == "ACCEPT"]
+    if not rows:
+        return pv
+    if not pv:
+        raise SystemExit(f"owner_confirmed_powertrains: {p1_id} has no served price view. Build refused.")
+    prices = {r["price_id"]: r for r in read(os.path.join(ROOT, "registry", "u11_prices.csv"))}
+    key = {(str(r["model_year"]), r["trim_label"]): r for r in rows}
+    trims, hit = [], set()
+    for t in pv.get("trims", []):
+        k = (str(t.get("model_year") or ""), t["label"])
+        r = key.get(k)
+        if r:
+            p = prices.get(r["price_id"])
+            if not p or (p["p1_id"], str(p["model_year"]), p["trim_label"], int(p["price_egp"]), p["status"]) != \
+                    (p1_id, k[0], k[1], int(r["price_egp"]), "ACCEPT") or int(t["price_egp"]) != int(r["price_egp"]):
+                raise SystemExit(f"owner_confirmed_powertrains: {p1_id} {k} price_id {r['price_id']} does not match the accepted price. Build refused.")
+            hit.add(k)
+            t = dict(t, powertrain=r["powertrain"], plug_in={"true": True, "false": False}.get(r["plug_in"]),
+                     powertrain_source=dict(rule="OC-1", provenance=r["provenance"], confirmed_by=r["confirmed_by"],
+                                            confirmed_on=r["confirmed_on"], channel=r["channel"], price_id=r["price_id"],
+                                            statement=r["decision_ref"], printed_on_price_list=False, inferred=False))
+        trims.append(t)
+    missing = set(key) - hit
+    if missing:
+        raise SystemExit(f"owner_confirmed_powertrains rows do not match a served version of {p1_id}: {sorted(missing)}. Build refused.")
     return dict(pv, trims=trims)
 
 

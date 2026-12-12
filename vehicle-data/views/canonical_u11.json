@@ -53964,7 +53964,19 @@
       "issuer": "MANEAST / SOUEAST CEO-supplied list",
       "label": "Highline Plus 1.5L Turbo",
       "model_year": 2027,
-      "powertrain": "Petrol",
+      "plug_in": false,
+      "powertrain": "petrol",
+      "powertrain_source": {
+       "channel": "Ops/Suzy relay",
+       "confirmed_by": "CEO Mega",
+       "confirmed_on": "2026-12-13",
+       "inferred": false,
+       "price_id": "be8698176c21",
+       "printed_on_price_list": false,
+       "provenance": "owner_confirmed",
+       "rule": "OC-1",
+       "statement": "owner_confirmed, CEO Mega, 2026-12-13, via Ops/Suzy relay"
+      },
       "price_egp": 1390000,
       "tier": "A"
      },

@@ -115,5 +115,49 @@
   "attempted": 10,
   "applied": 10,
   "blocked": 0
+ },
+ "change_C": {
+  "id": "OC-1-SOUEAST-S06-HIGHLINE-PLUS-POWERTRAIN",
+  "date": "2026-12-13",
+  "statement": "Owner (CEO Mega) confirmed the Egyptian MY2027 Soueast S06 Highline Plus 1.5L Turbo is PETROL.",
+  "provenance": "owner_confirmed, CEO Mega, 2026-12-13, via Ops/Suzy relay",
+  "scope": {
+   "p1_id": "soueast/s-06",
+   "model_id": "m_000019",
+   "model_year": 2027,
+   "trim": "Highline Plus 1.5L Turbo",
+   "price_id": "be8698176c21",
+   "price_egp": 1390000
+  },
+  "mechanism": "registry/owner_confirmed_powertrains.csv (OC-1, applied by scripts/canonical.py apply_owner_confirmed_powertrains after VP-1; build refuses if a row matches no served version or its price_id/price disagrees with registry/u11_prices.csv)",
+  "served_fields": {
+   "powertrain": "petrol",
+   "plug_in": false,
+   "powertrain_source": {
+    "rule": "OC-1",
+    "provenance": "owner_confirmed",
+    "confirmed_by": "CEO Mega",
+    "confirmed_on": "2026-12-13",
+    "channel": "Ops/Suzy relay",
+    "price_id": "be8698176c21",
+    "statement": "owner_confirmed, CEO Mega, 2026-12-13, via Ops/Suzy relay",
+    "printed_on_price_list": false,
+    "inferred": false
+   }
+  },
+  "served_diff": "views/catalogue-serving.release.json and views/canonical_u11.json: only soueast/s-06 (m_000019) trim 'Highline Plus 1.5L Turbo' changed (powertrain 'Petrol' -> 'petrol', plug_in added, powertrain_source added); release revision 83af234b1d37 -> c2cab6a018d3",
+  "unchanged": [
+   "list price EGP 1,390,000 and SOURCE_PRINTED_DATE basis",
+   "every other trim and model",
+   "model-level powertrains list",
+   "warranty/equipment (no inheritance)"
+  ],
+  "not_done": [
+   "not recorded as printed on the price list (not VP-1)",
+   "not recorded as single-powertrain inference",
+   "no merge, freeze, tag, release, deploy or publish",
+   "base branch not retargeted"
+  ],
+  "test": "tests/test_owner_confirmed_powertrain_20261213.py (5 tests); full suite 64/64"
  }
 }
