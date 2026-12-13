@@ -297,6 +297,21 @@ function typeFromVersionLabels(car: PublicCar, e: Raw): void {
   car.powertrains = [...new Set<Powertrain>([...keep, ...hits])];
 }
 
+/* Accepted scoped powertrain (P2 accepted.powertrains + powertrains_correction). Display rule: where the accepted entry carries BOTH
+   an accepted.powertrains list AND a powertrains_correction record, the website shows the accepted scoped value, not the entry-level
+   (rc1) mix or the S6 registration mix. A split child (e.g. toyota/corolla-hybrid) keeps its own entry and its own fuel.
+   Applied ONLY to the exact allowlisted P2 models below; other models that carry the same pair are findings, not applied
+   (CEO/P2 to confirm before they are added). Canonical vehicle data and trims are never touched. */
+export const ACCEPTED_PT_ALLOWLIST: ReadonlySet<string> = new Set(['m_000261']); // toyota/corolla (petrol); hybrid split child is m_000413
+export function scopedPowertrains(e: Raw, allow: ReadonlySet<string> | null = ACCEPTED_PT_ALLOWLIST): Powertrain[] | null {
+  const a = e?.accepted, accepted: unknown = a?.powertrains, corr = a?.powertrains_correction;
+  if (!Array.isArray(accepted) || !accepted.length || !corr || typeof corr !== 'object' || !Array.isArray(corr.to)) return null;
+  if (allow && !(typeof e.p2_model_id === 'string' && allow.has(e.p2_model_id))) return null;
+  const pt: Record<string, Powertrain> = {petrol:'petrol', diesel:'diesel', hybrid:'hybrid', phev:'phev', reev:'reev', ev:'ev'};
+  const out = [...new Set((accepted as string[]).map(p => pt[p]).filter(Boolean))];
+  return out.length === accepted.length ? out : null; // any unknown value: leave the existing display untouched
+}
+
 const verifiedLaunchDate = (e: Raw): string | null => {
   const d = e?.accepted?.egypt_launch_date;
   return typeof d === 'string' && /^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(d) ? d : null;
@@ -350,6 +365,8 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         } : null;
       }
       typeFromVersionLabels(car, e as Raw);
+      const scoped = scopedPowertrains(e as Raw);
+      if (scoped) car.powertrains = scoped;
       car.launchDate = verifiedLaunchDate(e);
       return car;
     });

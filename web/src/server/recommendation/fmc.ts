@@ -2,6 +2,7 @@ import 'server-only';
 import { selectedBinding, release, type Dataset, type Transport } from '../p1/release';
 import { vehicles, p1DisplaySlug } from '../vehicles/read-model';
 import { log } from '../http/guard';
+import { guardPower } from './power-guard';
 
 /* Find My Car service: drives the P1 transport (P1-RELEASE-T1) exactly as P5-INTEGRATION.md §3 describes.
    P5 adds NO semantics: questions, answers, edits, ranking, copy and the result come from the released P1 code.
@@ -249,7 +250,8 @@ export function execute(briefIn: unknown, locale: Locale) {
   log('reco_result', { result_id: r.result_id, engine_version: r.engine_version, universe_version: r.universe_version, dataset_sha256: r.dataset.sha256,
     transport_version: r.transport_version, locale: r.locale, share_r: r.share.r, mode: r.mode });
   const website = websiteLinks(r);
-  return { view: 'result' as const, brief: nb, result: r, website, photos: resultPhotos(website, locale) };
+  // P5 display guard: model-level hp is shown only when verified for the exact displayed version(s) (power-guard.ts); the released P1 code is untouched.
+  return { view: 'result' as const, brief: nb, result: guardPower(r, ds.U.models), website, photos: resultPhotos(website, locale) };
 }
 
 export function executeShared(token: unknown, locale: Locale) {
