@@ -182,6 +182,19 @@ const fact = (x: Raw, brand: string): P2Fact => ({
   value: normValue(x.value), unit: /U11|conflict/i.test(x.unit ?? '') || PLAIN_UNIT.has(String(x.unit ?? '').trim().toLowerCase()) ? '' : String(x.unit ?? '').trim(),
   scope: scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '), sourceUrl: firstUrl(x.source),
 });
+// AT-174: a Corolla projection is only narrowed when P2 supplies an exact, unambiguous
+// petrol-only fact set. This changes display metadata only; P2 remains authoritative.
+function exactPowertrainProjection(car: PublicCar, e: Raw): Powertrain[] | null {
+  if (car.makeKey !== 'toyota' || car.modelKey !== 'corolla') return null;
+  const specs = (e?.accepted?.specs ?? {}) as Record<string, Raw[]>;
+  const powertrains = (specs.powertrain_class ?? []).map(x => String(x?.value ?? '') + ' ' + String(x?.applicability ?? '')).map(x => x.toLowerCase());
+  const horsepowerScopes = (specs.power_hp ?? []).map(x => String(x?.applicability ?? '').toLowerCase());
+  const petrolOnly = powertrains.length > 0 &&
+    powertrains.every(x => /petrol/.test(x) && !/(hybrid|hev|phev|electric|ev)/.test(x));
+  const hybridHorsepower = horsepowerScopes.some(x => /(hybrid|hev|phev)/.test(x));
+  return petrolOnly && !hybridHorsepower ? ['petrol'] : null;
+}
+
 export function p2Content(e: Raw): P2Content | null {
   const a = e?.accepted ?? {};
   // Same value + unit from several sources is one fact (scopes and sources combined); different values stay separate.
@@ -350,6 +363,8 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         } : null;
       }
       typeFromVersionLabels(car, e as Raw);
+      const exactPowertrains = exactPowertrainProjection(car, e as Raw);
+      if (exactPowertrains) car.powertrains = exactPowertrains;
       car.launchDate = verifiedLaunchDate(e);
       return car;
     });
