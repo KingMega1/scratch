@@ -10,13 +10,23 @@
                              powertrain (ev), NO accepted version of that model is anything else, and the label carries no
                              hybrid / range-extender / plug-in marker. This is the same single-powertrain rule P2 canonical.py
                              already uses; it is never applied to a model that has any non-ev version.
+   basis 'model_evidence': MODEL-ONLY inputs (the model has no accepted version at all) are admitted ONLY with an exact evidence
+                           record (data/registry/bev-model-evidence.json, embedded in the index by the build script): status CONFIRMED_BEV
+                           and at least one evidence URL. No record, NEEDS_EVIDENCE or CONFLICT = not BEV (fail-closed). A model name,
+                           'ev' typing of the model identity, or price availability is never evidence.
+   Exact exclusions (index.excluded, from the same evidence file) override every basis: an excluded model is never BEV.
    Everything else is never BEV: a known non-ev powertrain is excluded as that powertrain; an unknown one is excluded as
    'unknown'; a label that contradicts the data is excluded as 'conflict'. Missing data and model names never make a BEV. */
 
 export type Pt = 'ev' | 'reev' | 'phev' | 'hybrid' | 'petrol' | 'diesel' | 'ice';
-export type Basis = 'trim' | 'model_single';
+export type Basis = 'trim' | 'model_single' | 'model_evidence';
 export interface IndexTrim { year: number | null; label: string; pt: Pt | null }
-export interface IndexModel { slug: string | null; modelPts: Pt[]; trims: IndexTrim[]; /* every version label either dataset (P2 serving, P1 view) lists for the model */ siblings?: string[] }
+export type EvidenceStatus = 'CONFIRMED_BEV' | 'NEEDS_EVIDENCE' | 'CONFLICT';
+export interface BevEvidence { status: EvidenceStatus; urls: string[] }
+export interface BevExclusion { reason: string; url: string; as?: Pt }
+export interface IndexModel { slug: string | null; modelPts: Pt[]; trims: IndexTrim[]; /* every version label either dataset (P2 serving, P1 view) lists for the model */ siblings?: string[];
+  /* exact per-model evidence for model-only admission (bev-model-evidence.json) and exact exclusions; both fail closed when absent */
+  bevEvidence?: BevEvidence; excluded?: BevExclusion }
 export type PtIndex = Record<string, IndexModel>;
 export type Verdict =
   | { bev: true; pt: 'ev'; basis: Basis }
@@ -41,6 +51,7 @@ const NOT_PLAIN_BEV = /\b(reev|erev|phev|hev|mhev|hybrid|dm-?i|dm-?p|range[ -]?e
    hybrid / range-extender / plug-in proves the model is mixed, so the single-powertrain basis is not applied to its untyped versions. */
 export function classifyTrim(m: IndexModel | undefined, trim: { year?: number | null; label?: string | null }, siblings: string[] = []): Verdict {
   if (!m) return { bev: false, pt: null, why: 'unknown' };
+  if (m.excluded) return { bev: false, pt: m.excluded.as ?? null, why: 'conflict' }; // exact, evidence-cited exclusion (e.g. zeekr/9x = SEA Super Hybrid)
   const k = labelKey(trim.label), y = trim.year ?? null;
   const exact = m.trims.filter(t => labelKey(t.label) === k && (t.year === y || t.year == null || y == null));
   const known = [...new Set(exact.map(t => t.pt).filter((p): p is Pt => !!p))];
@@ -56,6 +67,11 @@ export function classifyTrim(m: IndexModel | undefined, trim: { year?: number | 
   // no accepted powertrain of its own
   const anyOther = m.trims.some(t => t.pt && t.pt !== 'ev') || [...siblings, ...(m.siblings ?? [])].some(l => NOT_PLAIN_BEV.test(String(l ?? '')));
   if (m.modelPts.length === 1 && m.modelPts[0] === 'ev' && !anyOther) {
+    if (m.trims.length === 0) { // model-only input: the model identity alone proves nothing, exact evidence is required
+      const ev = m.bevEvidence;
+      if (!(ev && ev.status === 'CONFIRMED_BEV' && ev.urls.length > 0)) return { bev: false, pt: null, why: ev?.status === 'CONFLICT' ? 'conflict' : 'unknown' };
+      return NOT_PLAIN_BEV.test(String(trim.label ?? '')) ? { bev: false, pt: null, why: 'conflict' } : { bev: true, pt: 'ev', basis: 'model_evidence' };
+    }
     return NOT_PLAIN_BEV.test(String(trim.label ?? '')) ? { bev: false, pt: null, why: 'conflict' } : { bev: true, pt: 'ev', basis: 'model_single' };
   }
   return { bev: false, pt: null, why: 'unknown' };

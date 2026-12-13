@@ -155,3 +155,24 @@ test('market catalogue fuel=ev uses the same verified list; price filters and so
   assert.ok(!h.includes('data-model-id="xpeng-g7"') && !h.includes('data-model-id="byd-atto-8"'));
   const s = await page('/en/cars?pt=ev&body=suv'); for (const m of s.matchAll(/data-model-id="([^"]+)"/g)) assert.ok(!['xpeng-g7', 'byd-atto-8'].includes(m[1]));
 });
+
+/* ---------- Zeekr 9X exclusion + model-only evidence (13 Dec 2026) ---------- */
+test('Zeekr 9X (m_000285, SEA Super Hybrid) is absent from the site category in EN and AR; Zeekr 007 and other confirmed model-only BEVs remain', async () => {
+  for (const l of ['en', 'ar']) {
+    const ids = await listed(l);
+    assert.ok(!ids.has('zeekr-9x'), `${l}: zeekr-9x must not be fully electric`);
+    for (const slug of ['zeekr-007', 'tesla-model-y', 'byd-seagull', 'porsche-taycan', 'bmw-ix']) assert.ok(ids.has(slug), `${l}: ${slug}`);
+    // model-only inputs without an exact CONFIRMED_BEV record are not admitted
+    for (const slug of ['xiaomi-su7', 'hyundai-ioniq', 'byd-song-l', 'byd-tang-l', 'arcfox-alpha-t5', 'rehigh-rh6', 'denza-b3', 'bmw-i4']) assert.ok(!ids.has(slug), `${l}: ${slug}`);
+  }
+  const s = await page('/en/cars?pt=ev&brand=zeekr'); assert.ok(!s.includes('data-model-id="zeekr-9x"')); assert.ok(s.includes('data-model-id="zeekr-007"'));
+  const m = await page('/en/market/catalog?fuel=ev'); assert.ok(!m.includes('data-model-id="zeekr-9x"'));
+});
+test('Find My Car Fully electric never returns Zeekr 9X, even when named; real model-only BEVs can still be returned', async () => {
+  for (const budget of [3000000, 6000000, 20000000]) {
+    const j = await api({ op: 'execute', locale: 'en', brief: { ...base, budget, pt: 'bev', shortlist: ['zeekr/9x'] } });
+    assert.ok(!JSON.stringify(cars(j.result).map(c => c.id)).includes('zeekr/9x'), `budget ${budget}`);
+  }
+  const j = await api({ op: 'execute', locale: 'en', brief: { ...base, budget: 20000000, pt: 'bev', shortlist: ['zeekr/007'] } });
+  assert.ok(cars(j.result).some(c => c.id === 'zeekr/007'), 'Zeekr 007 (CONFIRMED_BEV evidence) is still offered');
+});
