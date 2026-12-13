@@ -126,7 +126,11 @@
       price: v.pick.min,
       entry: v.entry.min,
       size: size(m), kind: m.body, premium: premium(m),
-      hp: m.hp && m.hp.length ? Math.max(...m.hp) : null,
+      // AT-174: Highline Plus has no verified horsepower fact. Never borrow the S06
+      // model maximum (355 hp belongs to a different plug-in variant).
+      hp: m.id === 'soueast/s-06' && v.pick && v.pick.label === 'Highline Plus 1.5L Turbo'
+        ? null
+        : (m.hp && m.hp.length ? Math.max(...m.hp) : null),
       warranty: m.warranty_years || null,
       seven: seven(m),
       hybrid: fitPts.includes('hybrid'), ev: fitPts.length > 0 && fitPts.every(p => p === 'ev'), anyEv: fitPts.includes('ev'),
