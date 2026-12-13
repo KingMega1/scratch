@@ -185,6 +185,13 @@ test('customer-visible source names carry no internal provenance notes; the name
  assert.equal(V.customerSource('GB Auto official distributor list (CEO-supplied)'),'GB Auto official distributor list');
  assert.ok(seen.has('GB Auto official distributor list'));
 });
+test('exact MANEAST / SOUEAST issuer string displays without the CEO-supplied note (display only; no broad stripping)',()=>{
+ assert.equal(V.customerSource('MANEAST / SOUEAST CEO-supplied list'),'MANEAST / SOUEAST price list');
+ assert.equal(V.customerSource(' MANEAST / SOUEAST CEO-supplied list '),'MANEAST / SOUEAST price list');
+ assert.equal(V.customerSource('Other issuer CEO-supplied list'),'Other issuer CEO-supplied list');
+ assert.equal(V.customerSource('MANEAST / SOUEAST CEO-supplied list extra'),'MANEAST / SOUEAST CEO-supplied list extra');
+ assert.equal(V.customerSource('Soueast Egypt price list, issuer logo not shown (CEO-supplied)'),'Soueast Egypt price list, issuer logo not shown');
+});
 
 test('November CEO intake reaches browse prices with exact provenance and distinct JAECOO variants',()=>{
  assert.equal(release.release_id,'P2-CEO-CONFIRMED-20261102-R1');

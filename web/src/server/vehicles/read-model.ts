@@ -30,6 +30,8 @@ const SOURCE_NAME: Record<string, string> = { contactcars: 'ContactCars', egycar
 /* Customer-facing source names. P2 issuer/credit strings can carry internal provenance notes (who supplied a list, how it
    was transcribed); the named issuer is kept exactly, the internal annotation is not shown. Nothing is renamed or inferred. */
 export function customerSource(s: string): string {
+  // The exact official MANEAST / SOUEAST issuer string (P2 keeps it verbatim); shown without the internal provenance note.
+  if (s.trim() === 'MANEAST / SOUEAST CEO-supplied list') return 'MANEAST / SOUEAST price list';
   return s
     .replace(/^CEO explicit price adjustment to\s+/i, '')
     .replace(/\s*;\s*CEO-supplied official list/gi, '')
