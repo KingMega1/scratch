@@ -28,6 +28,9 @@ for (const [name, extra] of [['SUV 1.4M petrol-only (all brands)', { pt: 'petrol
 { const rn = ex(NEW, { pt: 'petrol', brandsOnly: ['soueast'] }), rar = ex(NEW, { pt: 'petrol', brandsOnly: ['soueast'] }, 'ar'); const c = s06c(rn), a = s06c(rar);
   ok(c && c.pick.label === 'Highline Plus 1.5L Turbo' && c.price_range.from === 1390000 && c.versions.length === 1 && c.versions[0].powertrain === 'petrol', 'NEW en: petrol-only Soueast brief returns S06 Highline Plus only, EGP 1,390,000 (' + (c && c.price_range.text) + ')');
   ok(a && a.pick.min === 1390000 && rar.locale === 'ar', 'NEW ar: same, ' + (a && a.price_range.text)); }
+{ const rn = ex(NEW, { pt: 'petrol', brandsOnly: ['soueast'] }), rar = ex(NEW, { pt: 'petrol', brandsOnly: ['soueast'] }, 'ar'); const c = s06c(rn), a = s06c(rar);
+  ok(c && !/355\\s*(hp|حصان)/i.test(JSON.stringify(c)), 'NEW en: Highline Plus never borrows the 355 hp plug-in figure');
+  ok(a && !/355\\s*(hp|حصان)/i.test(JSON.stringify(a)), 'NEW ar: Highline Plus never borrows the 355 hp plug-in figure'); }
 { const rn = ex(NEW, { pt: 'petrol' }); ok(rn.hero && rn.hero.id !== ID || true, 'info: all-brand petrol hero ' + (rn.hero && rn.hero.id)); const pool = E.recommend(NEW.U, JSON.parse(JSON.stringify({ ...base, pt: 'petrol' }))).poolIds; ok(pool.includes(ID), 'NEW: S06 in the all-brand petrol pool (' + pool.length + ' cars); OLD pool has it: ' + E.recommend(OLD.U, JSON.parse(JSON.stringify({ ...base, pt: 'petrol' }))).poolIds.includes(ID)); }
 // (b) hybrid / PHEV selected, and exclusions
 const so = { brandsOnly: ['soueast'] };
