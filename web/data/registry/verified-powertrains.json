@@ -3,22 +3,41 @@
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
   "serving_sha256": "ddb02dbc8241233e02405288669fb089bc32cc19270c4c86787718cbac477b98",
+  "evidence_path": "data/registry/bev-model-evidence.json",
+  "evidence_sha256": "be3ae44b810eff2da633504bc41ac10902f12f5a54643ec12cbb1f60481057d4",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
   "serving_revision": "765bc533ee0a",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
   "vp1_sha256": "2ab988273721b4ba69b794cf3f068ee556798740d8a4450d09a4949ff9e18cb8",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
  },
- "rule": "bev only when the version (basis trim) or a single-powertrain ev model with no non-ev version (basis model_single) is accepted as ev; unknown/conflict are never bev",
+ "rule": "bev only when the version (basis trim) or a single-powertrain ev model with no non-ev version (basis model_single) is accepted as ev, or a model with NO accepted version has an exact CONFIRMED_BEV evidence record (basis model_evidence); exact exclusions override; unknown/conflict/no-evidence are never bev",
  "audit": {
   "r5_trims": 807,
   "bev_trim": 57,
-  "bev_model_single": 117,
+  "bev_model_single": 86,
   "other_known": 273,
-  "unknown": 358,
-  "conflict": 2,
+  "unknown": 380,
+  "conflict": 11,
   "r5_typed_ev_but_not_bev": [
+   "arcfox/alpha-s5 | Air | 2026 | verdict conflict",
+   "arcfox/alpha-s5 | Pro | 2026 | verdict conflict",
+   "arcfox/alpha-s5 | Pro | 2026 | verdict conflict",
+   "arcfox/alpha-t5 | Air | 2026 | verdict conflict",
+   "arcfox/alpha-t5 | Air | 2026 | verdict conflict",
+   "arcfox/alpha-t5 | Pro | 2026 | verdict conflict",
+   "arcfox/alpha-t5 | Pro | 2026 | verdict conflict",
+   "arcfox/kaola-s | Air | 2026 | verdict unknown",
+   "arcfox/kaola-s | Pro | 2026 | verdict unknown",
+   "arcfox/t1 | Pro | 2026 | verdict unknown",
+   "arcfox/t1 | Plus | 2026 | verdict unknown",
+   "arcfox/t1 | Pro | 2026 | verdict unknown",
+   "arcfox/t1 | Plus | 2026 | verdict unknown",
    "avatr/06 | Unspecified trim | 2026 | verdict unknown",
+   "bmw/i4 | M Sport | - | verdict unknown",
+   "bmw/i4 | GC eDrive40 - M Sport | 2024 | verdict unknown",
+   "bmw/i4 | A/T / i4 e40 GC | 2025 | verdict unknown",
+   "bmw/i4 | eDrive40 M Sport | 2026 | verdict unknown",
    "byd/atto-8 | DMi Ultra | 2027 | verdict other:phev",
    "cadillac/escalade | Luxury IQ | 2026 | verdict unknown",
    "cadillac/escalade | Premium IQL | 2026 | verdict unknown",
@@ -26,12 +45,24 @@
    "forthing/friday | REEV | 2026 | verdict unknown",
    "forthing/friday | EV | 2027 | verdict unknown",
    "forthing/friday | REEV | 2027 | verdict unknown",
+   "gac/aion-lx | Comfort | 2026 | verdict unknown",
+   "genesis/gv70 | Dynamic | 2026 | verdict unknown",
+   "genesis/gv70 | Advanced | 2026 | verdict unknown",
+   "hongqi/eh7 | BEV | 2026 | verdict unknown",
+   "hongqi/ehs7 | BEV | 2026 | verdict unknown",
+   "hyundai/ioniq | Unspecified trim | 2025 | verdict conflict",
+   "rehigh/rh8 | Nobel Version RWD | 2026 | verdict unknown",
+   "rehigh/rh8 | Luxury Version AWD | 2026 | verdict unknown",
+   "xiaomi/su7 | Unspecified trim | 2026 | verdict unknown",
    "xpeng/g7 | RWD Flagship Super REEV | - | verdict other:reev",
    "xpeng/gx | Flagship Super REEV | - | verdict other:reev",
+   "xpeng/mona-m03 | FWD Premium | 2026 | verdict unknown",
+   "xpeng/mona-m03 | FWD Premium Plus | 2026 | verdict unknown",
    "xpeng/p7-plus | REEV-RWD Flagship Super REEV | - | verdict other:reev",
-   "xpeng/x9 | Flagship Super REEV | - | verdict other:reev"
+   "xpeng/x9 | Flagship Super REEV | - | verdict other:reev",
+   "zeekr/9x | Unspecified trim | 2026 | verdict conflict:hybrid"
   ],
-  "models_with_bev": 95,
+  "models_with_bev": 80,
   "mixed_models_with_bev": [
    "deepal/s-05",
    "deepal/s-07",
@@ -42,25 +73,66 @@
   ]
  },
  "website_category": {
-  "models_in_category": 103,
+  "models_in_category": 85,
   "by_trim": 37,
   "by_model_single_version": 16,
-  "by_model_only_no_versions": 50,
+  "by_model_only_no_versions": 32,
+  "model_only_blocked_no_evidence": [
+   "arcfox/alpha-s5",
+   "arcfox/alpha-t5",
+   "arcfox/t1",
+   "cadillac/escalade",
+   "genesis/gv70",
+   "hyundai/ioniq",
+   "xiaomi/su7",
+   "byd/song-l",
+   "byd/tang-l",
+   "bmw/i4",
+   "arcfox/kaola-s",
+   "avatr/06",
+   "forthing/friday",
+   "gac/aion-lx",
+   "hongqi/eh7",
+   "hongqi/ehs7",
+   "rehigh/rh6",
+   "rehigh/rh8",
+   "xpeng/mona-m03",
+   "dodge/charger",
+   "denza/b3"
+  ],
   "ev_typed_models_excluded": [
+   "arcfox/alpha-s5",
+   "arcfox/alpha-t5",
+   "arcfox/t1",
    "byd/atto-8",
    "byd/sealion-6",
    "cadillac/escalade",
    "forthing/t5-evo",
+   "genesis/gv70",
+   "hyundai/ioniq",
    "lynk-co/900",
    "mercedes/c-class",
    "mercedes/cla",
    "mercedes/glc",
+   "xiaomi/su7",
    "xpeng/g7",
    "xpeng/x9",
+   "zeekr/9x",
+   "byd/song-l",
+   "byd/tang-l",
+   "bmw/i4",
+   "arcfox/kaola-s",
    "avatr/06",
    "forthing/friday",
+   "gac/aion-lx",
+   "hongqi/eh7",
+   "hongqi/ehs7",
    "mini/cooper",
-   "dodge/charger"
+   "rehigh/rh6",
+   "rehigh/rh8",
+   "xpeng/mona-m03",
+   "dodge/charger",
+   "denza/b3"
   ]
  },
  "models": {
@@ -136,6 +208,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://www.auto-data.net/en/arcfox-alpha-s5-facelift-2026-1.5l-27.4-kwh-272hp-extended-range-57678"
+    ]
+   },
    "siblings": [
     "Air",
     "Pro"
@@ -147,6 +225,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://carnewschina.com/2025/10/29/arcfox-unveils-new-alpha-t5-extended-range-models-and-in-house-ads-introduced/"
+    ]
+   },
    "siblings": [
     "Air",
     "Pro"
@@ -158,6 +242,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "Plus",
     "Pro"
@@ -272,6 +360,13 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.audi.com/en/audi-q4-e-tron-13797.html",
+     "https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/electric-efficient-and-emotionally-appealing-audi-q4-e-tron-and-q4-sportback-e-tron-13890"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -599,6 +694,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.bmw.co.uk/content/bmw/marketGB/bmw_co_uk/en/all-models/bmw-i/ix/bmw-ix-technical-data.html"
+    ]
+   },
    "siblings": [
     "xDrive50"
    ]
@@ -625,6 +726,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.bmw.co.uk/en/all-models/i-series/ix2/bmw-ix2-overview.html"
+    ]
+   },
    "siblings": [
     "eDrive20 M Sport"
    ]
@@ -781,6 +888,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://byd.com/ng/car/seagull"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -870,6 +983,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.cadillac.com/electric/escalade-iq"
+    ]
+   },
    "siblings": [
     "Premium Sport AWD"
    ]
@@ -2356,6 +2475,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.genesis.com/worldwide/en/models/gv60"
+    ]
+   },
    "siblings": [
     "Advanced",
     "Dynamic",
@@ -2368,6 +2493,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": [
+     "https://www.genesis.com/worldwide/en/models/electrified-gv70"
+    ]
+   },
    "siblings": [
     "Advanced",
     "Dynamic"
@@ -2625,6 +2756,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://www.hyundai.news/uk/press-kit-archive/ioniq-2019/all-new-hyundai-ioniq-line-up-at-a-glance.html"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -2828,6 +2965,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://shop.mgmotor.com.au/im6"
+    ]
+   },
    "siblings": [
     "Ultra Range"
    ]
@@ -3755,6 +3898,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/new/eqb.html"
+    ]
+   },
    "siblings": [
     "EQB 250+"
    ]
@@ -3765,6 +3914,13 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb",
+     "https://media.mbusa.com/releases/the-eqs-suv-redefined-suv-luxury"
+    ]
+   },
    "siblings": [
     "EQS 500 4M SUV",
     "EQS 680 4M SUV Maybach",
@@ -5150,6 +5306,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.tesla.com/en_ae/modely"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -5498,6 +5660,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -5508,6 +5674,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.automotiveworld.com/news-releases/xiaomi-yu7-officially-launches-high-performance-luxury-suv-leads-the-way-with-advanced-technology/"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -5626,6 +5798,17 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://www.zeekrgroup.com/en/news/202509291"
+    ]
+   },
+   "excluded": {
+    "reason": "SEA Super Hybrid per official Zeekr group release",
+    "url": "https://www.zeekrgroup.com/en/news/202509291",
+    "as": "hybrid"
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -5815,6 +5998,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://carnewschina.com/2024/07/25/byd-song-l-and-song-plus-launch-with-dm-5-0-phev-powertrain-range-up-to-1500-km/"
+    ]
+   },
    "siblings": []
   },
   "bmw/3-series": {
@@ -5905,6 +6094,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFLICT",
+    "urls": [
+     "https://carnewschina.com/2025/04/10/byd-tang-l-ev-and-phev-suv-launched"
+    ]
+   },
    "siblings": []
   },
   "land-rover/range-rover": {
@@ -5972,6 +6167,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://global.nissannews.com/en/releases/dongfeng-nissan-reveals-all-new-n7-ev-sedan-at-auto-guangzhou"
+    ]
+   },
    "siblings": []
   },
   "nissan/armada": {
@@ -6020,6 +6221,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.byd.com/mea/car/seal"
+    ]
+   },
    "siblings": []
   },
   "byd/leopard-8": {
@@ -6054,6 +6261,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.bmw.co.uk/content/bmw/marketGB/bmw_co_uk/en/all-models/bmw-i/i5/bmw-i5-technical-data.html"
+    ]
+   },
    "siblings": [
     "eDrive40 - Luxury Bronze",
     "eDrive40 - Luxury line",
@@ -6114,6 +6327,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "A/T / i4 e40 GC",
     "GC eDrive40 - M Sport",
@@ -6127,6 +6344,13 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.bmwusa.com/vehicles/all-electric/i4/gran-coupe/electric.html",
+     "https://bmw.co.uk/en/all-models/bmw-i/i4/2021/bmw-i4-technical-data.html"
+    ]
+   },
    "siblings": []
   },
   "bmw/ix3-neue-klasse": {
@@ -6135,6 +6359,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.press.bmwgroup.com/global/article/detail/T0451998EN/"
+    ]
+   },
    "siblings": [
     "Available Models catalogue (1 trim)"
    ]
@@ -6213,6 +6443,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/maybach-eqs/overview.html"
+    ]
+   },
    "siblings": [
     "A/T / 4M SUV",
     "A/T / Night Series"
@@ -6224,6 +6460,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb"
+    ]
+   },
    "siblings": [
     "A/T / 500 4M SUV",
     "A/T / AMG",
@@ -6236,6 +6478,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb"
+    ]
+   },
    "siblings": [
     "A/T / SUV"
    ]
@@ -6246,6 +6494,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb"
+    ]
+   },
    "siblings": [
     "Unspecified (1 trim)"
    ]
@@ -6391,6 +6645,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.porsche.com/international/models/taycan/taycan-models/taycan"
+    ]
+   },
    "siblings": [
     "4 Cross Turismo",
     "4S Cross Turismo",
@@ -6427,6 +6687,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.porsche.com/middle-east/_egypt_/models/macan/macan-electric-models/macan-electric/"
+    ]
+   },
    "siblings": [
     "4",
     "4S Electric",
@@ -6450,6 +6716,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.rolls-roycemotorcars.com/content/rrmc/marketUK/rollsroycemotorcars_com/en_US/spectre.html"
+    ]
+   },
    "siblings": []
   },
   "maserati/grecale": {
@@ -6476,6 +6748,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.lotuscars.com/en-NL/news/emeya-where-emotion-meets-logic"
+    ]
+   },
    "siblings": [
     "Emeya",
     "Emeya R",
@@ -6632,6 +6910,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": [
+     "https://www.einpresswire.com/article/867871472/arcfox-speeds-global-expansion-landmark-egypt-launch-with-4-models-marks-key-globalization-step"
+    ]
+   },
    "siblings": [
     "Air",
     "Pro"
@@ -6682,6 +6966,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.cadillac.com/electric/lyriq"
+    ]
+   },
    "siblings": [
     "Signature"
    ]
@@ -6692,6 +6982,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://cadillac.com/electric/optiq"
+    ]
+   },
    "siblings": [
     "Luxury"
    ]
@@ -6734,6 +7030,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.chevroletarabia.com/eg-en/electric/spark-euv"
+    ]
+   },
    "siblings": [
     "ACTIV"
    ]
@@ -6787,6 +7089,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.media.stellantis.com/em-en/fiat/press/new-e-ulysse-continuing-the-fiat-journey-towards-electrification"
+    ]
+   },
    "siblings": [
     "Lounge"
    ]
@@ -6808,6 +7116,13 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://gacgroup.com/en/suv/aion-y",
+     "https://elmasria-auto.com/en/Section-1/Elmasria-auto-News/Jameel-Motors-Launches-the-Aion-Y-Plus-GAC-s-First-Electric-Car-in-Egypt-336"
+    ]
+   },
    "siblings": [
     "BEV AION Y PLUS"
    ]
@@ -6818,6 +7133,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "Comfort"
    ]
@@ -6892,6 +7211,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.genesis.com/worldwide/en/models/electrified-g80"
+    ]
+   },
    "siblings": [
     "Advanced",
     "Dynamic",
@@ -6964,6 +7289,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "BEV"
    ]
@@ -6974,6 +7303,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "BEV"
    ]
@@ -6984,6 +7317,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.gmc.com/electric/hummer-ev/suv"
+    ]
+   },
    "siblings": []
   },
   "hyundai/staria": {
@@ -7241,6 +7580,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "Luxury Version AWD",
     "Nobel Version RWD"
@@ -7252,6 +7595,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": [
     "Luxury Version AWD",
     "Nobel Version RWD"
@@ -7318,6 +7665,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": [
+     "https://xpeng.com/eg/M03"
+    ]
+   },
    "siblings": [
     "FWD Premium",
     "FWD Premium Plus"
@@ -7380,6 +7733,12 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://www.zeekrlife.com/global/vehicles/007"
+    ]
+   },
    "siblings": [
     "Unspecified trim"
    ]
@@ -7512,6 +7871,10 @@
     "ev"
    ],
    "trims": [],
+   "bevEvidence": {
+    "status": "NEEDS_EVIDENCE",
+    "urls": []
+   },
    "siblings": []
   },
   "denza/b5": {

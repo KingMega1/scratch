@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { classifyTrim, normPt, isMixed, bevTrims } from '../../src/lib/vehicles/verified-powertrain.ts';
 import { bevDataset, engineBrief, isBevBrief, bevModelIds, BEV_PT } from '../../src/lib/recommendation/bev-dataset.ts';
@@ -43,7 +44,7 @@ test('taxonomy: reuses the site powertrain set (ev | reev | phev | hybrid | petr
 test('real BEV is included (explicit version typing and single-powertrain model)', () => {
   assert.deepEqual(verdictOf('hyundai/ioniq-5', byId['hyundai/ioniq-5'].trims[0]).bev, true);
   const seagull = byId['byd/seagull'].trims[0];
-  assert.deepEqual(verdictOf('byd/seagull', seagull), { bev: true, pt: 'ev', basis: 'model_single' });
+  assert.deepEqual(verdictOf('byd/seagull', seagull), { bev: true, pt: 'ev', basis: 'model_evidence' }); // model-only: admitted by its exact evidence record
   const explicit = idx['hyundai/ioniq-5'].trims[0];
   assert.deepEqual(classifyTrim(idx['hyundai/ioniq-5'], explicit), { bev: true, pt: 'ev', basis: 'trim' });
 });
@@ -100,6 +101,59 @@ test('index audit counts: verified BEV vs unknown vs other, and the mixed models
   assert.ok(a.bev_trim > 0 && a.bev_model_single > 0 && a.unknown > 0 && a.conflict > 0);
   assert.deepEqual(new Set(a.mixed_models_with_bev), new Set(['deepal/s-05', 'deepal/s-07', 'forthing/s7', 'forthing/t5', 'geely/ex5', 'xpeng/p7-plus']));
   assert.equal(a.models_with_bev, bevModelIds(ds, idx).length);
+});
+
+/* ---------- exact exclusion + model-only evidence (13 Dec 2026) ---------- */
+const evFile = JSON.parse(fs.readFileSync(new URL('../../data/registry/bev-model-evidence.json', import.meta.url)));
+const modelOnly = Object.entries(idx).filter(([, m]) => m.trims.length === 0);
+test('Zeekr 9X (m_000285) is excluded from the verified BEV set: every label, the index, the engine view, with the cited reason', () => {
+  const m = idx['zeekr/9x'];
+  assert.equal(m.excluded.reason, 'SEA Super Hybrid per official Zeekr group release');
+  assert.equal(m.excluded.url, 'https://www.zeekrgroup.com/en/news/202509291');
+  assert.equal(evFile.exclusions['zeekr/9x'].model_id, 'm_000285');
+  for (const label of ['', 'Unspecified trim', 'Anything', 'EV']) assert.equal(classifyTrim(m, { year: 2026, label }, ['Unspecified trim']).bev, false, label);
+  assert.ok(!bevModelIds(ds, idx).includes('zeekr/9x'));
+  // Find My Car: even when the buyer names it, with every budget, the engine never returns it
+  for (const budget of [3000000, 6000000, 20000000]) {
+    const r = run({ budget, budgetMode: 'max', shortlist: ['zeekr/9x'] });
+    assert.ok(!JSON.stringify(r).includes('zeekr/9x') || !cars(r).some(c => c.id === 'zeekr/9x'), 'Zeekr 9X returned for a BEV-only brief');
+    assert.ok(!cars(r).some(c => c.id === 'zeekr/9x'));
+  }
+  for (const t of dsBev.U.models.find(x => x.id === 'zeekr/9x').trims) assert.notEqual(t.pt, 'ev', 'the engine view never types a 9X version as ev');
+  // a hand-built index proves the exclusion beats every basis (typed trim, single-powertrain model, model evidence)
+  const ex = { excluded: { reason: 'x', url: 'u' } };
+  assert.equal(classifyTrim({ slug: null, modelPts: ['ev'], trims: [{ year: 1, label: 'A', pt: 'ev' }], ...ex }, { year: 1, label: 'A' }).bev, false);
+  assert.equal(classifyTrim({ slug: null, modelPts: ['ev'], trims: [], bevEvidence: { status: 'CONFIRMED_BEV', urls: ['u'] }, ...ex }, { label: '' }).bev, false);
+});
+test('real BEVs are still included, with the reason that admits them', () => {
+  for (const id of ['tesla/model-y', 'byd/seagull', 'zeekr/007', 'porsche/taycan', 'bmw/ix', 'chevrolet/spark-euv', 'mercedes/eqb']) assert.equal(classifyTrim(idx[id], { label: '' }).bev, true, id);
+  assert.equal(classifyTrim(idx['hyundai/ioniq-5'], idx['hyundai/ioniq-5'].trims[0]).bev, true); // typed version
+  assert.ok(bevModelIds(ds, idx).includes('hyundai/ioniq-5'));
+});
+test('model-only fallback is fail-closed: no exact CONFIRMED_BEV record = not admitted (no record, NEEDS_EVIDENCE, CONFLICT, record without URL)', () => {
+  const base = { slug: null, modelPts: ['ev'], trims: [] };
+  assert.deepEqual(classifyTrim(base, { label: '' }), { bev: false, pt: null, why: 'unknown' });
+  assert.equal(classifyTrim({ ...base, bevEvidence: { status: 'NEEDS_EVIDENCE', urls: [] } }, { label: '' }).bev, false);
+  assert.equal(classifyTrim({ ...base, bevEvidence: { status: 'CONFLICT', urls: ['u'] } }, { label: '' }).why, 'conflict');
+  assert.equal(classifyTrim({ ...base, bevEvidence: { status: 'CONFIRMED_BEV', urls: [] } }, { label: '' }).bev, false);
+  assert.deepEqual(classifyTrim({ ...base, bevEvidence: { status: 'CONFIRMED_BEV', urls: ['https://x'] } }, { label: '' }), { bev: true, pt: 'ev', basis: 'model_evidence' });
+  // a model-only model with ev identity, a "Electric/e-tron/EV" name and a price elsewhere is still not BEV without the record
+  assert.equal(classifyTrim({ ...base }, { label: 'EV' }).bev, false);
+});
+test('evidence file audit: 50 model-only inputs, 32 CONFIRMED_BEV / 12 NEEDS_EVIDENCE / 6 CONFLICT; the index embeds the file exactly', () => {
+  const ms = Object.values(evFile.models), by = s => ms.filter(x => x.status === s).length;
+  assert.equal(ms.length, 50); assert.equal(by('CONFIRMED_BEV'), 32); assert.equal(by('NEEDS_EVIDENCE'), 12); assert.equal(by('CONFLICT'), 6);
+  for (const [id, e] of Object.entries(evFile.models)) {
+    assert.ok(idx[id] && idx[id].trims.length === 0, `${id} is a model-only index entry`);
+    assert.deepEqual(idx[id].bevEvidence, { status: e.status, urls: e.evidence.map(x => x.url) }, id);
+    if (e.status === 'CONFIRMED_BEV') assert.ok(e.evidence.length && e.evidence.every(x => /^https:\/\//.test(x.url) && x.states.length > 10), `${id} has exact cited evidence`);
+    assert.equal(classifyTrim(idx[id], { label: '' }).bev, e.status === 'CONFIRMED_BEV' && !evFile.exclusions[id], id);
+  }
+  // every model-only model that is admitted has a CONFIRMED_BEV record; none is admitted without one
+  for (const [id, m] of modelOnly) if (classifyTrim(m, { label: '' }).bev) assert.equal(evFile.models[id]?.status, 'CONFIRMED_BEV', id);
+  assert.equal(modelOnly.filter(([, m]) => classifyTrim(m, { label: '' }).bev).length, 32);
+  assert.equal(doc.website_category.models_in_category, 85); assert.equal(doc.website_category.by_model_only_no_versions, 32);
+  assert.equal(doc.source.evidence_sha256, createHash('sha256').update(fs.readFileSync(new URL('../../data/registry/bev-model-evidence.json', import.meta.url))).digest('hex'), 'index is built from the committed evidence file');
 });
 
 /* ---------- Find My Car filter (real engine, real dataset) ---------- */

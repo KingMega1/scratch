@@ -1,0 +1,692 @@
+{
+ "schema": "carindex.bev_model_evidence/v1",
+ "checked_utc": "2026-12-13",
+ "purpose": "Exact per-model evidence for the \"model-only\" Fully electric (EV) admission: a model with no accepted/priced version is admitted ONLY with status CONFIRMED_BEV and at least one evidence URL. Anything else (NEEDS_EVIDENCE, CONFLICT, absent) stays out (fail-closed). Price availability and model names are never evidence.",
+ "status_values": {
+  "CONFIRMED_BEV": "an OEM (or OEM-issued) page states the model is battery-electric",
+  "NEEDS_EVIDENCE": "no exact evidence found",
+  "CONFLICT": "evidence of a hybrid / plug-in / range-extender powertrain, or a nameplate that mixes powertrains"
+ },
+ "exclusions": {
+  "zeekr/9x": {
+   "model_id": "m_000285",
+   "reason": "SEA Super Hybrid per official Zeekr group release",
+   "url": "https://www.zeekrgroup.com/en/news/202509291",
+   "quote": "debuts the SEA Super Hybrid system with up to 1,000 kW of power",
+   "as": "hybrid"
+  }
+ },
+ "models": {
+  "arcfox/alpha-s5": {
+   "model_id": "m_000028",
+   "brand": "Arcfox",
+   "model": "Alpha S5",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.auto-data.net/en/arcfox-alpha-s5-facelift-2026-1.5l-27.4-kwh-272hp-extended-range-57678",
+     "states": "third-party spec database lists an Alpha S5 facelift 2026 1.5L 27.4 kWh 272 hp extended-range version beside the battery versions (no OEM page found)"
+    }
+   ],
+   "note": "Nameplate also covers an extended-range version in China; the Egyptian version list is not verified, so it stays out."
+  },
+  "arcfox/alpha-t5": {
+   "model_id": "m_000029",
+   "brand": "Arcfox",
+   "model": "Alpha T5",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://carnewschina.com/2025/10/29/arcfox-unveils-new-alpha-t5-extended-range-models-and-in-house-ads-introduced/",
+     "states": "Arcfox unveils new Alpha T5 extended-range models (EREV) beside the battery models (third-party report of the OEM unveiling)"
+    }
+   ],
+   "note": "Mixed nameplate (battery + extended-range)."
+  },
+  "arcfox/t1": {
+   "model_id": "m_000030",
+   "brand": "Arcfox",
+   "model": "T1",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "No OEM page found that states battery-only; the Egypt launch release (BAIC INTL, EIN Presswire 17 Nov 2025) calls T1 a \"crossover SUV\" with no powertrain."
+  },
+  "audi/q4-e-tron": {
+   "model_id": "m_000037",
+   "brand": "Audi",
+   "model": "Q4 e-Tron",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.audi.com/en/audi-q4-e-tron-13797.html",
+     "states": "Audi page: Q4 SUV e-tron / Q4 Sportback e-tron are \"first purely electric cars in the compact segment\" (archived 2021 entry); models listed under \"Electric\""
+    },
+    {
+     "url": "https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/electric-efficient-and-emotionally-appealing-audi-q4-e-tron-and-q4-sportback-e-tron-13890",
+     "states": "Audi press: platform \"designed as electric-only\"; \"first compact electric SUVs from the brand with the Four Rings\""
+    }
+   ],
+   "note": ""
+  },
+  "bmw/ix": {
+   "model_id": "m_000055",
+   "brand": "BMW",
+   "model": "iX",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.bmw.co.uk/content/bmw/marketGB/bmw_co_uk/en/all-models/bmw-i/ix/bmw-ix-technical-data.html",
+     "states": "BMW UK iX technical data: \"100% electric. Up to 426 miles range\"; \"Powertrain type: Electric\"; battery capacity listed; CO2 0"
+    }
+   ],
+   "note": ""
+  },
+  "bmw/ix2": {
+   "model_id": "m_000057",
+   "brand": "BMW",
+   "model": "iX2",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.bmw.co.uk/en/all-models/i-series/ix2/bmw-ix2-overview.html",
+     "states": "BMW UK: \"The BMW iX2 is a battery electric vehicle requiring mains electricity for charging\"; \"the fully electric BMW iX2\""
+    }
+   ],
+   "note": ""
+  },
+  "byd/seagull": {
+   "model_id": "m_000067",
+   "brand": "BYD",
+   "model": "Seagull",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://byd.com/ng/car/seagull",
+     "states": "BYD Seagull page: Blade Battery; built on e-Platform 3.0 with a body structure \"exclusive to pure electric vehicles\""
+    }
+   ],
+   "note": "BYD Egypt launch release (byd.com/mea) does not name the Seagull; evidence is the BYD global/Nigeria model page."
+  },
+  "cadillac/escalade-iq": {
+   "model_id": "m_000071",
+   "brand": "Cadillac",
+   "model": "Escalade IQ",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.cadillac.com/electric/escalade-iq",
+     "states": "Cadillac: \"This electric SUV was built from the ground up on our proprietary EV architecture\"; \"Engineered specifically for electric propulsion\""
+    }
+   ],
+   "note": ""
+  },
+  "genesis/gv60": {
+   "model_id": "m_000141",
+   "brand": "Genesis",
+   "model": "GV60",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.genesis.com/worldwide/en/models/gv60",
+     "states": "Genesis worldwide: GV60 fully electric, 84.0 kWh battery, single/dual motor versions"
+    }
+   ],
+   "note": ""
+  },
+  "genesis/gv70": {
+   "model_id": "m_000142",
+   "brand": "Genesis",
+   "model": "GV70",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.genesis.com/worldwide/en/models/electrified-gv70",
+     "states": "Genesis worldwide: ELECTRIFIED GV70 is electric (84.0 kWh battery, dual motor AWD)"
+    }
+   ],
+   "note": "The evidence is for the separately named \"Electrified GV70\"; this model id is the plain \"GV70\" nameplate, which Genesis also sells with combustion engines. No exact evidence that the Egyptian GV70 is the electric one."
+  },
+  "hyundai/ioniq": {
+   "model_id": "m_000154",
+   "brand": "Hyundai",
+   "model": "Ioniq",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.hyundai.news/uk/press-kit-archive/ioniq-2019/all-new-hyundai-ioniq-line-up-at-a-glance.html",
+     "states": "Hyundai: \"IONIQ is available in Hybrid, Plug-In and Electric versions\"; \"the world's first car which offers three electrified powertrains: hybrid, electric and plug-in hybrid\""
+    }
+   ],
+   "note": "The Ioniq nameplate (not Ioniq 5/6) is a mixed hybrid / plug-in / electric nameplate."
+  },
+  "im/im-6": {
+   "model_id": "m_000160",
+   "brand": "IM",
+   "model": "IM 6",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://shop.mgmotor.com.au/im6",
+     "states": "MG Motor Australia (MG-branded IM6): \"IM6 models are powered by a 75kWh or 100kWh\" battery; NEDC range up to 670 km"
+    }
+   ],
+   "note": "Egypt distribution (Al Mansour) not covered by an OEM page we could open; same model, MG-branded market page."
+  },
+  "mercedes/eqb": {
+   "model_id": "m_000198",
+   "brand": "Mercedes-Benz",
+   "model": "EQB",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/new/eqb.html",
+     "states": "Mercedes-Benz Egypt: \"Powerful, all-electric: the new EQB ...\"; \"The electric drive of the EQB\"; CO2 emissions 0 g/km"
+    }
+   ],
+   "note": ""
+  },
+  "mercedes/eqs-suv": {
+   "model_id": "m_000199",
+   "brand": "Mercedes-Benz",
+   "model": "EQS SUV",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb",
+     "states": "Mercedes-Benz Egypt release: \"introduces its fully electric vehicle range in Egypt\" and names the EQS SUV"
+    },
+    {
+     "url": "https://media.mbusa.com/releases/the-eqs-suv-redefined-suv-luxury",
+     "states": "Mercedes-Benz USA: \"The EQS SUV is the first all-electric premium SUV from Mercedes-EQ\""
+    }
+   ],
+   "note": ""
+  },
+  "tesla/model-y": {
+   "model_id": "m_000259",
+   "brand": "Tesla",
+   "model": "Model Y",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.tesla.com/en_ae/modely",
+     "states": "Tesla (UAE site): Model Y is \"a midsize electric SUV with award-winning safety\""
+    }
+   ],
+   "note": "No Egypt Tesla page exists; evidence is the Tesla Middle East model page."
+  },
+  "xiaomi/su7": {
+   "model_id": "m_000277",
+   "brand": "Xiaomi",
+   "model": "SU7",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "Only third-party reports found (Autocar Professional calls it an \"electric sedan\"); no Xiaomi page that states battery-only could be opened."
+  },
+  "xiaomi/yu7": {
+   "model_id": "m_000278",
+   "brand": "Xiaomi",
+   "model": "YU7",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.automotiveworld.com/news-releases/xiaomi-yu7-officially-launches-high-performance-luxury-suv-leads-the-way-with-advanced-technology/",
+     "states": "Xiaomi EV release (published by Automotive World, \"SOURCE: Xiaomi\"): Standard has a 96.3 kWh battery; Pro/Max dual-motor four-wheel drive; pure electric SUV"
+    }
+   ],
+   "note": "OEM release as republished by a trade site."
+  },
+  "zeekr/9x": {
+   "model_id": "m_000285",
+   "brand": "Zeekr",
+   "model": "9X",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.zeekrgroup.com/en/news/202509291",
+     "states": "Zeekr Group release: the 9X \"debuts the SEA Super Hybrid system with up to 1,000 kW of power\"; lists \"a pure electric range of 380 km CLTC\" (i.e. a plug-in system)"
+    }
+   ],
+   "note": "EXCLUDED by exact override (see exclusions). Opened and read by this executor on 2026-12-13 (stored copy)."
+  },
+  "byd/song-l": {
+   "model_id": "m_000293",
+   "brand": "BYD",
+   "model": "Song L",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://carnewschina.com/2024/07/25/byd-song-l-and-song-plus-launch-with-dm-5-0-phev-powertrain-range-up-to-1500-km/",
+     "states": "Song L launches with the DM 5.0 plug-in hybrid powertrain; a Song L EV also exists (third-party reports)"
+    }
+   ],
+   "note": "Mixed nameplate (Song L DM-i and Song L EV). BYD Egypt launch release names Sealion 6 EV/DM-i and Dolphin Surf only."
+  },
+  "byd/tang-l": {
+   "model_id": "m_000299",
+   "brand": "BYD",
+   "model": "Tang L",
+   "status": "CONFLICT",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://carnewschina.com/2025/04/10/byd-tang-l-ev-and-phev-suv-launched",
+     "states": "Tang L launched in both EV and PHEV versions (third-party report)"
+    }
+   ],
+   "note": "Mixed nameplate (Tang L EV and Tang L DM-i/DM-p)."
+  },
+  "nissan/n7": {
+   "model_id": "m_000307",
+   "brand": "Nissan",
+   "model": "N7",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://global.nissannews.com/en/releases/dongfeng-nissan-reveals-all-new-n7-ev-sedan-at-auto-guangzhou",
+     "states": "Nissan global newsroom: \"the first completely new, all-electric model in China\"; \"electric sedan\"; \"designed exclusively for electrified vehicles\""
+    }
+   ],
+   "note": "China-market Dongfeng Nissan release; Egyptian availability/version not verified."
+  },
+  "byd/seal": {
+   "model_id": "m_000311",
+   "brand": "BYD",
+   "model": "Seal",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.byd.com/mea/car/seal",
+     "states": "BYD Middle East & Africa: \"BYD SEAL is equipped with the all-new BYD e-Platform 3.0 designed exclusively for pure electric vehicles\"; Blade Battery, battery capacity listed"
+    }
+   ],
+   "note": ""
+  },
+  "bmw/i5": {
+   "model_id": "m_000314",
+   "brand": "BMW",
+   "model": "i5",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.bmw.co.uk/content/bmw/marketGB/bmw_co_uk/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+     "states": "BMW UK i5 technical data: \"Powertrain type: Electric\" for every variant (eDrive40, M Sport, M60 xDrive); battery 81.2 kWh"
+    }
+   ],
+   "note": ""
+  },
+  "bmw/i4": {
+   "model_id": "m_000319",
+   "brand": "BMW",
+   "model": "i4",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "No BMW page showing i4 powertrain could be opened (bmw.co.uk i4 URL returned a page without the i4; bmwusa all-electric menu omits it)."
+  },
+  "bmw/i3-sedan": {
+   "model_id": "m_000320",
+   "brand": "BMW",
+   "model": "i3 (sedan)",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.bmwusa.com/vehicles/all-electric/i4/gran-coupe/electric.html",
+     "states": "BMW USA All-Electric menu lists the i3 among all-electric models (iX3, iX4, iX5, i3, i5, i7)"
+    },
+    {
+     "url": "https://bmw.co.uk/en/all-models/bmw-i/i4/2021/bmw-i4-technical-data.html",
+     "states": "BMW UK lists the new BMW i3 (up to 566 miles WLTP) with the iX3, iX4, iX5 as electric models"
+    }
+   ],
+   "note": "Weak: menu/listing evidence rather than a dedicated spec page; the id is the new i3 sedan."
+  },
+  "bmw/ix3-neue-klasse": {
+   "model_id": "m_000321",
+   "brand": "BMW",
+   "model": "iX3 (Neue Klasse)",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.press.bmwgroup.com/global/article/detail/T0451998EN/",
+     "states": "BMW Group press: \"The new-generation BMW iX3 is a fully electric Sports Activity Vehicle (SAV)\""
+    }
+   ],
+   "note": ""
+  },
+  "mercedes/maybach-eqs-680": {
+   "model_id": "m_000329",
+   "brand": "Mercedes-Benz",
+   "model": "Maybach EQS 680 SUV",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/maybach-eqs/overview.html",
+     "states": "Mercedes-Benz Egypt page: FAQ lists \"the Mercedes-Maybach EQS SUV\" among the electric models (no battery details on the page)"
+    }
+   ],
+   "note": "Weak: the page names it under electric driving but gives no powertrain spec."
+  },
+  "mercedes/eqs": {
+   "model_id": "m_000330",
+   "brand": "Mercedes-Benz",
+   "model": "EQS",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb",
+     "states": "Mercedes-Benz Egypt release: \"introduces its fully electric vehicle range in Egypt\", names EQS and AMG EQS 53 4MATIC+"
+    }
+   ],
+   "note": ""
+  },
+  "mercedes/eqe": {
+   "model_id": "m_000331",
+   "brand": "Mercedes-Benz",
+   "model": "EQE",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb",
+     "states": "Mercedes-Benz Egypt release: \"fully electric vehicle range in Egypt\", names EQE and AMG EQE 43 4MATIC"
+    }
+   ],
+   "note": ""
+  },
+  "mercedes/eqe-suv": {
+   "model_id": "m_000332",
+   "brand": "Mercedes-Benz",
+   "model": "EQE SUV",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.zawya.com/en/press-release/companies-news/mercedes-benz-officially-launches-its-fully-electric-vehicle-range-in-egypt-goepw9zb",
+     "states": "Mercedes-Benz Egypt release: \"fully electric vehicle range in Egypt\", names EQE SUV"
+    }
+   ],
+   "note": ""
+  },
+  "porsche/taycan": {
+   "model_id": "m_000341",
+   "brand": "Porsche",
+   "model": "Taycan",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.porsche.com/international/models/taycan/taycan-models/taycan",
+     "states": "Porsche: \"The all-electric Taycan ...\"; Porsche E-Performance Powertrain, permanent magnet synchronous motor; battery 89 kWh gross"
+    }
+   ],
+   "note": ""
+  },
+  "porsche/macan-electric": {
+   "model_id": "m_000343",
+   "brand": "Porsche",
+   "model": "Macan Electric",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.porsche.com/middle-east/_egypt_/models/macan/macan-electric-models/macan-electric/",
+     "states": "Porsche Egypt page: Macan Electric \"all-electric\", Porsche E-Performance Powertrain, gross battery energy 100.0 kWh"
+    }
+   ],
+   "note": ""
+  },
+  "rolls-royce/spectre": {
+   "model_id": "m_000345",
+   "brand": "Rolls-Royce",
+   "model": "Spectre",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.rolls-roycemotorcars.com/content/rrmc/marketUK/rollsroycemotorcars_com/en_US/spectre.html",
+     "states": "Rolls-Royce: \"The marque's first fully electric car.\""
+    }
+   ],
+   "note": ""
+  },
+  "lotus/emeya": {
+   "model_id": "m_000348",
+   "brand": "Lotus",
+   "model": "Emeya",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.lotuscars.com/en-NL/news/emeya-where-emotion-meets-logic",
+     "states": "Lotus: Emeya described as \"the Fully Electric Hyper-GT\""
+    }
+   ],
+   "note": ""
+  },
+  "arcfox/kaola-s": {
+   "model_id": "m_000356",
+   "brand": "Arcfox",
+   "model": "Kaola S",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.einpresswire.com/article/867871472/arcfox-speeds-global-expansion-landmark-egypt-launch-with-4-models-marks-key-globalization-step",
+     "states": "BAIC INTL Egypt release calls Kaola S \"a spacious electric MPV\" (generic \"electric\", no battery-only statement)"
+    }
+   ],
+   "note": "\"Electric\" alone does not exclude a range-extended version."
+  },
+  "cadillac/lyriq": {
+   "model_id": "m_000360",
+   "brand": "Cadillac",
+   "model": "Lyriq",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.cadillac.com/electric/lyriq",
+     "states": "Cadillac: \"ALL-ELECTRIC SUV\"; single-motor RWD and dual-motor AWD propulsion systems"
+    }
+   ],
+   "note": ""
+  },
+  "cadillac/optiq": {
+   "model_id": "m_000361",
+   "brand": "Cadillac",
+   "model": "Optiq",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://cadillac.com/electric/optiq",
+     "states": "Cadillac: \"ALL-ELECTRIC\"; single-motor RWD and dual-motor AWD with EPA-estimated range"
+    }
+   ],
+   "note": ""
+  },
+  "chevrolet/spark-euv": {
+   "model_id": "m_000363",
+   "brand": "Chevrolet",
+   "model": "Spark EUV",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://www.chevroletarabia.com/eg-en/electric/spark-euv",
+     "states": "Chevrolet Egypt: \"THE ALL-NEW ELECTRIC SPARK EUV\", 42 kWh lithium-ion battery, 360 km electric range, DC fast charging"
+    }
+   ],
+   "note": ""
+  },
+  "fiat/e-ulysse": {
+   "model_id": "m_000367",
+   "brand": "Fiat",
+   "model": "E-Ulysse",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.media.stellantis.com/em-en/fiat/press/new-e-ulysse-continuing-the-fiat-journey-towards-electrification",
+     "states": "Stellantis/Fiat: \"The 100% electric E-Ulysse\"; two battery capacities, 50 and 75 kWh"
+    }
+   ],
+   "note": ""
+  },
+  "gac/aion-y": {
+   "model_id": "m_000369",
+   "brand": "GAC",
+   "model": "Aion Y Plus",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://gacgroup.com/en/suv/aion-y",
+     "states": "GAC: \"New Trend Pure Electric SUV\" (AION Y)"
+    },
+    {
+     "url": "https://elmasria-auto.com/en/Section-1/Elmasria-auto-News/Jameel-Motors-Launches-the-Aion-Y-Plus-GAC-s-First-Electric-Car-in-Egypt-336",
+     "states": "Jameel Motors (GAC dealer in Egypt) launch coverage: Aion Y Plus electric motor, range up to 490 km"
+    }
+   ],
+   "note": ""
+  },
+  "gac/aion-lx": {
+   "model_id": "m_000370",
+   "brand": "GAC",
+   "model": "Aion LX",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "Only trade-press reports (CarNewsChina, Gasgoo) found; no GAC page that states battery-only could be opened."
+  },
+  "genesis/electrified-g80": {
+   "model_id": "m_000374",
+   "brand": "Genesis",
+   "model": "Electrified G80",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.genesis.com/worldwide/en/models/electrified-g80",
+     "states": "Genesis worldwide: Electrified G80, 94.5 kWh battery, dual motors 272 kW"
+    }
+   ],
+   "note": ""
+  },
+  "hongqi/eh7": {
+   "model_id": "m_000378",
+   "brand": "Hongqi",
+   "model": "EH7",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "Only trade-press reports found (Gasgoo/MarkLines/CarNewsChina call it a pure-electric sedan); no Hongqi page that states it could be opened."
+  },
+  "hongqi/ehs7": {
+   "model_id": "m_000379",
+   "brand": "Hongqi",
+   "model": "EHS7",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "Only trade-press reports found; no Hongqi page opened. A Hongqi HS7 PHEV also exists under a different name."
+  },
+  "gmc/hummer-ev": {
+   "model_id": "m_000380",
+   "brand": "GMC",
+   "model": "Hummer EV SUV",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.gmc.com/electric/hummer-ev/suv",
+     "states": "GMC FAQ: \"the HUMMER EV lineup offered under the GMC brand is exclusively fully electric\"; 2 or 3 motors, battery pack"
+    }
+   ],
+   "note": ""
+  },
+  "rehigh/rh6": {
+   "model_id": "m_000395",
+   "brand": "Rehigh",
+   "model": "RH6",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "No OEM page found; only Egyptian listing sites (non-OEM)."
+  },
+  "rehigh/rh8": {
+   "model_id": "m_000396",
+   "brand": "Rehigh",
+   "model": "RH8",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "No OEM page found; only Egyptian listing sites (non-OEM)."
+  },
+  "xpeng/mona-m03": {
+   "model_id": "m_000402",
+   "brand": "XPeng",
+   "model": "Mona M03",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "egypt_oem",
+   "evidence": [
+    {
+     "url": "https://xpeng.com/eg/M03",
+     "states": "XPENG Egypt page for M03 opened: it does NOT state the powertrain (meta only lists models)"
+    }
+   ],
+   "note": "Official Egypt page opened but contains no battery-only statement."
+  },
+  "zeekr/007": {
+   "model_id": "m_000405",
+   "brand": "Zeekr",
+   "model": "007",
+   "status": "CONFIRMED_BEV",
+   "scope": "global_oem",
+   "evidence": [
+    {
+     "url": "https://www.zeekrlife.com/global/vehicles/007",
+     "states": "Zeekr global: \"Pure Electric Luxury Sedan\", 870 km CLTC range, 800 V high-voltage system"
+    }
+   ],
+   "note": ""
+  },
+  "denza/b3": {
+   "model_id": "m_000415",
+   "brand": "Denza",
+   "model": "B3",
+   "status": "NEEDS_EVIDENCE",
+   "scope": "global_oem",
+   "evidence": [],
+   "note": "Only third-party hands-on/news items found (describe a compact EV SUV); no Denza/BYD page opened. Denza lines in Egypt (B5, B8) are plug-in hybrids."
+  }
+ }
+}

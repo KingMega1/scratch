@@ -309,6 +309,8 @@ function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined)
   // no listed version: the model-level single-powertrain rule decides (same rule Find My Car applies to versions without their own typing)
   const modelLevel = listed === 0 && classifyTrim(im, { label: '' }).bev;
   car.bev = bevTrims.length || modelLevel ? { trims: bevTrims, total: car.trims.length, modelLevel } : null;
+  // An exact exclusion (official evidence that the model is not a battery car) is shown as the powertrain the evidence names, never as electric.
+  if (im.excluded) { car.powertrains = [...new Set<Powertrain>([...car.powertrains.filter(p => p !== 'ev'), ...(im.excluded.as ? [im.excluded.as as Powertrain] : [])])]; return; }
   // A model typed 'ev' whose accepted versions are all another known powertrain (e.g. REEV) is shown as that powertrain, never as fully electric.
   const known = [...new Set(im.trims.map(t => t.pt).filter((p): p is Pt => !!p && p !== 'ev'))] as Powertrain[];
   if (!car.bev && car.powertrains.includes('ev') && known.length && !im.trims.some(t => t.pt === 'ev')) {
