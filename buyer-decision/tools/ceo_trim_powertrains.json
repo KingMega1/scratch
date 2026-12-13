@@ -1,0 +1,7 @@
+{
+ "decided": "CEO Mega 2026-12-13 (owner_confirmed, rule OC-1, via Ops/Suzy relay); recorded by P2 on PR #20 (54fe53c)",
+ "rule": "Exact match on p1_id + model_year + label + price_id, and P2 provenance owner_confirmed with the same price_id and powertrain. Never inferred, never applied to another trim.",
+ "trims": [
+  { "p1_id": "soueast/s-06", "model_year": 2027, "label": "Highline Plus 1.5L Turbo", "price_id": "be8698176c21", "powertrain": "petrol" }
+ ]
+}

@@ -1,0 +1,26 @@
+models old/new 425 425 ids same true
+versions compared 808 differences 1
+[
+ {
+  "id": "soueast/s-06",
+  "label": "Highline Plus 1.5L Turbo",
+  "old": {
+   "pt": null,
+   "plugin": false
+  },
+  "new": {
+   "pt": "petrol",
+   "plugin": false,
+   "pt_source": "owner_confirmed",
+   "pt_price_id": "be8698176c21",
+   "min": 1390000,
+   "year": 2027
+  }
+ }
+]
+S06:
+Highline 1.5L Turbo 2027 1370000 before pt=null plugin=false | after pt=null plugin=false
+Highline Plus 1.5L Turbo 2027 1390000 before pt=null plugin=false | after pt=petrol plugin=false
+Premium 1.6L Turbo 2027 1510000 before pt=null plugin=false | after pt=null plugin=false
+DM Intelligent 1.5L Turbo PHEV 2027 1689000 before pt=null plugin=false | after pt=null plugin=false
+S06 model powertrains [ 'petrol', 'hybrid' ] [ 'petrol', 'hybrid' ]

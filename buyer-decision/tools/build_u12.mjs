@@ -46,6 +46,16 @@ const MARKET_PRICES = process.env.CI_MARKET_PRICES !== '0', NO_SIZE_HOLD = proce
 const OVR = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/ceo_price_overrides.json'), 'utf8'));
 // CEO model-fact decisions (tools/ceo_fact_decisions.json): powertrain where P2 has none; versions without a powertrain inherit it
 const FACTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/ceo_fact_decisions.json'), 'utf8'));
+// Owner-confirmed trim-level powertrains (tools/ceo_trim_powertrains.json): an exact allowlist, never inference. A P2 trim takes its own
+// powertrain only when p1_id, model year, trim label and price_id all match an entry AND P2 records provenance owner_confirmed (rule OC-1)
+// with the same price_id and the same powertrain. No other trim, label spelling or model is ever touched.
+const OWNER_PT = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/ceo_trim_powertrains.json'), 'utf8')).trims;
+const OWNER_PT_ON = process.env.CI_OWNER_TRIM_PT !== '0';
+const ownerTrimPt = (p1id, t, dst) => { if (!OWNER_PT_ON || !t || !dst) return;
+  const ps = t.powertrain_source || {};
+  const e = OWNER_PT.find(x => x.p1_id === p1id && x.model_year === (t.model_year ?? null) && x.label === String(t.label || '').trim() && x.price_id === ps.price_id);
+  if (!e || ps.provenance !== 'owner_confirmed' || ps.rule !== 'OC-1' || ps.inferred === true || String(t.powertrain || '').toLowerCase() !== e.powertrain) return;
+  const p = PT(e.powertrain); dst.pt = p.pt; dst.plugin = p.plugin; dst.pt_source = 'owner_confirmed'; dst.pt_price_id = e.price_id; log.owner_trim_pt.push(`${p1id}|${e.model_year}|${e.label}|${e.price_id}=${p.pt}`); };
 // P1 price holds (tools/p1_price_holds.json): carried prices withheld (no current price) pending a P2 identity/price decision
 const HOLDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/p1_price_holds.json'), 'utf8')).hold;
 // P2 market price rows held for review (registry u11_prices.csv, status REWORK): single site or sites disagree
@@ -62,7 +72,7 @@ const labelPt = l => /\b(PHEV|REEV|EREV|DM-?i|EM-?i|Hi4)\b/i.test(l || '') ? 'ph
 const PT = p => (p === 'phev' || p === 'reev' ? { pt: 'hybrid', plugin: true } : p ? { pt: p, plugin: false } : { pt: null, plugin: false });
 const nl = s => String(s || '').toLowerCase().replace(/\b(a\/t|m\/t|cvt|dct|at|mt)\b/g, ' ').replace(/\d\.\d\s*l?\b/g, ' ').replace(/[^a-z0-9]/g, '');
 const brandOf = {}; U11.models.forEach(m => { if (!brandOf[m.brand_id]) brandOf[m.brand_id] = m; });
-const log = { label_powertrains: [], ceo_facts: [], confirmed_cohorts: [], market_prices: [], off_sale: [], powertrains: [], official_lists: [], arabic_names: [], unknown_price: [], identities: 0, splits_moved: [], p2_price_canonical: [], p2_price_from: [], p1_price_holds: [], prices_updated: 0, versions_added: 0, seats: 0, awd: [], in_universe: [], held_no_size_class: [], excluded: {} };
+const log = { owner_trim_pt: [], label_powertrains: [], ceo_facts: [], confirmed_cohorts: [], market_prices: [], off_sale: [], powertrains: [], official_lists: [], arabic_names: [], unknown_price: [], identities: 0, splits_moved: [], p2_price_canonical: [], p2_price_from: [], p1_price_holds: [], prices_updated: 0, versions_added: 0, seats: 0, awd: [], in_universe: [], held_no_size_class: [], excluded: {} };
 const out = (id, reason) => { (log.excluded[reason] = log.excluded[reason] || []).push(id); };
 
 // ---- identities ----
@@ -105,11 +115,11 @@ for (const r of recs) {
     if (!(t.price_egp > 0)) continue;
     const hit = m.trims.find(x => (!P2_PRICE_CANONICAL || !accepted.has(x)) && nl(x.label) && nl(x.label) === nl(t.label));
     const date = t.effective_date || t.as_of || null, official = t.tier === 'A';
-    if (hit) { if (hit.min !== t.price_egp || hit.year !== t.model_year) log.prices_updated++; Object.assign(hit, { label: P2_PRICE_CANONICAL ? t.label.trim() : hit.label, min: t.price_egp, year: P2_PRICE_CANONICAL ? (t.model_year ?? null) : (t.model_year || hit.year), date, official }); accepted.add(hit); }
+    if (hit) { if (hit.min !== t.price_egp || hit.year !== t.model_year) log.prices_updated++; Object.assign(hit, { label: P2_PRICE_CANONICAL ? t.label.trim() : hit.label, min: t.price_egp, year: P2_PRICE_CANONICAL ? (t.model_year ?? null) : (t.model_year || hit.year), date, official }); accepted.add(hit); ownerTrimPt(r.id, t, hit); }
     else { const src = apt ? a.accepted.powertrains : a.powertrains; // the corrected list when P2 accepted one
       const single = (m.powertrains || []).length === 1 ? PT(src && src.length === 1 ? src[0] : m.powertrains[0]) : { pt: null, plugin: false };
       const nt = { label: t.label.trim(), min: t.price_egp, year: t.model_year || null, official, date, pt: single.pt, plugin: single.plugin };
-      m.trims.push(nt); accepted.add(nt); log.versions_added++; }
+      ownerTrimPt(r.id, t, nt); m.trims.push(nt); accepted.add(nt); log.versions_added++; }
   }
   if (P2_PRICE_CANONICAL && accepted.size) {
     const dropped = m.trims.filter(x => !accepted.has(x));
@@ -252,7 +262,7 @@ const manifest = {
   base: { dataset_id: base.id, content_sha256: base.sha256 },
   p2_input: { commit: p2commit, release_id: P2.release_id, files: Object.fromEntries(['catalogue-serving.release.json', 'market_universe.json', 'registration_models.csv', 'u11_models.csv', 'arabic_names.csv', 'u11_prices.csv'].filter(f => fs.existsSync(path.join(p2dir, f))).map(f => [f, sha(rd(f))])) },
   registry: { snapshot_id: null, registration_months: U.meta.registration_months, last12_window: U.meta.last12_window, note: 'registrations: sale evidence and size class source only; their absence never excludes' },
-  changes: { label_powertrains: log.label_powertrains, confirmed_cohorts: log.confirmed_cohorts, p2_price_canonical: log.p2_price_canonical, p2_price_from: log.p2_price_from, p1_price_holds: log.p1_price_holds, policy: { market_prices: MARKET_PRICES, no_size_hold: NO_SIZE_HOLD, coupes_convertibles: COUPES, vans: VANS, decided: 'CEO 2026-10-21', price_overrides: OVR }, market_prices: log.market_prices, off_sale: log.off_sale, powertrains: log.powertrains, official_lists: log.official_lists, arabic_names_added: log.arabic_names, splits_moved: log.splits_moved, prices_updated: log.prices_updated, versions_added: log.versions_added, seats_changed: log.seats, awd: log.awd,
+  changes: { owner_trim_powertrains: log.owner_trim_pt, label_powertrains: log.label_powertrains, confirmed_cohorts: log.confirmed_cohorts, p2_price_canonical: log.p2_price_canonical, p2_price_from: log.p2_price_from, p1_price_holds: log.p1_price_holds, policy: { market_prices: MARKET_PRICES, no_size_hold: NO_SIZE_HOLD, coupes_convertibles: COUPES, vans: VANS, decided: 'CEO 2026-10-21', price_overrides: OVR }, market_prices: log.market_prices, off_sale: log.off_sale, powertrains: log.powertrains, official_lists: log.official_lists, arabic_names_added: log.arabic_names, splits_moved: log.splits_moved, prices_updated: log.prices_updated, versions_added: log.versions_added, seats_changed: log.seats, awd: log.awd,
     unknown_price: log.unknown_price, held_no_size_class: log.held_no_size_class, excluded: log.excluded },
 };
 fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 1) + '\n');

@@ -1,0 +1,35 @@
+S06 trims OLD [
+  'Highline 1.5L Turbo: pt=null min=1370000',
+  'Highline Plus 1.5L Turbo: pt=null min=1390000',
+  'Premium 1.6L Turbo: pt=null min=1510000',
+  'DM Intelligent 1.5L Turbo PHEV: pt=null min=1689000'
+]
+S06 trims NEW [
+  'Highline 1.5L Turbo: pt=null min=1370000',
+  'Highline Plus 1.5L Turbo: pt=petrol min=1390000',
+  'Premium 1.6L Turbo: pt=null min=1510000',
+  'DM Intelligent 1.5L Turbo PHEV: pt=null min=1689000'
+]
+SUV 1.4M petrol-only (all brands) OLD elig {"status":"unknown","reason":"powertrain"} S06 card undefined | NEW elig {"status":"eligible"} S06 card undefined versions undefined
+PASS SUV 1.4M petrol-only (all brands) OLD: whole S06 model excluded (unknown powertrain)
+PASS SUV 1.4M petrol-only (all brands) NEW: S06 eligible
+PASS SUV 1.4M petrol-only (all brands) OLD: S06 not returned
+SUV 1.4M petrol-only, Soueast only OLD elig {"status":"unknown","reason":"powertrain"} S06 card undefined | NEW elig {"status":"eligible"} S06 card {"label":"Highline Plus 1.5L Turbo","min":1390000} versions [["Highline Plus 1.5L Turbo",1390000,"petrol"]]
+PASS SUV 1.4M petrol-only, Soueast only OLD: whole S06 model excluded (unknown powertrain)
+PASS SUV 1.4M petrol-only, Soueast only NEW: S06 eligible
+PASS SUV 1.4M petrol-only, Soueast only OLD: S06 not returned
+PASS NEW en: petrol-only Soueast brief returns S06 Highline Plus only, EGP 1,390,000 (EGP 1,390,000)
+PASS NEW ar: same, 1,390,000 ج.م
+PASS info: all-brand petrol hero bestune/t77-pro
+PASS NEW: S06 in the all-brand petrol pool (61 cars); OLD pool has it: false
+hybrid selected (soft preference in the engine) OLD [["soueast/s-06","Highline Plus 1.5L Turbo",[null,null]],["soueast/s-05","Highline 1.5L Turbo",["petrol"]]] NEW [["soueast/s-06","Highline Plus 1.5L Turbo",[null,"petrol"]],["soueast/s-05","Highline 1.5L Turbo",["petrol"]]]
+PASS hybrid selected: same cars returned old vs new
+PASS hybrid selected: Highline Plus is labelled petrol, never as a hybrid/PHEV match
+PASS no petrol: Soueast brief returns nothing (old and new): Highline Plus excluded, other S06 trims unknown
+no_ev  S06 status OLD/NEW unknown eligible | ptNo hybrid unknown eligible
+PASS no-EV / no-hybrid: S06 now eligible through the confirmed petrol trim only (was unknown)
+PASS no-EV: only Highline Plus is offered; Highline/Premium/DM stay unknown and are not counted as fitting
+PASS exactly one S06 trim carries a pt (Highline Plus); Highline, Premium, DM Intelligent unchanged (null)
+  changed: soueast/s-06 Highline Plus 1.5L Turbo null -> petrol
+PASS versions with changed pt/plugin/label/price/year: 1 of 808
+17 checks, 0 failed
