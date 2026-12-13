@@ -184,8 +184,8 @@ const fact = (x: Raw, brand: string): P2Fact => ({
 });
 // AT-174: a Corolla projection is only narrowed when P2 supplies an exact, unambiguous
 // petrol-only fact set. This changes display metadata only; P2 remains authoritative.
-function exactPowertrainProjection(car: PublicCar, e: Raw): Powertrain[] | null {
-  if (car.makeKey !== 'toyota' || car.modelKey !== 'corolla') return null;
+function exactPowertrainProjection(e: Raw): Powertrain[] | null {
+  if (e?.p1_id !== 'toyota/corolla') return null;
   const specs = (e?.accepted?.specs ?? {}) as Record<string, Raw[]>;
   const powertrains = (specs.powertrain_class ?? []).map(x => String(x?.value ?? '') + ' ' + String(x?.applicability ?? '')).map(x => x.toLowerCase());
   const horsepowerScopes = (specs.power_hp ?? []).map(x => String(x?.applicability ?? '').toLowerCase());
@@ -363,7 +363,7 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         } : null;
       }
       typeFromVersionLabels(car, e as Raw);
-      const exactPowertrains = exactPowertrainProjection(car, e as Raw);
+      const exactPowertrains = exactPowertrainProjection(e as Raw);
       if (exactPowertrains) car.powertrains = exactPowertrains;
       car.launchDate = verifiedLaunchDate(e);
       return car;
