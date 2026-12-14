@@ -156,7 +156,7 @@ const ar = {
     independence: ['استقلاليتنا', 'كار إندكسد مش وكيل ولا معرض، ومش بيبيع عربيات. مفيش ترتيب مدفوع، ولا ظهور مموّل، ولا عروض وكلاء. نفس المعيار على كل الماركات.'],
     about: ['عن كار إندكسد', 'كار إندكسد بيساعد الناس في مصر يختاروا عربيتهم الجديدة بمعلومات واضحة: الأسعار وحالتها، التسجيلات، والفروق بين الموديلات.'],
     contact: ['تواصل معانا', 'بيانات التواصل الرسمية هتتنشر هنا قبل الإطلاق.'],
-    privacy: ['الخصوصية', 'الصفحة دي بتشرح البيانات اللي كار إندكسد بياخدها وبيعمل بيها إيه. آخر تحديث: 13 ديسمبر 2026.'],
+    privacy: ['الخصوصية', 'الصفحة دي بتشرح البيانات اللي كار إندكسد بياخدها وبيعمل بيها إيه. آخر تحديث: 14 ديسمبر 2026.'],
     terms: ['الشروط', 'مسودة — النص القانوني النهائي لسه بيتراجع ومش منشور.'],
   },
   privacy: {
@@ -168,6 +168,7 @@ const ar = {
       ['فين بنحفظ طلبك', 'طلبك بيتحفظ في مساحة تخزين خاصة عند شركة الاستضافة بتاعتنا (Vercel)، ومحدش يقدر يوصلها غير فريق كار إندكسد. مش بنبيع بيانات شخصية.'],
       ['الاحتفاظ والمسح', 'بنحتفظ بطلبك لحد ما تطلب مننا نمسحه. علشان تشوف طلبك أو تصلّحه أو تمسحه، ابعتلنا على hello@carindexed.com.'],
     ] as [string, string][],
+    ga: 'جوجل أناليتكس. بموافقتك على كوكيز التحليلات بس، ممكن جوجل أناليتكس كمان يستلم الإيميل ورقم الموبايل اللي بتكتبهم في الفورم، في صورة كود (hashed) ما بيبيّنش الإيميل أو الرقم الأصلي. ده بيُستخدم للقياس والإعلانات.',
     email: ['نسخة الرد على الإيميل', 'لو علّمت على الاختيار ده بس (اختياري)، بنبعتلك على إيميلك نفس الرد اللي ظهرلك على الشاشة. الإيميل بيتبعت عن طريق شركة إرسال الإيميلات بتاعتنا (Resend).'] as [string, string],
   },
   beta: 'تجريبي',
@@ -328,7 +329,7 @@ const en: Dict = {
     independence: ['Independence', 'CarIndexed is not a dealer or a showroom and does not sell cars. No paid rankings, no sponsored placement, no dealer offers. The same standard for every brand.'],
     about: ['About CarIndexed', 'CarIndexed helps people in Egypt choose a new car with clear information: prices and their state, registrations, and the differences between models.'],
     contact: ['Contact', 'Official contact details will be published here before launch.'],
-    privacy: ['Privacy', 'This page explains what CarIndexed collects and what we do with it. Last updated: 13 December 2026.'],
+    privacy: ['Privacy', 'This page explains what CarIndexed collects and what we do with it. Last updated: 14 December 2026.'],
     terms: ['Terms', 'Draft — the final legal text is under review and not published.'],
   },
   privacy: {
@@ -340,6 +341,7 @@ const en: Dict = {
       ['Where your request is kept', 'Your request is stored in private storage at our hosting provider (Vercel). Only the CarIndexed team can access it. We do not sell personal data.'],
       ['Keeping and deleting', 'We keep your request until you ask us to delete it. To see, correct or delete your request, email hello@carindexed.com.'],
     ] as [string, string][],
+    ga: 'Google Analytics. Only with your analytics consent, Google Analytics may also receive the email and mobile number you type into our forms, in hashed form (turned into a code that does not show the original email or number). This is used for measurement and advertising.',
     email: ['Email copy of the answer', 'Only if you tick this optional box, we email you the same answer you saw on screen. The email is sent through our email provider (Resend).'] as [string, string],
   },
   beta: 'Beta',

@@ -11,3 +11,7 @@ test('privacy page covers the request form, dealer sharing, storage and deletion
 test('email-copy paragraph shows only when the email reply is switched on',()=>{
  assert.match(page,/leadEmailEnabled\(\) \? <section><h2>\{dict\(locale\)\.privacy\.email\[0\]\}/);
 });
+test('privacy page discloses Google Analytics user-provided data in both languages',()=>{
+ for(const s of ['Only with your analytics consent, Google Analytics may also receive the email and mobile number','بموافقتك على كوكيز التحليلات بس، ممكن جوجل أناليتكس'])assert.ok(src.includes(s),s);
+ assert.ok(page.includes('{dict(locale).privacy.ga}'));
+});

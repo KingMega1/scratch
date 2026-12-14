@@ -37,7 +37,7 @@ export default async function StaticPage({ params }: P) {
           {dict(locale).privacy.sections.map(([h, b]) => <section key={h}><h2>{h}</h2><p>{b}</p></section>)}
           {leadEmailEnabled() ? <section><h2>{dict(locale).privacy.email[0]}</h2><p>{dict(locale).privacy.email[1]}</p></section> : null}
           <h2>{locale === 'ar' ? 'الكوكيز وعدّ الزيارات' : 'Cookies and visit counting'}</h2>
-          <p>{dict(locale).consent.policyCopy}</p><p>{dict(locale).consent.visitCopy}</p>
+          <p>{dict(locale).consent.policyCopy}</p><p>{dict(locale).privacy.ga}</p><p>{dict(locale).consent.visitCopy}</p>
         </>
       ) : null}
       {page === 'methodology' ? (
