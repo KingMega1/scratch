@@ -14,6 +14,7 @@ import { dict } from '@/lib/i18n/dictionaries';
 import { SITE_URL } from '@/lib/seo';
 import { deployEnv } from '@/lib/deploy-env';
 import { vehicles } from '@/server/vehicles/read-model';
+import { adsConfig } from '@/server/env';
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0B1620' };
 
@@ -49,7 +50,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Header locale={locale} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} dataVersion={meta.registry_version} />
-        <ConsentBanner locale={locale} />
+        <ConsentBanner locale={locale} ads={adsConfig().mode !== 'off'} />
         <PageView universeVersion={meta.registry_version} />
         {env === 'local' ? null : <VisitCounter />}
       </body>

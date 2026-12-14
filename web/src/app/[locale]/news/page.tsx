@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { pageMeta } from '@/lib/seo';
+import Ad from '@/components/Ad';
 import { showDrafts } from '@/lib/deploy-env';
 import { content, type ContentType } from '@/server/cms/provider';
 
@@ -41,6 +42,7 @@ export default async function News({ params, searchParams }: P) {
           </Link>
         ))}</div>
       ) : <div className="notice">{n.empty}</div>}
+      <Ad locale={locale} area="news-list" />
     </div>
   );
 }

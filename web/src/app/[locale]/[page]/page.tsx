@@ -5,7 +5,7 @@ import { LOCALES, isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { pageMeta } from '@/lib/seo';
 import { vehicles } from '@/server/vehicles/read-model';
-import { leadEmailEnabled } from '@/server/env';
+import { adsConfig, leadEmailEnabled } from '@/server/env';
 
 // about and contact have their own routes (app/[locale]/about, app/[locale]/contact).
 const PAGES = ['methodology', 'independence', 'privacy', 'terms'] as const;
@@ -32,12 +32,14 @@ export default async function StaticPage({ params }: P) {
     <article className="wrap section prose" style={{ paddingBlockStart: 32 }}>
       <h1 className="h-page">{title}</h1>
       <p>{body}</p>
+      {page === 'independence' && adsConfig().mode !== 'off' ? <p>{dict(locale).ads.independence}</p> : null}
       {page === 'privacy' ? (
         <>
           {dict(locale).privacy.sections.map(([h, b]) => <section key={h}><h2>{h}</h2><p>{b}</p></section>)}
           {leadEmailEnabled() ? <section><h2>{dict(locale).privacy.email[0]}</h2><p>{dict(locale).privacy.email[1]}</p></section> : null}
           <h2>{locale === 'ar' ? 'الكوكيز وعدّ الزيارات' : 'Cookies and visit counting'}</h2>
           <p>{dict(locale).consent.policyCopy}</p><p>{dict(locale).privacy.ga}</p><p>{dict(locale).consent.visitCopy}</p>
+          {adsConfig().mode !== 'off' ? <section><h2>{dict(locale).ads.privacy[0]}</h2><p>{dict(locale).ads.privacy[1]}</p></section> : null}
         </>
       ) : null}
       {page === 'methodology' ? (

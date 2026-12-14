@@ -11,6 +11,8 @@ const Env = z.object({
   FEATURE_LEADS: z.enum(['true', 'false']).default('false'),
   // Email copy of the instant answer to buyers who ask for it. Off unless set; needs the sending account's API key too.
   FEATURE_LEAD_EMAIL: z.enum(['true', 'false']).default('false'),
+  // Google AdSense on content pages. Off unless set; production turns on only with the owner's approval.
+  FEATURE_ADSENSE: z.enum(['true', 'false']).default('false'),
   ADMIN_BASIC_AUTH_USER: z.string().optional(),
   ADMIN_BASIC_AUTH_PASS: z.string().optional(),
 });
@@ -32,4 +34,17 @@ export function leadsEnabled(): boolean {
 /* Email answer: leads on, flag on, and the sending service key present (Resend; key is never logged or sent to the client). */
 export function leadEmailEnabled(): boolean {
   return leadsEnabled() && serverEnv().FEATURE_LEAD_EMAIL === 'true' && !!process.env.RESEND_API_KEY;
+}
+
+/* Google AdSense. 'off': flag not set. 'live': flag on and a valid publisher ID (ca-pub-…) and ad unit ID are set.
+   'placeholder': flag on without valid IDs, outside production only, so placements can be reviewed on a preview.
+   IDs are read from ADSENSE_CLIENT / ADSENSE_SLOT; an invalid value never reaches the page. */
+export type AdsMode = 'off' | 'placeholder' | 'live';
+export function adsConfig(): { mode: AdsMode; client: string | null; slot: string | null } {
+  const off = { mode: 'off' as const, client: null, slot: null };
+  if (serverEnv().FEATURE_ADSENSE !== 'true') return off;
+  const client = /^ca-pub-\d{16}$/.test(process.env.ADSENSE_CLIENT ?? '') ? process.env.ADSENSE_CLIENT! : null;
+  const slot = /^\d{6,12}$/.test(process.env.ADSENSE_SLOT ?? '') ? process.env.ADSENSE_SLOT! : null;
+  if (client && slot) return { mode: 'live', client, slot };
+  return serverEnv().CI_ENV === 'production' ? off : { mode: 'placeholder', client: null, slot: null };
 }

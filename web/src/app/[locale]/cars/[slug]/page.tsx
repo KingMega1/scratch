@@ -13,6 +13,7 @@ import { P2Brochures, P2Gallery, P2Specs, P2Warranty } from '@/components/p2cont
 import { CarCard, CarMedia, CarName, OfficialFigure, PriceFrom, PriceState, carNameText } from '@/components/car';
 import brochures from '@data/registry/brochure-serving.release.json';
 import TrackOnMount from '@/components/TrackOnMount';
+import Ad from '@/components/Ad';
 import CarLeadCta from '@/components/growth/CarLeadCta';
 import { growth } from '@/lib/i18n/growth';
 import { leadEmailEnabled, leadsEnabled } from '@/server/env';
@@ -177,6 +178,8 @@ export default async function CarDetail({ params }: P) {
         {car.p2?.specs.length ? <P2Specs c={car.p2} locale={locale} lead={specRows.slice(0, 1)} />
           : <div className="spec-grid">{specRows.map(([k, v]) => <div className="spec" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div>}
       </section>
+
+      <Ad locale={locale} area="car-specs" />
 
       {take ? null : takeSection}
 

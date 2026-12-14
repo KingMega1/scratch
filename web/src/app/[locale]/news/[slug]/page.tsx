@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { pageMeta } from '@/lib/seo';
+import Ad from '@/components/Ad';
 import { showDrafts, siteUrl } from '@/lib/deploy-env';
 import { content } from '@/server/cms/provider';
 
@@ -44,6 +45,7 @@ export default async function Article({ params }: P) {
       <p className="lede">{item.summary[locale]}</p>
       {item.images?.[0] ? <img src={item.images[0].src} alt={item.images[0].alt[locale]} width={1080} height={1350} style={{ width: '100%', maxWidth: 480, height: 'auto', borderRadius: 12, marginBlockEnd: 16 }} decoding="async" /> : null}
       {item.body[locale].map((p, i) => p.startsWith('## ') ? <h2 key={i}>{p.slice(3)}</h2> : <p key={i}>{p}</p>)}
+      <Ad locale={locale} area="news-article" />
       <p>
         <Link prefetch={false} href={`/${locale}/find-my-car`}>{locale === 'ar' ? 'جرّب Find My Car' : 'Try Find My Car'}</Link>
         {' · '}

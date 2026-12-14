@@ -7,14 +7,19 @@ const isDev = process.env.NODE_ENV !== 'production';
 // Google Tag Manager + GA4 hosts (Google's documented CSP for GTM); GTM itself loads on production only.
 const GTM_SCRIPT = 'https://www.googletagmanager.com';
 const GA_HOSTS = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
+// Google AdSense (only when FEATURE_ADSENSE=true at build time). Google keeps no fixed host list for ads and says a
+// host allowlist may break without notice (support.google.com/adsense/answer/16283098), so with ads on, scripts,
+// frames, images and connections may come from any https host. frame-ancestors, base-uri, form-action and
+// object-src stay locked. With ads off the policy is exactly the S1 baseline.
+const ADS = process.env.FEATURE_ADSENSE === 'true';
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${GTM_SCRIPT}${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' ${GTM_SCRIPT}${ADS ? ' https:' : ''}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${GA_HOSTS}`,
+  `img-src 'self' data: ${GA_HOSTS}${ADS ? ' https:' : ''}`,
   "font-src 'self'",
-  `connect-src 'self' ${GA_HOSTS}`,
-  `frame-src ${GTM_SCRIPT}`,
+  `connect-src 'self' ${GA_HOSTS}${ADS ? ' https:' : ''}`,
+  `frame-src ${GTM_SCRIPT}${ADS ? ' https:' : ''}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

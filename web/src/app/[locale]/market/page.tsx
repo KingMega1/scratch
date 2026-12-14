@@ -5,6 +5,7 @@ import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { date, monthLabel, num, price } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
+import Ad from '@/components/Ad';
 import { vehicles } from '@/server/vehicles/read-model';
 import { BodyIcon, CarCard, CarName } from '@/components/car';
 import { BrandGrid } from '@/components/brand';
@@ -90,6 +91,8 @@ export default async function Market({ params }: P) {
           ) : <div className="notice">{m.changedFirst(meta.registry_version)}</div>}
         </div>
       </section>
+
+      <div className="wrap"><Ad locale={locale} area="market" /></div>
 
       {launches.length ? (
         <section id="new" className="section" style={{ paddingBlockStart: 0 }} aria-labelledby="n-h">

@@ -5,6 +5,7 @@ import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
+import Ad from '@/components/Ad';
 import { brandSlug, vehicles } from '@/server/vehicles/read-model';
 import { PriceFrom, arModel, photoSrcSet } from '@/components/car';
 import { BrandGrid, BrandMark, brandName } from '@/components/brand';
@@ -164,6 +165,7 @@ export default async function Catalog({ params, searchParams }: P) {
           ) : null}
         </section>
       )}
+      <Ad locale={locale} area="catalog" />
     </div>
   );
 }

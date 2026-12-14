@@ -150,6 +150,14 @@ const ar = {
     save: 'احفظ اختياراتي', saved: 'تم الحفظ. تقدر تغيّره في أي وقت من أسفل الصفحة.',
     policyCopy: 'الكوكيز. بنستخدم عدد قليل من الكوكيز. الأساسية بتحافظ على أمان الموقع وبتفتكر لغتك واختيارك للكوكيز. كوكيز التحليلات، بموافقتك بس، بتوريّنا بشكل مجمّع أنهي صفحات مفيدة. مش بنبيع بيانات شخصية. تقدر تغيّر اختيارك في أي وقت من "إعدادات الكوكيز" أسفل الصفحة. اختيارك بيتحفظ 6 شهور.',
     visitCopy: 'عدّ الزيارات. بنستخدم Vercel Web Analytics علشان نعدّ زيارات الصفحات من غير كوكيز، حتى لو رفضت كوكيز التحليلات. بيسجّل الصفحة والموقع اللي جيت منه والمكان التقريبي ونوع الجهاز والمتصفح، ومش بيتربط باسمك أو بعنوان الإنترنت (IP) بتاعك. بنشيل كلمات البحث وأي حاجة بعد علامة "?" من عنوان الصفحة قبل ما يتبعت.',
+    ads: 'الإعلانات. بتسمح لجوجل تعرض إعلانات في بعض الصفحات وتستخدم كوكيز علشان تختارها وتقيسها. الإعلانات بتساعد إن كار إندكسد يفضل مجاني. من غير موافقتك مفيش إعلانات بتتحمّل.',
+    adsBody: 'ولو وافقت، جوجل بتعرض إعلانات في بعض الصفحات علشان تساعد إن الموقع يفضل مجاني.',
+  },
+  ads: {
+    label: 'إعلان',
+    placeholder: 'مكان إعلان جوجل (معاينة بس، مفيش إعلان حقيقي). جوجل بتحدد المقاس، وده المكان اللي الإعلان بياخده عادةً.',
+    independence: 'بعض الصفحات فيها إعلانات من جوجل. مكتوب عليها "إعلان"، ومش بتظهر غير لو وافقت على كوكيز الإعلانات، ومالهاش أي تأثير على أسعارنا أو ترتيبنا أو ترشيحاتنا. ومفيش ماركة أو وكيل بيدفع علشان يظهر في محتوانا.',
+    privacy: ['الإعلانات', 'بعض الصفحات بتعرض إعلانات من Google AdSense. الإعلانات مش بتتحمّل غير لو وافقت على كوكيز الإعلانات. بموافقتك، جوجل وشركاها ممكن يستخدموا كوكيز علشان يعرضوا إعلانات حسب زياراتك للموقع ده ومواقع تانية، ويقيسوها. تقدر تسحب موافقتك في أي وقت من "إعدادات الكوكيز" أسفل الصفحة، وتقدر تقفل الإعلانات المخصّصة من إعدادات إعلانات جوجل (adssettings.google.com).'] as [string, string],
   },
   pages: {
     methodology: ['طريقة الشغل', 'كل سعر على كار إندكسد جاي من مصدر مسمّى وله تاريخ. بنفرّق بين السعر الرسمي وسعر السوق، وبنعرض الحالة جنب كل رقم. لو المصادر مختلفة بنعرض كل الأرقام ومش بناخد متوسط. العلامة حوالين الرقم معناها إننا راجعناه على مصدر رسمي بتاريخ. لو مش متأكدين من رقم، بنقول كده ومش بنخمّن.'],
@@ -323,6 +331,14 @@ const en: Dict = {
     save: 'Save my choices', saved: 'Saved. You can change this any time from the footer.',
     policyCopy: 'Cookies. We use a small number of cookies. Essential cookies keep the site secure and remember your language and your cookie choice. Analytics cookies, only with your consent, show us in aggregate which pages are useful. We do not sell personal data. You can change your choice at any time using "Cookie settings" in the footer. Your choice is stored for 6 months.',
     visitCopy: 'Visit counting. We use Vercel Web Analytics to count page visits without cookies, even if you reject analytics cookies. It records the page, the referring site, approximate location, and device and browser type, and is not tied to your name or IP address. Search terms and anything else after "?" are removed from the page address before it is sent.',
+    ads: 'Advertising. Lets Google show ads on some pages and use cookies to choose and measure them. Ads help keep CarIndexed free. Without your OK, no ads load.',
+    adsBody: 'With your OK, Google also shows ads on some pages to help keep the site free.',
+  },
+  ads: {
+    label: 'Advertisement',
+    placeholder: 'Google ad space (preview only, no real ad). Google picks the exact size; this is the space an ad usually takes.',
+    independence: 'Some pages show ads served by Google. They are labelled "Advertisement", load only if you accept advertising cookies, and never affect our prices, rankings or recommendations. No brand or dealer pays to be placed in our content.',
+    privacy: ['Advertising', 'Some pages show ads from Google AdSense. Ads load only if you accept advertising cookies. With that consent, Google and its partners may use cookies to show ads based on your visits to this site and other sites, and to measure them. You can withdraw at any time using "Cookie settings" in the footer, and you can turn off personalised ads in Google\'s Ads Settings (adssettings.google.com).'],
   },
   pages: {
     methodology: ['Methodology', 'Every price on CarIndexed comes from a named kind of source with a date. We keep official prices apart from market prices and show the state next to every figure. When sources disagree we show every figure and never average. The bracket around a figure means we checked it against an official, dated source. When we aren’t sure of a figure, we say so instead of guessing.'],
