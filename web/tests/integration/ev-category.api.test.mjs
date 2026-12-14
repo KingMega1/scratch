@@ -176,3 +176,16 @@ test('Find My Car Fully electric never returns Zeekr 9X, even when named; real m
   const j = await api({ op: 'execute', locale: 'en', brief: { ...base, budget: 20000000, pt: 'bev', shortlist: ['zeekr/007'] } });
   assert.ok(cars(j.result).some(c => c.id === 'zeekr/007'), 'Zeekr 007 (CONFIRMED_BEV evidence) is still offered');
 });
+
+/* ---------- no unverified "Fully electric" badge on cards / detail / catalogue (14 Dec 2026) ---------- */
+test('models typed ev at identity level but not verified BEV never show the Fully electric label (EN + AR, card + detail)', async () => {
+  const ids = ['byd-song-l', 'byd-tang-l', 'hyundai-ioniq', 'arcfox-alpha-s5', 'arcfox-alpha-t5', 'xiaomi-su7', 'bmw-i4', 'hongqi-eh7', 'forthing-t5-evo', 'cadillac-escalade', 'dodge-charger', 'avatr-06', 'forthing-friday'];
+  for (const id of ids) for (const [l, label] of [['en', 'Fully electric (EV)'], ['ar', 'كهرباء بالكامل']]) {
+    const h = await page(`/${l}/cars/${id}`);
+    assert.ok(!h.includes(label), `${l} ${id} detail shows ${label}`);
+  }
+  for (const [l, label] of [['en', 'Fully electric (EV)'], ['ar', 'كهرباء بالكامل']]) {
+    const h = await page(`/${l}/market/catalog?brand=byd`);
+    for (const m of h.matchAll(/data-model-id="(byd-song-l|byd-tang-l)"[^>]*>([\s\S]*?)<\/a>/g)) assert.ok(!m[2].includes(label), `${l} ${m[1]} card`);
+  }
+});

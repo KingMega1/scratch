@@ -257,3 +257,10 @@ test('Arabic label is exactly "كهرباء بالكامل"; English is "Fully e
   assert.ok(src.includes("reev: 'كهرباء بمدى ممتد'") && src.includes("phev: 'هجين قابل للشحن'") && src.includes("hybrid: 'هجين'"), 'other powertrain labels unchanged');
   for (const l of ['en', 'ar']) { const c = bevCopy(l); for (const k of ['option', 'optionSub', 'summary', 'noneH', 'noneP', 'noneKeep', 'verifiedNote']) assert.ok(c[k] && c[k].length > 3, `${l}.${k}`); assert.match(c.noneOpen, /\{n\}/); }
 });
+
+/* ---------- no unverified "Fully electric" badge (14 Dec 2026) ---------- */
+test('read model drops the ev label for any model without a verified BEV version or CONFIRMED_BEV model evidence', () => {
+  const src = fs.readFileSync(new URL('../../src/server/vehicles/read-model.ts', import.meta.url), 'utf8');
+  assert.match(src, /dropUnverifiedEv = \(\) => \{ if \(!car\.bev\) car\.powertrains = car\.powertrains\.filter\(p => p !== 'ev'\)/);
+  assert.match(src, /if \(!im\) \{ car\.bev = null; dropUnverifiedEv\(\); return; \}/);
+});
