@@ -302,7 +302,10 @@ const PT_INDEX = (verifiedPt as unknown as { models: PtIndex }).models;
 const trimYear = (t: PublicTrim) => t.modelYear;
 function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined): void {
   const im = key ? PT_INDEX[key] : undefined;
-  if (!im) { car.bev = null; return; }
+  /* An 'ev' label is shown only for a verified BEV (car.bev). A model typed ev at identity level without verified BEV evidence
+     (NEEDS_EVIDENCE / CONFLICT / no record) must not display 'Fully electric' on cards, detail or catalogue; the label is dropped, never replaced by a guess. */
+  const dropUnverifiedEv = () => { if (!car.bev) car.powertrains = car.powertrains.filter(p => p !== 'ev'); };
+  if (!im) { car.bev = null; dropUnverifiedEv(); return; }
   const labels = [...car.trims, ...car.otherCohorts.flatMap(c => c.trims)].map(t => t.label);
   const bevTrims = car.trims.filter(t => classifyTrim(im, { year: trimYear(t), label: t.label }, labels).bev);
   const listed = car.trims.length + car.otherCohorts.reduce((n, c) => n + c.trims.length, 0);
@@ -310,6 +313,7 @@ function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined)
   const modelLevel = listed === 0 && classifyTrim(im, { label: '' }).bev;
   car.bev = bevTrims.length || modelLevel ? { trims: bevTrims, total: car.trims.length, modelLevel } : null;
   // An exact exclusion (official evidence that the model is not a battery car) is shown as the powertrain the evidence names, never as electric.
+  dropUnverifiedEv();
   if (im.excluded) { car.powertrains = [...new Set<Powertrain>([...car.powertrains.filter(p => p !== 'ev'), ...(im.excluded.as ? [im.excluded.as as Powertrain] : [])])]; return; }
   // A model typed 'ev' whose accepted versions are all another known powertrain (e.g. REEV) is shown as that powertrain, never as fully electric.
   const known = [...new Set(im.trims.map(t => t.pt).filter((p): p is Pt => !!p && p !== 'ev'))] as Powertrain[];
