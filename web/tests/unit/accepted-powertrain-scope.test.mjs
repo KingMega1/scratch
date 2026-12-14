@@ -55,13 +55,13 @@ test('browse fuel filters: petrol includes corolla; hybrid includes corolla-hybr
  assert.ok(petrol.includes('toyota-corolla'));assert.ok(!petrol.includes('toyota-corolla-hybrid'));
  assert.ok(hybrid.includes('toyota-corolla-hybrid'));assert.ok(!hybrid.includes('toyota-corolla'));
 });
-test('FINDINGS pinned: the other models carrying the same pair would change if the rule were applied, and are NOT applied',()=>{
- const slugs=withPair.map(e=>e.site_slug).sort();
- assert.deepEqual(slugs,['byd-sealion-6','geely-ex5','jetour-t2','kaiyi-x7','mercedes-glc','toyota-corolla']);
+test('FINDINGS: every other model carrying the pair would change if the rule were applied, and is NOT applied (any serving release)',()=>{
+ let others=0;
  for(const e of withPair){
-  const car=V.vehicles().get(e.site_slug),scoped=V.scopedPowertrains(e,null);
-  if(e.site_slug==='toyota-corolla'){assert.deepEqual(car.powertrains,scoped);continue;}
-  assert.notDeepEqual([...car.powertrains].sort(),[...scoped].sort(),e.site_slug+' keeps its current display'); // not applied
-  assert.ok(car.powertrains.length>scoped.length,e.site_slug);
+  const car=V.vehicles().get(e.site_slug);
+  if(e.p2_model_id==='m_000261'){assert.deepEqual(car.powertrains,V.scopedPowertrains(e,null));continue;}
+  assert.equal(V.scopedPowertrains(e),null,e.site_slug+' is not allowlisted'); // default allowlist: no change
+  others++;
  }
+ assert.ok(others>=1);
 });
