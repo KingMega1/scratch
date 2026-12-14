@@ -7,19 +7,31 @@ const isDev = process.env.NODE_ENV !== 'production';
 // Google Tag Manager + GA4 hosts (Google's documented CSP for GTM); GTM itself loads on production only.
 const GTM_SCRIPT = 'https://www.googletagmanager.com';
 const GA_HOSTS = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
-// Google AdSense (only when FEATURE_ADSENSE=true at build time). Google keeps no fixed host list for ads and says a
-// host allowlist may break without notice (support.google.com/adsense/answer/16283098), so with ads on, scripts,
-// frames, images and connections may come from any https host. frame-ancestors, base-uri, form-action and
-// object-src stay locked. With ads off the policy is exactly the S1 baseline.
+// Google AdSense (only when FEATURE_ADSENSE=true at build time). With ads on, scripts, images, connections and
+// frames are allowed from Google's ad hosts only; no https: wildcard. Google supports only a nonce-based strict CSP
+// and says a host list may break without notice (support.google.com/adsense/answer/16283098), so check ads after
+// go-live and add hosts from the browser's CSP errors if needed. The nonce-based policy is the planned S3 work.
+// With ads off the policy is exactly the S1 baseline.
 const ADS = process.env.FEATURE_ADSENSE === 'true';
+const AD_HOSTS = [
+  'https://*.googlesyndication.com',
+  'https://*.googleadservices.com',
+  'https://*.googletagservices.com',
+  'https://*.doubleclick.net',
+  'https://*.adtrafficquality.google',
+  'https://*.google.com',
+  'https://*.google.com.eg',
+  'https://*.gstatic.com',
+].join(' ');
+const ADS_EXTRA = ADS ? ` ${AD_HOSTS}` : '';
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${GTM_SCRIPT}${ADS ? ' https:' : ''}${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' ${GTM_SCRIPT}${ADS_EXTRA}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${GA_HOSTS}${ADS ? ' https:' : ''}`,
+  `img-src 'self' data: ${GA_HOSTS}${ADS_EXTRA}`,
   "font-src 'self'",
-  `connect-src 'self' ${GA_HOSTS}${ADS ? ' https:' : ''}`,
-  `frame-src ${GTM_SCRIPT}${ADS ? ' https:' : ''}`,
+  `connect-src 'self' ${GA_HOSTS}${ADS_EXTRA}`,
+  `frame-src ${GTM_SCRIPT}${ADS_EXTRA}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

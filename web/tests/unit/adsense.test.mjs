@@ -19,8 +19,10 @@ test('the AdSense script loads only after advertising consent and from Google on
  assert.match(slot,/if \(!allowed \|\| !client \|\| !slot \|\| pushed\.current\) return;/);
  assert.ok(slot.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='));
 });
-test('CSP widens only when ads are on',()=>{
+test('CSP widens only when ads are on, to Google ad hosts only',()=>{
  assert.match(cfg,/const ADS = process\.env\.FEATURE_ADSENSE === 'true';/);
+ assert.ok(!cfg.includes("' https:'"),'no https: wildcard');
+ assert.ok(cfg.includes("const ADS_EXTRA = ADS ? ` ${AD_HOSTS}` : '';"));
  assert.ok(cfg.includes("\"frame-ancestors 'none'\""));
 });
 test('ads never placed on Find My Car, Compare or forms',()=>{
