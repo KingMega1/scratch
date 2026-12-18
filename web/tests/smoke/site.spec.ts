@@ -300,6 +300,20 @@ test.describe('seo', () => {
       expect(html).toMatch(/<link rel="alternate" hrefLang="x-default" href="https?:\/\/[^"]+\/ar\/cars\/kia-sportage"/);
     }
   });
+  test('car detail descriptions are localized and specific to the model', async ({ request }) => {
+    const models = [['nissan-sunny', 'نيسان صني', 'Nissan Sunny'], ['hyundai-tucson', 'هيونداي توسان', 'Hyundai Tucson']];
+    for (const [slug, ar, en] of models) {
+      for (const [locale, model, market] of [['ar', ar, 'في مصر'], ['en', en, 'in Egypt']]) {
+        const response = await request.get(`/${locale}/cars/${slug}`);
+        expect(response.ok()).toBe(true);
+        const html = await response.text();
+        const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+        expect(description).toContain(model);
+        expect(description).toContain(market);
+        expect(html).toContain(`<meta property="og:description" content="${description}"`);
+      }
+    }
+  });
   test('sitemap lists both locales and no noindex pages', async ({ request }) => {
     const xml = await (await request.get('/sitemap.xml')).text();
     expect(xml).toMatch(/<loc>[^<]+\/ar\/cars\/kia-sportage<\/loc>/);
