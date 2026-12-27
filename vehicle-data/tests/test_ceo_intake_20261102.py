@@ -1,5 +1,6 @@
 import csv,hashlib,json,pathlib,subprocess,sys,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tests'))
 BASE='01f976ed5eadd6a8fdc9a649c8adc8f0145fc01b'
 def rows(p):return list(csv.DictReader((ROOT/p).open()))
 def obj(p):return json.loads((ROOT/p).read_text())
@@ -31,14 +32,14 @@ class ConfirmedIntake(unittest.TestCase):
   # AT-174 (2026-12-12): reviewer-accepted newer Soueast list (2026-11-18) supersedes the 2026-10-18 rows of the same value (history kept as CORROBORATES_TIER_A_DOC)
   # Exemption is keyed on the EXACT 8 replaced observations (price_id -> (p1_id, year, trim label, price)); every other trim/price of those models is still checked in full.
   at174=obj('review/at174-integration-20261212.json')['change_B'];pr={r['price_id']:r for r in rows('registry/u11_prices.csv')}
+  # 2026-12-28: the replaced-observation check compares EVERY non-provenance field of the old served trim (tests/at174_guard.py, explicit named overrides).
+  from at174_guard import eight_row_violations,PROVENANCE_FIELDS as PROV
+  self.assertEqual(eight_row_violations({m['p1_id']:m for m in self.old['models']},self.by,list(pr.values()),at174['refreshes']),[])
   repl=set()
   for x in at174['refreshes']:
-   r=pr[x['price_id']];self.assertEqual((r['p1_id'],r['trim_label'],int(r['price_egp'])),(x['p1_id'],x['trim'],x['price_egp']))
-   self.assertEqual(r['status'],'CORROBORATES_TIER_A_DOC',x['price_id'])  # old row retained as history, same value
-   repl.add((r['p1_id'],int(r['model_year']),r['trim_label'],int(r['price_egp'])))
+   r=pr[x['price_id']];repl.add((r['p1_id'],int(r['model_year']),r['trim_label'],int(r['price_egp'])))
   self.assertEqual(len(repl),8);self.assertEqual(len(at174['refreshes']),8)
   at_models={t[0] for t in repl}
-  PROV=('as_of','date_basis','effective_date','evidence_url','issuer')  # provenance of the replaced rows moves to the newer list; nothing else on the price block may change
   def bad_year(p):return any(t.get('model_year') and not 2015<=t['model_year']<=2035 for t in (p or {}).get('trims',[]))
   vp={x['p1_id']:{(str(r['model_year']),r['trim_label']) for r in rows('registry/version_powertrains_20261108.csv') if r['status']=='ACCEPT' and r['p1_id']==x['p1_id']} for x in rows('registry/version_powertrains_20261108.csv')}
   corr=rows('registry/spec_fact_corrections.csv')  # SC-1 (AT-174): owner-accepted removal of a mis-attributed fact; original row kept in the corrections file
@@ -57,8 +58,8 @@ class ConfirmedIntake(unittest.TestCase):
     served={(old['p1_id'],t.get('model_year'),t['label'],t['price_egp']) for t in pn['trims']}
     for t in po['trims']:
      key=(old['p1_id'],t.get('model_year'),t['label'],t['price_egp'])
-     if key in repl:  # replaced observation: same price still served, now from the newer list
-      self.assertIn(key,served,key);self.assertEqual(t.get('tier'),next(y for y in pn['trims'] if (y.get('model_year'),y['label'],y['price_egp'])==key[1:]).get('tier'),key)
+     if key in repl:  # replaced observation: every non-provenance field already compared by eight_row_violations
+      self.assertIn(key,served,key)
      else:  # any other old trim/price must be served exactly as before
       self.assertTrue(any(kept(t,y) for y in pn['trims']),('AT-174 non-replaced trim lost or changed',key))
    for k,v in old.items():

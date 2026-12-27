@@ -409,7 +409,73 @@ def docdate(r):
     return r["effective_date"] or (r["as_of"] if r["date_basis"] == "SOURCE_PRINTED_DATE" else "")
 
 
-def supersede(a_rows, b_rows):
+AUTHORITY_FILE = os.path.join(ROOT, "config", "complete_list_authority.json")
+AUTHORITY_FIELDS = ("p1_id", "model_year", "issuer", "evidence_ref", "covers_trims", "verified_by", "verified_on", "basis")
+
+
+ALIAS_FILE = os.path.join(ROOT, "config", "trim_identity_aliases.json")
+
+
+def load_aliases(path=ALIAS_FILE):
+    """Explicit, reviewed trim-identity aliases: one older-row label variant of the SAME trim (e.g. an OEM web page's 'HL-Turbo' for a price
+    list's 'Highline Turbo'). Never inferred, never price-based. Returns {(p1_id, issuer, trim_key, trim_label): (trim_key, trim_label)}."""
+    if not os.path.exists(path):
+        return {}
+    return {(e["p1_id"], e["issuer"], e["trim_key"], e["trim_label"]): (e["to_trim_key"], e["to_trim_label"])
+            for e in json.load(open(path)).get("aliases", [])}
+
+
+def check_aliases(a_rows, aliases):
+    """A stale or mistyped alias stops the build: its source row and its target trim must both exist among accepted Tier A trim rows."""
+    for (p1, iss, k, lab), (tk, tl) in aliases.items():
+        if not any(r["p1_id"] == p1 and r["issuer"] == iss and r["trim_key"] == k and r["trim_label"] == lab and r["tier"] == "A" for r in a_rows):
+            raise SystemExit(f"trim_identity_aliases: source {(p1, iss, k, lab)} matches no Tier A row. Build refused.")
+        if not any(r["p1_id"] == p1 and r["issuer"] != iss and r["trim_key"] == tk and r["trim_label"] == tl and r["tier"] == "A"
+                   and r["kind"] == "trim" for r in a_rows):
+            raise SystemExit(f"trim_identity_aliases: target {(p1, tk, tl)} matches no Tier A trim row. Build refused.")
+
+
+def trim_ident(r, aliases=None):
+    """Exact trim identity used by PS-3: (trim_key, trim_label), after an explicit alias if one is declared for that row. Price is never part
+    of an identity; model year is compared separately."""
+    return (aliases or {}).get((r["p1_id"], r["issuer"], r["trim_key"], r["trim_label"]), (r["trim_key"], r["trim_label"]))
+
+
+def load_authority(path=AUTHORITY_FILE):
+    """Explicit complete-list authority declarations (default: none, i.e. OFF). Returns the raw list entries."""
+    if not os.path.exists(path):
+        return []
+    return json.load(open(path)).get("lists", [])
+
+
+def validated_authority(a_rows, entries):
+    """PS-3 complete-list authority: a newer list may supersede older rows of OTHER trims only when a declaration names that exact
+    document (p1_id, model year, issuer, evidence_ref), carries who verified it and when, and its covers_trims equals EXACTLY the
+    (trim_key, trim_label) set of that document's accepted trim rows. Any malformed or non-matching declaration stops the build.
+    Returns {(p1_id, model_year, issuer, evidence_ref)}."""
+    ok = set()
+    for e in entries:
+        miss = [k for k in AUTHORITY_FIELDS if not e.get(k)]
+        if miss:
+            raise SystemExit(f"complete_list_authority: entry {e.get('p1_id')} missing {miss}. Build refused.")
+        key = (e["p1_id"], str(e["model_year"]), e["issuer"], e["evidence_ref"])
+        doc = {(r["trim_key"], r["trim_label"]) for r in a_rows if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A"
+               and (r["p1_id"], str(r["model_year"]), r["issuer"], r["evidence_ref"]) == key}
+        if not doc or doc != {(t["trim_key"], t["trim_label"]) for t in e["covers_trims"]}:
+            raise SystemExit(f"complete_list_authority: {key} does not match the accepted trim rows of that document "
+                             f"(declared {sorted((t['trim_key'], t['trim_label']) for t in e['covers_trims'])}, found {sorted(doc)}). Build refused.")
+        ok.add(key)
+    return ok
+
+
+def supersede(a_rows, b_rows, authority=None, aliases=None):
+    """PS-3 (trim/year-scoped): a newer dated Tier A document from another issuer supersedes/corroborates an older Tier A row only for the
+    SAME identity (p1_id, model year, trim_key AND trim_label). A newer partial list never touches rows of other trims or years. Rows of
+    other trims are superseded only by a document with validated complete-list authority (config/complete_list_authority.json, default
+    none). Channel exceptions (PS-3c), the blank-model-year exception and date semantics (docdate) are unchanged."""
+    auth = validated_authority(a_rows, load_authority() if authority is None else authority)
+    al = load_aliases() if aliases is None else aliases
+    check_aliases(a_rows, al)
     docs = collections.defaultdict(list)  # PS-3
     for r in a_rows:
         if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A" and docdate(r) \
@@ -419,16 +485,20 @@ def supersede(a_rows, b_rows):
         if r["status"] != "ACCEPT" or r["tier"] != "A" or r["p1_id"] not in docs:
             continue
         chan = set(price_channels().get(r["p1_id"], []))  # PS-3c: complementary distributor channels never supersede each other
-        newer = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and docdate(d) > docdate(r)
-                 and not (r["issuer"] in chan and d["issuer"] in chan)
-                 and (not str(r["model_year"]) or str(d["model_year"]) == str(r["model_year"]))]
+        cand = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and docdate(d) > docdate(r)
+                and not (r["issuer"] in chan and d["issuer"] in chan)
+                and (not str(r["model_year"]) or str(d["model_year"]) == str(r["model_year"]))]
+        same = [d for d in cand if r["kind"] == "trim" and trim_ident(d, al) == trim_ident(r, al)]
+        # a complete-list document replaces this row only when it carries validated authority for the row's model year
+        whole = [d for d in cand if (d["p1_id"], str(d["model_year"]), d["issuer"], d["evidence_ref"]) in auth and d not in same]
+        newer = same + whole
         if not newer:
             continue
         top = max(docdate(d) for d in newer)
-        vals = {d["price_egp"] for d in newer if docdate(d) == top}
+        vals = {d["price_egp"] for d in newer if docdate(d) == top and d in same}
         iss = next(d["issuer"] for d in newer if docdate(d) == top)
         r["status"] = "CORROBORATES_TIER_A_DOC" if r["price_egp"] in vals else "SUPERSEDED_BY_NEWER_TIER_A"
-        r["reason"] += f"; PS-3 newer dated document {iss} ({top})"
+        r["reason"] += f"; PS-3 newer dated document {iss} ({top})" + ("" if [d for d in same if docdate(d) == top] else "; complete-list authority")
     a_ok = collections.defaultdict(set)
     for r in a_rows:
         if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A":

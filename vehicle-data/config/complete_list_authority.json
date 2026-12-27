@@ -1,0 +1,5 @@
+{
+ "decision": "PS-3 complete-list authority (default OFF). A newer Tier A price list supersedes older rows of OTHER trims of the same model/model year only if listed here with a verifier and a covers_trims set equal to the parsed trim rows of that exact document (canonical.py refuses the build otherwise). No list is declared complete as of 2026-12-28.",
+ "entry_format": {"p1_id": "", "model_year": "", "issuer": "", "evidence_ref": "", "covers_trims": [{"trim_key": "", "trim_label": ""}], "verified_by": "", "verified_on": "YYYY-MM-DD", "basis": "how completeness was verified against the source document"},
+ "lists": []
+}
