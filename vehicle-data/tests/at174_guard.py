@@ -20,16 +20,23 @@ APPROVED_OVERRIDES = {
     "4df0c9037b86": {"powertrain": ("Petrol", "petrol")},
     "56da3a73ba02": {"powertrain": ("Petrol", "phev")},
 }
-# Approved ADDITIONS (fields the old served trim did not have): price_id -> {field: value}. A powertrain/plug_in value added to a replaced
-# row must equal this; an addition not named here (or a powertrain_source whose rule is not VP-1) is a violation.
-APPROVED_ADDITIONS = {
-    "ffbd95483129": {"plug_in": False}, "4df0c9037b86": {"plug_in": False}, "56da3a73ba02": {"plug_in": True},
-    "a9f460462c28": {"powertrain": "phev", "plug_in": True},
+# REQUIRED additions (fields the old served trim did not have): price_id -> {field: exact value}. Each must be PRESENT and EXACTLY equal:
+# omitting or changing plug_in, powertrain (only where the old trim had none) or the VP-1 powertrain_source (rule, sha256, url, wording) is a
+# violation. A replaced row not listed here (s-05, s-07, s-09) may not gain any of these fields.
+_SHA = "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562"
+_URL = "https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view"
+def _vp(w):
+    return {"rule": "VP-1", "sha256": _SHA, "url": _URL, "wording": w}
+REQUIRED_ADDITIONS = {
+    "ffbd95483129": {"plug_in": False, "powertrain_source": _vp("GASOLINE-POWERED VEHICLES: S06 Highline 1.5L Turbo")},
+    "4df0c9037b86": {"plug_in": False, "powertrain_source": _vp("GASOLINE-POWERED VEHICLES: S06 Premium 1.6L Turbo")},
+    "56da3a73ba02": {"plug_in": True, "powertrain_source": _vp("PLUG-IN HYBRID VEHICLES (PHEV): S06DM Intelligent")},
+    "a9f460462c28": {"powertrain": "phev", "plug_in": True, "powertrain_source": _vp("PLUG-IN HYBRID VEHICLES (PHEV): S08DM Intelligent")},
 }
-ADDITION_RULES = {"ffbd95483129": "VP-1", "4df0c9037b86": "VP-1", "56da3a73ba02": "VP-1", "a9f460462c28": "VP-1"}
+APPROVED_ADDITIONS = REQUIRED_ADDITIONS  # backward-compatible name
 
 
-def eight_row_violations(old_models, now_models, prices, refreshes, overrides=APPROVED_OVERRIDES, additions=APPROVED_ADDITIONS):
+def eight_row_violations(old_models, now_models, prices, refreshes, overrides=APPROVED_OVERRIDES, additions=REQUIRED_ADDITIONS):
     """old_models/now_models: p1_id -> canonical model dict (RAW old, no VP-1 stripping). prices: registry/u11_prices.csv rows."""
     out, used = [], set()
     pr = {r["price_id"]: r for r in prices}
@@ -69,14 +76,15 @@ def eight_row_violations(old_models, now_models, prices, refreshes, overrides=AP
                 continue
             if f not in ADDITION_FIELDS:
                 out.append(f"{pid}: unexpected added field {f}")
-            elif f == "powertrain_source":
-                if (n[f] or {}).get("rule") != ADDITION_RULES.get(pid):
-                    out.append(f"{pid}: powertrain_source rule {(n[f] or {}).get('rule')!r} != {ADDITION_RULES.get(pid)!r}")
-            elif f not in ad or n[f] != ad[f] or type(n[f]) is not type(ad[f]):
-                out.append(f"{pid}: added {f}={n[f]!r} not approved ({ad.get(f)!r})")
+            elif f not in ad:
+                out.append(f"{pid}: added {f}={n[f]!r} not approved for this row")
         for f, v in ad.items():
-            if f not in o and n.get(f) != v:
-                out.append(f"{pid}: approved addition {f} missing or changed")
+            if f in o:
+                continue  # a field the old trim had is governed by overrides
+            if f not in n:
+                out.append(f"{pid}: required added field {f} omitted")
+            elif n[f] != v or type(n[f]) is not type(v):
+                out.append(f"{pid}: required added field {f} changed: {n[f]!r} != {v!r}")
         if n.get("tier") != "A":
             out.append(f"{pid}: tier {n.get('tier')!r}")
     for pid, fl in overrides.items():

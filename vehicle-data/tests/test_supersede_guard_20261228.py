@@ -4,7 +4,7 @@ CANONICAL_PATH may point at another canonical.py (used to prove these fixtures F
 import copy, csv, importlib.util, json, os, pathlib, sys, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
-from at174_guard import eight_row_violations, APPROVED_OVERRIDES
+from at174_guard import eight_row_violations, APPROVED_OVERRIDES, REQUIRED_ADDITIONS
 _p = os.environ.get("CANONICAL_PATH", str(ROOT / "scripts" / "canonical.py"))
 _s = importlib.util.spec_from_file_location("canon_under_test", _p)
 C = importlib.util.module_from_spec(_s)
@@ -188,6 +188,28 @@ class EightRowGuardNegativeControls(unittest.TestCase):
             t = self.trim(now, pid)
             now[self.pr[pid]["p1_id"]]["price"]["trims"].remove(t)
             self.assertTrue(self.v(now), pid)
+
+    def test_omitted_required_added_field_caught_per_id(self):  # Suzy escape: replacement missing powertrain_source / plug_in / powertrain
+        for pid, req in REQUIRED_ADDITIONS.items():
+            for f in req:
+                self.assertTrue(self.mutated(pid, f, None), (pid, f, "omission"))
+
+    def test_changed_required_added_field_caught_per_id(self):
+        for pid, req in REQUIRED_ADDITIONS.items():
+            for f, v in req.items():
+                bad = {"plug_in": (not v) if isinstance(v, bool) else None, "powertrain": "INVALID_MUTATION"}.get(f)
+                if f == "powertrain_source":
+                    for k in v:  # change each provenance key in turn, and drop each key in turn
+                        self.assertTrue(self.mutated(pid, f, dict(v, **{k: "MUTATED"})), (pid, f, k))
+                        self.assertTrue(self.mutated(pid, f, {x: y for x, y in v.items() if x != k}), (pid, f, k, "dropped"))
+                    self.assertTrue(self.mutated(pid, f, dict(v, rule="OC-1")), (pid, f, "rule"))
+                else:
+                    self.assertTrue(self.mutated(pid, f, bad), (pid, f))
+
+    def test_unlisted_rows_may_not_gain_powertrain_fields(self):
+        for pid in set(EIGHT) - set(REQUIRED_ADDITIONS):
+            for f, val in (("powertrain_source", {"rule": "VP-1"}), ("plug_in", False)):
+                self.assertTrue(self.mutated(pid, f, val), (pid, f))
 
     def test_stale_or_wrong_override_caught(self):
         self.assertTrue(self.v(overrides={**APPROVED_OVERRIDES, "d8ec51473826": {"powertrain": ("Petrol", "petrol")}}))
