@@ -41,17 +41,21 @@ class AliasEvidence(unittest.TestCase):
             self.assertIn(f"model/trim as printed: {model} / {a['to_trim_label']}", self.man[ev["eit"]["manual_registry_line"] - 1])
             self.assertEqual(a["verdict"], "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE")
 
-    def test_unverified_aliases_are_flagged_and_wording_differs(self):
-        self.assertEqual(sorted(b["trim_label"] for b in CFG["provisional_unverified"]), ["All new GT", "HL-Turbo", "TL-Turbo"])
-        active = {(a["p1_id"], a["trim_label"]) for a in CFG["aliases"]}
-        for b in CFG["provisional_unverified"]:
-            self.assertEqual(b["verdict"], "UNVERIFIED_PROVISIONALLY_APPLIED")
-            self.assertNotIn((b["p1_id"], b["trim_label"]), active)
-            self.assertNotEqual(norm(b["trim_label"]), norm(b["to_trim_label"]))  # no wording evidence: reviewer must decide
+    def test_no_provisional_aliases_only_five_documented(self):  # rewritten 2026-12-29 (option C, P2-REVIEWER-20261229)
+        self.assertNotIn("provisional_unverified", CFG)
+        self.assertNotIn("reviewer_blocked", CFG)
+        self.assertEqual(sorted(CFG), ["aliases", "decision"])
+        self.assertEqual(len(CFG["aliases"]), 5)
+        self.assertIn("Only the 5 documented aliases", CFG["decision"])
+        held = {"All new GT", "HL-Turbo", "TL-Turbo"}
+        self.assertFalse(held & {a["trim_label"] for a in CFG["aliases"]})
 
-    def test_canonical_loads_verified_plus_provisional(self):
+    def test_canonical_loads_exactly_the_five_alias_keys(self):
         import importlib.util
         s = importlib.util.spec_from_file_location("c", ROOT / "scripts" / "canonical.py")
         c = importlib.util.module_from_spec(s)
         s.loader.exec_module(c)
-        self.assertEqual(len(c.load_aliases()), 8)
+        want = {(a["p1_id"], a["issuer"], a["trim_key"], a["trim_label"]): (a["to_trim_key"], a["to_trim_label"]) for a in CFG["aliases"]}
+        self.assertEqual(c.load_aliases(), want)
+        self.assertEqual(len(want), 5)
+        self.assertEqual(len(c.load_aliases()) - len(want), 0)  # 3 holds are not aliases: see test_price_holds_identity_20261229.py
