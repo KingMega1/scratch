@@ -422,7 +422,7 @@ def load_aliases(path=ALIAS_FILE):
     if not os.path.exists(path):
         return {}
     return {(e["p1_id"], e["issuer"], e["trim_key"], e["trim_label"]): (e["to_trim_key"], e["to_trim_label"])
-            for e in json.load(open(path)).get("aliases", [])}
+            for e in (lambda c: c.get("aliases", []) + c.get("provisional_unverified", []))(json.load(open(path)))}
 
 
 def check_aliases(a_rows, aliases):

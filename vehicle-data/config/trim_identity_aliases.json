@@ -1,5 +1,5 @@
 {
- "decision": "Explicit trim-identity aliases for PS-3 exact trim binding (executor-proposed 2026-12-28, reviewer to confirm). Only label variants that were CORROBORATES_TIER_A_DOC at 3583a64.",
+ "decision": "Explicit trim-identity aliases for PS-3 exact trim binding, verified 2026-12-28 against repo records. 'aliases' = wording-verified (5). 'provisional_unverified' = no repo record equates the two labels (3); applied only to preserve PR #20 output, flagged for reviewer. canonical.py loads both lists.",
  "aliases": [
   {
    "p1_id": "kia/ev3",
@@ -8,7 +8,35 @@
    "trim_label": "GT-Line",
    "to_trim_key": "gtline",
    "to_trim_label": "GT-line",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "b892ffb8f322",
+     "model_id": "m_000176",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev3",
+     "page_sha256": "de8b7dcb60da91b1c927d667e03051043748d77daf72c92b0f5fba02facb84f2",
+     "evidence_pointer": "trim list \"GT-Line (2,050,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "477ceb9ef477",
+     "model_id": "m_000176",
+     "model_year": 2026,
+     "trim_as_printed": "GT-line",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 90,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 109,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2026. Original EIT bytes not in repo (transcription + sha256 pinned)."
   },
   {
    "p1_id": "kia/ev6",
@@ -17,16 +45,35 @@
    "trim_label": "GT-Line",
    "to_trim_key": "gtline",
    "to_trim_label": "GT-line",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
-  },
-  {
-   "p1_id": "kia/ev6",
-   "issuer": "kia_eg_web",
-   "trim_key": "allnewgt",
-   "trim_label": "All new GT",
-   "to_trim_key": "gt",
-   "to_trim_label": "GT",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "94cd7ae81964",
+     "model_id": "m_000178",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev6",
+     "page_sha256": "7a62bd9b1923b0a2b2cb7ee03a30948b561e9a46ee408b7c5005feac0df4d12b",
+     "evidence_pointer": "trim list \"GT-Line (2,550,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "28fb0070b5d4",
+     "model_id": "m_000178",
+     "model_year": 2026,
+     "trim_as_printed": "GT-line",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 95,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 114,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2026. Original EIT bytes not in repo (transcription + sha256 pinned)."
   },
   {
    "p1_id": "kia/ev9",
@@ -35,7 +82,35 @@
    "trim_label": "GT-line 7 Seats",
    "to_trim_key": "gtline7seats",
    "to_trim_label": "GT-line 7-Seats",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "7cd7137af8fb",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 7 Seats (3,700,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "5b63a027e4aa",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 7-Seats",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 97,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 116,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
   },
   {
    "p1_id": "kia/ev9",
@@ -44,7 +119,35 @@
    "trim_label": "GT-line 6 Seats Swivilling",
    "to_trim_key": "gtline6seatsswiveling",
    "to_trim_label": "GT-line 6-Seats Swiveling",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "7ed5eaff8e42",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 6 Seats Swivilling (3,750,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "101923c3d364",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 6-Seats Swiveling",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 98,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 117,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation plus the Kia web page's misspelling 'Swivilling' (cf. crosswalk/trim_synonyms.csv precedent); same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
   },
   {
    "p1_id": "kia/ev9",
@@ -53,7 +156,74 @@
    "trim_label": "GT-line 6 Seats Relaxing",
    "to_trim_key": "gtline6seatsrelaxing",
    "to_trim_label": "GT-line 6-Seats Relaxing",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "e453842fc15a",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 6 Seats Relaxing (3,800,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "c135c10d0751",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 6-Seats Relaxing",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 99,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 118,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  }
+ ],
+ "provisional_unverified": [
+  {
+   "p1_id": "kia/ev6",
+   "issuer": "kia_eg_web",
+   "trim_key": "allnewgt",
+   "trim_label": "All new GT",
+   "to_trim_key": "gt",
+   "to_trim_label": "GT",
+   "evidence": {
+    "web": {
+     "price_id": "278b78620c4c",
+     "model_id": "m_000178",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev6",
+     "page_sha256": "7a62bd9b1923b0a2b2cb7ee03a30948b561e9a46ee408b7c5005feac0df4d12b",
+     "evidence_pointer": "trim list \"All new GT (3,000,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "3ffc4fd39375",
+     "model_id": "m_000178",
+     "model_year": 2026,
+     "trim_as_printed": "GT",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 96,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 115,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "UNVERIFIED_PROVISIONALLY_APPLIED",
+   "basis": "No repo record equates web label 'All new GT' with EIT printed label 'GT'; the match would rest only on position/price. APPLIED ONLY to keep the PR #20 status quo (these rows were CORROBORATES_TIER_A_DOC there). Reviewer decision required; removing it makes the row ACCEPT and (Seltos) serves a duplicate trim, which also fails test_owner_confirmed_powertrain_20261213.test_no_other_trim_powertrain_or_provenance_changed."
   },
   {
    "p1_id": "kia/seltos",
@@ -62,7 +232,35 @@
    "trim_label": "HL-Turbo",
    "to_trim_key": "highlineturbo",
    "to_trim_label": "Highline Turbo",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "4649e82f0d2e",
+     "model_id": "m_000016",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/models/The_Seltos",
+     "page_sha256": "7ff788bcf560db4952453fdc8cf17831e9b742ae85b43b7b2c93bbac2a6ef39f",
+     "evidence_pointer": "\"The Seltos Versions\" / \"HL-Turbo\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": true
+    },
+    "eit": {
+     "price_id": "794687048eb5",
+     "model_id": "m_000016",
+     "model_year": 2027,
+     "trim_as_printed": "Highline Turbo",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 79,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 98,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "UNVERIFIED_PROVISIONALLY_APPLIED",
+   "basis": "No repo record equates web label 'HL-Turbo' with EIT printed label 'Highline Turbo'; the match would rest only on position/price. APPLIED ONLY to keep the PR #20 status quo (these rows were CORROBORATES_TIER_A_DOC there). Reviewer decision required; removing it makes the row ACCEPT and (Seltos) serves a duplicate trim, which also fails test_owner_confirmed_powertrain_20261213.test_no_other_trim_powertrain_or_provenance_changed."
   },
   {
    "p1_id": "kia/seltos",
@@ -71,7 +269,35 @@
    "trim_label": "TL-Turbo",
    "to_trim_key": "toplineturbo",
    "to_trim_label": "Topline Turbo",
-   "basis": "OEM web page (kia.com.eg) label variant of the same trim on the EIT (Kia Egypt distributor) CEO-supplied list; same model, same position, same price. Executor-proposed to keep the pre-fix registry status unchanged (these rows were CORROBORATES_TIER_A_DOC before trim binding); requires reviewer confirmation."
+   "evidence": {
+    "web": {
+     "price_id": "d911154f9fdb",
+     "model_id": "m_000016",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/models/The_Seltos",
+     "page_sha256": "7ff788bcf560db4952453fdc8cf17831e9b742ae85b43b7b2c93bbac2a6ef39f",
+     "evidence_pointer": "\"The Seltos Versions\" / \"TL-Turbo\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": true
+    },
+    "eit": {
+     "price_id": "daa23fa4ee39",
+     "model_id": "m_000016",
+     "model_year": 2027,
+     "trim_as_printed": "Topline Turbo",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 80,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 99,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "UNVERIFIED_PROVISIONALLY_APPLIED",
+   "basis": "No repo record equates web label 'TL-Turbo' with EIT printed label 'Topline Turbo'; the match would rest only on position/price. APPLIED ONLY to keep the PR #20 status quo (these rows were CORROBORATES_TIER_A_DOC there). Reviewer decision required; removing it makes the row ACCEPT and (Seltos) serves a duplicate trim, which also fails test_owner_confirmed_powertrain_20261213.test_no_other_trim_powertrain_or_provenance_changed."
   }
  ]
 }
