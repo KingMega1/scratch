@@ -1,0 +1,37 @@
+{
+  "snapshot": 2,
+  "data_commit": "600f3867df82dc1a3dd389c0488887508a85deed",
+  "serving_revision": "e5db8874633a",
+  "serving_byte_sha256": "43282a059da45b7657e92e35c61caaf56d8d28c5e987a8336b91c62739b96c03",
+  "serving_bytes": 3228076,
+  "serving_blob_sha": "e64d523289d1f1debc9f424b1f8ba3e42a187eb1",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "Honda HR-V EX: 14 technical fields, no MY/price/hero/warranty inference",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 112,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "600f3867df82dc1a3dd389c0488887508a85deed",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
