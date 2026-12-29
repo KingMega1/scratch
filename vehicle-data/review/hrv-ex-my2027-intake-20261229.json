@@ -1,0 +1,211 @@
+{
+  "schema": "carindex.p2.hrv-ex-my2027-intake/v1",
+  "executor": "P2-HRV-20261229",
+  "date": "2026-12-29",
+  "base_commit": "daa045b25605fabccdff8ea5a700e0b86e38f320",
+  "p1_id": "honda/hr-v",
+  "p2_model_id": "m_000428",
+  "id_rule": "ID-1: existing P1 id and slug honda/hr-v kept; no P2 model_id existed (U11_EXCLUDED no_price); next sequential m_NNNNNN assigned by canonical.py identity()",
+  "evidence_items": [
+    {
+      "item": "TECHNICAL_FIELDS",
+      "tier": "A (official Egypt OEM page and Egypt-edition brochure)",
+      "status": "ACCEPT",
+      "sources": [
+        "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32",
+        "https://ar.hondaegypt.com.eg/launch-assets/car/ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b.pdf"
+      ],
+      "spec_page_sha256": "6d505904cb8b3160ef198a13a77f58d002137797adbb014c8c0a0941d974b335",
+      "brochure_sha256": "ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b",
+      "brochure_pages": 15,
+      "brochure_doc_ref": "HR-V_26YM_EGY_12/2026 (p15)"
+    },
+    {
+      "item": "DATED_OFFER",
+      "tier": "C (media-reported distributor confirmation)",
+      "status": "REWORK (held; not a list price, not served)",
+      "value_egp": 1499000,
+      "model_year": "2027 (ANBA, Masrawy)",
+      "trim": "EX",
+      "effective_date": "2026-12-20",
+      "wording": "limited time (ANBA only)",
+      "sources": [
+        "https://anba.com.br/en/brazil-made-hr-v-ex-launched-in-egypt/",
+        "https://almalnews.com/2155253/",
+        "https://www.masrawy.com/autos/autos_news/details/2026/12/20/3096942/"
+      ],
+      "not_retrieved": [
+        "https://hapijournal.com/2026/12/21/ (client_error)"
+      ],
+      "discrepancy": "Al Mal News calls it an official price and has no limited-time wording; ANBA says limited time; Masrawy has no offer wording. Amount agrees across all three."
+    }
+  ],
+  "field_dispositions": [
+    {
+      "field": "engine",
+      "value": "1.5 L i-VTEC, four cylinders (1,498 cc)",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Engine / Engine Type In Line 4 Cylinder i-VTEC",
+      "note": ""
+    },
+    {
+      "field": "engine_cc",
+      "value": "1498",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Engine / Displacement (CC)",
+      "note": ""
+    },
+    {
+      "field": "power_hp",
+      "value": "119 (at 6,600 rpm)",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Maximum power / Maximum Output (hp@rpm)",
+      "note": ""
+    },
+    {
+      "field": "torque_nm",
+      "value": "145 (at 4,300 rpm)",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Maximum torque / Torque (Nm@rpm)",
+      "note": ""
+    },
+    {
+      "field": "transmission",
+      "value": "CVT",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Transmission",
+      "note": ""
+    },
+    {
+      "field": "length/width/height_mm",
+      "value": "4398 / 1790 / 1590",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Dimensions / Measurements",
+      "note": ""
+    },
+    {
+      "field": "wheelbase_mm",
+      "value": "2610",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Wheelbase",
+      "note": ""
+    },
+    {
+      "field": "ground_clearance_mm",
+      "value": "196",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Ground clearance",
+      "note": ""
+    },
+    {
+      "field": "fuel_tank_l",
+      "value": "50",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Fuel tank capacity",
+      "note": ""
+    },
+    {
+      "field": "tyres / wheels_in",
+      "value": "215/60 R17 / 17 in two-tone alloy",
+      "disposition": "ACCEPT",
+      "source": "spec page + brochure p13",
+      "source_row": "Wheels and tires / Alloy Wheels, Tire Size",
+      "note": ""
+    },
+    {
+      "field": "airbags",
+      "value": "Front, front side, side curtain (count not printed)",
+      "disposition": "ACCEPT",
+      "source": "brochure p13",
+      "source_row": "Safety: Front Airbags; Front Side Airbags; Side Curtain Airbags",
+      "note": "Media says six airbags; not used (media, not OEM)"
+    },
+    {
+      "field": "drive_modes",
+      "value": "Normal / Econ",
+      "disposition": "NOT_MODELLED",
+      "source": "spec page + brochure p13",
+      "source_row": "2-Mode Drive System",
+      "note": "No schema field; kept in evidence only"
+    },
+    {
+      "field": "equipment list (comfort, audio, safety, Honda SENSING, seating, exterior)",
+      "value": "as printed on brochure p13 EX column",
+      "disposition": "VERIFIED_NOT_MODELLED",
+      "source": "brochure p13",
+      "source_row": "Major Equipment",
+      "note": "Canonical schema has no equipment field; list is verified against the PDF text and kept in the brochure, not in served specs; no price-trim equipment inferred"
+    },
+    {
+      "field": "drive (FWD/AWD)",
+      "value": "not printed",
+      "disposition": "HOLD",
+      "source": "none",
+      "source_row": "",
+      "note": "Neither source states the drivetrain; not inferred"
+    },
+    {
+      "field": "fuel type / powertrain class",
+      "value": "not printed",
+      "disposition": "HOLD",
+      "source": "none",
+      "source_row": "",
+      "note": "i-VTEC PGM-FI engine, no fuel type printed; identity powertrain petrol comes from the existing P1 U11 record (registrations ICE) only"
+    },
+    {
+      "field": "seats",
+      "value": "not printed",
+      "disposition": "HOLD",
+      "source": "none",
+      "source_row": "",
+      "note": "Not on page or p13"
+    },
+    {
+      "field": "kerb_weight / boot / fuel consumption / top speed",
+      "value": "not printed",
+      "disposition": "HOLD",
+      "source": "none",
+      "source_row": "",
+      "note": ""
+    },
+    {
+      "field": "warranty",
+      "value": "not printed",
+      "disposition": "HOLD",
+      "source": "none",
+      "source_row": "",
+      "note": "Not on spec page or brochure p13/p15; no brand policy applied"
+    },
+    {
+      "field": "model_year",
+      "value": "2027 (media) vs 26YM (brochure)",
+      "disposition": "HOLD_FOR_TECHNICAL_FIELDS",
+      "source": "ANBA, Masrawy (2027); brochure p15 HR-V_26YM_EGY_12/2026",
+      "source_row": "",
+      "note": "Official spec page states no model year; technical facts carry no model year. 2027 is attached only to the dated offer row."
+    },
+    {
+      "field": "trim",
+      "value": "EX (single grade)",
+      "disposition": "ACCEPT",
+      "source": "spec page",
+      "source_row": "EX Grade Specifications; brochure GRADE EX",
+      "note": ""
+    }
+  ],
+  "assets": {
+    "ledger": "review/hrv_ex_my2027_media_20261229.csv",
+    "count": 36,
+    "status": "CLEARANCE_NOT_ESTABLISHED",
+    "served": false
+  }
+}

@@ -4563,6 +4563,32 @@
     "lexus/rx350"
    ],
    "note": "Model-level identity; RX350 (petrol) and RX350h (hybrid) are versions."
+  },
+  {
+   "id": "honda/hr-v",
+   "decision": "ADDITION",
+   "brand": "Honda",
+   "model": "HR-V",
+   "body": "suv",
+   "powertrains": [
+    "petrol"
+   ],
+   "u11_id": "honda/hr-v",
+   "urls": [],
+   "match": [
+    "Honda|HR-V"
+   ],
+   "evidence": [
+    "Honda Egypt official model page and specification page list HR-V EX Grade (https://www.hondaegypt.com.eg/car/HR-V/Specifications/32, observed 2026-12-29, page sha256 6d505904cb8b3160ef198a13a77f58d002137797adbb014c8c0a0941d974b335)",
+    "Honda Egypt official Egypt-edition brochure, document ref HR-V_26YM_EGY_12/2026 (sha256 ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b)",
+    "P1 U11 reference id honda/hr-v kept (U11_EXCLUDED: no_price); registrations last 12m 69 (Honda|HR-V; ICE:69)",
+    "Distributor-confirmed EX launch 20 Dec 2026 (Honda Al-Futtaim Egypt) per ANBA, Masrawy, Al Mal News"
+   ],
+   "audit_keys": [
+    "honda/hr-v"
+   ],
+   "market_status_basis": "Honda Egypt official model/specification pages and Egypt-edition brochure list the HR-V EX (observed 2026-12-29); distributor launch reported 2026-12-20; not an official price-list claim",
+   "note": "P2 addition 2026-12-29 (HR-V EX). Existing P1 id and slug kept; new P2 model_id assigned by ID-1 (next m_NNNNNN). P1 U11 exclusion no_price is unchanged; price evidence is a dated offer only (see registry/price_evidence_manual.csv kind=offer)."
   }
  ],
  "aliases": []
