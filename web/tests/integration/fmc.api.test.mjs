@@ -52,10 +52,13 @@ const direct = (brief, locale) => T.execute(T.normalize(JSON.parse(JSON.stringif
 // removes hp claims that are not verified for the displayed versions. `shown` = released result + that guard; everything else must be identical.
 import ts from 'typescript';
 const PG = (() => { const code = ts.transpileModule(fs.readFileSync(new URL('../../src/server/recommendation/power-guard.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText; const m = { exports: {} }; new Function('module', 'exports', code)(m, m.exports); return m.exports; })();
-const shown = (brief, locale) => PG.guardPower(direct(brief, locale), ds.U.models);
+const LG = (() => { const code = ts.transpileModule(fs.readFileSync(new URL('../../src/server/recommendation/powertrain-label-guard.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText; const m = { exports: {} }; new Function('module', 'exports', code)(m, m.exports); return m.exports; })();
+const PTIDX = JSON.parse(fs.readFileSync(new URL('../../data/registry/verified-powertrains.json', import.meta.url), 'utf8')).models;
+// Second intentional deviation: the P5 powertrain label guard (powertrain-label-guard.ts) shows REEV instead of P1's 'plugin' label for models whose every accepted version is verified REEV.
+const shown = (brief, locale) => LG.guardPowertrainLabel(PG.guardPower(direct(brief, locale), ds.U.models), PTIDX);
 function sameApartFromPower(site, raw, where) { // negative control: only hp text may differ from the raw released result
   assert.equal(site.result_id, raw.result_id, where + ' result_id'); assert.deepEqual(carIds(site), carIds(raw), where + ' ids');
-  for (const [a, b] of [[site.hero, raw.hero], ...(site.alternatives || []).map((a, i) => [a, raw.alternatives[i]])]) if (a) { assert.deepEqual(a.versions, b.versions, where + ' versions'); assert.deepEqual(a.price_range, b.price_range, where + ' price'); }
+  for (const [a, b] of [[site.hero, raw.hero], ...(site.alternatives || []).map((a, i) => [a, raw.alternatives[i]])]) if (a) { const reev = LG.isVerifiedReev(PTIDX[a.id]); assert.deepEqual(a.versions.map(v => reev && v.powertrain === 'reev' && b.versions.find(x => x.label === v.label)?.powertrain === 'plugin' ? { ...v, powertrain: 'plugin' } : v), b.versions, where + ' versions (only a verified-REEV model may differ, plugin -> reev)'); assert.ok(reev || a.versions.every(v => v.powertrain !== 'reev'), where + ' only verified-REEV models are relabelled'); assert.deepEqual(a.price_range, b.price_range, where + ' price'); }
 }
 const carIds = r => (r.hero ? [r.hero.id, ...r.alternatives.map(a => a.id)] : []);
 function requiredKeys(obj, def, where) {
@@ -239,4 +242,20 @@ test('scenario: source freshness and official-price provenance on every version'
   }
   assert.equal(r.stale_after_days, 14);
   assert.match(r.price_as_of, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test('D1: DFSK E5, DFSK E5 Plus and AVATR 07 are labelled REEV (EN and AR) and never plug-in/PHEV/range-extender; a real PHEV keeps its label', async () => {
+  const brief = ids => ({ budget: 9000000, budgetMode: 'max', shortlist: ids, reference: [], avoid: [], aspiration: [] });
+  const PLUGIN = /Plug-in|plug-in|PHEV|range.?extend|بالشحن|قابل للشحن|مدى ممتد/;
+  for (const locale of ['en', 'ar']) for (const id of ['dfsk/e5', 'dfsk/e5-plus', 'avatr/07']) {
+    const j = await api({ op: 'execute', locale, brief: brief([id]) });
+    const car = [j.result.hero, ...(j.result.alternatives || [])].filter(Boolean).find(c => c.id === id);
+    assert.ok(car, `${id}/${locale} returned`);
+    assert.match(car.html.specs, /<dt>(?:Powertrain|الموتور)<\/dt><dd>REEV<\/dd>/, `${id}/${locale} spec row`);
+    assert.ok(!PLUGIN.test(JSON.stringify([car.html, car.versions])), `${id}/${locale} no plug-in copy`);
+    assert.ok(car.versions.every(v => v.powertrain === 'reev'), `${id}/${locale} version field`);
+    assert.equal(j.result.result_id, direct(brief([id]), locale).result_id, 'result_id unchanged');
+  }
+  const m9 = await api({ op: 'execute', locale: 'en', brief: brief(['byd/m9']) });
+  assert.match(JSON.stringify(m9.result), /Plug-in hybrid/, 'a verified PHEV keeps its label');
 });

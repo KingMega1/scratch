@@ -12,7 +12,7 @@ const PINNED = path.resolve('tests/fixtures/p2-pinned/58d7148/catalogue-serving.
 const sha = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 test('R6 record: bytes, versions, P2 input, immutable R5 untouched', () => {
   assert.equal(rec.p2_input.commit, '58d7148fd7c7317b597f1322b4191101b1b611f9');
-  // R6's P2 input (58d7148) is verified from a pinned byte copy; the served export is now P2 0c64900 (R8).
+  // R6's P2 input (58d7148) is verified from a pinned byte copy; the served export is now P2 7a9eb01 (R8).
   assert.equal(sha(PINNED), rec.p2_input.files['catalogue-serving.release.json']);
   for (const [k, f] of Object.entries(rec.files)) { const b = fs.readFileSync(path.resolve('p1-accepted/U12-CEO3-R6', f.path)); assert.equal(createHash('sha256').update(b).digest('hex'), f.sha256, k); assert.equal(b.length, f.bytes, k); }
   const T = createRequire(import.meta.url)(path.join(root, 'transport/reco.js'));

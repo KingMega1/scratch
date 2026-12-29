@@ -42,11 +42,11 @@ function Value({ k, f, locale }: { k: string; f: P2Fact; locale: Locale }) {
 }
 
 const T = {
-  en: { scope: 'Applies to', all: 'Stated for the model', source: 'Source', specsNote: 'Figures differ between versions where shown; each is listed with the versions it applies to.',
+  en: { unlisted: 'Source grade, not a listed version', scope: 'Applies to', all: 'Stated for the model', source: 'Source', specsNote: 'Figures differ between versions where shown; each is listed with the versions it applies to.',
     wH: 'Warranty', vehicle: 'Vehicle warranty', battery: 'Battery warranty', wNote: 'Terms can differ by version and by dealer. Confirm the warranty for your exact version before you buy.',
     gH: 'Photos', all_: (n: number) => `Show all ${n} photos`, photo: (n: number) => `photo ${n}`, credit: 'Photos',
     bH: 'Official brochures', open: 'Open brochure', bNote: 'Brochures are published by the brand’s Egypt distributor. Equipment varies by version; check the version table.' },
-  ar: { scope: 'ينطبق على', all: 'مذكور للموديل', source: 'المصدر', specsNote: 'لو الأرقام بتختلف بين الفئات، كل رقم مكتوب جنبه الفئات اللي ينطبق عليها.',
+  ar: { unlisted: 'فئة في المصدر مش ضمن الفئات المعروضة', scope: 'ينطبق على', all: 'مذكور للموديل', source: 'المصدر', specsNote: 'لو الأرقام بتختلف بين الفئات، كل رقم مكتوب جنبه الفئات اللي ينطبق عليها.',
     wH: 'الضمان', vehicle: 'ضمان العربية', battery: 'ضمان البطارية', wNote: 'شروط الضمان ممكن تختلف حسب الفئة والوكيل. اتأكد من ضمان الفئة اللي هتشتريها قبل الشراء.',
     gH: 'صور', all_: (n: number) => `عرض كل الصور (${n})`, photo: (n: number) => `صورة ${n}`, credit: 'الصور',
     bH: 'الكتالوجات الرسمية', open: 'افتح الكتالوج', bNote: 'الكتالوجات صادرة من وكيل الماركة في مصر. التجهيزات بتختلف حسب الفئة؛ راجع جدول الفئات.' },
@@ -57,6 +57,7 @@ const Meta = ({ f, locale }: { f: P2Fact; locale: Locale }) => {
   return (
     <span className="small fact-meta">
       {f.scope ? <span className="fm">{t.scope}: <bdi>{f.scope}</bdi></span> : null}
+      {f.unlisted?.length ? <span className="fm" data-unlisted-grade="true">{t.unlisted}: <bdi>{f.unlisted.join(', ')}</bdi></span> : null}
       <span className="fm">{t.source}: {f.sourceUrl ? <a className="link" href={f.sourceUrl} target="_blank" rel="noopener noreferrer"><bdi>{f.issuer}</bdi></a> : <bdi>{f.issuer}</bdi>}</span>
     </span>
   );

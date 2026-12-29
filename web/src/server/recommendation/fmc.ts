@@ -4,6 +4,7 @@ import { vehicles, p1DisplaySlug } from '../vehicles/read-model';
 import { log } from '../http/guard';
 import { RESEARCH_ONLY_P1_IDS } from '@/lib/vehicles/egypt-presence';
 import { guardPower } from './power-guard';
+import { guardPowertrainLabel } from './powertrain-label-guard';
 import { createHash } from 'node:crypto';
 import verifiedPt from '@data/registry/verified-powertrains.json';
 import type { PtIndex } from '@/lib/vehicles/verified-powertrain';
@@ -282,8 +283,11 @@ export function execute(briefIn: unknown, locale: Locale) {
     transport_version: r.transport_version, locale: r.locale, share_r: r.share.r, mode: r.mode });
   const website = websiteLinks(r);
   // P5 display guard: model-level hp is shown only when verified for the exact displayed version(s) (power-guard.ts); the released P1 code is untouched.
-  return { view: 'result' as const, brief: nb, result: guardPower(r, ds.U.models), website, photos: resultPhotos(website, locale) };
+  return { view: 'result' as const, brief: nb, result: labelGuarded(guardPower(r, ds.U.models)), website, photos: resultPhotos(website, locale) };
 }
+
+// P5 display guard: REEV models are labelled REEV, not P1's plug-in label (powertrain-label-guard.ts). The isolated R5 compatibility fixture serves the exact R5 output, so it is not relabelled.
+const labelGuarded = (r: any) => (selectedBinding().record === 'P1-RELEASE-U12-CEO3-R5' ? r : guardPowertrainLabel(r, PT_INDEX));
 
 function executeBev(T: Transport, ds: Dataset, nb: Brief, locale: Locale) {
   const P = presenter(locale);

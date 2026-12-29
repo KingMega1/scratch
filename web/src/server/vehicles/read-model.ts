@@ -193,6 +193,17 @@ export function p2Offers(e: Raw): PublicOffer[] {
       validFrom: o.valid_from, validTo: /^\d{4}-\d{2}-\d{2}$/.test(o.valid_to ?? '') ? o.valid_to : null, limitedTime: o.limited_time === true,
       issuer: String(o.issuer ?? '') }));
 }
+/* A source grade that P2 states in a spec's applicability but that is NOT one of the priced/served versions of the model (exact allowlist).
+   Its applicability must not read as binding any served version: the grade name moves out of "Applies to" into a separate "source grade, not a
+   listed version" note. The value and the observation itself are kept; no drive fact or price is changed. Anything not listed here is untouched. */
+export const UNLISTED_SOURCE_GRADES: Readonly<Record<string, readonly string[]>> = { 'nissan/qashqai': ['Qashqai Tekna Plus 4WD'] };
+export function withUnlisted(f: P2Fact, names: readonly string[]): P2Fact {
+  if (f.scope === null) return f;
+  const toks = f.scope.split(/,\s*/), hit = toks.filter(t => names.includes(t));
+  if (!hit.length) return f;
+  const rest = toks.filter(t => !names.includes(t));
+  return { ...f, scope: rest.length ? rest.join(', ') : null, unlisted: hit };
+}
 export function p2Content(e: Raw): P2Content | null {
   const a = e?.accepted ?? {};
   // Same value + unit from several sources is one fact (scopes and sources combined); different values stay separate.
@@ -210,7 +221,8 @@ export function p2Content(e: Raw): P2Content | null {
   for (const [alias, key] of Object.entries({ electric_range_km: 'ev_range_km', dc_charge_kw: 'max_dc_kw', ac_charge_kw: 'max_ac_kw' })) {
     if (!specInput[key] && specInput[alias]) specInput[key] = specInput[alias];
   }
-  const specs = P2_SPEC_KEYS.filter(k => Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand))) }));
+  const unlisted = UNLISTED_SOURCE_GRADES[String(e.p1_id ?? e.identity ?? '')];
+  const specs = P2_SPEC_KEYS.filter(k => Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
   const warranty: P2Content['warranty'] = [];
   for (const w of (a.warranty ?? []) as Raw[]) {
     // "6 years / 150000 km; battery 7 years / 150000 km" -> vehicle + battery entries, same source and scope
@@ -330,6 +342,7 @@ function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined)
   const im = key ? PT_INDEX[key] : undefined;
   /* An 'ev' label is shown only for a verified BEV (car.bev). A model typed ev at identity level without verified BEV evidence
      (NEEDS_EVIDENCE / CONFLICT / no record) must not display 'Fully electric' on cards, detail or catalogue; the label is dropped, never replaced by a guess. */
+  const hadEv = car.powertrains.includes('ev'); // typed ev at identity level BEFORE the unverified label is dropped
   const dropUnverifiedEv = () => { if (!car.bev) car.powertrains = car.powertrains.filter(p => p !== 'ev'); };
   if (!im) { car.bev = null; dropUnverifiedEv(); return; }
   const labels = [...car.trims, ...car.otherCohorts.flatMap(c => c.trims)].map(t => t.label);
@@ -343,7 +356,7 @@ function applyVerifiedPowertrain(car: PublicCar, key: string | null | undefined)
   if (im.excluded) { car.powertrains = [...new Set<Powertrain>([...car.powertrains.filter(p => p !== 'ev'), ...(im.excluded.as ? [im.excluded.as as Powertrain] : [])])]; return; }
   // A model typed 'ev' whose accepted versions are all another known powertrain (e.g. REEV) is shown as that powertrain, never as fully electric.
   const known = [...new Set(im.trims.map(t => t.pt).filter((p): p is Pt => !!p && p !== 'ev'))] as Powertrain[];
-  if (!car.bev && car.powertrains.includes('ev') && known.length && !im.trims.some(t => t.pt === 'ev')) {
+  if (!car.bev && hadEv && !car.powertrains.length && known.length && !im.trims.some(t => t.pt === 'ev')) { // only fills a label that would otherwise be blank
     car.powertrains = [...new Set<Powertrain>([...car.powertrains.filter(p => p !== 'ev'), ...known])];
   }
 }

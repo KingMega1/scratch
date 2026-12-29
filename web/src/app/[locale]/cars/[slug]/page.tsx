@@ -73,7 +73,7 @@ export default async function CarDetail({ params }: P) {
   const maxM = Math.max(1, ...monthly.map(x => x.count));
   const L = (p: string) => `/${locale}${p}`;
   const specRows: [string, React.ReactNode][] = [
-    [c.spec.powertrain, car.powertrains.length ? car.powertrains.map(p => t.pt[p]).join(' / ') : t.state.unknown],
+    [c.spec.powertrain, car.powertrains.length ? car.powertrains.map(p => t.pt[p]).join(' / ') : t.catalog.na],
     ...Object.entries(car.specs).map(([k, s]) => [c.spec[k] ?? k, <>{s.values.map((v, i) => <div key={i}><bdi>{v.value}</bdi>{s.multiple ? <span className="small"> · {v.sources.join(', ')}</span> : null}</div>)}</>] as [string, React.ReactNode]),
   ];
 

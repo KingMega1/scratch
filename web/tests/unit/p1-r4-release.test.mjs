@@ -10,7 +10,7 @@ const rec=JSON.parse(fs.readFileSync(path.join(root,'buyer-decision/release/P1-R
 const keys=['engine','parser','copy_i18n','presentation_extracted','redaction','transport','schema','dataset_manifest','dataset_view'];
 test('R5 accepted release matches all required release bytes and versions; P5 serves its exact P2 input',()=>{
  assert.equal(rec.status,'ACCEPTED');assert.equal(rec.acceptance.p2.commit,'723748dfd32a7b88ef56b3bc55893fdd19ed7a0c');
- // 29 Dec 2026: P5 serves P2 7a9eb01 (serving sha256 760876b1…, the P2 input of P1 R8); the R5 record still pins its own older P2 input (723748d, 02139f41).
+ // 29 Dec 2026: P5 serves P2 7a9eb01 (serving sha256 51aa73f1…, the P2 input of P1 R8); the R5 record still pins its own older P2 input (723748d, 02139f41).
  assert.equal(createHash('sha256').update(fs.readFileSync('data/registry/catalogue-serving.release.json')).digest('hex'),'51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e');
  // R5's own P2 input stays verifiable from a pinned byte copy of the 723748d export (isolated fixture; never served)
  assert.equal(createHash('sha256').update(fs.readFileSync('tests/fixtures/p2-pinned/723748d/catalogue-serving.release.json')).digest('hex'),rec.p2_input.files['catalogue-serving.release.json']);

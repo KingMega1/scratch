@@ -42,7 +42,7 @@ export interface PublicImage { src: string; credit: string | null; sourcePage: s
 export type GapCode = 'SINGLE_SOURCE_MODEL' | 'FROM_PRICE_IN_CONFLICT' | 'REGISTRATION_UNLINKED' | 'PRICE_RULE_NOT_MET' | 'NO_OFFICIAL_PRICE' | 'UNRESOLVED_TRIMS_IN_PRICED_COHORT' | string;
 
 /* P2-accepted customer content (catalogue serving release `accepted`). Values are shown as accepted; never inferred. */
-export interface P2Fact { value: string; unit: string; scope: string | null; issuer: string; sourceUrl: string | null }
+export interface P2Fact { value: string; unit: string; scope: string | null; issuer: string; sourceUrl: string | null; unlisted?: string[] /* source grades that are not listed versions of the model */ }
 export interface P2GalleryImage { src: string; width: number | null; height: number | null; credit: string | null; page: string | null }
 export interface P2Brochure { title: string; url: string; issuer: string; scope: string | null }
 export interface P2Content {
