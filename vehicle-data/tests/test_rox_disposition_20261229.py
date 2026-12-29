@@ -48,7 +48,7 @@ class RoxIntegration(unittest.TestCase):
         self.assertTrue(all(r["status"] == "REWORK" for r in old))
 
     def test_specs_exact(self):
-        got = {(r["p1_id"], r["field"], r["applicability"][:22]): (r["value"], r["unit"]) for r in self.specs if r["applicability"].startswith(("Egypt brochure ROX", "Egypt OEM ROX"))}
+        got = {(r["p1_id"], r["field"], r["applicability"][:22]): (r["value"], r["unit"]) for r in self.specs if r["field"] != "powertrain_class" and r["applicability"].startswith(("Egypt brochure ROX", "Egypt OEM ROX"))}
         ad = {"length_mm": ("5298", "mm"), "width_mm": ("1985", "mm"), "height_mm": ("1856", "mm"), "wheelbase_mm": ("3010", "mm"), "battery_kwh": ("56.01", "kWh"),
               "ev_range_km": ("235", "km WLTC"), "total_range_km": ("1226", "km WLTC combined"), "central_screen_in": ("15.7", "in"), "rear_screen_in": ("15.7", "in")}
         rx = {"length_mm": ("5295", "mm"), "width_mm": ("1980", "mm"), "height_mm": ("1869", "mm"), "wheelbase_mm": ("3010", "mm"), "battery_kwh": ("56.01", "kWh"),
@@ -61,6 +61,24 @@ class RoxIntegration(unittest.TestCase):
         self.assertFalse(fields & {"instrument_cluster_in", "cluster_in"})
         self.assertFalse([r for r in self.specs if r["p1_id"] == "rox/01" and "screen" in r["field"]])
         self.assertFalse([r for r in self.specs if r["p1_id"] == "rox/adamas" and r["field"] in ("power_hp", "powertrain_class")])
+
+    def test_rox01_not_electric_generic_hybrid_sc1(self):
+        cor = [r for r in rd("registry/spec_fact_corrections.csv") if r["p1_id"] == "rox/01"]
+        self.assertEqual([(r["correction_id"], r["field"], r["value"], r["decided_on"]) for r in cor],
+                         [("ROX01-POWERTRAIN-CLASS-ELECTRIC-REMOVED", "powertrain_class", "Electric", "2026-12-29")])
+        self.assertIn("CEO 10:20 gate + Suzy 29 Dec relay (ROX hybrid evidence)", cor[0]["decision_ref"])
+        pc = [r for r in self.specs if r["p1_id"] == "rox/01" and r["field"] == "powertrain_class"]
+        self.assertEqual([r["value"] for r in pc], ["Hybrid"])
+        a = self.rel["rox/01"]["accepted"]
+        self.assertEqual([x["value"] for x in a["specs"]["powertrain_class"]], ["Hybrid"])
+        self.assertEqual({t["powertrain"] for t in a["price"]["trims"]}, {"Hybrid"})
+        self.assertEqual(self.rel["rox/01"]["powertrains"], ["hybrid"])
+        for k in ("plug_in", "powertrain_source"):  # plug-in vs range-extender not distinguished: finer variant HOLD
+            self.assertFalse([t for t in a["price"]["trims"] if k in t])
+
+    def test_price_from_unchanged(self):
+        p = self.rel["rox/01"]["accepted"]["price"]
+        self.assertEqual((p["price_from"], p["model_year"], p["as_of"]), (3500000, 2026, "2026-10-22"))
 
     def test_no_logo_brochure_official_hero(self):
         for k in ("rox/01", "rox/adamas"):

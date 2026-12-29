@@ -53717,7 +53717,7 @@
               "as_of": "2026-11-15",
               "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
               "evidence_url": "https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/",
-              "powertrain": "Electric"
+              "powertrain": "Hybrid"
             },
             {
               "model_year": null,
@@ -53729,7 +53729,7 @@
               "as_of": "2026-11-15",
               "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
               "evidence_url": "https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/",
-              "powertrain": "Electric"
+              "powertrain": "Hybrid"
             },
             {
               "model_year": 2026,
@@ -53741,7 +53741,7 @@
               "as_of": "2026-10-22",
               "issuer": "ContactCars+Hatla2ee",
               "evidence_url": "https://eg.hatla2ee.com/en/new-car/rox/rox-01 | https://www.contactcars.com/en/new-cars/rox-01 | https://www.contactcars.com/en/new-cars/rox-01/year-2026",
-              "powertrain": "Electric"
+              "powertrain": "Hybrid"
             },
             {
               "model_year": 2026,
@@ -53753,7 +53753,7 @@
               "as_of": "2026-10-22",
               "issuer": "ContactCars+Hatla2ee",
               "evidence_url": "https://eg.hatla2ee.com/en/new-car/rox/rox-01 | https://www.contactcars.com/en/new-cars/rox-01 | https://www.contactcars.com/en/new-cars/rox-01/year-2026",
-              "powertrain": "Electric"
+              "powertrain": "Hybrid"
             }
           ],
           "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
@@ -53838,11 +53838,11 @@
           ],
           "powertrain_class": [
             {
-              "value": "Electric",
+              "value": "Hybrid",
               "unit": "",
-              "applicability": "market trim pages: Aviation 6 Seats, Family 7 Seats",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/rox-01/3948fa9e6cca | https://www.contactcars.com/en/new-cars/rox-01/c85b3e843232 | https://www.contactcars.com/en/new-cars/rox-01/cf8f583ea6a7 | https://www.contactcars.com/en/new-cars/rox-01/f198fe1aa695"
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6): 235 km WLTC EV range plus 1115 km WLTC hybrid range; plug-in vs range-extender not distinguished; model year unstated",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
             }
           ],
           "seats": [
@@ -64105,7 +64105,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "46240c86a5b8",
+  "revision": "5533e648358f",
   "market_additions": [
     {
       "p1_id": null,

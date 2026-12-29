@@ -50,6 +50,8 @@ class ConfirmedIntake(unittest.TestCase):
     old=dict(old,specs={f:l for f,l in sp.items() if l})
    if old['p1_id'] in vp and old.get('price'):  # VP-1 (AT-39): powertrain of listed versions corrected from the price list's own wording
     old=dict(old,price=dict(old['price'],trims=[{x:y for x,y in t.items() if not(x=='powertrain' and (str(t.get('model_year') or ''),t['label']) in vp[old['p1_id']])} for t in old['price']['trims']]))
+   if old['p1_id']=='rox/01' and old.get('price'):  # ROX01-POWERTRAIN-CLASS-ELECTRIC-REMOVED (SC-1, 2026-12-29): trim powertrain label Electric -> Hybrid; nothing else may change
+    old=dict(old,price=dict(old['price'],trims=[{x:y for x,y in t.items() if x!='powertrain'} for t in old['price']['trims']]))
    if old['p1_id'] in held or bad_year(old.get('price')):affected=affected|{old['p1_id']}
    if old['p1_id'] in at_models:
     self.assertNotIn(old['p1_id'],affected)  # the AT-174 models get no blanket price exemption from any other path
