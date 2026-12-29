@@ -1,0 +1,37 @@
+{
+  "snapshot": 4,
+  "data_commit": "db55ac220eb7c4dd3c04737a355893124bf0e320",
+  "serving_revision": "5533e648358f",
+  "serving_byte_sha256": "e509100ca1f81f47f92c972d838f75f02df55a77ed60be95c910e05c6e3b1c31",
+  "serving_bytes": 3245087,
+  "serving_blob_sha": "1438d0272cd5ecd1518bce161bd903e2cc279a1b",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "ROX 01 Hybrid dated price observations; no plug-in/equipment inference",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 128,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "db55ac220eb7c4dd3c04737a355893124bf0e320",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
