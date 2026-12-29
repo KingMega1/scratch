@@ -51564,7 +51564,7 @@
       "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
       "label": "7 Seats",
       "model_year": null,
-      "powertrain": "Electric",
+      "powertrain": "Hybrid",
       "price_egp": 3690000,
       "tier": "B"
      },
@@ -51576,7 +51576,7 @@
       "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
       "label": "6 Seats",
       "model_year": null,
-      "powertrain": "Electric",
+      "powertrain": "Hybrid",
       "price_egp": 3790000,
       "tier": "B"
      },
@@ -51588,7 +51588,7 @@
       "issuer": "ContactCars+Hatla2ee",
       "label": "Family 7 Seats",
       "model_year": 2026,
-      "powertrain": "Electric",
+      "powertrain": "Hybrid",
       "price_egp": 3500000,
       "tier": "B"
      },
@@ -51600,7 +51600,7 @@
       "issuer": "ContactCars+Hatla2ee",
       "label": "Aviation 6 Seats",
       "model_year": 2026,
-      "powertrain": "Electric",
+      "powertrain": "Hybrid",
       "price_egp": 3585000,
       "tier": "B"
      }
@@ -51693,11 +51693,11 @@
     ],
     "powertrain_class": [
      {
-      "applicability": "market trim pages: Aviation 6 Seats, Family 7 Seats",
-      "issuer": "ContactCars+Hatla2ee",
-      "source": "https://www.contactcars.com/en/new-cars/rox-01/3948fa9e6cca | https://www.contactcars.com/en/new-cars/rox-01/c85b3e843232 | https://www.contactcars.com/en/new-cars/rox-01/cf8f583ea6a7 | https://www.contactcars.com/en/new-cars/rox-01/f198fe1aa695",
+      "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6): 235 km WLTC EV range plus 1115 km WLTC hybrid range; plug-in vs range-extender not distinguished; model year unstated",
+      "issuer": "ROX Egypt (roxmotoreg.com)",
+      "source": "drive:url:https://roxmotoreg.com/rox-01/",
       "unit": "",
-      "value": "Electric"
+      "value": "Hybrid"
      }
     ],
     "seats": [
