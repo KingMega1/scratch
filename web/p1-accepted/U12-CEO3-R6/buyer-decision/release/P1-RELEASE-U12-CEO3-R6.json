@@ -6,10 +6,11 @@
  "task": "P1-R6-20261229",
  "supersedes_for_binding": "P1-RELEASE-U12-CEO3-R5 (R5 stays vendored, immutable, byte-unchanged)",
  "repo": "KingMega1/scratch",
- "engine_version": "E6.1-2026-10-14",
+ "engine_version": "E6.2-2026-12-29",
  "transport_version": "T1.2-2026-11-03",
  "schema": "ci.reco.v1",
- "engine_unchanged_from_R5": true,
+ "engine_unchanged_from_R5": false,
+ "engine_change": "E6.1 -> E6.2-2026-12-29: a fully-electric brief (b.pt === ev) lists and budget-checks only the fully electric versions of a model that has any (eligibility() and versions(); two lines). No other behaviour changes: U11 strict regression 1142/1142 0 changes; R5/R6 corpus 56 changes, identical list; control: tests/r6_ev_versions.test.js fails on the E6.1 engine.",
  "universe_version": "U12-CEO3-R6-2026-12-29",
  "dataset": {
   "id": "U12-CEO3-R6-2026-12-29/recommendation_view",
@@ -69,8 +70,8 @@
  "files": {
   "engine": {
    "path": "buyer-decision/app/engine.js",
-   "sha256": "78180dc7e4127c8722fdad01732a16f9a202d8e158c120e88aa1f1195efb75ed",
-   "bytes": 35396
+   "sha256": "3ab518c45bf8d10a8d2232b292f8086524148a441a67d2b55663061a3a79a9a5",
+   "bytes": 35810
   },
   "parser": {
    "path": "buyer-decision/app/brief.js",
@@ -124,10 +125,9 @@
   }
  },
  "open_items": [
-  "ceo_failures 134/135: \"ev: non-electric version shown\" (deepal/s-05 now typed REEV + BEV; engine E6.1 shows every in-budget version of a model that has any EV version to a fully-electric buyer). Not weakened; needs a P1 engine/CEO decision.",
-  "lexus/lx600 LX600 versions: P2 gives no per-version powertrain (R5 inferred petrol from a single-powertrain model); R6 leaves it unknown",
-  "browser-vs-transport equivalence not run (no Playwright in this environment)"
+  "P2 OPEN: lexus/lx600 LX600 versions have no per-version powertrain in P2 (R5 inferred petrol from a single-powertrain model); R6 leaves it blank, nothing invented",
+  "browser-vs-transport equivalence not run (no Playwright in this environment); the browser app.js is unchanged and loads the same engine.js"
  ],
  "production_deployment": "none by P1",
- "note": "vendored from the P5 branch p1-r6-20261229; builder run with CI_VERSION="
+ "note": "vendored from the P5 branch p1-r6-20261229; builder run with CI_VERSION=U12-CEO3-R6-2026-12-29"
 }

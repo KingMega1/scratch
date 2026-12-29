@@ -1,8 +1,8 @@
 {
  "record": "P1-RELEASE-U12-CEO3-R6",
  "status": "CANDIDATE (not accepted: needs the release authority)",
- "record_sha256": "c071dab26d3e5776eab1843a3bf15d87584015762fe65625268e19ea772b708d",
- "source": "built in this repository from P2 58d7148 by buyer-decision/tools/build_u12.mjs (R5 builder a3fe98f + three reversible R6 changes); engine, parser, i18n, transport, schema byte-identical to R5",
+ "record_sha256": "f8315f88868ef706a5dd8b7970be498822ccd332a0cdf0fc4ee8152a180dbd53",
+ "source": "built in this repository from P2 58d7148 by buyer-decision/tools/build_u12.mjs (R5 builder a3fe98f + three reversible R6 changes); parser, i18n, transport, schema byte-identical to R5; engine.js = E6.2 (two-line fully-electric version rule)",
  "p2_input": {
   "commit": "58d7148fd7c7317b597f1322b4191101b1b611f9",
   "branch": "claude/carindex-buyer-vehicle-data-97yinp",

@@ -7,7 +7,7 @@
       separately and are never returned as recommendations. A final guard drops anything ineligible. */
 (function (root) {
   'use strict';
-  const ENGINE_VERSION = 'E6.1-2026-10-14';
+  const ENGINE_VERSION = 'E6.2-2026-12-29';
   const STEP = 100000;
 
   /* ---------- model facts ---------- */
@@ -86,7 +86,8 @@
     const tr = currentTrims(m);
     if (!tr.length) return unk('price');
     const oks = tr.map(t => ptOk(t, b, m));
-    const okTr = tr.filter((t, i) => oks[i] === true);
+    let okTr = tr.filter((t, i) => oks[i] === true);
+    if (b.pt === 'ev' && okTr.some(t => trimPt(t, m) === 'ev')) okTr = okTr.filter(t => trimPt(t, m) === 'ev'); // E6.2: same fully-electric version rule as versions()
     if (!okTr.length) return oks.some(o => o === null) ? unk('powertrain') : no('powertrain');
     if (Math.min(...okTr.map(t => t.min)) > terr.ceil) return no('budget');
     return { status: 'eligible' };
@@ -104,7 +105,9 @@
     return Math.max(0, 1 - (lo - p) / B * 0.5);     // 80% of budget -> 0.95, 70% -> 0.90
   }
   function versions(m, b, terr) {
-    const tr = currentTrims(m).filter(t => ptOk(t, b, m) === true);
+    let tr = currentTrims(m).filter(t => ptOk(t, b, m) === true);
+    // E6.2 (R6): a 'fully electric' brief lists only the fully electric versions of a model that has any (never its REEV/PHEV/hybrid versions)
+    if (b.pt === 'ev' && tr.some(t => trimPt(t, m) === 'ev')) tr = tr.filter(t => trimPt(t, m) === 'ev');
     const fit = tr.filter(t => t.min <= terr.ceil).sort((x, y) => x.min - y.min);
     // the version the budget points at: best price fit (ties: the better-equipped, i.e. dearer, one)
     // a model with versions within budget is shown with those only; above-budget versions stand only for models
