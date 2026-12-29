@@ -7,6 +7,12 @@ PREV = "8615a99021a024d7976bb7380083b6e8e2c569a9"
 HOLDS = {"278b78620c4c": ("kia/ev6", "All new GT", "GT", 96), "4649e82f0d2e": ("kia/seltos", "HL-Turbo", "Highline Turbo", 79),
          "d911154f9fdb": ("kia/seltos", "TL-Turbo", "Topline Turbo", 80)}
 STATUS = "HOLD_IDENTITY_UNRESOLVED"
+# MG Al Mansour 17.12.2026 (P2-MG-20261229): additive Tier A rows; exact old rows whose status changes (PS-3 same trim / PS-1 Tier A over Tier B); nothing else.
+MG_NEW = {"0a97c904920d", "31d97cab6703", "4dd711dbd9c2", "619eeb88401b", "73b9ad81f512", "844ac46167d3", "84551f254ff2", "a37d681d8305", "d5e3cf6840c6"}
+MG_OLD = {"a6dd43b54820": "SUPERSEDED_BY_TIER_A", "43ed1adb8e00": "SUPERSEDED_BY_TIER_A", "5f11191f8a2a": "SUPERSEDED_BY_NEWER_TIER_A",
+          "f7ba5357f210": "SUPERSEDED_BY_NEWER_TIER_A", "51ad88e22f6d": "SUPERSEDED_BY_NEWER_TIER_A", "4fae471edaa7": "SUPERSEDED_BY_TIER_A",
+          "81431f9f64aa": "SUPERSEDED_BY_NEWER_TIER_A", "9a79bfcca144": "SUPERSEDED_BY_TIER_A", "2f660c344c77": "SUPERSEDED_BY_NEWER_TIER_A"}
+MG_MODELS = ("mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5")
 EIT_SHA = "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824"
 
 
@@ -60,6 +66,13 @@ class HoldReceipts(unittest.TestCase):
     def test_only_these_three_rows_changed_vs_8615a99(self):
         old = {r["price_id"]: r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines())}
         self.assertEqual(len(old), 2257)
+        self.assertEqual(set(self.prices) - set(old), MG_NEW)
+        self.assertEqual({k for k in old if old[k] != self.prices[k]} - set(HOLDS), set(MG_OLD))
+        for k, st in MG_OLD.items():
+            self.assertEqual(self.prices[k]["status"], st, k)
+            self.assertEqual({c for c in old[k] if old[k][c] != self.prices[k][c]} - {"status", "reason"}, set(), k)
+        old = {k: v for k, v in old.items() if k not in MG_OLD}
+        self.prices = {k: v for k, v in self.prices.items() if k not in set(MG_OLD) | MG_NEW}
         self.assertEqual(set(old), set(self.prices))
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
@@ -101,8 +114,25 @@ class HoldReceipts(unittest.TestCase):
 
     def test_serving_views_byte_identical_to_8615a99(self):
         import hashlib
-        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json", "review/u11_coverage.csv", "registry/u11_models.csv"):
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), hashlib.sha256(prev(p).encode()).hexdigest(), p)
+        self.assertEqual(hashlib.sha256((ROOT / "registry/u11_models.csv").read_bytes()).hexdigest(), hashlib.sha256(prev("registry/u11_models.csv").encode()).hexdigest())
+        # MG 17 Dec candidate: views equal to 8615a99 except the six MG models' price (exact values asserted in test_mg_mansour_20261217) and counters derived from them
+        def norm(text, release):
+            d = json.loads(text)
+            for e in list(d["entries"]) + list(d.get("market_additions", [])) if release else d["models"]:
+                if (e.get("p1_id") or e.get("identity")) in MG_MODELS:
+                    (e["accepted"] if release else e).pop("price")
+            for k in ("counts", "counts_market_universe", "revision"):
+                d.pop(k, None)
+            if release:
+                d.get("evidence_authority", {}).pop("counts", None)
+            return d
+        for p, rel in (("views/canonical_u11.json", False), ("views/catalogue-serving.release.json", True)):
+            self.assertEqual(norm((ROOT / p).read_text(), rel), norm(prev(p), rel), p)
+        self.assertEqual((ROOT / "review/u11_coverage.csv").read_text().splitlines()[0], prev("review/u11_coverage.csv").splitlines()[0])
+        cut = lambda t: t.splitlines()
+        cov, old = cut((ROOT / "review/u11_coverage.csv").read_text()), cut(prev("review/u11_coverage.csv"))
+        self.assertEqual(len(cov), len(old))
+        self.assertEqual([i for i, (a, b) in enumerate(zip(cov, old)) if a != b and not any(f",{m}," in a for m in MG_MODELS)], [])
 
 
 if __name__ == "__main__":

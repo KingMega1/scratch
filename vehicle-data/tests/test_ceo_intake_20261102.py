@@ -29,6 +29,8 @@ class ConfirmedIntake(unittest.TestCase):
    return o==n
   # owner corrections (PR #11): registry/price_holds.csv rows and PY-1 rows whose old model_year was a model name (e.g. 2008)
   held={r['p1_id'] for r in rows('registry/price_holds.csv')}
+  # MG Al Mansour 17.12.2026 (P2-MG-20261229): additive Tier A manual rows change the served price of exactly these six MG models; exact before/after are asserted in tests/test_mg_mansour_20261217.py
+  affected=affected|{'mg/4','mg/5','mg/7','mg/hs','mg/zs','mg/rx5'}
   # AT-174 (2026-12-12): reviewer-accepted newer Soueast list (2026-11-18) supersedes the 2026-10-18 rows of the same value (history kept as CORROBORATES_TIER_A_DOC)
   # Exemption is keyed on the EXACT 8 replaced observations (price_id -> (p1_id, year, trim label, price)); every other trim/price of those models is still checked in full.
   at174=obj('review/at174-integration-20261212.json')['change_B'];pr={r['price_id']:r for r in rows('registry/u11_prices.csv')}
