@@ -1,0 +1,41 @@
+{
+ "record": "P1-RELEASE-U12-CEO3-R6",
+ "status": "CANDIDATE (not accepted: needs the release authority)",
+ "record_sha256": "c071dab26d3e5776eab1843a3bf15d87584015762fe65625268e19ea772b708d",
+ "source": "built in this repository from P2 58d7148 by buyer-decision/tools/build_u12.mjs (R5 builder a3fe98f + three reversible R6 changes); engine, parser, i18n, transport, schema byte-identical to R5",
+ "p2_input": {
+  "commit": "58d7148fd7c7317b597f1322b4191101b1b611f9",
+  "branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "revision": "793ea46439f6",
+  "files": {
+   "catalogue-serving.release.json": "da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835",
+   "market_universe.json": "a2acdb888f0e8958d9c7b09d03d634dfa2bf156aa09452e028e89a84196de9f6",
+   "registration_models.csv": "e6f43df6596f3fe38f4b13f9afb7d24663379fc96db31cfb5a588f17a94571af",
+   "u11_models.csv": "90b28c2e2e53cbad101c67e139926db3751dcc06754640e97f777d423638eabd",
+   "arabic_names.csv": "91a7d71b7165da6a9b87544b2a0eb6dc1d1aaa4253ce063fce283e8a6429c188",
+   "u11_prices.csv": "3185ee2cfcd504191eb0db302cede531d30e62bd8febf332a0353136b5af1f1d"
+  },
+  "paths_in_p2": {
+   "catalogue-serving.release.json": "vehicle-data/views/",
+   "market_universe.json": "vehicle-data/config/",
+   "registration_models.csv": "vehicle-data/inputs/",
+   "u11_models.csv": "vehicle-data/registry/",
+   "arabic_names.csv": "vehicle-data/registry/",
+   "u11_prices.csv": "vehicle-data/registry/"
+  }
+ },
+ "files": [
+  "buyer-decision/app/engine.js",
+  "buyer-decision/app/brief.js",
+  "buyer-decision/app/i18n.js",
+  "buyer-decision/app/present.js",
+  "buyer-decision/app/app.js",
+  "buyer-decision/app/redact.js",
+  "buyer-decision/app/track.js",
+  "buyer-decision/transport/reco.js",
+  "buyer-decision/transport/ci.reco.v1.schema.json",
+  "buyer-decision/datasets/U12-CEO3-R6-2026-12-29/manifest.json",
+  "buyer-decision/datasets/U12-CEO3-R6-2026-12-29/recommendation_view.json"
+ ]
+}
