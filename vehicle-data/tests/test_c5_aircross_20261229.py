@@ -63,8 +63,8 @@ class C5(unittest.TestCase):
 
     def test_only_c5_changed_in_registry(self):
         self.assertEqual((ROOT / "registry/price_holds.csv").read_text(), prev("registry/price_holds.csv"))
-        cur = [r for r in rd("registry/u11_spec_facts.csv") if r["p1_id"] not in (P1, "rox/01", "rox/adamas")]
-        old = [r for r in csv.DictReader(prev("registry/u11_spec_facts.csv").splitlines()) if r["p1_id"] not in (P1, "rox/01", "rox/adamas")]
+        cur = [r for r in rd("registry/u11_spec_facts.csv") if r["p1_id"] not in (P1, "rox/01", "rox/adamas", "nissan/qashqai", "nissan/sentra")]
+        old = [r for r in csv.DictReader(prev("registry/u11_spec_facts.csv").splitlines()) if r["p1_id"] not in (P1, "rox/01", "rox/adamas", "nissan/qashqai", "nissan/sentra")]
         self.assertEqual(cur, old)
 
 

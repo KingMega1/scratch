@@ -72,6 +72,7 @@
   "inputs/u11/official/X3_2026-10-14_brand-warranty-policy.official_observations.csv": "3cd1dde49cc19d52d29b42ee6aaa2d586c36da8fbeeb6d9a16c6202dc55a31d8",
   "inputs/u11/official/X4_2026-10-15_m13d-mitsubishi.official_observations.csv": "dcade3a2c17da56ebb285e7fea4336dd0b53b051e5d31b74da77b9d9b80c127a",
   "inputs/u11/official/X5_2026-12-29_p2-hrv-ex-my2027.official_observations.csv": "cac2e3740f36b180f8ea95746105ead931fe862e5e09f368b5df44572a4bd9bc",
+  "inputs/u11/official/X6_2026-12-29_p2-wave2-nissan.official_observations.csv": "ab343d276646bc3fb12dd29d5ccef4d8007360474b033c171d9ebbfbb2cb7fcb",
   "inputs/u11/official/official_sources.json": "0c178a99eec7442667dce758a0585c8a263b1dd226b53388eeba9344ccdc278d",
   "inputs/u11/p11_universe.json": "f73fbab71ea320a41d6277375eafaa47946ba7be6014c97350d12fe58a6684ff",
   "inputs/u11/s0_urls.csv": "0fe3f54676ca73bfc6e00ccf854f67194dbced9b8cae3cf44a8191b826a2c24f",
@@ -19804,6 +19805,14 @@
       "issuer": "ContactCars+Hatla2ee",
       "label": "REEV",
       "model_year": 2027,
+      "plug_in": null,
+      "powertrain": "reev",
+      "powertrain_source": {
+       "rule": "VP-1",
+       "sha256": "5f9093dd3a692cef804254b24931bd0f7386caeb69db395ede7542aa6a444868",
+       "url": "https://www.dfskegypt.com/storage/cars/brochures/E5%20%286%29.pdf",
+       "wording": "Mid-size Urban REEV SUV (brochure p1, DFSK Egypt / El Tarek)"
+      },
       "price_egp": 1294900,
       "tier": "B"
      }
@@ -19962,6 +19971,14 @@
       "issuer": "ContactCars+Hatla2ee",
       "label": "REEV",
       "model_year": 2027,
+      "plug_in": null,
+      "powertrain": "reev",
+      "powertrain_source": {
+       "rule": "VP-1",
+       "sha256": "c527d0b1414d6df37efaeee23613c318e3f7f35c9bb87fcfb46c3ee3c45641f1",
+       "url": "https://www.dfskegypt.com/storage/cars/brochures/E5%20Plus.pdf",
+       "wording": "Mid-size Urban REEV SUV (brochure p1, DFSK Egypt / El Tarek)"
+      },
       "price_egp": 1494900,
       "tier": "B"
      }
@@ -46574,6 +46591,29 @@
       "value": "4, in line"
      }
     ],
+    "drive": [
+     {
+      "applicability": "Qashqai N-connecta",
+      "issuer": "en.nissan.com.eg",
+      "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+      "unit": "",
+      "value": "FWD"
+     },
+     {
+      "applicability": "Qashqai N-connecta Plus",
+      "issuer": "en.nissan.com.eg",
+      "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+      "unit": "",
+      "value": "FWD"
+     },
+     {
+      "applicability": "Qashqai Tekna",
+      "issuer": "en.nissan.com.eg",
+      "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html",
+      "unit": "",
+      "value": "FWD"
+     }
+    ],
     "engine_cc": [
      {
       "applicability": "Qashqai N-connecta",
@@ -47238,6 +47278,15 @@
       "source": "https://www.contactcars.com/en/new-cars/nissan-sentra/56b93baa9473",
       "unit": "",
       "value": "154"
+     }
+    ],
+    "transmission": [
+     {
+      "applicability": "Sentra Premium",
+      "issuer": "en.nissan.com.eg",
+      "source": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+      "unit": "",
+      "value": "Automatic - Xtronic CVT"
      }
     ],
     "wheelbase_mm": [

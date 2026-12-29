@@ -6,6 +6,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import canonical as c
 
 BASE = "36892df16b713059b978095e7d998c6a1ca1ae38"
+WAVE2 = ("dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra")  # P2 wave 2 (29 Dec 2026): DFSK REEV, Nissan Sentra transmission, Qashqai drive
 LABEL = "Introductory offer, not the current list price"
 
 
@@ -44,12 +45,14 @@ class Offers(unittest.TestCase):
         for p, keys in (("views/canonical_u11.json", ("models",)), ("views/catalogue-serving.release.json", ("entries", "market_additions"))):
             cur, old = load(p), json.loads(prev(p))
             for d in (cur, old):
-                d.pop("revision", None)
+                d.pop("revision", None); d.pop("inputs", None)  # inputs lists input file hashes; wave 2 adds one
                 for k in keys:
-                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) != "honda/hr-v"]
+                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) not in ("honda/hr-v",) + WAVE2]
             self.assertEqual(cur, old, p)
-        for p in ("registry/u11_prices.csv", "registry/u11_models.csv", "review/u11_coverage.csv"):
+        for p in ("registry/u11_prices.csv", "registry/u11_models.csv"):
             self.assertEqual((ROOT / p).read_text(encoding="utf-8"), prev(p), p)
+        drop = lambda t: [x for x in t.splitlines() if not any("," + q + "," in x for q in WAVE2)]
+        self.assertEqual(drop((ROOT / "review/u11_coverage.csv").read_text(encoding="utf-8")), drop(prev("review/u11_coverage.csv")))
 
     def _build_in(self, mutate):
         tmp = pathlib.Path(tempfile.mkdtemp())

@@ -20578,7 +20578,15 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-22",
               "issuer": "ContactCars+Hatla2ee",
-              "evidence_url": "https://eg.hatla2ee.com/en/new-car/dfsk/e-5 | https://www.contactcars.com/en/new-cars/dfsk-e5/year-2027"
+              "evidence_url": "https://eg.hatla2ee.com/en/new-car/dfsk/e-5 | https://www.contactcars.com/en/new-cars/dfsk-e5/year-2027",
+              "powertrain": "reev",
+              "plug_in": null,
+              "powertrain_source": {
+                "wording": "Mid-size Urban REEV SUV (brochure p1, DFSK Egypt / El Tarek)",
+                "url": "https://www.dfskegypt.com/storage/cars/brochures/E5%20%286%29.pdf",
+                "sha256": "5f9093dd3a692cef804254b24931bd0f7386caeb69db395ede7542aa6a444868",
+                "rule": "VP-1"
+              }
             }
           ]
         },
@@ -20679,7 +20687,20 @@
         "hero_image": null,
         "hero_image_limited": null,
         "gallery": [],
-        "conflicts": []
+        "conflicts": [],
+        "powertrains": [
+          "reev"
+        ],
+        "powertrains_correction": {
+          "rc1": [
+            "hybrid"
+          ],
+          "to": [
+            "reev"
+          ],
+          "rule": "VP-2",
+          "basis": "AT-39 version powertrains from accepted price lists (registry/version_powertrains_20261108.csv)"
+        }
       }
     },
     {
@@ -20742,7 +20763,15 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-22",
               "issuer": "ContactCars+Hatla2ee",
-              "evidence_url": "https://eg.hatla2ee.com/en/new-car/dfsk/e-5-plus | https://www.contactcars.com/en/new-cars/dfsk-e5_plus/year-2027"
+              "evidence_url": "https://eg.hatla2ee.com/en/new-car/dfsk/e-5-plus | https://www.contactcars.com/en/new-cars/dfsk-e5_plus/year-2027",
+              "powertrain": "reev",
+              "plug_in": null,
+              "powertrain_source": {
+                "wording": "Mid-size Urban REEV SUV (brochure p1, DFSK Egypt / El Tarek)",
+                "url": "https://www.dfskegypt.com/storage/cars/brochures/E5%20Plus.pdf",
+                "sha256": "c527d0b1414d6df37efaeee23613c318e3f7f35c9bb87fcfb46c3ee3c45641f1",
+                "rule": "VP-1"
+              }
             }
           ]
         },
@@ -20843,7 +20872,20 @@
         "hero_image": null,
         "hero_image_limited": null,
         "gallery": [],
-        "conflicts": []
+        "conflicts": [],
+        "powertrains": [
+          "reev"
+        ],
+        "powertrains_correction": {
+          "rc1": [
+            "hybrid"
+          ],
+          "to": [
+            "reev"
+          ],
+          "rule": "VP-2",
+          "basis": "AT-39 version powertrains from accepted price lists (registry/version_powertrains_20261108.csv)"
+        }
       }
     },
     {
@@ -48408,6 +48450,29 @@
               "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html"
             }
           ],
+          "drive": [
+            {
+              "value": "FWD",
+              "unit": "",
+              "applicability": "Qashqai N-connecta",
+              "issuer": "en.nissan.com.eg",
+              "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html"
+            },
+            {
+              "value": "FWD",
+              "unit": "",
+              "applicability": "Qashqai N-connecta Plus",
+              "issuer": "en.nissan.com.eg",
+              "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html"
+            },
+            {
+              "value": "FWD",
+              "unit": "",
+              "applicability": "Qashqai Tekna",
+              "issuer": "en.nissan.com.eg",
+              "source": "https://en.nissan.com.eg/vehicles/new/qashqai/versions-and-specs.html"
+            }
+          ],
           "engine_cc": [
             {
               "value": "1332",
@@ -49060,6 +49125,15 @@
               "applicability": "market trim pages: Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/nissan-sentra/56b93baa9473"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "Automatic - Xtronic CVT",
+              "unit": "",
+              "applicability": "Sentra Premium",
+              "issuer": "en.nissan.com.eg",
+              "source": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html"
             }
           ],
           "wheelbase_mm": [
@@ -64127,7 +64201,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "793ea46439f6",
+  "revision": "8f931198eb5b",
   "market_additions": [
     {
       "p1_id": null,
