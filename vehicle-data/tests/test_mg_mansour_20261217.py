@@ -41,7 +41,7 @@ class MgMansour20261217(unittest.TestCase):
         self.assertEqual(self.served("mg/5"), {"Comfort": 899990, "Luxury": 999990})
         self.assertEqual(self.served("mg/zs"), {"ZS COM": 1050000, "ZS Plus": 1165000, "ZS Turbo": 1290000})
         self.assertEqual(self.served("mg/4"), {"Urban Comfort": 890000, "Urban Luxury": 974000})
-        self.assertEqual({k for k, m in self.new.items() if m != self.old[k]}, {"mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5", "honda/hr-v", "dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra"})  # last four: P2 wave 2  # honda/hr-v: dated offers field (P2-OFFERS-20261229)
+        self.assertEqual({k for k, m in self.new.items() if m != self.old[k]}, {"mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5", "honda/hr-v", "dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra", "avatr/07"})  # last four: P2 wave 2  # honda/hr-v: dated offers field (P2-OFFERS-20261229)
         self.assertEqual({f for f in self.new["honda/hr-v"] if self.new["honda/hr-v"][f] != self.old["honda/hr-v"].get(f)}, {"offers"})
         for k in ("mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5"):
             self.assertEqual({f for f in self.new[k] if self.new[k][f] != self.old[k].get(f)}, {"price"}, k)

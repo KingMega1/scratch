@@ -6,7 +6,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import canonical as c
 
 BASE = "36892df16b713059b978095e7d998c6a1ca1ae38"
-WAVE2 = ("dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra")  # P2 wave 2 (29 Dec 2026): DFSK REEV, Nissan Sentra transmission, Qashqai drive
+WAVE2 = ("dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra", "avatr/07")  # P2 wave 2 (29 Dec 2026): DFSK REEV, Nissan Sentra transmission, Qashqai drive
 LABEL = "Introductory offer, not the current list price"
 
 

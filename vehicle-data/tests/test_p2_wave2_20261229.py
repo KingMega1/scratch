@@ -43,7 +43,7 @@ class Wave2(unittest.TestCase):
         old = prev("registry/version_powertrains_20261108.csv").splitlines()
         cur = (ROOT / "registry/version_powertrains_20261108.csv").read_text().splitlines()
         self.assertEqual(cur[:len(old)], old)
-        self.assertEqual(len(cur) - len(old), 2)
+        self.assertEqual(len(cur) - len(old), 2 + 3)  # wave 3 adds 3 Avatr 07 rows after wave 2 (tests/test_p2_wave3_20261229.py)
 
     def test_nissan_facts_exact(self):
         now = [r for r in rd("registry/u11_spec_facts.csv") if r["p1_id"] in ("nissan/qashqai", "nissan/sentra")]
@@ -67,7 +67,7 @@ class Wave2(unittest.TestCase):
         self.assertEqual(old, now)
 
     def test_no_other_model_changed(self):
-        W = {"dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra"}
+        W = {"dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra", "avatr/07"}
         for path, key in (("views/canonical_u11.json", "models"), ("views/catalogue-serving.release.json", "entries")):
             cur, old = json.loads((ROOT / path).read_text()), json.loads(prev(path))
             for d in (cur, old):

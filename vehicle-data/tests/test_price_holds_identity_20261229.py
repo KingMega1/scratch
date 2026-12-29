@@ -122,7 +122,7 @@ class HoldReceipts(unittest.TestCase):
 
     def test_serving_views_identical_to_8615a99_except_accepted_lanes(self):
         # byte-identical at 8615a99 except the accepted lanes: honda/hr-v (HR-V EX), rox/01 + rox/adamas (ROX), citroen/c5-aircross (C5, when merged)
-        LANES = ("honda/hr-v", "rox/01", "rox/adamas", "citroen/c5-aircross") + MG_MODELS + ("dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra")  # MG: price only (exact values in test_mg_mansour_20261217)
+        LANES = ("honda/hr-v", "rox/01", "rox/adamas", "citroen/c5-aircross") + MG_MODELS + ("dfsk/e5", "dfsk/e5-plus", "nissan/qashqai", "nissan/sentra", "avatr/07")  # MG: price only (exact values in test_mg_mansour_20261217)
 
         def strip(d):
             d = json.loads(json.dumps(d))

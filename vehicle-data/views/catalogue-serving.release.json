@@ -2518,7 +2518,15 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-22",
               "issuer": "ContactCars+EgyCar+Hatla2ee",
-              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07"
+              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07",
+              "powertrain": "reev",
+              "plug_in": null,
+              "powertrain_source": {
+                "wording": "AVATR-07-2026.pdf p7 \"REEV POWER-TRAIN SYSTEM / RANGE EXTENDED EV: 39kWh CATL battery with a purpose-built 1.5T range extender engine\"; p10 Basic Parameter column Luxury - RWD (1 motor, RWD)",
+                "url": "https://drive.google.com/file/d/1H8rhzey1ujyEn2iQ0P4G0yFGKVE-htl6/view",
+                "sha256": "6a2848b2d64e45ccc8ac509adb1a4b2a49ed2e0f3dafa52e514f79300d9da6bf",
+                "rule": "VP-1"
+              }
             },
             {
               "model_year": 2027,
@@ -2529,7 +2537,15 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-22",
               "issuer": "ContactCars+EgyCar+Hatla2ee",
-              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07"
+              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07",
+              "powertrain": "reev",
+              "plug_in": null,
+              "powertrain_source": {
+                "wording": "AVATR-07-2026.pdf p7 \"REEV POWER-TRAIN SYSTEM / RANGE EXTENDED EV: 39kWh CATL battery with a purpose-built 1.5T range extender engine\"; p10 Basic Parameter column Premium - AWD (2 motors, AWD)",
+                "url": "https://drive.google.com/file/d/1H8rhzey1ujyEn2iQ0P4G0yFGKVE-htl6/view",
+                "sha256": "6a2848b2d64e45ccc8ac509adb1a4b2a49ed2e0f3dafa52e514f79300d9da6bf",
+                "rule": "VP-1"
+              }
             },
             {
               "model_year": 2027,
@@ -2540,7 +2556,15 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-22",
               "issuer": "ContactCars+EgyCar+Hatla2ee",
-              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07"
+              "evidence_url": "https://eg.hatla2ee.com/en/new-car/avatr/avatr-07 | https://www.contactcars.com/en/new-cars/avatr-07/year-2027 | https://www.egy-car.com/avatr-07",
+              "powertrain": "reev",
+              "plug_in": null,
+              "powertrain_source": {
+                "wording": "AVATR-07-2026.pdf p7 \"REEV POWER-TRAIN SYSTEM / RANGE EXTENDED EV: 39kWh CATL battery with a purpose-built 1.5T range extender engine\"; p10 Basic Parameter column Premium Vision - AWD (2 motors, AWD)",
+                "url": "https://drive.google.com/file/d/1H8rhzey1ujyEn2iQ0P4G0yFGKVE-htl6/view",
+                "sha256": "6a2848b2d64e45ccc8ac509adb1a4b2a49ed2e0f3dafa52e514f79300d9da6bf",
+                "rule": "VP-1"
+              }
             }
           ]
         },
@@ -2694,7 +2718,20 @@
         "hero_image": null,
         "hero_image_limited": null,
         "gallery": [],
-        "conflicts": []
+        "conflicts": [],
+        "powertrains": [
+          "reev"
+        ],
+        "powertrains_correction": {
+          "rc1": [
+            "ev"
+          ],
+          "to": [
+            "reev"
+          ],
+          "rule": "VP-2",
+          "basis": "AT-39 version powertrains from accepted price lists (registry/version_powertrains_20261108.csv)"
+        }
       }
     },
     {
@@ -64201,7 +64238,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "8f931198eb5b",
+  "revision": "eddc816bc88f",
   "market_additions": [
     {
       "p1_id": null,

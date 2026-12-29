@@ -52,7 +52,7 @@ class OwnerConfirmedPowertrain(unittest.TestCase):
         old = {k: v for k, v in old.items() if k[0] not in MG}
         now = {k: v for k, v in self.now.items() if k[0] not in ROX and k[0] not in MG}
         self.assertEqual(set(old), set(now))
-        WAVE2 = {"dfsk/e5", "dfsk/e5-plus"}  # P2 wave 2 VP-1 REEV rows are covered by tests/test_p2_wave2_20261229.py
+        WAVE2 = {"dfsk/e5", "dfsk/e5-plus", "avatr/07"}  # P2 wave 2 VP-1 REEV rows are covered by tests/test_p2_wave2_20261229.py
         pick = lambda t: (t.get("powertrain"), t.get("plug_in"), t.get("powertrain_source"), t["price_egp"], t.get("date_basis"), t.get("as_of"))
         self.assertEqual([k for k in old if k != KEY and k[0] not in WAVE2 and pick(old[k]) != pick(now[k])], [])
         self.assertEqual(old[KEY]["powertrain"], "Petrol")  # was generic single-powertrain inference, no source
