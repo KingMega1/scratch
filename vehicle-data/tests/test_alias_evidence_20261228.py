@@ -56,6 +56,8 @@ class AliasEvidence(unittest.TestCase):
         c = importlib.util.module_from_spec(s)
         s.loader.exec_module(c)
         want = {(a["p1_id"], a["issuer"], a["trim_key"], a["trim_label"]): (a["to_trim_key"], a["to_trim_label"]) for a in CFG["aliases"]}
-        self.assertEqual(c.load_aliases(), want)
+        got = c.load_aliases()
+        self.assertEqual(set(got), set(want))
+        self.assertEqual({k: v[:2] for k, v in got.items()}, want)
         self.assertEqual(len(want), 5)
         self.assertEqual(len(c.load_aliases()) - len(want), 0)  # 3 holds are not aliases: see test_price_holds_identity_20261229.py

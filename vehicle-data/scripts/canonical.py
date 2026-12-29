@@ -418,16 +418,23 @@ ALIAS_FILE = os.path.join(ROOT, "config", "trim_identity_aliases.json")
 
 def load_aliases(path=ALIAS_FILE):
     """Explicit, reviewed trim-identity aliases: one older-row label variant of the SAME trim (e.g. an OEM web page's 'HL-Turbo' for a price
-    list's 'Highline Turbo'). Never inferred, never price-based. Returns {(p1_id, issuer, trim_key, trim_label): (trim_key, trim_label)}."""
+    list's 'Highline Turbo'). Never inferred, never price-based. Only the "aliases" list is read; any other key (except "decision") stops the
+    build. Each alias is scoped to its documented historical observation: the web row's evidence_ref must start with the observations-file prefix
+    and its as_of must equal the EIT document date. Returns {(p1_id, issuer, trim_key, trim_label): (to_key, to_label, ref_prefix, as_of)}."""
     if not os.path.exists(path):
         return {}
-    return {(e["p1_id"], e["issuer"], e["trim_key"], e["trim_label"]): (e["to_trim_key"], e["to_trim_label"])
-            for e in (lambda c: c.get("aliases", []) + c.get("provisional_unverified", []))(json.load(open(path)))}
+    c = json.load(open(path))
+    extra = sorted(set(c) - {"decision", "aliases"})
+    if extra:
+        raise SystemExit(f"trim_identity_aliases: unsupported keys {extra}. Build refused.")
+    return {(e["p1_id"], e["issuer"], e["trim_key"], e["trim_label"]):
+            (e["to_trim_key"], e["to_trim_label"], os.path.basename(e["evidence"]["web"]["observations_file"]).split(".")[0] + ":",
+             e["evidence"]["eit"]["document_date"]) for e in c.get("aliases", [])}
 
 
 def check_aliases(a_rows, aliases):
     """A stale or mistyped alias stops the build: its source row and its target trim must both exist among accepted Tier A trim rows."""
-    for (p1, iss, k, lab), (tk, tl) in aliases.items():
+    for (p1, iss, k, lab), (tk, tl, *_scope) in aliases.items():
         if not any(r["p1_id"] == p1 and r["issuer"] == iss and r["trim_key"] == k and r["trim_label"] == lab and r["tier"] == "A" for r in a_rows):
             raise SystemExit(f"trim_identity_aliases: source {(p1, iss, k, lab)} matches no Tier A row. Build refused.")
         if not any(r["p1_id"] == p1 and r["issuer"] != iss and r["trim_key"] == tk and r["trim_label"] == tl and r["tier"] == "A"
@@ -437,8 +444,15 @@ def check_aliases(a_rows, aliases):
 
 def trim_ident(r, aliases=None):
     """Exact trim identity used by PS-3: (trim_key, trim_label), after an explicit alias if one is declared for that row. Price is never part
-    of an identity; model year is compared separately."""
-    return (aliases or {}).get((r["p1_id"], r["issuer"], r["trim_key"], r["trim_label"]), (r["trim_key"], r["trim_label"]))
+    of an identity; model year is compared separately. A scoped alias applies only to the documented historical observation (evidence_ref
+    prefix and as_of); a 2-tuple alias (synthetic fixtures) is unscoped."""
+    own = (r["trim_key"], r["trim_label"])
+    v = (aliases or {}).get((r["p1_id"], r["issuer"], r["trim_key"], r["trim_label"]))
+    if not v:
+        return own
+    if len(v) > 2 and not (str(r["evidence_ref"]).startswith(v[2]) and r["as_of"] == v[3]):
+        return own
+    return v[:2]
 
 
 def load_authority(path=AUTHORITY_FILE):
