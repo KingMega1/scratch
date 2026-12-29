@@ -1,7 +1,9 @@
 import {test,expect} from './fixtures';
 import {readFileSync} from 'node:fs';
 const release=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8'));
-const ADD=release.market_additions??[], ALL=[...release.entries,...ADD], TOTAL=ALL.length;
+import {RESEARCH_ONLY_SLUGS} from '../../src/lib/vehicles/egypt-presence';
+// 7 research-only global EVs stay in the data but are not served for Egypt (src/lib/vehicles/egypt-presence.ts)
+const ADD=(release.market_additions??[]).filter((a:any)=>!RESEARCH_ONLY_SLUGS.has(a.site_slug)), ALL=[...release.entries,...ADD], TOTAL=ALL.length;
 const readded=new Set(ADD.map((a:any)=>a.identity));
 for(const locale of ['en','ar']){
  test(locale+' complete catalogue and every detail page (U11 + P2 additions)',async({page,request})=>{
@@ -20,6 +22,7 @@ for(const locale of ['en','ar']){
     expect(html,e.site_slug).toContain('<h1');
    }));
   }
+  for(const slug of RESEARCH_ONLY_SLUGS)expect((await request.get('/'+locale+'/cars/'+slug)).status(),slug).toBe(404);
   for(const e of release.excluded.filter((x:any)=>!readded.has(x.p1_id)))expect((await request.get('/'+locale+'/cars/'+e.site_slug)).status()).toBe(404);
   // a model with no P2-accepted price and no S6 evidence: explicit unknown, never a number
   const unpriced=release.entries.find((e:any)=>!e.p2_evidence&&!e.accepted?.price&&!(e.accepted?.conflicts??[]).length&&!Object.keys(e.accepted?.specs??{}).length);
