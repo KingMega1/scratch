@@ -1,0 +1,190 @@
+{
+ "decision": "Explicit trim-identity aliases for PS-3 exact trim binding, verified against repo records and the original EIT JPEG (P2-REVIEWER-20261229). Only the 5 documented aliases below remain; each is valid only for the historical 2026-10-13 kia_eg_web observation against its EIT target, and model year comes from the EIT row only. The 3 previously provisional label pairs are NOT aliases: see registry/price_holds.csv (HOLD_IDENTITY_UNRESOLVED).",
+ "aliases": [
+  {
+   "p1_id": "kia/ev3",
+   "issuer": "kia_eg_web",
+   "trim_key": "gtline",
+   "trim_label": "GT-Line",
+   "to_trim_key": "gtline",
+   "to_trim_label": "GT-line",
+   "evidence": {
+    "web": {
+     "price_id": "b892ffb8f322",
+     "model_id": "m_000176",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev3",
+     "page_sha256": "de8b7dcb60da91b1c927d667e03051043748d77daf72c92b0f5fba02facb84f2",
+     "evidence_pointer": "trim list \"GT-Line (2,050,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "477ceb9ef477",
+     "model_id": "m_000176",
+     "model_year": 2026,
+     "trim_as_printed": "GT-line",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 90,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 109,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2026. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  },
+  {
+   "p1_id": "kia/ev6",
+   "issuer": "kia_eg_web",
+   "trim_key": "gtline",
+   "trim_label": "GT-Line",
+   "to_trim_key": "gtline",
+   "to_trim_label": "GT-line",
+   "evidence": {
+    "web": {
+     "price_id": "94cd7ae81964",
+     "model_id": "m_000178",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev6",
+     "page_sha256": "7a62bd9b1923b0a2b2cb7ee03a30948b561e9a46ee408b7c5005feac0df4d12b",
+     "evidence_pointer": "trim list \"GT-Line (2,550,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "28fb0070b5d4",
+     "model_id": "m_000178",
+     "model_year": 2026,
+     "trim_as_printed": "GT-line",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 95,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 114,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2026. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  },
+  {
+   "p1_id": "kia/ev9",
+   "issuer": "kia_eg_web",
+   "trim_key": "gtline7seats",
+   "trim_label": "GT-line 7 Seats",
+   "to_trim_key": "gtline7seats",
+   "to_trim_label": "GT-line 7-Seats",
+   "evidence": {
+    "web": {
+     "price_id": "7cd7137af8fb",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 7 Seats (3,700,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "5b63a027e4aa",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 7-Seats",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 97,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 116,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  },
+  {
+   "p1_id": "kia/ev9",
+   "issuer": "kia_eg_web",
+   "trim_key": "gtline6seatsswivilling",
+   "trim_label": "GT-line 6 Seats Swivilling",
+   "to_trim_key": "gtline6seatsswiveling",
+   "to_trim_label": "GT-line 6-Seats Swiveling",
+   "evidence": {
+    "web": {
+     "price_id": "7ed5eaff8e42",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 6 Seats Swivilling (3,750,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "101923c3d364",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 6-Seats Swiveling",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 98,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 117,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation plus the Kia web page's misspelling 'Swivilling' (cf. crosswalk/trim_synonyms.csv precedent); same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  },
+  {
+   "p1_id": "kia/ev9",
+   "issuer": "kia_eg_web",
+   "trim_key": "gtline6seatsrelaxing",
+   "trim_label": "GT-line 6 Seats Relaxing",
+   "to_trim_key": "gtline6seatsrelaxing",
+   "to_trim_label": "GT-line 6-Seats Relaxing",
+   "evidence": {
+    "web": {
+     "price_id": "e453842fc15a",
+     "model_id": "m_000179",
+     "model_year_stated": null,
+     "source_url": "https://kia.com.eg/kia-ev9",
+     "page_sha256": "bb8871a80f955864c8dfefb02f38bdc386e445187c525df6b1e18e8c1a706098",
+     "evidence_pointer": "trim list \"GT-line 6 Seats Relaxing (3,800,000 EGP)\"",
+     "observations_file": "inputs/u11/official/O4_2026-10-12_38371221478.official_observations.csv",
+     "raw_page_in_repo": false
+    },
+    "eit": {
+     "price_id": "c135c10d0751",
+     "model_id": "m_000179",
+     "model_year": 2025,
+     "trim_as_printed": "GT-line 6-Seats Relaxing",
+     "drive_id": "19SG1g5bp33mAjGuGacUu-oRR9d-MD806",
+     "document_sha256": "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "document_date": "2026-10-13",
+     "transcription_file": "review/oct21_transcription.tsv",
+     "transcription_line": 99,
+     "manual_registry_file": "registry/price_evidence_manual.csv",
+     "manual_registry_line": 118,
+     "evidence_ref": "OCT21:drive:19SG1g5bp33mAjGuGacUu-oRR9d-MD806:sha256:5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824",
+     "original_bytes_in_repo": false
+    }
+   },
+   "verdict": "WORDING_VERIFIED_YEAR_NOT_STATED_BY_WEB_SOURCE",
+   "basis": "Trim wording equal after case/hyphen/space normalisation; same model_id, same day (2026-10-13). Not price-based. Web record states no model year; EIT states MY2025. Original EIT bytes not in repo (transcription + sha256 pinned)."
+  }
+ ]
+}

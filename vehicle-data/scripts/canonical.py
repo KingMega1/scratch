@@ -6,6 +6,7 @@
 Reads   inputs/u11/{p11_universe.json, catalogue-serving.RC1.json, official/*.official_observations.csv}
         registry/models.csv (existing P2 IDs, never changed), registry/u11_models.csv (previous assignments, kept)
         registry/price_evidence_manual.csv (Tier A/C documents supplied outside the crawler)
+        registry/spec_fact_corrections.csv (SC-1 owner-accepted removals of mis-attributed facts, original row kept)
         <snap>/observations_parsed.csv, contactcars_pricetable_cells.csv, price_changes_stated.csv (market pages)
 Writes  registry/u11_models.csv          canonical identity, one row per model (283 on sale + retained off-sale)
         registry/u11_prices.csv          every price observation with tier, status (ACCEPT/REWORK/...), reason, dates
@@ -402,26 +403,116 @@ def price_channels():
     return json.load(open(p))["channels"] if os.path.exists(p) else {}
 
 
-def supersede(a_rows, b_rows):
+def docdate(r):
+    """Date a Tier A document is ordered by in PS-3: its source-stated effective date, else (SOURCE_PRINTED_DATE) the list date printed
+    on the document. A printed date orders documents only; it is never served as an effective date."""
+    return r["effective_date"] or (r["as_of"] if r["date_basis"] == "SOURCE_PRINTED_DATE" else "")
+
+
+AUTHORITY_FILE = os.path.join(ROOT, "config", "complete_list_authority.json")
+AUTHORITY_FIELDS = ("p1_id", "model_year", "issuer", "evidence_ref", "covers_trims", "verified_by", "verified_on", "basis")
+
+
+ALIAS_FILE = os.path.join(ROOT, "config", "trim_identity_aliases.json")
+
+
+def load_aliases(path=ALIAS_FILE):
+    """Explicit, reviewed trim-identity aliases: one older-row label variant of the SAME trim (e.g. an OEM web page's 'HL-Turbo' for a price
+    list's 'Highline Turbo'). Never inferred, never price-based. Only the "aliases" list is read; any other key (except "decision") stops the
+    build. Each alias is scoped to its documented historical observation: the web row's evidence_ref must start with the observations-file prefix
+    and its as_of must equal the EIT document date. Returns {(p1_id, issuer, trim_key, trim_label): (to_key, to_label, ref_prefix, as_of)}."""
+    if not os.path.exists(path):
+        return {}
+    c = json.load(open(path))
+    extra = sorted(set(c) - {"decision", "aliases"})
+    if extra:
+        raise SystemExit(f"trim_identity_aliases: unsupported keys {extra}. Build refused.")
+    return {(e["p1_id"], e["issuer"], e["trim_key"], e["trim_label"]):
+            (e["to_trim_key"], e["to_trim_label"], os.path.basename(e["evidence"]["web"]["observations_file"]).split(".")[0] + ":",
+             e["evidence"]["eit"]["document_date"]) for e in c.get("aliases", [])}
+
+
+def check_aliases(a_rows, aliases):
+    """A stale or mistyped alias stops the build: its source row and its target trim must both exist among accepted Tier A trim rows."""
+    for (p1, iss, k, lab), (tk, tl, *_scope) in aliases.items():
+        if not any(r["p1_id"] == p1 and r["issuer"] == iss and r["trim_key"] == k and r["trim_label"] == lab and r["tier"] == "A" for r in a_rows):
+            raise SystemExit(f"trim_identity_aliases: source {(p1, iss, k, lab)} matches no Tier A row. Build refused.")
+        if not any(r["p1_id"] == p1 and r["issuer"] != iss and r["trim_key"] == tk and r["trim_label"] == tl and r["tier"] == "A"
+                   and r["kind"] == "trim" for r in a_rows):
+            raise SystemExit(f"trim_identity_aliases: target {(p1, tk, tl)} matches no Tier A trim row. Build refused.")
+
+
+def trim_ident(r, aliases=None):
+    """Exact trim identity used by PS-3: (trim_key, trim_label), after an explicit alias if one is declared for that row. Price is never part
+    of an identity; model year is compared separately. A scoped alias applies only to the documented historical observation (evidence_ref
+    prefix and as_of); a 2-tuple alias (synthetic fixtures) is unscoped."""
+    own = (r["trim_key"], r["trim_label"])
+    v = (aliases or {}).get((r["p1_id"], r["issuer"], r["trim_key"], r["trim_label"]))
+    if not v:
+        return own
+    if len(v) > 2 and not (str(r["evidence_ref"]).startswith(v[2]) and r["as_of"] == v[3]):
+        return own
+    return v[:2]
+
+
+def load_authority(path=AUTHORITY_FILE):
+    """Explicit complete-list authority declarations (default: none, i.e. OFF). Returns the raw list entries."""
+    if not os.path.exists(path):
+        return []
+    return json.load(open(path)).get("lists", [])
+
+
+def validated_authority(a_rows, entries):
+    """PS-3 complete-list authority: a newer list may supersede older rows of OTHER trims only when a declaration names that exact
+    document (p1_id, model year, issuer, evidence_ref), carries who verified it and when, and its covers_trims equals EXACTLY the
+    (trim_key, trim_label) set of that document's accepted trim rows. Any malformed or non-matching declaration stops the build.
+    Returns {(p1_id, model_year, issuer, evidence_ref)}."""
+    ok = set()
+    for e in entries:
+        miss = [k for k in AUTHORITY_FIELDS if not e.get(k)]
+        if miss:
+            raise SystemExit(f"complete_list_authority: entry {e.get('p1_id')} missing {miss}. Build refused.")
+        key = (e["p1_id"], str(e["model_year"]), e["issuer"], e["evidence_ref"])
+        doc = {(r["trim_key"], r["trim_label"]) for r in a_rows if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A"
+               and (r["p1_id"], str(r["model_year"]), r["issuer"], r["evidence_ref"]) == key}
+        if not doc or doc != {(t["trim_key"], t["trim_label"]) for t in e["covers_trims"]}:
+            raise SystemExit(f"complete_list_authority: {key} does not match the accepted trim rows of that document "
+                             f"(declared {sorted((t['trim_key'], t['trim_label']) for t in e['covers_trims'])}, found {sorted(doc)}). Build refused.")
+        ok.add(key)
+    return ok
+
+
+def supersede(a_rows, b_rows, authority=None, aliases=None):
+    """PS-3 (trim/year-scoped): a newer dated Tier A document from another issuer supersedes/corroborates an older Tier A row only for the
+    SAME identity (p1_id, model year, trim_key AND trim_label). A newer partial list never touches rows of other trims or years. Rows of
+    other trims are superseded only by a document with validated complete-list authority (config/complete_list_authority.json, default
+    none). Channel exceptions (PS-3c), the blank-model-year exception and date semantics (docdate) are unchanged."""
+    auth = validated_authority(a_rows, load_authority() if authority is None else authority)
+    al = load_aliases() if aliases is None else aliases
+    check_aliases(a_rows, al)
     docs = collections.defaultdict(list)  # PS-3
     for r in a_rows:
-        if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A" and r["date_basis"] == "SOURCE_STATED" and r["effective_date"] \
+        if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A" and docdate(r) \
                 and not r["issuer"].endswith("_eg_web"):
             docs[r["p1_id"]].append(r)
     for r in a_rows:
         if r["status"] != "ACCEPT" or r["tier"] != "A" or r["p1_id"] not in docs:
             continue
         chan = set(price_channels().get(r["p1_id"], []))  # PS-3c: complementary distributor channels never supersede each other
-        newer = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and d["effective_date"] > (r["effective_date"] or "")
-                 and not (r["issuer"] in chan and d["issuer"] in chan)
-                 and (not str(r["model_year"]) or str(d["model_year"]) == str(r["model_year"]))]
+        cand = [d for d in docs[r["p1_id"]] if d["issuer"] != r["issuer"] and docdate(d) > docdate(r)
+                and not (r["issuer"] in chan and d["issuer"] in chan)
+                and (not str(r["model_year"]) or str(d["model_year"]) == str(r["model_year"]))]
+        same = [d for d in cand if r["kind"] == "trim" and trim_ident(d, al) == trim_ident(r, al)]
+        # a complete-list document replaces this row only when it carries validated authority for the row's model year
+        whole = [d for d in cand if (d["p1_id"], str(d["model_year"]), d["issuer"], d["evidence_ref"]) in auth and d not in same]
+        newer = same + whole
         if not newer:
             continue
-        top = max(d["effective_date"] for d in newer)
-        vals = {d["price_egp"] for d in newer if d["effective_date"] == top}
-        iss = next(d["issuer"] for d in newer if d["effective_date"] == top)
+        top = max(docdate(d) for d in newer)
+        vals = {d["price_egp"] for d in newer if docdate(d) == top and d in same}
+        iss = next(d["issuer"] for d in newer if docdate(d) == top)
         r["status"] = "CORROBORATES_TIER_A_DOC" if r["price_egp"] in vals else "SUPERSEDED_BY_NEWER_TIER_A"
-        r["reason"] += f"; PS-3 newer dated document {iss} ({top})"
+        r["reason"] += f"; PS-3 newer dated document {iss} ({top})" + ("" if [d for d in same if docdate(d) == top] else "; complete-list authority")
     a_ok = collections.defaultdict(set)
     for r in a_rows:
         if r["status"] == "ACCEPT" and r["kind"] == "trim" and r["tier"] == "A":
@@ -461,6 +552,22 @@ CORE_SPECS = {"power_hp", "system_power_hp", "motor_power_hp", "motor_power_kw",
               "battery_kwh", "ev_range_km", "ground_clearance_mm", "airbags", "drive", "boot_l", "fuel_consumption_l100"}
 
 
+def apply_spec_fact_corrections(f):
+    """SC-1: owner-accepted removals of a fact from a model it was attributed to by mistake (registry/spec_fact_corrections.csv).
+    The corrections file keeps the full original row (value, applicability, issuer, source, original status); the source evidence
+    is untouched. A correction that matches no generated fact stops the build, so a stale or mistyped correction cannot pass silently."""
+    keys = ("p1_id", "field", "value", "unit", "applicability", "issuer", "tier")
+    out = list(f)
+    for c in read(os.path.join(ROOT, "registry", "spec_fact_corrections.csv")):
+        if c["action"] != "REMOVE_FROM_MODEL":
+            raise SystemExit(f"spec_fact_corrections: unknown action {c['action']!r} for {c['correction_id']}")
+        hit = [x for x in out if all(x[k] == c[k] for k in keys) and x["source"] == c["source"]]
+        if not hit:
+            raise SystemExit(f"spec_fact_corrections: {c['correction_id']} matches no generated spec fact; build refused")
+        out = [x for x in out if x not in hit]
+    return out
+
+
 def spec_facts():
     """SP-1: official Egypt page (O4, HIGH) or accepted Egypt brochure/price-list facts; differing values for the same
     model+field+applicability -> REWORK (CONFLICT)."""
@@ -481,6 +588,7 @@ def spec_facts():
                           source=r["source_url"], issuer=r["source"], tier="A", status="ACCEPT" if ok else "REWORK",
                           reason="SP-1 official Egypt page" if ok else f'SP-1 confidence {r["confidence"]}'))
     f += market_spec_facts()
+    f = apply_spec_fact_corrections(f)
     seen = {}
     for x in f:  # same fact from two pages (e.g. page variants) collapses; different values conflict
         seen.setdefault((x["p1_id"], x["field"], x["applicability"]), set()).add(x["value"].strip().lower())
@@ -797,6 +905,7 @@ def main():
             pv = dict(pv, trims=[dict(t, powertrain=next(iter(pts))) for t in pv.get("trims", [])], powertrain_basis=
                       "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)")
         pv = apply_version_powertrains(m["p1_id"], pv)
+        pv = apply_owner_confirmed_powertrains(m["p1_id"], pv)
         def asset(x):  # IM-1: P5 serves local files only; src is set once the verified bytes are materialized
             d = {k: x[k] for k in ("asset_id", "sha256", "width", "height", "quality_class", "url", "page", "rights_basis", "status")}
             d["src"] = SERVE_PREFIX + x["local_path"].split("media/", 1)[1] if x.get("local_path") and os.path.exists(os.path.join(ROOT, x["local_path"])) else None
@@ -901,6 +1010,43 @@ def apply_version_powertrains(p1_id, pv):
     missing = set(key) - hit
     if missing:
         raise SystemExit(f"VP-1 rows do not match a served version of {p1_id}: {sorted(missing)}. Build refused.")
+    return dict(pv, trims=trims)
+
+
+OC_FILE = os.path.join(ROOT, "registry", "owner_confirmed_powertrains.csv")
+
+
+def apply_owner_confirmed_powertrains(p1_id, pv):
+    """OC-1 (AT-174, 13 Dec 2026): a version powertrain confirmed by the owner (registry/owner_confirmed_powertrains.csv), for a
+    trim whose accepted price list does not print one. Sets powertrain/plug_in and powertrain_source{rule: OC-1, provenance:
+    owner_confirmed, ...} on exactly that served version (matched on model year + label + price_id); price, date and every other
+    trim are untouched. It is never recorded as printed wording (VP-1) or single-powertrain inference. Build refuses if a row
+    matches no served version or its price_id/price disagrees with the accepted price registry."""
+    rows = [r for r in (read(OC_FILE) if os.path.exists(OC_FILE) else []) if r["p1_id"] == p1_id and r["status"] == "ACCEPT"]
+    if not rows:
+        return pv
+    if not pv:
+        raise SystemExit(f"owner_confirmed_powertrains: {p1_id} has no served price view. Build refused.")
+    prices = {r["price_id"]: r for r in read(os.path.join(ROOT, "registry", "u11_prices.csv"))}
+    key = {(str(r["model_year"]), r["trim_label"]): r for r in rows}
+    trims, hit = [], set()
+    for t in pv.get("trims", []):
+        k = (str(t.get("model_year") or ""), t["label"])
+        r = key.get(k)
+        if r:
+            p = prices.get(r["price_id"])
+            if not p or (p["p1_id"], str(p["model_year"]), p["trim_label"], int(p["price_egp"]), p["status"]) != \
+                    (p1_id, k[0], k[1], int(r["price_egp"]), "ACCEPT") or int(t["price_egp"]) != int(r["price_egp"]):
+                raise SystemExit(f"owner_confirmed_powertrains: {p1_id} {k} price_id {r['price_id']} does not match the accepted price. Build refused.")
+            hit.add(k)
+            t = dict(t, powertrain=r["powertrain"], plug_in={"true": True, "false": False}.get(r["plug_in"]),
+                     powertrain_source=dict(rule="OC-1", provenance=r["provenance"], confirmed_by=r["confirmed_by"],
+                                            confirmed_on=r["confirmed_on"], channel=r["channel"], price_id=r["price_id"],
+                                            statement=r["decision_ref"], printed_on_price_list=False, inferred=False))
+        trims.append(t)
+    missing = set(key) - hit
+    if missing:
+        raise SystemExit(f"owner_confirmed_powertrains rows do not match a served version of {p1_id}: {sorted(missing)}. Build refused.")
     return dict(pv, trims=trims)
 
 

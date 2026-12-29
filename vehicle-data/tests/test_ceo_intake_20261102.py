@@ -1,5 +1,6 @@
 import csv,hashlib,json,pathlib,subprocess,sys,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'tests'))
 BASE='01f976ed5eadd6a8fdc9a649c8adc8f0145fc01b'
 def rows(p):return list(csv.DictReader((ROOT/p).open()))
 def obj(p):return json.loads((ROOT/p).read_text())
@@ -28,15 +29,41 @@ class ConfirmedIntake(unittest.TestCase):
    return o==n
   # owner corrections (PR #11): registry/price_holds.csv rows and PY-1 rows whose old model_year was a model name (e.g. 2008)
   held={r['p1_id'] for r in rows('registry/price_holds.csv')}
+  # AT-174 (2026-12-12): reviewer-accepted newer Soueast list (2026-11-18) supersedes the 2026-10-18 rows of the same value (history kept as CORROBORATES_TIER_A_DOC)
+  # Exemption is keyed on the EXACT 8 replaced observations (price_id -> (p1_id, year, trim label, price)); every other trim/price of those models is still checked in full.
+  at174=obj('review/at174-integration-20261212.json')['change_B'];pr={r['price_id']:r for r in rows('registry/u11_prices.csv')}
+  # 2026-12-28: the replaced-observation check compares EVERY non-provenance field of the old served trim (tests/at174_guard.py, explicit named overrides).
+  from at174_guard import eight_row_violations,PROVENANCE_FIELDS as PROV
+  self.assertEqual(eight_row_violations({m['p1_id']:m for m in self.old['models']},self.by,list(pr.values()),at174['refreshes']),[])
+  repl=set()
+  for x in at174['refreshes']:
+   r=pr[x['price_id']];repl.add((r['p1_id'],int(r['model_year']),r['trim_label'],int(r['price_egp'])))
+  self.assertEqual(len(repl),8);self.assertEqual(len(at174['refreshes']),8)
+  at_models={t[0] for t in repl}
   def bad_year(p):return any(t.get('model_year') and not 2015<=t['model_year']<=2035 for t in (p or {}).get('trims',[]))
   vp={x['p1_id']:{(str(r['model_year']),r['trim_label']) for r in rows('registry/version_powertrains_20261108.csv') if r['status']=='ACCEPT' and r['p1_id']==x['p1_id']} for x in rows('registry/version_powertrains_20261108.csv')}
+  corr=rows('registry/spec_fact_corrections.csv')  # SC-1 (AT-174): owner-accepted removal of a mis-attributed fact; original row kept in the corrections file
   for old in self.old['models']:
    now=self.by[old['p1_id']]
+   for c in [c for c in corr if c['p1_id']==old['p1_id']]:
+    sp={f:[x for x in l if not(f==c['field'] and x['value']==c['value'] and x['applicability']==c['applicability'] and x['issuer']==c['issuer'])] for f,l in old['specs'].items()}
+    old=dict(old,specs={f:l for f,l in sp.items() if l})
    if old['p1_id'] in vp and old.get('price'):  # VP-1 (AT-39): powertrain of listed versions corrected from the price list's own wording
     old=dict(old,price=dict(old['price'],trims=[{x:y for x,y in t.items() if not(x=='powertrain' and (str(t.get('model_year') or ''),t['label']) in vp[old['p1_id']])} for t in old['price']['trims']]))
    if old['p1_id'] in held or bad_year(old.get('price')):affected=affected|{old['p1_id']}
+   if old['p1_id'] in at_models:
+    self.assertNotIn(old['p1_id'],affected)  # the AT-174 models get no blanket price exemption from any other path
+    po,pn=old['price'],now.get('price');self.assertTrue(po and pn,old['p1_id'])
+    self.assertTrue(kept({x:y for x,y in po.items() if x not in PROV+('trims',)},{x:y for x,y in pn.items() if x not in PROV+('trims',)}),(old['p1_id'],'price'))
+    served={(old['p1_id'],t.get('model_year'),t['label'],t['price_egp']) for t in pn['trims']}
+    for t in po['trims']:
+     key=(old['p1_id'],t.get('model_year'),t['label'],t['price_egp'])
+     if key in repl:  # replaced observation: every non-provenance field already compared by eight_row_violations
+      self.assertIn(key,served,key)
+     else:  # any other old trim/price must be served exactly as before
+      self.assertTrue(any(kept(t,y) for y in pn['trims']),('AT-174 non-replaced trim lost or changed',key))
    for k,v in old.items():
-    if k in ('gaps','rework_price_rows') or (k=='price' and old['p1_id'] in affected):continue  # counters are not evidence
+    if k in ('gaps','rework_price_rows') or (k=='price' and (old['p1_id'] in affected or old['p1_id'] in at_models)):continue  # counters are not evidence
     if k=='hero_image_limited' and v and now.get('hero_image') and (now['hero_image'] or {}).get('src')==v.get('src'):
      # IM-2: the shared file holds the accepted official hero; the archive record keeps its provenance but is no longer served as that file
      self.assertIsNone(now[k]['src']);self.assertEqual({x:y for x,y in now[k].items() if x not in('src','meta')},{x:y for x,y in v.items() if x!='src'});continue
