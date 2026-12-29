@@ -7,6 +7,7 @@ PREV = "8615a99021a024d7976bb7380083b6e8e2c569a9"
 HOLDS = {"278b78620c4c": ("kia/ev6", "All new GT", "GT", 96), "4649e82f0d2e": ("kia/seltos", "HL-Turbo", "Highline Turbo", 79),
          "d911154f9fdb": ("kia/seltos", "TL-Turbo", "Topline Turbo", 80)}
 STATUS = "HOLD_IDENTITY_UNRESOLVED"
+HRV_OFFER_IDS = {"8723de5ea959"}
 EIT_SHA = "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824"
 
 
@@ -60,14 +61,18 @@ class HoldReceipts(unittest.TestCase):
     def test_only_these_three_rows_changed_vs_8615a99(self):
         old = {r["price_id"]: r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines())}
         self.assertEqual(len(old), 2257)
-        self.assertEqual(set(old), set(self.prices))
+        # 29 Dec 2026 HR-V EX intake (p2-hrv-ex-my2027-20261229): exactly one new row, the held dated offer (kind=offer, tier C, REWORK)
+        extra = set(self.prices) - set(old)
+        self.assertEqual(extra, HRV_OFFER_IDS)
+        self.assertEqual({self.prices[k]["p1_id"] for k in extra}, {"honda/hr-v"})
+        self.assertEqual(set(old), set(self.prices) - extra)
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
         for k in diff:
             self.assertEqual({c for c in old[k] if old[k][c] != self.prices[k][c]}, {"status", "reason"}, k)
             self.assertEqual((old[k]["status"], self.prices[k]["status"]), ("CORROBORATES_TIER_A_DOC", STATUS))
         from collections import Counter
-        c, o = Counter(r["status"] for r in self.prices.values()), Counter(r["status"] for r in old.values())
+        c, o = Counter(r["status"] for k, r in self.prices.items() if k not in extra), Counter(r["status"] for r in old.values())
         self.assertEqual((o["CORROBORATES_TIER_A_DOC"], c["CORROBORATES_TIER_A_DOC"], c[STATUS]), (28, 25, 3))
         self.assertEqual({k: v for k, v in o.items() if k != "CORROBORATES_TIER_A_DOC"}, {k: v for k, v in c.items() if k not in ("CORROBORATES_TIER_A_DOC", STATUS)})
 
@@ -99,11 +104,22 @@ class HoldReceipts(unittest.TestCase):
             self.assertEqual({t["label"]: t["price_egp"] for t in s["kia/ev6"]}, {"Earth": 2350000, "GT-line": 2600000, "GT": 3050000})
             self.assertEqual(len(s["kia/ev6"]), 3)
 
-    def test_serving_views_byte_identical_to_8615a99(self):
-        import hashlib
-        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json", "review/u11_coverage.csv", "registry/u11_models.csv"):
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), hashlib.sha256(prev(p).encode()).hexdigest(), p)
-
+    def test_serving_views_identical_to_8615a99_except_hrv_addition(self):
+        # byte-identical at 8615a99; since 29 Dec 2026 the only permitted difference is the honda/hr-v addition (HR-V EX intake)
+        def strip(d):
+            d = json.loads(json.dumps(d))
+            for k in ("models", "entries", "market_additions"):
+                if k in d:
+                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) != "honda/hr-v"]
+            for k in ("counts", "counts_market_universe", "revision", "inputs", "release_id"):
+                d.pop(k, None)
+            return d
+        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json"):
+            self.assertEqual(strip(json.loads((ROOT / p).read_text())), strip(json.loads(prev(p))), p)
+        for p in ("review/u11_coverage.csv", "registry/u11_models.csv"):
+            cur, old = (ROOT / p).read_text(encoding="utf-8").splitlines(), prev(p).splitlines()
+            self.assertEqual([x for x in cur if "honda/hr-v" not in x], old, p)
+            self.assertEqual(len(cur) - len(old), 1, p)
 
 if __name__ == "__main__":
     unittest.main()

@@ -63915,7 +63915,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "c2cab6a018d3",
+  "revision": "e5db8874633a",
   "market_additions": [
     {
       "p1_id": null,
@@ -80120,6 +80120,206 @@
       "missing_evidence": [
         "NO_ACCEPTED_SPECS",
         "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000428",
+      "identity": "honda/hr-v",
+      "site_slug": "honda-hr-v",
+      "brand": "Honda",
+      "model": "HR-V",
+      "universe": "P2_ADDITION",
+      "parent": null,
+      "body": "suv",
+      "powertrains": [
+        "petrol"
+      ],
+      "evidence": [
+        "Honda Egypt official model page and specification page list HR-V EX Grade (https://www.hondaegypt.com.eg/car/HR-V/Specifications/32, observed 2026-12-29, page sha256 6d505904cb8b3160ef198a13a77f58d002137797adbb014c8c0a0941d974b335)",
+        "Honda Egypt official Egypt-edition brochure, document ref HR-V_26YM_EGY_12/2026 (sha256 ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b)",
+        "P1 U11 reference id honda/hr-v kept (U11_EXCLUDED: no_price); registrations last 12m 69 (Honda|HR-V; ICE:69)",
+        "Distributor-confirmed EX launch 20 Dec 2026 (Honda Al-Futtaim Egypt) per ANBA, Masrawy, Al Mal News"
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": {
+          "segment": "SUV-B",
+          "basis": "registration segment, last 12 months (69 registrations)",
+          "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
+        },
+        "price": null,
+        "specs": {
+          "airbags": [
+            {
+              "value": "Front airbags, front side airbags and side curtain airbags (airbag count not printed)",
+              "unit": "",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://ar.hondaegypt.com.eg/launch-assets/car/ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b.pdf"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5 L i-VTEC, four cylinders (1,498 cc)",
+              "unit": "",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "engine_cc": [
+            {
+              "value": "1498",
+              "unit": "cc",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "fuel_tank_l": [
+            {
+              "value": "50",
+              "unit": "L",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "ground_clearance_mm": [
+            {
+              "value": "196",
+              "unit": "mm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "height_mm": [
+            {
+              "value": "1590",
+              "unit": "mm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "length_mm": [
+            {
+              "value": "4398",
+              "unit": "mm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "power_hp": [
+            {
+              "value": "119",
+              "unit": "hp",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "torque_nm": [
+            {
+              "value": "145",
+              "unit": "Nm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "Continuously variable transmission (CVT)",
+              "unit": "",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "tyres": [
+            {
+              "value": "215/60 R17",
+              "unit": "",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "wheelbase_mm": [
+            {
+              "value": "2610",
+              "unit": "mm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "wheels_in": [
+            {
+              "value": "17",
+              "unit": "in",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ],
+          "width_mm": [
+            {
+              "value": "1790",
+              "unit": "mm",
+              "applicability": "EX",
+              "issuer": "hondaegypt.com.eg",
+              "source": "https://www.hondaegypt.com.eg/car/HR-V/Specifications/32"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [
+          {
+            "drive_id": null,
+            "title": "Honda HR-V Egypt brochure (HR-V_26YM_EGY_12_2026).pdf",
+            "issuer": "Honda Egypt (Egypt Honda Motor / Honda Al-Futtaim)",
+            "scope": "EX",
+            "url": "https://ar.hondaegypt.com.eg/launch-assets/car/ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b.pdf",
+            "sha256": "ab3ab1bdefbaf2e5d42483ac16df5db301d75accc85e833f87f87c497b48861b"
+          }
+        ],
+        "logo": {
+          "src": "/media/p2/brands/honda.png",
+          "credit": "commons.wikimedia.org",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Honda.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Honda.svg/1920px-Honda.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "fde9309c8874785a3be0aa8ec126e1abd5a9801729ee214dbbbd99bfcdf10581",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1920,
+            "height": 1860,
+            "served_file_sha256": "0d7a0e2fb5c2389fde495c788dbd4a46007408499695ac9ca26877860dd43c22",
+            "alt_en": "Honda logo",
+            "alt_ar": "شعار هوندا"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": []
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
         "NO_VERIFIED_HERO_IMAGE",
         "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"
