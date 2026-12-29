@@ -1,0 +1,16 @@
+{
+  "p1_id": "citroen/c5-aircross", "model_id": "m_000008", "base": "2215e42a481cdd051c95c69016b4d186000b8096",
+  "promoted": {"source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F (NEW CITROEN C5 AIRCROSS 122026.pdf, 11235847 bytes, provider sha256 ed79cf7236ced88ca022b181009621c12d06c329cd2369e8c73a6dd8ed2ba5ff not recomputed here)",
+    "scope": "technical identity common to all grades, p15; model year, date and price not printed",
+    "fields": ["engine_l 1.6","power_hp 180","torque_nm 300","transmission 6-speed automatic","fuel_tank_l 55","boot_l 565","boot_max_l 1668","length_mm 4652","width_mm 1902","height_mm 1689","wheelbase_mm 2784"]},
+  "unchanged": ["Advanced 1749000 MY2027 and Ultimate 1989000 MY2027 (CEO-confirmed Kasrawy list printed 2026-11-01)", "warranty 5 years / 150000 km"],
+  "hold": {
+    "emeraude_price_1849000": "Seen only on a press-watermarked carrier image dated 2026-12-24 (Drive 1dRJGWi7ow3J1KxiqbvFQRs4ZHseXeayH). Missing: dated Kasrawy/Citroen Egypt issuer original with printed trim, model year and date; public citroen-eg.com shows no prices or trims.",
+    "emerald_blue_surcharge_10000": "HOLD_SURCHARGE_TERMS: terms and applicability unverified",
+    "grade_specific_equipment": "Brochure matrix and narrative vary by grade; not promoted",
+    "powertrain_class_drive_seats": "Not printed in the brochure; existing Tier B values unchanged",
+    "other_citroen_rows": "C3 Aircross Plus, C4X Feel/Shine SKD, New C4 FL Shine from the same carrier stay HOLD and are outside this lane",
+    "price_graphic": "REJECT_PUBLIC_ASSET",
+    "older_brochure_1z1YyR0v": "different generation (165hp/580L), status unchanged MARKET_STATUS_CONFLICT"},
+  "note": "AT-282 asks to clear the seven Citroen rows; no issuer evidence supports that, so HOLD stands unless the issuer original is supplied."
+}

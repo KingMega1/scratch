@@ -63915,7 +63915,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "c2cab6a018d3",
+  "revision": "8310cd57a2d0",
   "market_additions": [
     {
       "p1_id": null,
@@ -64002,10 +64002,26 @@
           "boot_l": [
             {
               "value": "565",
+              "unit": "L",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
+            {
+              "value": "565",
               "unit": "",
               "applicability": "market trim pages: Advanced, Ultimate",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/citroen-c5_aircross/7f61920e6dcc | https://www.contactcars.com/en/new-cars/citroen-c5_aircross/a736c29d823a"
+            }
+          ],
+          "boot_max_l": [
+            {
+              "value": "1668",
+              "unit": "L",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
             }
           ],
           "drive": [
@@ -64026,6 +64042,24 @@
               "source": "https://www.contactcars.com/en/new-cars/citroen-c5_aircross/7f61920e6dcc | https://www.contactcars.com/en/new-cars/citroen-c5_aircross/a736c29d823a"
             }
           ],
+          "engine_l": [
+            {
+              "value": "1.6",
+              "unit": "",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            }
+          ],
+          "fuel_tank_l": [
+            {
+              "value": "55",
+              "unit": "L",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            }
+          ],
           "ground_clearance_mm": [
             {
               "value": "200",
@@ -64038,6 +64072,13 @@
           "height_mm": [
             {
               "value": "1689",
+              "unit": "mm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
+            {
+              "value": "1689",
               "unit": "",
               "applicability": "market trim pages: Advanced, Ultimate",
               "issuer": "ContactCars+Hatla2ee",
@@ -64047,6 +64088,13 @@
           "length_mm": [
             {
               "value": "4652",
+              "unit": "mm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
+            {
+              "value": "4652",
               "unit": "",
               "applicability": "market trim pages: Advanced, Ultimate",
               "issuer": "ContactCars+Hatla2ee",
@@ -64054,6 +64102,13 @@
             }
           ],
           "power_hp": [
+            {
+              "value": "180",
+              "unit": "hp @5500 rpm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
             {
               "value": "180",
               "unit": "",
@@ -64083,6 +64138,13 @@
           "torque_nm": [
             {
               "value": "300",
+              "unit": "Nm @2000 rpm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
+            {
+              "value": "300",
               "unit": "",
               "applicability": "market trim pages: Advanced, Ultimate",
               "issuer": "ContactCars+Hatla2ee",
@@ -64091,6 +64153,13 @@
           ],
           "transmission": [
             {
+              "value": "6-speed automatic",
+              "unit": "",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
+            {
               "value": "Automatic",
               "unit": "",
               "applicability": "market trim pages: Advanced, Ultimate",
@@ -64098,7 +64167,23 @@
               "source": "https://www.contactcars.com/en/new-cars/citroen-c5_aircross/7f61920e6dcc | https://www.contactcars.com/en/new-cars/citroen-c5_aircross/a736c29d823a"
             }
           ],
+          "wheelbase_mm": [
+            {
+              "value": "2784",
+              "unit": "mm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            }
+          ],
           "width_mm": [
+            {
+              "value": "1902",
+              "unit": "mm",
+              "applicability": "all grades (Advanced | Emeraude | Ultimate); supplied Egypt brochure p15 (NEW C5 AIRCROSS, file 122026); model year unstated; no price or date printed",
+              "issuer": "Citroën Egypt",
+              "source": "drive:1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F"
+            },
             {
               "value": "1902",
               "unit": "",
@@ -64124,7 +64209,16 @@
             "source": "https://www.contactcars.com/en/new-cars/citroen-c5_aircross/7f61920e6dcc | https://www.contactcars.com/en/new-cars/citroen-c5_aircross/a736c29d823a"
           }
         ],
-        "brochures": [],
+        "brochures": [
+          {
+            "drive_id": "1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F",
+            "title": "NEW CITROËN C5 AIRCROSS 122026.pdf",
+            "issuer": "Citroën Egypt",
+            "scope": "New C5 Aircross (Advanced | Émeraude | Ultimate)",
+            "url": "https://drive.google.com/file/d/1qkKxDHbKoyUpjyw_U3DC3p8bcJ2G852F/view",
+            "sha256": "ed79cf7236ced88ca022b181009621c12d06c329cd2369e8c73a6dd8ed2ba5ff"
+          }
+        ],
         "logo": {
           "src": "/media/p2/brands/citroen.png",
           "credit": "Logo: Wikimedia Commons (Public domain)",
@@ -64228,7 +64322,6 @@
         "conflicts": []
       },
       "missing_evidence": [
-        "NO_OFFICIAL_BROCHURE",
         "GENERATION_UNKNOWN"
       ]
     },

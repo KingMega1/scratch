@@ -99,10 +99,26 @@ class HoldReceipts(unittest.TestCase):
             self.assertEqual({t["label"]: t["price_egp"] for t in s["kia/ev6"]}, {"Earth": 2350000, "GT-line": 2600000, "GT": 3050000})
             self.assertEqual(len(s["kia/ev6"]), 3)
 
-    def test_serving_views_byte_identical_to_8615a99(self):
+    def test_serving_views_identical_to_8615a99_except_c5_aircross(self):
+        """Pins everything to 8615a99 except the single P2 C5 Aircross addition (citroen/c5-aircross)."""
         import hashlib
-        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json", "review/u11_coverage.csv", "registry/u11_models.csv"):
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), hashlib.sha256(prev(p).encode()).hexdigest(), p)
+        C5 = "citroen/c5-aircross"
+        self.assertEqual(hashlib.sha256((ROOT / "registry/u11_models.csv").read_bytes()).hexdigest(),
+                         hashlib.sha256(prev("registry/u11_models.csv").encode()).hexdigest())
+        for p, key in (("views/canonical_u11.json", "models"), ("views/catalogue-serving.release.json", "entries")):
+            cur, old = json.loads((ROOT / p).read_text()), json.loads(prev(p))
+            for d in (cur, old):
+                d[key] = [m for m in d[key] if m.get("p1_id") != C5]
+                if "market_additions" in d:
+                    d["market_additions"] = [m for m in d["market_additions"] if m["identity"] != C5]
+                d.pop("revision", None); d.pop("counts", None)
+            if key == "models":  # C5 gains brochure + core specs: +1 brochure_accepted, +1 fully_enriched, nothing else
+                for k in ("brochure_accepted", "fully_enriched"):
+                    self.assertEqual(cur["counts_market_universe"].pop(k), old["counts_market_universe"].pop(k) + 1)
+            self.assertEqual(cur, old, p)
+        cur = [l for l in (ROOT / "review/u11_coverage.csv").read_text().splitlines() if ",%s," % C5 not in l]
+        old = [l for l in prev("review/u11_coverage.csv").splitlines() if ",%s," % C5 not in l]
+        self.assertEqual(cur, old)
 
 
 if __name__ == "__main__":
