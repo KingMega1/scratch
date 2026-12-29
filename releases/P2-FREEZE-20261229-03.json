@@ -1,0 +1,37 @@
+{
+  "snapshot": 3,
+  "data_commit": "d26ca5584c6fe39a9213744e09a319daf7ed8375",
+  "serving_revision": "011c1f7e9a4c",
+  "serving_byte_sha256": "a8dd773e2cf3ae9fc8fa95f6a22887cc7640694247ddc74af7547ae6c7cd09f2",
+  "serving_bytes": 3232858,
+  "serving_blob_sha": "9c28c54ec16b57e30a1fdad463c51fbbd00573b9",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "Citroen C5 Aircross: 11 technical facts, all printed grades, no MY inference; prices held",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 119,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "d26ca5584c6fe39a9213744e09a319daf7ed8375",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
