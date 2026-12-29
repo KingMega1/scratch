@@ -104,13 +104,13 @@ class HoldReceipts(unittest.TestCase):
             self.assertEqual({t["label"]: t["price_egp"] for t in s["kia/ev6"]}, {"Earth": 2350000, "GT-line": 2600000, "GT": 3050000})
             self.assertEqual(len(s["kia/ev6"]), 3)
 
-    def test_serving_views_identical_to_8615a99_except_hrv_addition(self):
-        # byte-identical at 8615a99; since 29 Dec 2026 the only permitted difference is the honda/hr-v addition (HR-V EX intake)
+    def test_serving_views_identical_to_8615a99_except_hrv_and_c5_additions(self):
+        # byte-identical at 8615a99; since 29 Dec 2026 the only permitted differences are the honda/hr-v addition (HR-V EX intake) and the citroen/c5-aircross brochure/spec addition (C5 integration)
         def strip(d):
             d = json.loads(json.dumps(d))
             for k in ("models", "entries", "market_additions"):
                 if k in d:
-                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) != "honda/hr-v"]
+                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) not in ("honda/hr-v", "citroen/c5-aircross")]
             for k in ("counts", "counts_market_universe", "revision", "inputs", "release_id"):
                 d.pop(k, None)
             return d
@@ -118,8 +118,9 @@ class HoldReceipts(unittest.TestCase):
             self.assertEqual(strip(json.loads((ROOT / p).read_text())), strip(json.loads(prev(p))), p)
         for p in ("review/u11_coverage.csv", "registry/u11_models.csv"):
             cur, old = (ROOT / p).read_text(encoding="utf-8").splitlines(), prev(p).splitlines()
-            self.assertEqual([x for x in cur if "honda/hr-v" not in x], old, p)
-            self.assertEqual(len(cur) - len(old), 1, p)
+            drop = lambda L: [x for x in L if "honda/hr-v" not in x and "citroen/c5-aircross" not in x]
+            self.assertEqual(drop(cur), drop(old), p)
+            self.assertEqual(len(cur) - len(old), 1, p)  # HR-V adds one row; C5 adds none
 
 if __name__ == "__main__":
     unittest.main()
