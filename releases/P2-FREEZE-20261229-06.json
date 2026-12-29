@@ -1,0 +1,37 @@
+{
+  "snapshot": 6,
+  "data_commit": "58d7148fd7c7317b597f1322b4191101b1b611f9",
+  "serving_revision": "793ea46439f6",
+  "serving_byte_sha256": "da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835",
+  "serving_bytes": 3246894,
+  "serving_blob_sha": "37310dd9697ab40d6405c5ad1964400cb9376fd7",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "Honda HR-V separate dated introductory offers, not list price",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 144,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "58d7148fd7c7317b597f1322b4191101b1b611f9",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
