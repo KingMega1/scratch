@@ -1,0 +1,1772 @@
+{
+ "r5": "U12-CEO3-R5-2026-11-08",
+ "r6": "U12-CEO3-R8-2026-12-29",
+ "asOf": "2026-12-29",
+ "note": "before = R5 dataset, after = R6 dataset; same released engine/transport; Browse and detail are served by P5 straight from P2 58d7148 and are not part of this file.",
+ "cases": [
+  {
+   "id": "mg4-890k",
+   "lang": "en",
+   "text": "MG 4 electric, budget 900k",
+   "expect": "MG4 shown at P2 Mansour 890,000, never 1,200,000/1,400,000",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "arcfox/t1",
+      "versions": [
+       "Pro=789900/MY2026/ev/market",
+       "Plus=849900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "jac/s2",
+      "versions": [
+       "Smart=760000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "kaiyi/x3-pro",
+      "versions": [
+       "A/T / Top Line=900000/MY2027/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "mg4-890k",
+   "lang": "ar",
+   "text": "إم جي 4 كهرباء بميزانية 900 ألف",
+   "expect": "MG4 shown at P2 Mansour 890,000, never 1,200,000/1,400,000",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "arcfox/t1",
+      "versions": [
+       "Pro=789900/MY2026/ev/market",
+       "Plus=849900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "jac/s2",
+      "versions": [
+       "Smart=760000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "kaiyi/x3-pro",
+      "versions": [
+       "A/T / Top Line=900000/MY2027/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "mg4-974k",
+   "lang": "en",
+   "text": "MG 4 electric, max 1M",
+   "expect": "no stale MG4 1.2M/1.4M price shown",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1000000,
+     "budgetMin": null,
+     "budgetMode": "max"
+    },
+    "cars": [
+     {
+      "id": "arcfox/t1",
+      "versions": [
+       "Pro=789900/MY2026/ev/market",
+       "Plus=849900/MY2026/ev/market",
+       "Pro=924900/MY2026/ev/market",
+       "Plus=994900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "jac/s2",
+      "versions": [
+       "Smart=760000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "geely/cool-ray",
+      "versions": [
+       "Comfort GL=975000/MY2027/petrol",
+       "Comfort (Auto Mobility CKD)=999000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1000000,
+     "budgetMin": null,
+     "budgetMode": "max"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev",
+       "Urban Luxury=974000/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "mg4-974k",
+   "lang": "ar",
+   "text": "إم جي 4 كهرباء بحد أقصى مليون",
+   "expect": "no stale MG4 1.2M/1.4M price shown",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1000000,
+     "budgetMin": null,
+     "budgetMode": "max"
+    },
+    "cars": [
+     {
+      "id": "arcfox/t1",
+      "versions": [
+       "Pro=789900/MY2026/ev/market",
+       "Plus=849900/MY2026/ev/market",
+       "Pro=924900/MY2026/ev/market",
+       "Plus=994900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "jac/s2",
+      "versions": [
+       "Smart=760000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "geely/cool-ray",
+      "versions": [
+       "Comfort GL=975000/MY2027/petrol",
+       "Comfort (Auto Mobility CKD)=999000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1000000,
+     "budgetMin": null,
+     "budgetMode": "max"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev",
+       "Urban Luxury=974000/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "mg4-1.3m",
+   "lang": "en",
+   "text": "MG 4 electric, budget 1.3M",
+   "expect": "MG4 never priced 1.2M/1.4M at 1.3M budget",
+   "pass": true,
+   "before": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Standard=1200000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev",
+       "Urban Luxury=974000/ev"
+      ]
+     },
+     {
+      "id": "gac/aion-y",
+      "versions": [
+       "BEV AION Y PLUS=1300000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "mg4-1.3m",
+   "lang": "ar",
+   "text": "إم جي 4 كهرباء بميزانية 1.3 مليون",
+   "expect": "MG4 never priced 1.2M/1.4M at 1.3M budget",
+   "pass": true,
+   "before": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Standard=1200000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 1300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "mg/4",
+      "versions": [
+       "Urban Comfort=890000/ev",
+       "Urban Luxury=974000/ev"
+      ]
+     },
+     {
+      "id": "gac/aion-y",
+      "versions": [
+       "BEV AION Y PLUS=1300000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "rox-01-3.6m",
+   "lang": "en",
+   "text": "ROX 01, budget 3.6M",
+   "expect": "ROX 01 shown from the MY2026 versions only (3.5M/3.585M); null-year 3.69M/3.79M observations not promoted; hybrid, never ev",
+   "pass": true,
+   "before": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 3600000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/01",
+      "versions": [
+       "Family 7 Seats=3500000/MY2026/hybrid/market",
+       "Aviation 6 Seats=3585000/MY2026/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/x1",
+      "versions": [
+       "1.5 A/T sDrive18i M Sport=3350000/MY2025/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 3600000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/01",
+      "versions": [
+       "Family 7 Seats=3500000/MY2026/hybrid/market",
+       "Aviation 6 Seats=3585000/MY2026/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/x1",
+      "versions": [
+       "1.5 A/T sDrive18i M Sport=3350000/MY2025/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "rox-01-3.6m",
+   "lang": "ar",
+   "text": "ROX 01 بميزانية 3.6 مليون",
+   "expect": "ROX 01 shown from the MY2026 versions only (3.5M/3.585M); null-year 3.69M/3.79M observations not promoted; hybrid, never ev",
+   "pass": true,
+   "before": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 3600000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/01",
+      "versions": [
+       "Family 7 Seats=3500000/MY2026/hybrid/market",
+       "Aviation 6 Seats=3585000/MY2026/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/x1",
+      "versions": [
+       "1.5 A/T sDrive18i M Sport=3350000/MY2025/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 3600000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/01",
+      "versions": [
+       "Family 7 Seats=3500000/MY2026/hybrid/market",
+       "Aviation 6 Seats=3585000/MY2026/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/x1",
+      "versions": [
+       "1.5 A/T sDrive18i M Sport=3350000/MY2025/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "rox-named",
+   "lang": "en",
+   "text": "ROX Adamas, budget 4.3M",
+   "expect": "named ROX Adamas not at stale prices",
+   "pass": true,
+   "before": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 4300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/adamas",
+      "versions": [
+       "Couch=3750000/MY2026/hybrid/market",
+       "First Class=3850000/MY2026/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/ix2",
+      "versions": [
+       "eDrive20 M Sport=3900000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 4300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "rox/adamas",
+      "versions": [
+       "7 Seats=4200000/hybrid/market",
+       "6 Seats=4300000/hybrid/market"
+      ]
+     },
+     {
+      "id": "bmw/ix2",
+      "versions": [
+       "eDrive20 M Sport=3900000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "rox-named",
+   "lang": "ar",
+   "text": "روكس أداماس بميزانية 4.3 مليون",
+   "expect": "named ROX Adamas not at stale prices",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 4300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "honda/cr-v",
+      "versions": [
+       "Automatic=3595000/MY2024/petrol/market"
+      ]
+     },
+     {
+      "id": "bmw/ix2",
+      "versions": [
+       "eDrive20 M Sport=3900000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "volvo/xc60",
+      "versions": [
+       "Essential=3490000/petrol",
+       "Ultimate Dark=3790000/petrol",
+       "Black Edition=3990000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 4300000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "honda/cr-v",
+      "versions": [
+       "Automatic=3595000/MY2024/petrol/market"
+      ]
+     },
+     {
+      "id": "bmw/ix2",
+      "versions": [
+       "eDrive20 M Sport=3900000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "volvo/xc60",
+      "versions": [
+       "Essential=3490000/petrol",
+       "Ultimate Dark=3790000/petrol",
+       "Black Edition=3990000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "s06-petrol-1.39m",
+   "lang": "en",
+   "text": "petrol SUV around 1.39M, Soueast S06",
+   "expect": "S06 petrol brief: Highline Plus 1.39M typed petrol, PHEV never listed",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "petrol",
+     "ptNo": [],
+     "budget": 1390000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "dongfeng/mage",
+      "versions": [
+       "Highline=1190000/MY2026/petrol/market",
+       "Signature=1290000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "dfsk/600",
+      "versions": [
+       "1.5 A/T=1388900/MY2026/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "petrol",
+     "ptNo": [],
+     "budget": 1390000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "soueast/s-06",
+      "versions": [
+       "Highline 1.5L Turbo=1370000/MY2027/petrol",
+       "Highline Plus 1.5L Turbo=1390000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "s06-petrol-1.39m",
+   "lang": "ar",
+   "text": "سيارة بنزين ساوايست إس 06 في حدود 1.39 مليون",
+   "expect": "S06 petrol brief: Highline Plus 1.39M typed petrol, PHEV never listed",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "petrol",
+     "ptNo": [],
+     "budget": 1390000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "soueast/s-05",
+      "versions": [
+       "Highline 1.5L Turbo=1090000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "dfsk/600",
+      "versions": [
+       "1.5 A/T=1388900/MY2026/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "single",
+    "parsed": {
+     "pt": "petrol",
+     "ptNo": [],
+     "budget": 1390000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "soueast/s-06",
+      "versions": [
+       "Highline 1.5L Turbo=1370000/MY2027/petrol",
+       "Highline Plus 1.5L Turbo=1390000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "soueast/s-05",
+      "versions": [
+       "Highline 1.5L Turbo=1090000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "s06-nohybrid",
+   "lang": "en",
+   "text": "SUV around 1.4M, no hybrid",
+   "expect": "no hybrid/PHEV S06 version for a petrol-only buyer",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "ptNo": [
+      "hybrid"
+     ],
+     "budget": 1400000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "baic/x55",
+      "versions": [
+       "High Line=1200000/MY2026/petrol/market",
+       "Top Line=1300000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "chevrolet/captiva",
+      "versions": [
+       "Unspecified trim=1400000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "ptNo": [
+      "hybrid"
+     ],
+     "budget": 1400000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "changan/cs55-plus",
+      "versions": [
+       "Elite=1170000/MY2027/petrol",
+       "Premium=1300000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "chevrolet/captiva",
+      "versions": [
+       "Unspecified trim=1400000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "s06-nohybrid",
+   "lang": "ar",
+   "text": "عربية عالية في حدود 1.4 مليون مش هايبرد",
+   "expect": "no hybrid/PHEV S06 version for a petrol-only buyer",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "ptNo": [
+      "hybrid"
+     ],
+     "budget": 1400000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "baic/x55",
+      "versions": [
+       "High Line=1200000/MY2026/petrol/market",
+       "Top Line=1300000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "chevrolet/captiva",
+      "versions": [
+       "Unspecified trim=1400000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "ptNo": [
+      "hybrid"
+     ],
+     "budget": 1400000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/t77-pro",
+      "versions": [
+       "Premium=1150000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "changan/cs55-plus",
+      "versions": [
+       "Elite=1170000/MY2027/petrol",
+       "Premium=1300000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "chevrolet/captiva",
+      "versions": [
+       "Unspecified trim=1400000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "hrv-named",
+   "lang": "en",
+   "text": "Honda HR-V, budget 1.5M",
+   "expect": "HR-V never recommended or priced (dated introductory offer is not a list price)",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 1500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/b70s",
+      "versions": [
+       "Premium=1195000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "haval/h6",
+      "versions": [
+       "1.5T 7DCT Platinum=1390000/MY2026/null"
+      ]
+     },
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 1500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "forthing/t5-evo",
+      "versions": [
+       "Exclusive=1220000/MY2027/null"
+      ]
+     },
+     {
+      "id": "geely/city-ray",
+      "versions": [
+       "Comfort GL=1249000/MY2027/petrol",
+       "Premium GK=1329000/MY2027/petrol",
+       "Sport GF Plus=1399000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "mg/rx5",
+      "versions": [
+       "RX5+ Luxury=1500000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "hrv-named",
+   "lang": "ar",
+   "text": "هوندا HR-V بميزانية 1.5 مليون",
+   "expect": "HR-V never recommended or priced (dated introductory offer is not a list price)",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 1500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "bestune/b70s",
+      "versions": [
+       "Premium=1195000/MY2025/petrol/market"
+      ]
+     },
+     {
+      "id": "haval/h6",
+      "versions": [
+       "1.5T 7DCT Platinum=1390000/MY2026/null"
+      ]
+     },
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "open",
+     "ptNo": [],
+     "budget": 1500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "forthing/t5-evo",
+      "versions": [
+       "Exclusive=1220000/MY2027/null"
+      ]
+     },
+     {
+      "id": "geely/city-ray",
+      "versions": [
+       "Comfort GL=1249000/MY2027/petrol",
+       "Premium GK=1329000/MY2027/petrol",
+       "Sport GF Plus=1399000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "mg/rx5",
+      "versions": [
+       "RX5+ Luxury=1500000/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "ev-1.5m",
+   "lang": "en",
+   "text": "fully electric SUV around 2M",
+   "expect": "fully electric: no REEV (G7/X9/GX) or DM-i (ATTO 8) car",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2000000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev",
+       "Max Plus=1569900/MY2027/ev"
+      ]
+     },
+     {
+      "id": "arcfox/alpha-t5",
+      "versions": [
+       "Air=1499900/MY2026/ev/market",
+       "Air=1599900/MY2026/ev/market",
+       "Pro=1649900/MY2026/ev/market",
+       "Pro=1749900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2000000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev",
+       "Max Plus=1569900/MY2027/ev"
+      ]
+     },
+     {
+      "id": "deepal/s-05",
+      "versions": [
+       "SUV BEV=1810000/MY2027/ev"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "ev-1.5m",
+   "lang": "ar",
+   "text": "عربية كهربا بالكامل في حدود 2 مليون",
+   "expect": "fully electric: no REEV (G7/X9/GX) or DM-i (ATTO 8) car",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2000000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev",
+       "Max Plus=1569900/MY2027/ev"
+      ]
+     },
+     {
+      "id": "arcfox/alpha-t5",
+      "versions": [
+       "Air=1499900/MY2026/ev/market",
+       "Air=1599900/MY2026/ev/market",
+       "Pro=1649900/MY2026/ev/market",
+       "Pro=1749900/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2000000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "geely/ex5",
+      "versions": [
+       "Pro=1419900/MY2027/ev",
+       "Max=1499900/MY2027/ev",
+       "Max Plus=1569900/MY2027/ev"
+      ]
+     },
+     {
+      "id": "deepal/s-05",
+      "versions": [
+       "SUV BEV=1810000/MY2027/ev"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "no-ev-atto8",
+   "lang": "en",
+   "text": "BYD ATTO 8, budget 2.9M, not electric",
+   "expect": "BYD ATTO 8 DM-i is eligible for a not-electric buyer (R5 mislabelled it ev)",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "audi/q2",
+      "versions": [
+       "S-line=2399000/MY2026/petrol/market"
+      ]
+     },
+     {
+      "id": "lynk-co/08",
+      "versions": [
+       "Pro=2325000/MY2027/plugin",
+       "Halo=2525000/MY2027/plugin"
+      ]
+     },
+     {
+      "id": "mini/countryman",
+      "versions": [
+       "C=2630000/MY2027/petrol/market",
+       "E-Favoured=2890000/MY2027/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "byd/atto-8",
+      "versions": [
+       "DMi Ultra=2899900/MY2027/plugin"
+      ]
+     },
+     {
+      "id": "skoda/kodiaq",
+      "versions": [
+       "Selection Loft=2625000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "no-ev-atto8",
+   "lang": "ar",
+   "text": "بي واي دي أتو 8 بميزانية 2.9 مليون مش كهربا",
+   "expect": "BYD ATTO 8 DM-i is eligible for a not-electric buyer (R5 mislabelled it ev)",
+   "pass": true,
+   "before": {
+    "mode": "single",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "byd/ti-7",
+      "versions": [
+       "DMi Ultra FWD=2424900/MY2027/hybrid",
+       "DMi Luxury AWD=2874900/MY2027/hybrid"
+      ]
+     },
+     {
+      "id": "byd/sealion-6",
+      "versions": [
+       "DMi Ultra=1949900/MY2027/plugin",
+       "DMi Luxury=2149900/MY2027/plugin"
+      ]
+     },
+     {
+      "id": "audi/q2",
+      "versions": [
+       "S-line=2399000/MY2026/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2900000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "byd/ti-7",
+      "versions": [
+       "DMi Ultra FWD=2424900/MY2027/hybrid",
+       "DMi Luxury AWD=2874900/MY2027/hybrid"
+      ]
+     },
+     {
+      "id": "byd/atto-8",
+      "versions": [
+       "DMi Ultra=2899900/MY2027/plugin"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "xpeng-x9-reev",
+   "lang": "en",
+   "text": "XPENG X9, budget 3.7M, not electric",
+   "expect": "XPENG X9 REEV is a plug-in hybrid, eligible for a not-electric buyer, never ev",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 3700000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "byd/m9",
+      "versions": [
+       "DMi Ultra=3299900/MY2027/hybrid"
+      ]
+     },
+     {
+      "id": "hyundai/staria",
+      "versions": [
+       "HEV Premium Lounge 7 Seats=3650000/MY2025/hybrid/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 3700000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "xpeng/x9",
+      "versions": [
+       "Flagship Super REEV=3649000/plugin"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "xpeng-x9-reev",
+   "lang": "ar",
+   "text": "إكس بينج X9 بميزانية 3.7 مليون مش كهربا",
+   "expect": "XPENG X9 REEV is a plug-in hybrid, eligible for a not-electric buyer, never ev",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 3700000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "byd/m9",
+      "versions": [
+       "DMi Ultra=3299900/MY2027/hybrid"
+      ]
+     },
+     {
+      "id": "hyundai/staria",
+      "versions": [
+       "HEV Premium Lounge 7 Seats=3650000/MY2025/hybrid/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 3700000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "xpeng/x9",
+      "versions": [
+       "Flagship Super REEV=3649000/plugin"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "avatr07-fully-electric",
+   "lang": "en",
+   "text": "fully electric SUV around 2.5M",
+   "expect": "AVATR 07 (REEV) never returned to a fully-electric brief",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market",
+       "GT-line=2100000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "toyota/bz4x",
+      "versions": [
+       "Sport - FWD=2200000/MY2026/ev",
+       "Premier - AWD=2380000/MY2026/ev"
+      ]
+     },
+     {
+      "id": "kia/ev6",
+      "versions": [
+       "Earth=2350000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "deepal/s-07",
+      "versions": [
+       "SUV BEV=2065000/MY2026/ev"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market",
+       "GT-line=2100000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "toyota/bz4x",
+      "versions": [
+       "Sport - FWD=2200000/MY2026/ev",
+       "Premier - AWD=2380000/MY2026/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "avatr07-fully-electric",
+   "lang": "ar",
+   "text": "عربية كهربا بالكامل في حدود 2.5 مليون",
+   "expect": "AVATR 07 (REEV) never returned to a fully-electric brief",
+   "pass": true,
+   "before": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market",
+       "GT-line=2100000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "toyota/bz4x",
+      "versions": [
+       "Sport - FWD=2200000/MY2026/ev",
+       "Premier - AWD=2380000/MY2026/ev"
+      ]
+     },
+     {
+      "id": "kia/ev6",
+      "versions": [
+       "Earth=2350000/MY2026/ev/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "equal",
+    "parsed": {
+     "pt": "ev",
+     "ptNo": [],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "deepal/s-07",
+      "versions": [
+       "SUV BEV=2065000/MY2026/ev"
+      ]
+     },
+     {
+      "id": "kia/ev3",
+      "versions": [
+       "Air=1450000/MY2026/ev/market",
+       "Earth=1850000/MY2026/ev/market",
+       "GT-line=2100000/MY2026/ev/market"
+      ]
+     },
+     {
+      "id": "toyota/bz4x",
+      "versions": [
+       "Sport - FWD=2200000/MY2026/ev",
+       "Premier - AWD=2380000/MY2026/ev"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "avatr07-not-electric",
+   "lang": "en",
+   "text": "AVATR 07, budget 2.5M, not electric",
+   "expect": "AVATR 07 REEV eligible for a not-electric brief, typed plug-in hybrid, never ev",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "kgm/torres",
+      "versions": [
+       "Comfort=1650000/MY2027/petrol",
+       "Advanced=1790000/MY2027/petrol",
+       "Premium=1925000/MY2027/petrol",
+       "Luxury=2075000/MY2027/petrol",
+       "Black Edition=2075000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "lynk-co/08",
+      "versions": [
+       "Pro=2325000/MY2027/plugin"
+      ]
+     },
+     {
+      "id": "cupra/terramar",
+      "versions": [
+       "Impulse 1.4L 150HP (with HUD)=2360000/MY2027/petrol",
+       "Control 1.4L 150HP (with HUD)=2460000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "avatr/07",
+      "versions": [
+       "RWD Luxury=2290000/MY2027/plugin/market"
+      ]
+     },
+     {
+      "id": "peugeot/5008",
+      "versions": [
+       "Allure=2275000/MY2026/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  },
+  {
+   "id": "avatr07-not-electric",
+   "lang": "ar",
+   "text": "AVATR 07 بميزانية 2.5 مليون مش كهربا",
+   "expect": "AVATR 07 REEV eligible for a not-electric brief, typed plug-in hybrid, never ev",
+   "pass": true,
+   "before": {
+    "mode": "conflict",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "kgm/torres",
+      "versions": [
+       "Comfort=1650000/MY2027/petrol",
+       "Advanced=1790000/MY2027/petrol",
+       "Premium=1925000/MY2027/petrol",
+       "Luxury=2075000/MY2027/petrol",
+       "Black Edition=2075000/MY2027/petrol"
+      ]
+     },
+     {
+      "id": "lynk-co/08",
+      "versions": [
+       "Pro=2325000/MY2027/plugin"
+      ]
+     },
+     {
+      "id": "cupra/terramar",
+      "versions": [
+       "Impulse 1.4L 150HP (with HUD)=2360000/MY2027/petrol",
+       "Control 1.4L 150HP (with HUD)=2460000/MY2027/petrol"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   },
+   "after": {
+    "mode": "shortlist",
+    "parsed": {
+     "pt": "no_ev",
+     "ptNo": [
+      "ev"
+     ],
+     "budget": 2500000,
+     "budgetMin": null,
+     "budgetMode": "around"
+    },
+    "cars": [
+     {
+      "id": "avatr/07",
+      "versions": [
+       "RWD Luxury=2290000/MY2027/plugin/market"
+      ]
+     },
+     {
+      "id": "peugeot/5008",
+      "versions": [
+       "Allure=2275000/MY2026/petrol/market"
+      ]
+     }
+    ],
+    "spend_less": null,
+    "named": null
+   }
+  }
+ ]
+}
