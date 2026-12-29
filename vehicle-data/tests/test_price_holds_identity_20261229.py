@@ -8,6 +8,12 @@ HOLDS = {"278b78620c4c": ("kia/ev6", "All new GT", "GT", 96), "4649e82f0d2e": ("
          "d911154f9fdb": ("kia/seltos", "TL-Turbo", "Topline Turbo", 80)}
 STATUS = "HOLD_IDENTITY_UNRESOLVED"
 HRV_OFFER_IDS = {"8723de5ea959"}
+# MG Al Mansour 17.12.2026 (P2-MG-20261229): additive Tier A rows; exact old rows whose status changes (PS-3 same trim / PS-1 Tier A over Tier B); nothing else.
+MG_NEW = {"0a97c904920d", "31d97cab6703", "4dd711dbd9c2", "619eeb88401b", "73b9ad81f512", "844ac46167d3", "84551f254ff2", "a37d681d8305", "d5e3cf6840c6"}
+MG_OLD = {"a6dd43b54820": "SUPERSEDED_BY_TIER_A", "43ed1adb8e00": "SUPERSEDED_BY_TIER_A", "5f11191f8a2a": "SUPERSEDED_BY_NEWER_TIER_A",
+          "f7ba5357f210": "SUPERSEDED_BY_NEWER_TIER_A", "51ad88e22f6d": "SUPERSEDED_BY_NEWER_TIER_A", "4fae471edaa7": "SUPERSEDED_BY_TIER_A",
+          "81431f9f64aa": "SUPERSEDED_BY_NEWER_TIER_A", "9a79bfcca144": "SUPERSEDED_BY_TIER_A", "2f660c344c77": "SUPERSEDED_BY_NEWER_TIER_A"}
+MG_MODELS = ("mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5")
 EIT_SHA = "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824"
 
 
@@ -65,10 +71,16 @@ class HoldReceipts(unittest.TestCase):
         added = set(self.prices) - set(old)
         rox_added = {k for k in added if self.prices[k]["p1_id"] in ("rox/01", "rox/adamas")}
         self.assertEqual(len(rox_added), 4)
-        extra = added - rox_added
+        self.assertEqual(added & MG_NEW, MG_NEW)
+        extra = added - rox_added - MG_NEW
         self.assertEqual(extra, HRV_OFFER_IDS)
         self.assertEqual({self.prices[k]["p1_id"] for k in extra}, {"honda/hr-v"})
         self.assertEqual(set(old) - set(self.prices), set())
+        self.assertEqual({k for k in old if old[k] != self.prices[k]} - set(HOLDS), set(MG_OLD))
+        for k, st in MG_OLD.items():
+            self.assertEqual(self.prices[k]["status"], st, k)
+            self.assertEqual({c for c in old[k] if old[k][c] != self.prices[k][c]} - {"status", "reason"}, set(), k)
+        old = {k: v for k, v in old.items() if k not in MG_OLD}
         self.prices = {k: r for k, r in self.prices.items() if k in old}
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
@@ -110,7 +122,7 @@ class HoldReceipts(unittest.TestCase):
 
     def test_serving_views_identical_to_8615a99_except_accepted_lanes(self):
         # byte-identical at 8615a99 except the accepted lanes: honda/hr-v (HR-V EX), rox/01 + rox/adamas (ROX), citroen/c5-aircross (C5, when merged)
-        LANES = ("honda/hr-v", "rox/01", "rox/adamas", "citroen/c5-aircross")
+        LANES = ("honda/hr-v", "rox/01", "rox/adamas", "citroen/c5-aircross") + MG_MODELS  # MG: price only (exact values in test_mg_mansour_20261217)
 
         def strip(d):
             d = json.loads(json.dumps(d))

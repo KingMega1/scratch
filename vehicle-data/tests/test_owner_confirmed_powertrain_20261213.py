@@ -47,7 +47,10 @@ class OwnerConfirmedPowertrain(unittest.TestCase):
         except Exception as ex:  # needs full git history
             self.skipTest(f"baseline {BASE[:7]} not available: {ex}")
         old = {k: v for k, v in trims(old) if k[0] not in ROX}  # ROX is dispositioned separately (test_rox_disposition_20261229)
-        now = {k: v for k, v in self.now.items() if k[0] not in ROX}
+        # MG Al Mansour 17.12.2026: the six MG models' price trims are covered by tests/test_mg_mansour_20261217.py (exact before/after, powertrain kept)
+        MG = ("mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5")
+        old = {k: v for k, v in old.items() if k[0] not in MG}
+        now = {k: v for k, v in self.now.items() if k[0] not in ROX and k[0] not in MG}
         self.assertEqual(set(old), set(now))
         pick = lambda t: (t.get("powertrain"), t.get("plug_in"), t.get("powertrain_source"), t["price_egp"], t.get("date_basis"), t.get("as_of"))
         self.assertEqual([k for k in old if k != KEY and pick(old[k]) != pick(now[k])], [])

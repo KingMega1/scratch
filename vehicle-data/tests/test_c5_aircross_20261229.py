@@ -40,7 +40,7 @@ class C5(unittest.TestCase):
         self.assertFalse(fields & NOT_PROMOTED)
 
     def test_prices_unchanged_and_no_new_c5_price(self):
-        OTHER = ("rox/01", "rox/adamas")  # later accepted ROX lane adds price observations and spec facts; everything else must be unchanged
+        OTHER = ("rox/01", "rox/adamas", "mg/4", "mg/5", "mg/7", "mg/hs", "mg/zs", "mg/rx5")  # later accepted ROX and MG lanes add price rows / spec facts; everything else must be unchanged
         cur = [r for r in rd("registry/u11_prices.csv") if r["p1_id"] not in OTHER]
         self.assertEqual(cur, [r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines()) if r["p1_id"] not in OTHER])
         rows = [r for r in rd("registry/u11_prices.csv") if r["p1_id"] == P1 and r["status"] == "ACCEPT"]
