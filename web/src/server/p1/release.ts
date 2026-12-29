@@ -43,11 +43,27 @@ export const ACCEPTED_R5 = {
   p3_artifact: 'R5-ACCEPTED-2026-11-08',
 } as const;
 export const ACCEPTED_R5_ROOT = 'p1-accepted/U12-CEO3-R5';
-export type Binding = typeof BOUND | typeof ACCEPTED_R5;
+/* P1-RELEASE-U12-CEO3-R6 — vendored from p1-r6-20261229 @ 6514ca7 (record sha256 below; VENDORED.json). Built on P2 58d7148 (serving sha256 da7f1724…),
+   exactly the serving release P5 serves. Engine E6.2-2026-12-29 (R5: E6.1): a fully-electric brief lists only fully electric versions; parser, copy,
+   transport and schema are byte-identical to R5. The record's own status is CANDIDATE (release authority acceptance pending): that status is pinned
+   here so the binding fails if the record changes. R5 stays vendored and immutable; ACCEPTED_R5 is kept for its tests and as the rollback binding. */
+export const ACCEPTED_R6 = {
+  record: 'P1-RELEASE-U12-CEO3-R6',
+  record_status: 'CANDIDATE (not accepted: needs the release authority)',
+  record_sha256: 'f8315f88868ef706a5dd8b7970be498822ccd332a0cdf0fc4ee8152a180dbd53',
+  engine_version: 'E6.2-2026-12-29', transport_version: 'T1.2-2026-11-03',
+  schema: 'ci.reco.v1', universe_version: 'U12-CEO3-R6-2026-12-29',
+  dataset_id: 'U12-CEO3-R6-2026-12-29/recommendation_view',
+  dataset_content_sha256: '96acffe7b7218afff27b5647c3b3fedad4bfb3db17b2d9bd6efb6d95ebac0f81',
+  p2_commit: '58d7148fd7c7317b597f1322b4191101b1b611f9', p2_serving_sha256: 'da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835',
+} as const;
+export const ACCEPTED_R6_ROOT = 'p1-accepted/U12-CEO3-R6';
+export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6;
 export const r5Enabled = () => true;
-export const selectedBinding = (): Binding => ACCEPTED_R5;
+export const selectedBinding = (): Binding => ACCEPTED_R6;
 
 const RUNTIME_FILES = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'p5_contract', 'dataset_manifest', 'dataset_view'];
+const RUNTIME_FILES_R6 = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'dataset_manifest', 'dataset_view'];
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Dataset = { id: string; universe_version: string; sha256: string; registry: unknown; U: { meta: any; models: any[] } };
@@ -69,7 +85,7 @@ export type ReleaseState =
   | { ok: true; T: Transport; ds: Dataset; checks: string[] }
   | { ok: false; error: string; checks: string[] };
 
-export const releaseRoot = () => path.join(process.cwd(), r5Enabled() ? ACCEPTED_R5_ROOT : 'p1-release');
+export const releaseRoot = () => path.join(process.cwd(), r5Enabled() ? ACCEPTED_R6_ROOT : 'p1-release');
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 declare const __non_webpack_require__: NodeRequire | undefined;
 // Load the vendored CommonJS at runtime from disk (not bundled), so the bytes executed are the bytes hash-checked.
@@ -77,25 +93,29 @@ const nodeRequire: NodeRequire = typeof __non_webpack_require__ === 'function' ?
 
 // `binding` is explicit only in tests (T1 tamper suite); the runtime always verifies the selected binding.
 export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequire, binding: Binding = selectedBinding()): ReleaseState {
-  const candidate = binding === ACCEPTED_R5;
+  const r6 = binding === ACCEPTED_R6, candidate = binding === ACCEPTED_R5 || r6;
   const checks: string[] = [];
   const fail = (error: string): ReleaseState => ({ ok: false, error, checks });
   try {
     const recBytes = readFileSync(path.join(root, `buyer-decision/release/${binding.record}.json`));
     if (sha(recBytes) !== binding.record_sha256) return fail('release record hash mismatch');
     const rec = JSON.parse(recBytes.toString('utf8'));
-    if (rec.record !== binding.record || (rec.transport_commit ?? rec.source_commit) !== binding.transport_commit || rec.engine_version !== binding.engine_version ||
+    const tc = (binding as { transport_commit?: string }).transport_commit; // R6 pins its record hash and files instead of a transport commit
+    if (rec.record !== binding.record || (tc !== undefined && (rec.transport_commit ?? rec.source_commit) !== tc) || rec.engine_version !== binding.engine_version ||
         rec.transport_version !== binding.transport_version || rec.universe_version !== binding.universe_version || rec.schema !== binding.schema ||
         rec.dataset?.content_sha256 !== binding.dataset_content_sha256 || (!candidate && rec.semantic_changes !== 'NONE')) return fail('release record does not match the bound release');
-    if (candidate && (rec.status !== 'ACCEPTED' || rec.p2_input?.commit !== ACCEPTED_R5.p2_commit ||
+    if (binding === ACCEPTED_R5 && (rec.status !== 'ACCEPTED' || rec.p2_input?.commit !== ACCEPTED_R5.p2_commit ||
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R5.p2_serving_sha256)) return fail('R5 record is not the accepted release on the bound P2 input');
+    if (r6 && (rec.status !== ACCEPTED_R6.record_status || rec.p2_input?.commit !== ACCEPTED_R6.p2_commit ||
+        rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R6.p2_serving_sha256)) return fail('R6 record is not the bound release on the bound P2 input');
     checks.push(`record ${rec.record} sha256 ok`);
-    for (const k of RUNTIME_FILES) {
+    const runtimeFiles = r6 ? RUNTIME_FILES_R6 : RUNTIME_FILES;
+    for (const k of runtimeFiles) {
       const f = rec.files[candidate && k === 'p5_contract' ? 'p5_handoff' : k];
       const b = readFileSync(path.join(root, f.path));
       if (sha(b) !== f.sha256 || b.length !== f.bytes) return fail(`file hash mismatch: ${f.path}`);
     }
-    checks.push(`${RUNTIME_FILES.length} files sha256 ok`);
+    checks.push(`${runtimeFiles.length} files sha256 ok`);
     const T = req(path.join(root, 'buyer-decision/transport/reco.js')) as Transport;
     if (T.ENGINE_VERSION !== rec.engine_version || T.TRANSPORT_VERSION !== rec.transport_version || T.SCHEMA !== rec.schema) return fail('transport version mismatch');
     checks.push(`engine ${T.ENGINE_VERSION}, transport ${T.TRANSPORT_VERSION} ok`);

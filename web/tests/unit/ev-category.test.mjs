@@ -266,3 +266,11 @@ test('read model drops the ev label for any model without a verified BEV version
   assert.match(src, /dropUnverifiedEv = \(\) => \{ if \(!car\.bev\) car\.powertrains = car\.powertrains\.filter\(p => p !== 'ev'\)/);
   assert.match(src, /if \(!im\) \{ car\.bev = null; dropUnverifiedEv\(\); return; \}/);
 });
+
+test('R6 (bound) no longer types those REEV/PHEV versions as ev, and still excludes them from the BEV set', () => {
+  const R6 = new URL('../../p1-accepted/U12-CEO3-R6/', import.meta.url).pathname, T6 = require(R6 + 'buyer-decision/transport/reco.js');
+  const rec6 = JSON.parse(fs.readFileSync(R6 + 'buyer-decision/release/P1-RELEASE-U12-CEO3-R6.json')), ds6 = T6.loadAcceptedDataset(R6 + rec6.dataset.path);
+  const by6 = Object.fromEntries(ds6.U.models.map(m => [m.id, m]));
+  for (const id of ['xpeng/g7', 'xpeng/x9', 'xpeng/gx', 'byd/atto-8']) assert.ok(!by6[id].trims.some(x => x.pt === 'ev' && classifyTrim(idx[id], { year: x.year, label: x.label }, by6[id].trims.map(y => String(y.label))).bev), id);
+  assert.ok(!bevModelIds(ds6, idx).some(id => ['xpeng/g7', 'xpeng/x9', 'xpeng/gx', 'byd/atto-8', 'forthing/friday', 'rox/01', 'rox/adamas'].includes(id)));
+});

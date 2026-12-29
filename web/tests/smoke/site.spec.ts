@@ -7,8 +7,8 @@ async function shot(page: Page, name: string, testInfo: { project: { name: strin
 }
 
 // Every build binds the accepted P1 R5 + P2 723748d (8 Nov). Live production stays on the R4 deployment until a production GO.
-const P1B = { release: 'P1-RELEASE-U12-CEO3-R5', engine: 'E6.1-2026-10-14', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R5-2026-11-08',
-  p3: 'R5-ACCEPTED-2026-11-08', transport_commit: 'ba2120d16b69a54524d9cb4176e8fd4fd763c8c0' } as const;
+const P1B = { release: 'P1-RELEASE-U12-CEO3-R6', engine: 'E6.2-2026-12-29', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R6-2026-12-29',
+  p3: null, transport_commit: null } as const; // R6 candidate record (29 Dec): no transport commit / P3 artifact pinned
 
 test.describe('locale + direction', () => {
   test('no preview banner; one discreet Beta badge beside the logo (CEO 4 Nov) on Arabic and English pages', async ({ page }) => {

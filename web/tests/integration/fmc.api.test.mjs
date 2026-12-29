@@ -15,13 +15,15 @@ const require = createRequire(import.meta.url);
 // which one from /api/health and compares the website against that exact vendored release.
 const H0 = await (await fetch(`${BASE}/api/health`, { headers: HEADERS })).json();
 const BOUND_RECORD = H0.recommendation.release;
-const R5 = BOUND_RECORD === 'P1-RELEASE-U12-CEO3-R5';
+const R5 = /^P1-RELEASE-U12-CEO3-R[56]$/.test(BOUND_RECORD); // accepted-style binding (R5 or R6)
+const R6 = BOUND_RECORD === 'P1-RELEASE-U12-CEO3-R6';
 assert.ok(R5 || BOUND_RECORD === 'P1-RELEASE-T1', `unexpected binding ${BOUND_RECORD}`);
-const ROOT = R5 ? '../../p1-accepted/U12-CEO3-R5/' : '../../p1-release/';
+const ROOT = R6 ? '../../p1-accepted/U12-CEO3-R6/' : R5 ? '../../p1-accepted/U12-CEO3-R5/' : '../../p1-release/';
 const T = require(`${ROOT}buyer-decision/transport/reco.js`);
 const record = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/release/${BOUND_RECORD}.json`, import.meta.url)));
 const schema = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/transport/ci.reco.v1.schema.json`, import.meta.url)));
-const EXPECT = R5 ? { universe: 'U12-CEO3-R5-2026-11-08', p3: 'R5-ACCEPTED-2026-11-08', commit: record.source_commit }
+const EXPECT = R6 ? { universe: 'U12-CEO3-R6-2026-12-29', p3: null, commit: null }
+                  : R5 ? { universe: 'U12-CEO3-R5-2026-11-08', p3: 'R5-ACCEPTED-2026-11-08', commit: record.source_commit }
                   : { universe: 'U11-2026-09-26', p3: '1791369522-eecc', commit: record.transport_commit };
 const corpus = JSON.parse(fs.readFileSync(new URL('../fixtures/p1-release/corpus.json', import.meta.url)));
 const snapshot = JSON.parse(fs.readFileSync(new URL('../../data/registry/universe.snapshot.json', import.meta.url)));
@@ -203,7 +205,9 @@ const cars = r => [r.hero, ...r.alternatives].filter(Boolean);
 const U = Object.fromEntries(ds.U.models.map(m => [m.id, m]));
 
 test('scenario: lean outcome names what the pick depends on; unknown critical data wording exact (U+2019)', async () => {
-  const r = await exec('H1');
+  // H1 (a no_ev brief) is a lean result on R5 but a tie on R6: R6 types BYD ATTO 8 DM-i as hybrid per P2, so it is now eligible for no_ev briefs
+  // (documented powertrain correction). B1 is a lean result with unknown data on both releases, so it keeps this wording check.
+  const r = await exec('B1');
   assert.equal(r.confidence.level, 'lean');
   assert.ok(r.confidence.depends.includes('unknown_data'));
   assert.ok(r.hero.what_could_change.some(x => x.text === 'Details we don’t have yet for some of these cars'));

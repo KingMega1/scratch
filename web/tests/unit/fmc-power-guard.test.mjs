@@ -7,8 +7,8 @@ const require=createRequire(import.meta.url);
 // Find My Car: model-level hp is shown only when verified for the exact displayed version(s) (src/server/recommendation/power-guard.ts).
 const code=ts.transpileModule(readFileSync('src/server/recommendation/power-guard.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const mod={exports:{}};new Function('module','exports',code)(mod,mod.exports);const G=mod.exports;
-const ROOT='p1-accepted/U12-CEO3-R5/buyer-decision';
-const T=require('../../'+ROOT+'/transport/reco.js'), ds=T.loadAcceptedDataset(ROOT+'/datasets/U12-CEO3-R5-2026-11-08/recommendation_view.json');
+const ROOT='p1-accepted/U12-CEO3-R6/buyer-decision';
+const T=require('../../'+ROOT+'/transport/reco.js'), ds=T.loadAcceptedDataset(ROOT+'/datasets/U12-CEO3-R6-2026-12-29/recommendation_view.json');
 const models=ds.U.models, byId=Object.fromEntries(models.map(m=>[m.id,m]));
 const HP=/\bhp\b|حصان/;
 const run=(b,locale='en')=>T.execute(T.normalize(JSON.parse(JSON.stringify(b)),ds),ds,{locale});

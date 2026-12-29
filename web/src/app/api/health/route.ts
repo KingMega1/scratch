@@ -18,9 +18,9 @@ export function GET() {
     commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.GIT_COMMIT || null,
     registry: { schema: m.schema, registry_version: m.registry_version, snapshot_id: m.snapshot_id, generated_as_of: m.generated_as_of, source: { repo: m.source.repo, branch: m.source.branch, commit: m.source.commit, path: m.source.path, sha256: m.source.sha256 }, synced_at: manifest.synced_at, models: m.models_total, in_slice: m.models_in_slice },
     // Find My Car runs on P1's recommendation universe (U11), which is separate from the website browse projection above.
-    recommendation: { status: st.status, release: BOUND.record, release_commit: BOUND.record_commit, transport_commit: BOUND.transport_commit, schema: BOUND.schema,
+    recommendation: { status: st.status, release: BOUND.record, release_commit: (BOUND as Record<string, unknown>).record_commit ?? null, transport_commit: (BOUND as Record<string, unknown>).transport_commit ?? null, schema: BOUND.schema,
       engine_version: st.engine_version, transport_version: st.status === 'ready' ? st.transport_version : null, universe_version: st.universe_version,
-      dataset_sha256: st.status === 'ready' ? st.dataset_sha256 : null, p3_artifact: BOUND.p3_artifact, integrity: st.status === 'ready' },
+      dataset_sha256: st.status === 'ready' ? st.dataset_sha256 : null, p3_artifact: (BOUND as Record<string, unknown>).p3_artifact ?? null, integrity: st.status === 'ready' },
     // customer_pii = accounts/OTP (still off). buyer_requests = consented request/contact forms that store name + mobile.
     features: { customer_pii: serverEnv().FEATURE_CUSTOMER_PII === 'true', buyer_requests: leadsEnabled(), lead_email: leadEmailEnabled() },
   });
