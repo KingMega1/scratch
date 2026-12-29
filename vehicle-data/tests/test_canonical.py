@@ -131,7 +131,7 @@ class Canonical(unittest.TestCase):
         bro = {r["drive_id"]: r["status"] for r in rd("registry/brochures.csv")}
         for r in rd("registry/spec_facts.csv"):
             if r["status"] == "ACCEPT":
-                self.assertIn(bro.get(r["source_drive_id"]), ("ACCEPT", "ACCEPT_PRICE_LIST"), r)
+                self.assertIn(bro.get(r["source_drive_id"]), ("ACCEPT", "ACCEPT_PRICE_LIST", "ACCEPT_SPECS_RECORDED_EVIDENCE"), r)
 
     def test_unknown_specs_not_invented(self):
         for m in self.canon["models"]:

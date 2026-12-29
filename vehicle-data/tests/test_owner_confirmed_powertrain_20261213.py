@@ -3,6 +3,7 @@ import csv, json, pathlib, subprocess, unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "0606f8960975f137ed677220f8103beac91bec4e"  # AT-174 integration commit, before this change
 KEY = ("soueast/s-06", 2027, "Highline Plus 1.5L Turbo")
+ROX = ("rox/01", "rox/adamas")
 STATEMENT = "owner_confirmed, CEO Mega, 2026-12-13, via Ops/Suzy relay"
 
 
@@ -45,10 +46,11 @@ class OwnerConfirmedPowertrain(unittest.TestCase):
                                             capture_output=True, check=True).stdout)
         except Exception as ex:  # needs full git history
             self.skipTest(f"baseline {BASE[:7]} not available: {ex}")
-        old = dict(trims(old))
-        self.assertEqual(set(old), set(self.now))
+        old = {k: v for k, v in trims(old) if k[0] not in ROX}  # ROX is dispositioned separately (test_rox_disposition_20261229)
+        now = {k: v for k, v in self.now.items() if k[0] not in ROX}
+        self.assertEqual(set(old), set(now))
         pick = lambda t: (t.get("powertrain"), t.get("plug_in"), t.get("powertrain_source"), t["price_egp"], t.get("date_basis"), t.get("as_of"))
-        self.assertEqual([k for k in old if k != KEY and pick(old[k]) != pick(self.now[k])], [])
+        self.assertEqual([k for k in old if k != KEY and pick(old[k]) != pick(now[k])], [])
         self.assertEqual(old[KEY]["powertrain"], "Petrol")  # was generic single-powertrain inference, no source
         self.assertNotIn("powertrain_source", old[KEY])
 

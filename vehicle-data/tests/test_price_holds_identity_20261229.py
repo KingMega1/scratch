@@ -60,7 +60,11 @@ class HoldReceipts(unittest.TestCase):
     def test_only_these_three_rows_changed_vs_8615a99(self):
         old = {r["price_id"]: r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines())}
         self.assertEqual(len(old), 2257)
-        self.assertEqual(set(old), set(self.prices))
+        added = set(self.prices) - set(old)  # P2-ROX-20261229 adds exactly four ROX Tier B price observations; nothing else may be added or removed
+        self.assertEqual({self.prices[k]["p1_id"] for k in added}, {"rox/01", "rox/adamas"})
+        self.assertEqual(len(added), 4)
+        self.assertEqual(set(old) - set(self.prices), set())
+        self.prices = {k: r for k, r in self.prices.items() if k in old}
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
         for k in diff:
@@ -101,8 +105,16 @@ class HoldReceipts(unittest.TestCase):
 
     def test_serving_views_byte_identical_to_8615a99(self):
         import hashlib
-        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json", "review/u11_coverage.csv", "registry/u11_models.csv"):
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), hashlib.sha256(prev(p).encode()).hexdigest(), p)
+        # byte-identical except the two ROX models (P2-ROX-20261229) and the aggregate counts/revision they move
+        for p, key in (("views/canonical_u11.json", "models"), ("views/catalogue-serving.release.json", "entries")):
+            old, new = json.loads(prev(p)), json.loads((ROOT / p).read_text())
+            strip = lambda d: {k: ([m for m in v if m["p1_id"] not in ("rox/01", "rox/adamas")] if k == key else v)
+                               for k, v in d.items() if k not in ("counts", "counts_market_universe", "revision", "evidence_authority")}
+            self.assertEqual(strip(old), strip(new), p)
+        self.assertEqual(hashlib.sha256((ROOT / "registry/u11_models.csv").read_bytes()).hexdigest(), hashlib.sha256(prev("registry/u11_models.csv").encode()).hexdigest())
+        old = list(csv.DictReader(prev("review/u11_coverage.csv").splitlines()))
+        new = rd("review/u11_coverage.csv")
+        self.assertEqual([r for r in old if r["p1_id"] not in ("rox/01", "rox/adamas")], [r for r in new if r["p1_id"] not in ("rox/01", "rox/adamas")])
 
 
 if __name__ == "__main__":
