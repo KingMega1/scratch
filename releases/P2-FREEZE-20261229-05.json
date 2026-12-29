@@ -1,0 +1,37 @@
+{
+  "snapshot": 5,
+  "data_commit": "36892df16b713059b978095e7d998c6a1ca1ae38",
+  "serving_revision": "903c9a3b8d05",
+  "serving_byte_sha256": "a3b5c9a76022ff08075174b28e919a323619f9007642d94ec778e92dbe46b3d9",
+  "serving_bytes": 3245960,
+  "serving_blob_sha": "082c5908d85e1b7efc4b37fb41177629c550c897",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "Mansour MG 17 Dec list: 9 accepted / 4 unchanged / 2 held; exact Urban variants",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 135,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "36892df16b713059b978095e7d998c6a1ca1ae38",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
