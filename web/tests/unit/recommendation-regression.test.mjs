@@ -69,7 +69,7 @@ test('API envelope: only known ops, bounded inputs; no free-text field outside s
   assert.equal(C.FmcRequest.safeParse({op:'shared',locale:'en',r:'x'.repeat(4001)}).success,false);
   assert.equal(C.FmcRequest.safeParse({op:'score',locale:'en'}).success,false);
 });
-const F=load('src/server/recommendation/fmc.ts',{'server-only':{},'../p1/release':R,'../vehicles/read-model':{vehicles:()=>({get:()=>null})},'../http/guard':{log:()=>{}}});
+const F=load('src/server/recommendation/fmc.ts',{'server-only':{},'../p1/release':R,'../vehicles/read-model':{vehicles:()=>({get:()=>null})},'../http/guard':{log:()=>{}},'./power-guard':{guardPower:r=>r}});
 test('result guard refuses version mismatch, stale binding, leaked share keys and leaked buyer text',()=>{
   const rel=R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R5'),require);assert.equal(rel.ok,true,rel.error);const T=rel.T,ds=rel.ds;
   const b=T.normalize({text:'my number is 01012345678',budget:2000000,budgetMode:'around',body:['suv']},ds);
