@@ -1,12 +1,12 @@
 # P1 -> P5 handoff: U12-CEO3-R6 (CANDIDATE; not accepted, not deployed)
 
 Owner: P1 (P1-R6-20261229). Record: `release/P1-RELEASE-U12-CEO3-R6.json`. R5 (`../U12-CEO3-R5`) is untouched and immutable.
-Engine E6.1-2026-10-14, transport T1.2-2026-11-03, schema ci.reco.v1: byte-identical to R5. Only the dataset changed.
+Engine **E6.2-2026-12-29** (R5: E6.1-2026-10-14), transport T1.2-2026-11-03, schema ci.reco.v1. Parser, i18n, transport and schema are byte-identical to R5. Engine change: two lines in `app/engine.js` (`eligibility()` and `versions()`): a fully-electric brief (`pt === 'ev'`) lists and budget-checks only the fully electric versions of a model that has any. Control: `tests/r6_ev_versions.test.js` fails on the E6.1 engine. U11 strict regression 1142/1142, 0 changes; R5/R6 corpus 56 changes, identical list.
 
 ## Bind
 - P2 input: data commit `58d7148fd7c7317b597f1322b4191101b1b611f9`, serving release sha256 `da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835` (= `web/data/registry/catalogue-serving.release.json`). Other five input hashes are in the record.
 - Dataset `U12-CEO3-R6-2026-12-29`: 426 identities, 425 in universe; file sha256 `6242dc9fd1398291ec8476ad5aa717b7585ac9e9fef8210d81b5b6c9da6ae454`; `ds.sha256` (content) `96acffe7b721...` (full value in the record).
-- P5 change needed (not done by P1): point `src/server/p1/release.ts` at R6 (record id, sha256s, universe/dataset hashes) and replace the 9-model LAG list in `tests/unit/p1-r4-release.test.mjs` with `assert.deepEqual(bad, [])` (the R6 parity test `tests/r6_parity.test.js` has no tolerated list).
+- P5 must bind engine_version E6.2-2026-12-29 (record). P5 change needed (not done by P1): point `src/server/p1/release.ts` at R6 (record id, sha256s, universe/dataset hashes) and replace the 9-model LAG list in `tests/unit/p1-r4-release.test.mjs` with `assert.deepEqual(bad, [])` (the R6 parity test `tests/r6_parity.test.js` has no tolerated list).
 
 ## Verify
 `node tools/rebuild_r6.mjs <dir with the six P2 inputs>` rebuilds twice (identical), checks hashes against the record, runs parity + negative controls.
