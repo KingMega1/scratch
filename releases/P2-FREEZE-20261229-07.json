@@ -1,0 +1,37 @@
+{
+  "snapshot": 7,
+  "data_commit": "0c6490038835083a7681f70ed7acb4eb21b24c9d",
+  "serving_revision": "8f931198eb5b",
+  "serving_byte_sha256": "760876b1edc083fbfcd1ced8a7bc78085d05a8d17dd32c0646ff536a508e2185",
+  "serving_bytes": 3249641,
+  "serving_blob_sha": "3def45ce66944f1b17bb13a3236d84108523f369",
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "cairo_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T13:20:00Z",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "DFSK E5/E5 Plus REEV labels; Sentra Premium CVT; Qashqai three grades FWD",
+  "acceptance": "Existing owner/reviewer ACCEPT recorded by Ops; receipt publication does not create new acceptance",
+  "tests": {
+    "ops_fresh_clone_reported": {
+      "passed": 152,
+      "source": "AT-174",
+      "executor": "Ops Controller"
+    },
+    "this_executor": {
+      "fresh_original_serving_byte_rehash": true,
+      "parsed_revision": true,
+      "canonical_regression_rerun": false,
+      "result": "UNAVAILABLE; attributed Ops tests above, not rerun by this executor"
+    }
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_authority": false,
+  "integrated_merge_commit": "0c6490038835083a7681f70ed7acb4eb21b24c9d",
+  "timing_note": "AT-174 contains checkpoint labels later than this observation; labels are not treated as runtime times. Exact GitHub objects verified now."
+}
