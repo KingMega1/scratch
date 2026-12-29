@@ -1,3 +1,5 @@
-P1-RELEASE-U12-CEO3-R5
-# live check after production deploy dpl_FULXVicR6MoUU3oyPdDxSn8ZKFUP (commit 9a67535, PR #12 origin-efficiency on 4f06159), rollback target dpl_6ZKT5zgthgkt4X3zA3rasMZJDAtw
-# re-run 11 Nov: live smoke step now runs as production (SMOKE_PRODUCTION=1)
+P1-RELEASE-U12-CEO3-R8
+U12-CEO3-R8-2026-12-29
+# line 1 = expected P1 release record, line 2 = expected universe_version (both read by web-smoke-live "Live binding"; commit is read from /api/health).
+# live check after production deploy of main d218b77 (R8, P1-RELEASE-U12-CEO3-R8); R8 is a CANDIDATE record so recommendation.release_commit is null by design.
+# live smoke step runs as production (SMOKE_PRODUCTION=1)

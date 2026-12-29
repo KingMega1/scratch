@@ -30,12 +30,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Live binding (production env, expected P1/P2 pair, new first fold)
         run: |
-          EXPECT="$(head -n1 ops/smoke-live.request 2>/dev/null | tr -d '[:space:]')"; EXPECT="${EXPECT:-P1-RELEASE-U12-CEO3-R4}"
+          EXPECT="$(sed -n 1p ops/smoke-live.request | tr -d '[:space:]')"; EXPECT="${EXPECT:-P1-RELEASE-U12-CEO3-R8}"
+          EXPECT_UNIVERSE="$(sed -n 2p ops/smoke-live.request | tr -d '[:space:]')"; EXPECT_UNIVERSE="${EXPECT_UNIVERSE:-U12-CEO3-R8-2026-12-29}"
+          # Production commit is read from /api/health. It is only pinned to the checked-out SHA when run manually from main.
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then export EXPECT_COMMIT="$GITHUB_SHA"; fi
           curl -sf "$BASE/api/health" > /tmp/health.json
-          node -e '
-            const h=require("/tmp/health.json"), want=process.argv[1];
-            console.log(JSON.stringify({env:h.env, release:h.recommendation.release, commit:h.recommendation.release_commit, universe:h.recommendation.universe_version, dataset:h.recommendation.dataset_sha256, integrity:h.recommendation.integrity}));
-            if (h.env!=="production" || h.recommendation.release!==want || h.recommendation.integrity!==true || h.recommendation.status!=="ready") process.exit(1);' "$EXPECT"
+          node ops/check-live-binding.mjs /tmp/health.json "$EXPECT" "$EXPECT_UNIVERSE"
           curl -sf "$BASE/en" | grep -o 'data-hero-car="[^"]*"' | tr '\n' ' '; echo
           test "$(curl -sf "$BASE/en" | grep -o 'data-hero-car="[^"]*"' | tr -d '\n')" = 'data-hero-car="mg-rx9"data-hero-car="byd-ti-7"data-hero-car="geely-ex2"'
       - name: FMC / P1 integration (live)
