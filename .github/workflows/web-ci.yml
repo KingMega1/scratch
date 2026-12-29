@@ -60,12 +60,13 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3220/api/health >/dev/null && break; sleep 1; done
           FMC_BASE_URL=http://127.0.0.1:3220 npm run test:fmc
           kill %1 || true
-      - name: Rebuild preview (binds accepted P1 R5 + P2 723748d)
+      - name: Rebuild preview
         run: CI_ENV=preview npm run build
-      - name: R5 exact transport API and rendered bilingual buyer edits
+      - name: R5 exact transport API and rendered bilingual buyer edits (isolated R5 compatibility fixture server; the selected release is R8+)
         env:
           CI_ENV: preview
         run: |
+          export P1_FIXTURE_BINDING=ci-r5-compat-fixture
           npx next start -H 127.0.0.1 -p 3210 > test-results/r4-server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3210/api/health >/dev/null && break; sleep 1; done
           FMC_BASE_URL=http://127.0.0.1:3210 node --test --test-concurrency=1 tests/integration/fmc.r4.test.mjs

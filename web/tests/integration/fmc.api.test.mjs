@@ -15,14 +15,15 @@ const require = createRequire(import.meta.url);
 // which one from /api/health and compares the website against that exact vendored release.
 const H0 = await (await fetch(`${BASE}/api/health`, { headers: HEADERS })).json();
 const BOUND_RECORD = H0.recommendation.release;
-const R5 = /^P1-RELEASE-U12-CEO3-R[56]$/.test(BOUND_RECORD); // accepted-style binding (R5 or R6)
-const R6 = BOUND_RECORD === 'P1-RELEASE-U12-CEO3-R6';
+const R5 = /^P1-RELEASE-U12-CEO3-R[5678]$/.test(BOUND_RECORD); // accepted-style binding (R5, R6 or R8)
+const R6 = /^P1-RELEASE-U12-CEO3-R[678]$/.test(BOUND_RECORD); // candidate-style binding without transport commit / P3 artifact (R6, R8)
+const RDIR = BOUND_RECORD.replace('P1-RELEASE-','');
 assert.ok(R5 || BOUND_RECORD === 'P1-RELEASE-T1', `unexpected binding ${BOUND_RECORD}`);
-const ROOT = R6 ? '../../p1-accepted/U12-CEO3-R6/' : R5 ? '../../p1-accepted/U12-CEO3-R5/' : '../../p1-release/';
+const ROOT = R6 ? `../../p1-accepted/${RDIR}/` : R5 ? '../../p1-accepted/U12-CEO3-R5/' : '../../p1-release/';
 const T = require(`${ROOT}buyer-decision/transport/reco.js`);
 const record = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/release/${BOUND_RECORD}.json`, import.meta.url)));
 const schema = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/transport/ci.reco.v1.schema.json`, import.meta.url)));
-const EXPECT = R6 ? { universe: 'U12-CEO3-R6-2026-12-29', p3: null, commit: null }
+const EXPECT = R6 ? { universe: `${RDIR}-2026-12-29`, p3: null, commit: null }
                   : R5 ? { universe: 'U12-CEO3-R5-2026-11-08', p3: 'R5-ACCEPTED-2026-11-08', commit: record.source_commit }
                   : { universe: 'U11-2026-09-26', p3: '1791369522-eecc', commit: record.transport_commit };
 const corpus = JSON.parse(fs.readFileSync(new URL('../fixtures/p1-release/corpus.json', import.meta.url)));

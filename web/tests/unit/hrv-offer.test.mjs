@@ -45,9 +45,12 @@ test('offers are served only when explicitly not a list price (is_list_price ===
   assert.deepEqual(V.p2Offers(bad),[]);
   assert.equal(V.vehicles().all().filter(c=>c.offers?.length).map(c=>c.id).join(),'honda-hr-v','only HR-V carries an offer');
 });
-test('page copy: EN and AR offer labels say not the official list price; AR is Egyptian',()=>{
+test('page copy: EN and AR offer labels say not the current list price; AR is Egyptian',()=>{
   const d=readFileSync('src/lib/i18n/dictionaries.ts','utf8');
-  assert.match(d,/Introductory offer, not the official list price/);assert.match(d,/عرض افتتاحي، مش سعر القائمة الرسمي/);
+  assert.match(d,/label: 'Introductory offer, not the current list price'/);assert.match(d,/label: 'عرض إطلاق لفترة محدودة، مش سعر القائمة الحالي'/);
+  assert.ok(d.includes("note: '1,499,000 ج.م لفئة EX موديل 2027 (حسب التقارير الإعلامية)، من 20 ديسمبر 2026 ولفترة محدودة، ومفيش تاريخ انتهاء معلن. ده عرض أعلنه موزّع هوندا في مصر حسب الصحافة، مش قائمة أسعار منشورة. اتأكد من الوكيل قبل ما تعتمد عليه.'"));
+  assert.ok(d.includes("note: 'EGP 1,499,000 for the EX, model year 2027 (as reported by the media), from 20 December 2026 for a limited time; no end date is stated. This is an offer from the Honda Egypt distributor as reported by the press, not a published price list. Ask the dealer before relying on it.'"));
+  assert.ok(!d.includes('عرض تقديمي')&&!d.includes('السعر الرسمي المعلن'),'rejected wording must not return');
   const page=readFileSync('src/app/[locale]/cars/[slug]/page.tsx','utf8');assert.match(page,/data-is-list-price="false"/);
 });
 test('ROX 01 and ROX Adamas are hybrid, not BEV, and not in the EV category; MG4 carries both Mansour prices without a price-cut claim',()=>{

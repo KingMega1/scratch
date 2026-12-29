@@ -154,7 +154,7 @@ test('evidence file audit: 50 model-only inputs, 32 CONFIRMED_BEV / 12 NEEDS_EVI
   // every model-only model that is admitted has a CONFIRMED_BEV record; none is admitted without one
   for (const [id, m] of modelOnly) if (classifyTrim(m, { label: '' }).bev) assert.equal(evFile.models[id]?.status, 'CONFIRMED_BEV', id);
   assert.equal(modelOnly.filter(([, m]) => classifyTrim(m, { label: '' }).bev).length, 32);
-  assert.equal(doc.website_category.models_in_category, 85); assert.equal(doc.website_category.by_model_only_no_versions, 32);
+  assert.equal(doc.website_category.models_in_category, 84); assert.equal(doc.website_category.by_model_only_no_versions, 32);
   assert.equal(doc.source.evidence_sha256, createHash('sha256').update(fs.readFileSync(new URL('../../data/registry/bev-model-evidence.json', import.meta.url))).digest('hex'), 'index is built from the committed evidence file');
 });
 

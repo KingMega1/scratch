@@ -40,9 +40,9 @@ const config: NextConfig = {
   images: { formats: ['image/avif', 'image/webp'], localPatterns: [{ pathname: '/media/**' }, { pathname: '/brand/**' }], minimumCacheTTL: 604800 },
   // P1 release (P1-RELEASE-T1) is loaded from disk at runtime and hash-verified; ship the vendored files with the functions that use it.
   outputFileTracingIncludes: {
-    '/api/v1/recommendation': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*'],
-    '/[locale]/find-my-car': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*'],
-    '/admin': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*'],
+    '/api/v1/recommendation': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*', './p1-accepted/U12-CEO3-R8/**/*'],
+    '/[locale]/find-my-car': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*', './p1-accepted/U12-CEO3-R8/**/*'],
+    '/admin': ['./p1-release/**/*', './p1-accepted/U12-CEO3-R5/**/*', './p1-accepted/U12-CEO3-R6/**/*', './p1-accepted/U12-CEO3-R8/**/*'],
   },
   // The LX is named "LX" (CEO decision, P1 R5) but its page keeps the identity slug lexus-lx600.
   async redirects() {

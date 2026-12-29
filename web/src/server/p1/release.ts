@@ -58,9 +58,29 @@ export const ACCEPTED_R6 = {
   p2_commit: '58d7148fd7c7317b597f1322b4191101b1b611f9', p2_serving_sha256: 'da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835',
 } as const;
 export const ACCEPTED_R6_ROOT = 'p1-accepted/U12-CEO3-R6';
-export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6;
+/* P1-RELEASE-U12-CEO3-R8 — vendored from p1-r8-20261229 @ b953a76 (record sha256 below; VENDORED.json). Built on P2 7a9eb01 (waves 2+3; serving sha256 51aa73f1…,
+   revision eddc816bc88f), exactly the serving release P5 serves. Engine E6.2 unchanged. R6->R8: DFSK E5/E5 Plus REEV plug-in flag (P1 convention; the site adds no
+   plug-in/range-extender copy), Nissan Qashqai FWD, AVATR 07 (all versions ev -> hybrid/REEV with plug-in flag). Record status is CANDIDATE (release authority
+   acceptance pending) and is pinned here. R5 and R6 stay vendored and immutable and verifiable (R6 against its own pinned P2 58d7148 copy). */
+export const ACCEPTED_R8 = {
+  record: 'P1-RELEASE-U12-CEO3-R8',
+  record_status: 'CANDIDATE (not accepted: needs the release authority)',
+  record_sha256: '3a3f76d3dd6e9868f1a343312c93d73ec3999a746034e1ebc67cb064dc0a34d5',
+  engine_version: 'E6.2-2026-12-29', transport_version: 'T1.2-2026-11-03',
+  schema: 'ci.reco.v1', universe_version: 'U12-CEO3-R8-2026-12-29',
+  dataset_id: 'U12-CEO3-R8-2026-12-29/recommendation_view',
+  dataset_content_sha256: '03af46682f659307ffa3307a5ed5cfe51364947677f3e088372caf462e97cee0',
+  p2_commit: '7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0', p2_serving_sha256: '51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e',
+} as const;
+export const ACCEPTED_R8_ROOT = 'p1-accepted/U12-CEO3-R8';
+export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6 | typeof ACCEPTED_R8;
 export const r5Enabled = () => true;
-export const selectedBinding = (): Binding => ACCEPTED_R6;
+/* The selected binding is R8. The ONLY alternative is the isolated R5 compatibility fixture used by CI (fmc.r4 + r4-browser): it needs the explicit
+   marker below AND a non-production deploy env, and is ignored (R8 stays bound) in production. It still verifies the real R5 bytes and record and
+   never relaxes a check. */
+export const R5_FIXTURE_MARKER = 'ci-r5-compat-fixture';
+export const selectedBinding = (): Binding =>
+  process.env.P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process.env.VERCEL_ENV !== 'production' && process.env.CI_ENV !== 'production' ? ACCEPTED_R5 : ACCEPTED_R8;
 
 const RUNTIME_FILES = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'p5_contract', 'dataset_manifest', 'dataset_view'];
 const RUNTIME_FILES_R6 = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'dataset_manifest', 'dataset_view'];
@@ -85,7 +105,7 @@ export type ReleaseState =
   | { ok: true; T: Transport; ds: Dataset; checks: string[] }
   | { ok: false; error: string; checks: string[] };
 
-export const releaseRoot = () => path.join(process.cwd(), r5Enabled() ? ACCEPTED_R6_ROOT : 'p1-release');
+export const releaseRoot = () => path.join(process.cwd(), selectedBinding() === ACCEPTED_R5 ? ACCEPTED_R5_ROOT : ACCEPTED_R8_ROOT);
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 declare const __non_webpack_require__: NodeRequire | undefined;
 // Load the vendored CommonJS at runtime from disk (not bundled), so the bytes executed are the bytes hash-checked.
@@ -93,7 +113,7 @@ const nodeRequire: NodeRequire = typeof __non_webpack_require__ === 'function' ?
 
 // `binding` is explicit only in tests (T1 tamper suite); the runtime always verifies the selected binding.
 export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequire, binding: Binding = selectedBinding()): ReleaseState {
-  const r6 = binding === ACCEPTED_R6, candidate = binding === ACCEPTED_R5 || r6;
+  const r6 = binding === ACCEPTED_R6, r8 = binding === ACCEPTED_R8, noTc = r6 || r8, candidate = binding === ACCEPTED_R5 || noTc;
   const checks: string[] = [];
   const fail = (error: string): ReleaseState => ({ ok: false, error, checks });
   try {
@@ -108,8 +128,10 @@ export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequi
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R5.p2_serving_sha256)) return fail('R5 record is not the accepted release on the bound P2 input');
     if (r6 && (rec.status !== ACCEPTED_R6.record_status || rec.p2_input?.commit !== ACCEPTED_R6.p2_commit ||
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R6.p2_serving_sha256)) return fail('R6 record is not the bound release on the bound P2 input');
+    if (r8 && (rec.status !== ACCEPTED_R8.record_status || rec.p2_input?.commit !== ACCEPTED_R8.p2_commit ||
+        rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8.p2_serving_sha256)) return fail('R8 record is not the bound release on the bound P2 input');
     checks.push(`record ${rec.record} sha256 ok`);
-    const runtimeFiles = r6 ? RUNTIME_FILES_R6 : RUNTIME_FILES;
+    const runtimeFiles = noTc ? RUNTIME_FILES_R6 : RUNTIME_FILES;
     for (const k of runtimeFiles) {
       const f = rec.files[candidate && k === 'p5_contract' ? 'p5_handoff' : k];
       const b = readFileSync(path.join(root, f.path));

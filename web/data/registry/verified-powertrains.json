@@ -2,22 +2,22 @@
  "schema": "carindex.verified_powertrains/v1",
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
-  "serving_sha256": "da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835",
+  "serving_sha256": "51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e",
   "evidence_path": "data/registry/bev-model-evidence.json",
   "evidence_sha256": "be3ae44b810eff2da633504bc41ac10902f12f5a54643ec12cbb1f60481057d4",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
-  "serving_revision": "793ea46439f6",
+  "serving_revision": "eddc816bc88f",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
-  "vp1_sha256": "2ab988273721b4ba69b794cf3f068ee556798740d8a4450d09a4949ff9e18cb8",
+  "vp1_sha256": "1cd36c1ea540909f6343995c0f9d79f7f3facdec24839746a0810618446fd20c",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
  },
  "rule": "bev only when the version (basis trim) or a single-powertrain ev model with no non-ev version (basis model_single) is accepted as ev, or a model with NO accepted version has an exact CONFIRMED_BEV evidence record (basis model_evidence); exact exclusions override; unknown/conflict/no-evidence are never bev",
  "audit": {
   "r5_trims": 807,
   "bev_trim": 55,
-  "bev_model_single": 88,
-  "other_known": 275,
-  "unknown": 380,
+  "bev_model_single": 85,
+  "other_known": 280,
+  "unknown": 378,
   "conflict": 9,
   "r5_typed_ev_but_not_bev": [
    "arcfox/alpha-s5 | Air | 2026 | verdict conflict",
@@ -34,6 +34,9 @@
    "arcfox/t1 | Pro | 2026 | verdict unknown",
    "arcfox/t1 | Plus | 2026 | verdict unknown",
    "avatr/06 | Unspecified trim | 2026 | verdict unknown",
+   "avatr/07 | RWD Luxury | 2027 | verdict other:reev",
+   "avatr/07 | AWD Premium | 2027 | verdict other:reev",
+   "avatr/07 | AWD Premium Vision | 2027 | verdict other:reev",
    "bmw/i4 | M Sport | - | verdict unknown",
    "bmw/i4 | GC eDrive40 - M Sport | 2024 | verdict unknown",
    "bmw/i4 | A/T / i4 e40 GC | 2025 | verdict unknown",
@@ -62,7 +65,7 @@
    "xpeng/x9 | Flagship Super REEV | - | verdict other:reev",
    "zeekr/9x | Unspecified trim | 2026 | verdict conflict:hybrid"
   ],
-  "models_with_bev": 80,
+  "models_with_bev": 79,
   "mixed_models_with_bev": [
    "deepal/s-05",
    "deepal/s-07",
@@ -73,9 +76,9 @@
   ]
  },
  "website_category": {
-  "models_in_category": 85,
+  "models_in_category": 84,
   "by_trim": 37,
-  "by_model_single_version": 16,
+  "by_model_single_version": 15,
   "by_model_only_no_versions": 32,
   "model_only_blocked_no_evidence": [
    "arcfox/alpha-s5",
@@ -104,6 +107,7 @@
    "arcfox/alpha-s5",
    "arcfox/alpha-t5",
    "arcfox/t1",
+   "avatr/07",
    "byd/atto-8",
    "byd/sealion-6",
    "cadillac/escalade",
@@ -440,17 +444,17 @@
     {
      "year": 2027,
      "label": "RWD Luxury",
-     "pt": null
+     "pt": "reev"
     },
     {
      "year": 2027,
      "label": "AWD Premium",
-     "pt": null
+     "pt": "reev"
     },
     {
      "year": 2027,
      "label": "AWD Premium Vision",
-     "pt": null
+     "pt": "reev"
     }
    ],
    "siblings": [
@@ -1793,7 +1797,7 @@
     {
      "year": 2027,
      "label": "REEV",
-     "pt": null
+     "pt": "reev"
     }
    ],
    "siblings": [
@@ -1809,7 +1813,7 @@
     {
      "year": 2027,
      "label": "REEV",
-     "pt": null
+     "pt": "reev"
     }
    ],
    "siblings": [

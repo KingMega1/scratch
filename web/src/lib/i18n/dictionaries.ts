@@ -80,10 +80,10 @@ const ar = {
   /* Dated, labelled offers (P2 accepted.offers): never a list price */
   offer: {
     h: 'عرض افتتاحي',
-    label: 'عرض افتتاحي، مش سعر القائمة الرسمي',
+    label: 'عرض إطلاق لفترة محدودة، مش سعر القائمة الحالي',
     line: (amount: string, trim: string, from: string) => `${amount} لفئة ${trim} من ${from}، لفترة محدودة.`,
     lineNoTrim: (amount: string, from: string) => `${amount} من ${from}، لفترة محدودة.`,
-    note: 'العرض منقول عن تغطية إعلامية لتوكيل هوندا مصر، مش قايمة أسعار رسمية منشورة. تاريخ انتهاء العرض مش معلن، فاسأل التوكيل لو لسه ساري قبل ما تعتمد عليه. السعر الرسمي لسه مش مؤكد عندنا.',
+    note: '1,499,000 ج.م لفئة EX موديل 2027 (حسب التقارير الإعلامية)، من 20 ديسمبر 2026 ولفترة محدودة، ومفيش تاريخ انتهاء معلن. ده عرض أعلنه موزّع هوندا في مصر حسب الصحافة، مش قائمة أسعار منشورة. اتأكد من الوكيل قبل ما تعتمد عليه.',
     until: (to: string) => `ساري لحد ${to}.`,
   },
   ev: {
@@ -269,10 +269,10 @@ const en: Dict = {
   pt: { petrol: 'Petrol', diesel: 'Diesel', ice: 'Petrol or diesel', hybrid: 'Hybrid', phev: 'Plug-in Hybrid', reev: 'Range-extended electric', ev: 'Fully electric (EV)' } as Record<string, string>,
   offer: {
     h: 'Introductory offer',
-    label: 'Introductory offer, not the official list price',
+    label: 'Introductory offer, not the current list price',
     line: (amount: string, trim: string, from: string) => `${amount} for the ${trim} from ${from}, limited time.`,
     lineNoTrim: (amount: string, from: string) => `${amount} from ${from}, limited time.`,
-    note: 'Reported by the media for the Honda Egypt distributor; it is not a published official price list. The end date is not stated, so ask the dealer whether it still applies before relying on it. We have not confirmed an official list price.',
+    note: 'EGP 1,499,000 for the EX, model year 2027 (as reported by the media), from 20 December 2026 for a limited time; no end date is stated. This is an offer from the Honda Egypt distributor as reported by the press, not a published price list. Ask the dealer before relying on it.',
     until: (to: string) => `Valid until ${to}.`,
   },
   ev: {

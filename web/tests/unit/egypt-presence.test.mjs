@@ -69,8 +69,9 @@ test('EV category count = the pre-existing verified-BEV set minus the 7 research
   assert.equal(ev.length,set.size);
   for(const c of ev)assert.ok(c.bev,c.id+' must be verified BEV');
   const doc=JSON.parse(readFileSync('data/registry/verified-powertrains.json','utf8')).website_category;
-  assert.equal(doc.models_in_category,85,'the verified-BEV index still records the 85 models (data untouched)');
-  assert.equal(ev.length,85-7);
+  assert.equal(doc.models_in_category,84,'the verified-BEV index records 84 models (85 before P2 wave 3: AVATR 07 is REEV, not fully electric)');
+  assert.equal(ev.length,84-7);
+  assert.ok(!set.has('avatr-07'),'AVATR 07 (REEV per exact grade, P2 7a9eb01) is not in the fully-electric category');
 });
 test('ROX rox/01 and rox/adamas (contradictory powertrain data) are in the EV category only if the verified-BEV rule passes', () => {
   const ev=new Set(evAll().map(c=>c.id));

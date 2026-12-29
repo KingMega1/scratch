@@ -14,12 +14,13 @@ const ids=r=>[r.hero,...r.alternatives].filter(Boolean).map(c=>c.id);
 test('R5 accepted status and P1/P2 exact provenance',async()=>{
  const j=await api({op:'status',locale:'en'}); assert.equal(j.status.record,rec.record); assert.equal(j.status.dataset_sha256,rec.dataset.content_sha256);
  const h=await (await fetch(base+'/api/health')).json();assert.equal(h.recommendation.release,'P1-RELEASE-U12-CEO3-R5');assert.equal(h.recommendation.release_commit,'a3fe98fab4cda8137d29507035fa405910338fc8');assert.equal(rec.status,'ACCEPTED');
- const p2=JSON.parse(fs.readFileSync(new URL('../../data/registry/catalogue-serving.release.json',import.meta.url)));
+ // This suite runs against the ISOLATED R5 compatibility fixture server (P1_FIXTURE_BINDING=ci-r5-compat-fixture, non-production only): the real R5 bytes,
+ // record and dataset. The selected release (R8+) is covered by fmc.api / ev-category.api; R5 is never satisfied by the selected release.
  assert.equal(rec.p2_input.commit,'723748dfd32a7b88ef56b3bc55893fdd19ed7a0c');
- assert.ok(p2);
- // R5 was accepted on P2 723748d; P5 must serve exactly that serving release (sha256 02139f41…), nothing else.
- const served=createHash('sha256').update(fs.readFileSync(new URL('../../data/registry/catalogue-serving.release.json',import.meta.url))).digest('hex');
- assert.equal(served,rec.p2_input.files['catalogue-serving.release.json']);assert.equal(served,'02139f4146067089942fcdcc945e4008ad567a12095f84a3f0fc993c1c4f3a81');
+ assert.equal(h.recommendation.integrity,true);assert.equal(j.status.universe_version,'U12-CEO3-R5-2026-11-08');
+ // R5's own P2 input is verified from the pinned byte copy of the 723748d export (sha256 02139f41…), not from the currently served export.
+ const pinned=createHash('sha256').update(fs.readFileSync(new URL('../fixtures/p2-pinned/723748d/catalogue-serving.release.json',import.meta.url))).digest('hex');
+ assert.equal(pinned,rec.p2_input.files['catalogue-serving.release.json']);assert.equal(pinned,'02139f4146067089942fcdcc945e4008ad567a12095f84a3f0fc993c1c4f3a81');
 });
 for(const [locale,text] of [['en','SUV from 1.2M to 1.5M, anything but Kia, low running costs'],['ar','عربية عالية من 1.2 مليون لـ 1.5 مليون، اي حاجه غير كيا، الأهم عندي البنزين']]) test(locale+' range, exclusions, edits, share and exact P1 output',async()=>{
  const v=await api({op:'start',path:'text',text,locale});
