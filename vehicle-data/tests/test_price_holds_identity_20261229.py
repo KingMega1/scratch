@@ -61,11 +61,15 @@ class HoldReceipts(unittest.TestCase):
     def test_only_these_three_rows_changed_vs_8615a99(self):
         old = {r["price_id"]: r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines())}
         self.assertEqual(len(old), 2257)
-        # 29 Dec 2026 HR-V EX intake (p2-hrv-ex-my2027-20261229): exactly one new row, the held dated offer (kind=offer, tier C, REWORK)
-        extra = set(self.prices) - set(old)
+        # cumulative lanes: HR-V EX held offer row (honda/hr-v) and four ROX Tier B observations (rox/01, rox/adamas); nothing else added or removed
+        added = set(self.prices) - set(old)
+        rox_added = {k for k in added if self.prices[k]["p1_id"] in ("rox/01", "rox/adamas")}
+        self.assertEqual(len(rox_added), 4)
+        extra = added - rox_added
         self.assertEqual(extra, HRV_OFFER_IDS)
         self.assertEqual({self.prices[k]["p1_id"] for k in extra}, {"honda/hr-v"})
-        self.assertEqual(set(old), set(self.prices) - extra)
+        self.assertEqual(set(old) - set(self.prices), set())
+        self.prices = {k: r for k, r in self.prices.items() if k in old}
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
         for k in diff:
@@ -104,23 +108,25 @@ class HoldReceipts(unittest.TestCase):
             self.assertEqual({t["label"]: t["price_egp"] for t in s["kia/ev6"]}, {"Earth": 2350000, "GT-line": 2600000, "GT": 3050000})
             self.assertEqual(len(s["kia/ev6"]), 3)
 
-    def test_serving_views_identical_to_8615a99_except_hrv_and_c5_additions(self):
-        # byte-identical at 8615a99; since 29 Dec 2026 the only permitted differences are the honda/hr-v addition (HR-V EX intake) and the citroen/c5-aircross brochure/spec addition (C5 integration)
+    def test_serving_views_identical_to_8615a99_except_accepted_lanes(self):
+        # byte-identical at 8615a99 except the accepted lanes: honda/hr-v (HR-V EX), rox/01 + rox/adamas (ROX), citroen/c5-aircross (C5, when merged)
+        LANES = ("honda/hr-v", "rox/01", "rox/adamas", "citroen/c5-aircross")
+
         def strip(d):
             d = json.loads(json.dumps(d))
             for k in ("models", "entries", "market_additions"):
                 if k in d:
-                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) not in ("honda/hr-v", "citroen/c5-aircross")]
-            for k in ("counts", "counts_market_universe", "revision", "inputs", "release_id"):
+                    d[k] = [m for m in d[k] if (m.get("p1_id") or m.get("identity")) not in LANES and m.get("identity") not in LANES]
+            for k in ("counts", "counts_market_universe", "revision", "inputs", "release_id", "evidence_authority"):
                 d.pop(k, None)
             return d
         for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json"):
             self.assertEqual(strip(json.loads((ROOT / p).read_text())), strip(json.loads(prev(p))), p)
+        drop = lambda L: [x for x in L if not any(("," + q + ",") in x for q in LANES)]
         for p in ("review/u11_coverage.csv", "registry/u11_models.csv"):
             cur, old = (ROOT / p).read_text(encoding="utf-8").splitlines(), prev(p).splitlines()
-            drop = lambda L: [x for x in L if "honda/hr-v" not in x and "citroen/c5-aircross" not in x]
             self.assertEqual(drop(cur), drop(old), p)
-            self.assertEqual(len(cur) - len(old), 1, p)  # HR-V adds one row; C5 adds none
+            self.assertEqual(len(cur) - len(old), 1, p)  # HR-V adds one model row; ROX and C5 add none
 
 if __name__ == "__main__":
     unittest.main()

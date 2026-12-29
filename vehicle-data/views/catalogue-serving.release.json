@@ -18,7 +18,7 @@
     "counts": {
       "models": 283,
       "id_accepted": 283,
-      "price_accepted": 215,
+      "price_accepted": 216,
       "price_tier_a": 133,
       "price_source_dated": 127,
       "market_status_official": 37,
@@ -39,7 +39,7 @@
     "p2_evidence": 21,
     "identity_only": 262,
     "excluded": 3,
-    "price_accepted": 215,
+    "price_accepted": 216,
     "id_accepted": 283
   },
   "entries": [
@@ -53708,6 +53708,30 @@
           "evidence_url": "https://eg.hatla2ee.com/en/new-car/rox/rox-01 | https://www.contactcars.com/en/new-cars/rox-01 | https://www.contactcars.com/en/new-cars/rox-01/year-2026",
           "trims": [
             {
+              "model_year": null,
+              "label": "7 Seats",
+              "price_egp": 3690000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-11-15",
+              "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
+              "evidence_url": "https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/",
+              "powertrain": "Electric"
+            },
+            {
+              "model_year": null,
+              "label": "6 Seats",
+              "price_egp": 3790000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-11-15",
+              "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
+              "evidence_url": "https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/",
+              "powertrain": "Electric"
+            },
+            {
               "model_year": 2026,
               "label": "Family 7 Seats",
               "price_egp": 3500000,
@@ -53735,6 +53759,15 @@
           "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
         },
         "specs": {
+          "battery_kwh": [
+            {
+              "value": "56.01",
+              "unit": "kWh",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            }
+          ],
           "drive": [
             {
               "value": "AWD/4WD",
@@ -53742,6 +53775,15 @@
               "applicability": "market trim pages: Aviation 6 Seats, Family 7 Seats",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/rox-01/3948fa9e6cca | https://www.contactcars.com/en/new-cars/rox-01/c85b3e843232 | https://www.contactcars.com/en/new-cars/rox-01/cf8f583ea6a7 | https://www.contactcars.com/en/new-cars/rox-01/f198fe1aa695"
+            }
+          ],
+          "ev_range_km": [
+            {
+              "value": "235",
+              "unit": "km WLTC",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
             }
           ],
           "fuel_tank_l": [
@@ -53756,6 +53798,13 @@
           "height_mm": [
             {
               "value": "1869",
+              "unit": "mm",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            },
+            {
+              "value": "1869",
               "unit": "",
               "applicability": "market trim pages: Aviation 6 Seats, Family 7 Seats",
               "issuer": "ContactCars+Hatla2ee",
@@ -53763,6 +53812,13 @@
             }
           ],
           "length_mm": [
+            {
+              "value": "5295",
+              "unit": "mm",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            },
             {
               "value": "5295",
               "unit": "",
@@ -53814,6 +53870,15 @@
               "source": "https://www.contactcars.com/en/new-cars/rox-01/3948fa9e6cca | https://www.contactcars.com/en/new-cars/rox-01/c85b3e843232 | https://www.contactcars.com/en/new-cars/rox-01/cf8f583ea6a7 | https://www.contactcars.com/en/new-cars/rox-01/f198fe1aa695"
             }
           ],
+          "total_range_km": [
+            {
+              "value": "1115",
+              "unit": "km WLTC hybrid",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            }
+          ],
           "transmission": [
             {
               "value": "Automatic",
@@ -53826,6 +53891,13 @@
           "wheelbase_mm": [
             {
               "value": "3010",
+              "unit": "mm",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            },
+            {
+              "value": "3010",
               "unit": "",
               "applicability": "market trim pages: Aviation 6 Seats, Family 7 Seats",
               "issuer": "ContactCars+Hatla2ee",
@@ -53833,6 +53905,13 @@
             }
           ],
           "width_mm": [
+            {
+              "value": "1980",
+              "unit": "mm",
+              "applicability": "Egypt OEM ROX 01 page, 56.01 kWh 6/7-seat configuration only (AT-106 6, AT-138 accepted, Tier B); model year unstated; no ADAMAS copy-forward",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/rox-01/"
+            },
             {
               "value": "1980",
               "unit": "",
@@ -53885,10 +53964,9 @@
       },
       "p2_evidence": false,
       "evidence_state": "U11_IDENTITY_ONLY",
-      "price_status": "UNKNOWN",
+      "price_status": "ACCEPTED",
       "conflicts": [],
       "missing_evidence": [
-        "NO_ACCEPTED_PRICE",
         "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
         "NO_OFFICIAL_LOGO",
@@ -53902,8 +53980,59 @@
           "basis": "registration segment, last 12 months (142 registrations)",
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
-        "price": null,
+        "price": {
+          "price_from": 4200000,
+          "model_year": null,
+          "tier": "B",
+          "effective_date": null,
+          "date_basis": "OBSERVED",
+          "as_of": "2026-11-15",
+          "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
+          "evidence_url": "https://www.masrawy.com/autos/autos_news/details/2026/11/12/3077754/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B6%D8%B1%D8%A8-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B1%D9%88%D9%83%D8%B3-%D8%A3%D8%AF%D8%A7%D9%85%D8%A7%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-450-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87 | https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/",
+          "trims": [
+            {
+              "model_year": null,
+              "label": "7 Seats",
+              "price_egp": 4200000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-11-15",
+              "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
+              "evidence_url": "https://www.masrawy.com/autos/autos_news/details/2026/11/12/3077754/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B6%D8%B1%D8%A8-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B1%D9%88%D9%83%D8%B3-%D8%A3%D8%AF%D8%A7%D9%85%D8%A7%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-450-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87 | https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/"
+            },
+            {
+              "model_year": null,
+              "label": "6 Seats",
+              "price_egp": 4300000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-11-15",
+              "issuer": "ROX Egypt distributor (Nour ElDin ElSherif Group, per dated press reports)",
+              "evidence_url": "https://www.masrawy.com/autos/autos_news/details/2026/11/12/3077754/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%B6%D8%B1%D8%A8-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B1%D9%88%D9%83%D8%B3-%D8%A3%D8%AF%D8%A7%D9%85%D8%A7%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-450-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D9%8A%D9%87 | https://alborsaanews.com/2026/11/15/2006475 | https://www.autoexpress-eg.com/2026/11/13/%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%88%D9%83%D8%B3-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-450-%D8%A3%D9%84%D9%81-%D8%AC/"
+            }
+          ]
+        },
         "specs": {
+          "battery_kwh": [
+            {
+              "value": "56.01",
+              "unit": "kWh",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
+          "central_screen_in": [
+            {
+              "value": "15.7",
+              "unit": "in",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
           "drive": [
             {
               "value": "AWD/4WD",
@@ -53913,6 +54042,15 @@
               "source": "https://www.contactcars.com/en/new-cars/rox-adamas/693a864bc21b | https://www.contactcars.com/en/new-cars/rox-adamas/da5ce17b8003"
             }
           ],
+          "ev_range_km": [
+            {
+              "value": "235",
+              "unit": "km WLTC",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
           "fuel_tank_l": [
             {
               "value": "70",
@@ -53920,6 +54058,33 @@
               "applicability": "market trim pages: 6 Seats, 7 Seats",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/rox-adamas/693a864bc21b | https://www.contactcars.com/en/new-cars/rox-adamas/da5ce17b8003"
+            }
+          ],
+          "height_mm": [
+            {
+              "value": "1856",
+              "unit": "mm",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
+          "length_mm": [
+            {
+              "value": "5298",
+              "unit": "mm",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
+          "rear_screen_in": [
+            {
+              "value": "15.7",
+              "unit": "in",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
             }
           ],
           "seats": [
@@ -53947,6 +54112,15 @@
               "source": "https://www.contactcars.com/en/new-cars/rox-adamas/693a864bc21b | https://www.contactcars.com/en/new-cars/rox-adamas/da5ce17b8003"
             }
           ],
+          "total_range_km": [
+            {
+              "value": "1226",
+              "unit": "km WLTC combined",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            }
+          ],
           "transmission": [
             {
               "value": "Automatic",
@@ -53959,10 +54133,26 @@
           "wheelbase_mm": [
             {
               "value": "3010",
+              "unit": "mm",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
+            },
+            {
+              "value": "3010",
               "unit": "",
               "applicability": "market trim pages: 6 Seats, 7 Seats",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/rox-adamas/693a864bc21b | https://www.contactcars.com/en/new-cars/rox-adamas/da5ce17b8003"
+            }
+          ],
+          "width_mm": [
+            {
+              "value": "1985",
+              "unit": "mm",
+              "applicability": "Egypt brochure ROX-ADAMAS-EGY.pdf p2 (AT-106 1-5, AT-138 accepted); model year unstated; original not re-hashed at integration (historical sha256)",
+              "issuer": "ROX Egypt (roxmotoreg.com)",
+              "source": "drive:url:https://roxmotoreg.com/wp-content/uploads/2026/04/ROX-ADAMAS-EGY.pdf#page=2&sha256=58e3f78bd7f4c631a553b3dd3b28916e4a0c5bd09b304088afe651b1929b663a"
             }
           ]
         },
@@ -63915,7 +64105,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "011c1f7e9a4c",
+  "revision": "46240c86a5b8",
   "market_additions": [
     {
       "p1_id": null,

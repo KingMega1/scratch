@@ -14,7 +14,7 @@ def rd(p):
 
 
 def prev(path):
-    out = subprocess.run(["git", "show", "600f3867df82dc1a3dd389c0488887508a85deed:vehicle-data/" + path], cwd=ROOT, capture_output=True, text=True, check=True)
+    out = subprocess.run(["git", "show", "d26ca5584c6fe39a9213744e09a319daf7ed8375:vehicle-data/" + path], cwd=ROOT, capture_output=True, text=True, check=True)
     return out.stdout
 
 
@@ -40,7 +40,9 @@ class C5(unittest.TestCase):
         self.assertFalse(fields & NOT_PROMOTED)
 
     def test_prices_unchanged_and_no_new_c5_price(self):
-        self.assertEqual((ROOT / "registry/u11_prices.csv").read_text(), prev("registry/u11_prices.csv"))
+        OTHER = ("rox/01", "rox/adamas")  # later accepted ROX lane adds price observations and spec facts; everything else must be unchanged
+        cur = [r for r in rd("registry/u11_prices.csv") if r["p1_id"] not in OTHER]
+        self.assertEqual(cur, [r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines()) if r["p1_id"] not in OTHER])
         rows = [r for r in rd("registry/u11_prices.csv") if r["p1_id"] == P1 and r["status"] == "ACCEPT"]
         self.assertEqual(sorted((r["trim_label"], r["price_egp"], r["model_year"]) for r in rows),
                          [("Advanced", "1749000", "2027"), ("Ultimate", "1989000", "2027")])
@@ -61,8 +63,8 @@ class C5(unittest.TestCase):
 
     def test_only_c5_changed_in_registry(self):
         self.assertEqual((ROOT / "registry/price_holds.csv").read_text(), prev("registry/price_holds.csv"))
-        cur = [r for r in rd("registry/u11_spec_facts.csv") if r["p1_id"] != P1]
-        old = [r for r in csv.DictReader(prev("registry/u11_spec_facts.csv").splitlines()) if r["p1_id"] != P1]
+        cur = [r for r in rd("registry/u11_spec_facts.csv") if r["p1_id"] not in (P1, "rox/01", "rox/adamas")]
+        old = [r for r in csv.DictReader(prev("registry/u11_spec_facts.csv").splitlines()) if r["p1_id"] not in (P1, "rox/01", "rox/adamas")]
         self.assertEqual(cur, old)
 
 
