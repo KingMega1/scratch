@@ -700,6 +700,31 @@ def market_spec_facts_one(snap):
     return out
 
 
+OFFER_LABEL = "Introductory offer, not the current list price"
+
+
+def dated_offers():
+    """Dated promotional offers (registry/dated_offers.csv). Never a list price: kept beside `price`, never in price_from/trims.
+    Each offer must cite an existing NON-accepted price row with the same model, trim, year and amount; build refused otherwise."""
+    rows = read(os.path.join(ROOT, "registry", "dated_offers.csv"))
+    if not rows:
+        return {}
+    prices = {r["price_id"]: r for r in read(os.path.join(ROOT, "registry", "u11_prices.csv"))}
+    out = {}
+    for r in rows:
+        src = prices.get(r["source_price_id"])
+        bad = (not src or src["p1_id"] != r["p1_id"] or src["trim_label"] != r["trim_label"] or src["model_year"] != r["model_year"]
+               or src["price_egp"] != r["amount_egp"] or src["status"] == "ACCEPT" or not r["valid_from"] or r["offer_kind"] != "INTRODUCTORY_LIMITED_TIME")
+        if bad:
+            raise SystemExit(f"dated_offers: {r['offer_id']} does not match a non-accepted price row; build refused")
+        out.setdefault(r["p1_id"], []).append(dict(offer_id=r["offer_id"], label=OFFER_LABEL, is_list_price=False, trim=r["trim_label"],
+                                                   model_year=int(r["model_year"]), amount_egp=int(r["amount_egp"]), offer_kind=r["offer_kind"],
+                                                   valid_from=r["valid_from"], valid_to=r["valid_to"] or None, limited_time=True,
+                                                   basis=r["basis"], issuer=r["issuer"], tier=r["tier"], evidence_url=r["evidence_url"],
+                                                   source_price_id=r["source_price_id"]))
+    return out
+
+
 def model_status():
     p = os.path.join(ROOT, "registry", "model_status_decisions.csv")
     return {r["p1_id"]: r for r in read(p)} if os.path.exists(p) else {}
@@ -949,6 +974,8 @@ def main():
         mb = {d["id"]: d for d in market_universe()["identities"]}.get(m["p1_id"], {}).get("market_status_basis")
         if mb and rec["market_status"] != "official":
             rec["market_status_basis"] = mb
+        if dated_offers().get(m["p1_id"]):
+            rec["offers"] = dated_offers()[m["p1_id"]]
         models.append(rec)
         cov.append(dict(model_id=m["model_id"], p1_id=m["p1_id"], brand=m["brand"], model=m["model"], universe=m["universe"], id_status=m["id_status"],
                         market_status=rec["market_status"],
@@ -1119,6 +1146,8 @@ def serving(canon):
                              hero_image_limited=pub(c["hero_image_limited"], ["PHOTO_NEEDS_ENRICHMENT", "ORIGIN_UNVERIFIED"]),
                              gallery=[g for g in c["gallery"] if g["src"]],
                              conflicts=c["conflicts"])
+        if c.get("offers"):
+            e["accepted"]["offers"] = c["offers"]
         if c.get("related") is not None:
             e["accepted"]["related"] = c["related"]
         if c["market_status"] == "discontinued":
@@ -1157,6 +1186,9 @@ def serving(canon):
                                                     conflicts=c["conflicts"]),
                                       missing_evidence=c["gaps"])
                                  for c in canon["models"] if c["universe"] != "U11_283"])
+    for a, c in zip(rel["market_additions"], [c for c in canon["models"] if c["universe"] != "U11_283"]):
+        if c.get("offers"):
+            a["accepted"]["offers"] = c["offers"]
     for a in rel["market_additions"]:  # VP-2 on P2 additions: top-level set is P2-owned; accepted mirrors it for P5's single read path
         was = mu.get(a["identity"], {}).get("powertrains", [])
         if a["powertrains"] != was:

@@ -63915,7 +63915,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "e5db8874633a",
+  "revision": "14ecc28cc8f0",
   "market_additions": [
     {
       "p1_id": null,
@@ -80316,7 +80316,26 @@
         },
         "hero_image": null,
         "gallery": [],
-        "conflicts": []
+        "conflicts": [],
+        "offers": [
+          {
+            "offer_id": "offer-hrv-ex-20261220",
+            "label": "Introductory offer, not the current list price",
+            "is_list_price": false,
+            "trim": "EX",
+            "model_year": 2027,
+            "amount_egp": 1499000,
+            "offer_kind": "INTRODUCTORY_LIMITED_TIME",
+            "valid_from": "2026-12-20",
+            "valid_to": null,
+            "limited_time": true,
+            "basis": "SOURCE_STATED; limited-time wording in ANBA only; end date not stated",
+            "issuer": "Honda Al-Futtaim Egypt (distributor) as reported by media; not an issuer price list",
+            "tier": "C",
+            "evidence_url": "https://anba.com.br/en/brazil-made-hr-v-ex-launched-in-egypt/ | https://almalnews.com/2155253/ | https://www.masrawy.com/autos/autos_news/details/2026/12/20/3096942/",
+            "source_price_id": "8723de5ea959"
+          }
+        ]
       },
       "missing_evidence": [
         "NO_ACCEPTED_PRICE",
