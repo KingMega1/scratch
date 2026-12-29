@@ -59,7 +59,7 @@ test('engine matrix (EN and AR): no hp text left for any unverified car; compare
   const row=g.compare_html&&g.compare_html.match(/<tr><th scope="row">(?:Power|القوة)<\/th>(.*?)<\/tr>/);
   if(row){const cells=row[1].match(/<td[^>]*>.*?<\/td>/g);assert.equal(cells.length,cars.length);
    cells.forEach((cell,i)=>{const txt=cell.replace(/<[^>]*>/g,'').trim(),ok=G.powerVerified(byId[cars[i].id],cars[i].versions);assert.equal(HP.test(txt),ok&&HP.test(txt));if(!ok)assert.equal(txt,'—');});
-   assert.ok(cars.some(c=>G.powerVerified(byId[c.id],c.versions)),'a Power row with no verified cell is dropped');}
+   assert.ok(cars.some(c=>G.powerVerified(byId[c.id],c.versions))||cells.every(c=>/^—?$/.test(c.replace(/<[^>]*>/g,'').trim())),'a Power row with no verified cell is dropped unless it was already all-unknown (kept as released)');}
  }
  assert.ok(n>300&&changed>0,`${n} executed, ${changed} changed`);
 });
@@ -68,4 +68,28 @@ test('compare row is dropped when no displayed car is verified and the table sta
  const r={hero:{id:'s',versions:[S06.trims[1]],html:{specs:'',detail:''}},alternatives:[{id:'x',versions:[],html:{specs:'',detail:''}}],compare_html:html};
  const g=G.guardPower(r,[{id:'s',...S06},{id:'x',hp:[100],powertrains:['petrol'],trims:[{label:'a',min:1,year:1}]}]);
  assert.ok(!/Power<\/th>/.test(g.compare_html)&&/Powertrain<\/th>/.test(g.compare_html)&&!/355/.test(g.compare_html)&&/<\/tbody><\/table>$/.test(g.compare_html));
+});
+test('an all-unknown Power row (EN "Power", AR "القوة") is preserved exactly as released; no hp is introduced',()=>{
+ for(const [label,txt] of [['Power','Powertrain'],['القوة','الموتور']]){
+  const html=`<table><tbody><tr><th scope="row">${txt}</th><td class="is-hero">Petrol</td><td class="">Petrol</td></tr>\n      <tr><th scope="row">${label}</th><td class="is-hero">—</td><td class="">—</td></tr>\n      <tr><th scope="row">W</th><td class="is-hero">—</td></tr></tbody></table>`;
+  const r={hero:{id:'s',versions:[S06.trims[1]],html:{specs:'',detail:''}},alternatives:[{id:'x',versions:[],html:{specs:'',detail:''}}],compare_html:html};
+  const g=G.guardPower(r,[{id:'s',...S06},{id:'x',hp:[100],powertrains:['petrol'],trims:[{label:'a',min:1,year:1}]}]);
+  assert.equal(g.compare_html,html,label+' row kept byte-for-byte');
+  assert.ok(!HP.test(g.compare_html));
+  // empty cell bodies count as unknown too
+  const e=html.replace(/<td class="is-hero">—<\/td><td class="">—<\/td>/,'<td class="is-hero"></td><td class=""> </td>');
+  assert.equal(G.guardPower({...r,compare_html:e},[{id:'s',...S06},{id:'x',hp:[100],powertrains:['petrol'],trims:[{label:'a',min:1,year:1}]}]).compare_html,e);
+ }
+});
+test('S06 negative: unverified 355 hp is removed while a verified 120 hp cell remains; the petrol version never leaks hybrid or 355',()=>{
+ const html=(a,b)=>`<table><tbody><tr><th scope="row">Power</th><td class="is-hero">${a}</td><td class="">${b}</td></tr></tbody></table>`;
+ const r={hero:{id:'s',versions:[S06.trims[1]],html:{specs:'',detail:''}},alternatives:[{id:'x',versions:[{label:'a',min:1}],html:{specs:'',detail:''}}],
+  compare_html:html('up to <span class="num">355</span> hp','<span class="num">120</span> hp')};
+ const g=G.guardPower(r,[{id:'s',...S06},{id:'x',hp:[120],powertrains:['petrol'],trims:[{label:'a',min:1,year:1}]}]);
+ assert.ok(!/355/.test(g.compare_html),'unverified 355 hp removed');
+ assert.ok(/120<\/span> hp/.test(g.compare_html),'verified 120 hp remains');
+ assert.ok(/<td class="is-hero">—<\/td>/.test(g.compare_html));
+ // real engine: the petrol-only S06 result (Highline Plus) shows no 355 and no hybrid/PHEV version
+ for(const locale of ['en','ar']){const x=G.guardPower(run(soueast,locale),models),s=JSON.stringify(x);
+  assert.ok(!/355/.test(s),locale+' 355');assert.ok(!/PHEV/.test(JSON.stringify(x.hero.versions)),locale+' PHEV version');}
 });

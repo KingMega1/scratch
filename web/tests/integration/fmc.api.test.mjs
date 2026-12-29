@@ -45,6 +45,15 @@ async function api(body, expect = 200) {
   return j;
 }
 const direct = (brief, locale) => T.execute(T.normalize(JSON.parse(JSON.stringify(brief)), ds), ds, { locale });
+// The site's one intentional deviation from the released transport: the P5 power display guard (src/server/recommendation/power-guard.ts)
+// removes hp claims that are not verified for the displayed versions. `shown` = released result + that guard; everything else must be identical.
+import ts from 'typescript';
+const PG = (() => { const code = ts.transpileModule(fs.readFileSync(new URL('../../src/server/recommendation/power-guard.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText; const m = { exports: {} }; new Function('module', 'exports', code)(m, m.exports); return m.exports; })();
+const shown = (brief, locale) => PG.guardPower(direct(brief, locale), ds.U.models);
+function sameApartFromPower(site, raw, where) { // negative control: only hp text may differ from the raw released result
+  assert.equal(site.result_id, raw.result_id, where + ' result_id'); assert.deepEqual(carIds(site), carIds(raw), where + ' ids');
+  for (const [a, b] of [[site.hero, raw.hero], ...(site.alternatives || []).map((a, i) => [a, raw.alternatives[i]])]) if (a) { assert.deepEqual(a.versions, b.versions, where + ' versions'); assert.deepEqual(a.price_range, b.price_range, where + ' price'); }
+}
 const carIds = r => (r.hero ? [r.hero.id, ...r.alternatives.map(a => a.id)] : []);
 function requiredKeys(obj, def, where) {
   for (const k of def.required || []) assert.ok(k in obj, `${where}: missing ${k}`);
@@ -72,8 +81,9 @@ test('corpus x EN/AR: website result == P1 transport result (normalize then exec
   for (const c of corpus) for (const locale of ['en', 'ar']) {
     const j = await api({ op: 'execute', locale, brief: c.brief });
     ALL[locale] += JSON.stringify(j.result); RESULTS[`${c.id}/${locale}`] = j;
-    const want = direct(c.brief, locale);
-    assert.deepEqual(j.result, want, `${c.id}/${locale}: result differs from P1 transport`);
+    const want = shown(c.brief, locale);
+    assert.deepEqual(j.result, want, `${c.id}/${locale}: result differs from P1 transport (+ power display guard)`);
+    sameApartFromPower(j.result, direct(c.brief, locale), `${c.id}/${locale}`);
     assert.deepEqual(carIds(j.result), carIds(want), `${c.id}/${locale}: order`);
     requiredKeys(j.result, schema, `${c.id}/${locale}`);
     for (const car of [j.result.hero, ...j.result.alternatives].filter(Boolean)) requiredKeys(car, schema.$defs.car, `${c.id}/${locale}/${car.id}`);
@@ -108,7 +118,7 @@ test('consultation: text and guided paths follow the released question order to 
     assert.equal(v.view, 'summary');
     assert.deepEqual(v.rows, T.summary(v.brief, ds, { locale }));
     const r = await api({ op: 'execute', locale, brief: v.brief });
-    assert.deepEqual(r.result, direct(v.brief, locale));
+    assert.deepEqual(r.result, shown(v.brief, locale));
   }
   const g = await api({ op: 'start', locale: 'en', path: 'guided' });
   assert.equal(g.view, 'q'); assert.equal(g.q.id, T.nextQuestion({}, [], ds, { path: 'guided' }));

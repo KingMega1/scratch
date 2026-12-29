@@ -9,7 +9,7 @@
      A. every current version of the model is displayed (the model-level "up to" is then exact), or
      B. the model has ONE distinct hp value and ONE powertrain, so every version has that figure.
    Otherwise the power line is omitted everywhere it would appear: the specs row, the compare-table cell (a row with no
-   verified cell is dropped), reason lines ("Up to N hp ..."), and "more/less power" comparison lines.
+   verified cell is dropped; a row that was already "—" in every cell is kept as released), reason lines ("Up to N hp ..."), and "more/less power" comparison lines.
    Ranking, prices, versions, copy and result_id are untouched; only the hp claims for unverified cars are removed. */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -73,6 +73,9 @@ export function guardPower<R extends Record<string, any>>(r: R, models: M[]): R 
   if (out.less?.id && !ok(out.less.id, null)) out.less.detail_html = dropLis(out.less.detail_html);
   if (typeof out.compare_html === 'string') {
     out.compare_html = out.compare_html.replace(POWER_ROW, (row: string, cells: string) => {
+      // A Power row that was already unknown in every cell (the released engine's own "—" row) carries no hp claim: keep it as released.
+      const bodies = [...cells.matchAll(CELL)].map(m => m[2].trim());
+      if (bodies.length && bodies.every(b => b === '' || b === '—')) return row;
       let i = 0, any = false;
       const next = cells.replace(CELL, (cell: string, attrs: string, body: string) => {
         const c = cars[i++];
