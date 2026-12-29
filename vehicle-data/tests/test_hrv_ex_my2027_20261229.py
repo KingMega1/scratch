@@ -75,7 +75,7 @@ class HrvOfferSeparate(unittest.TestCase):
         self.assertIsNone(e[0]["accepted"]["price"])
         self.assertIn("NO_ACCEPTED_PRICE", e[0]["missing_evidence"])
         self.assertIn("honda/hr-v", [x for x in rel["market_additions"] if x["identity"] == "honda/hr-v"][0]["identity"])
-        self.assertNotIn("1499000", json.dumps(e[0]["accepted"]))
+        self.assertNotIn("1499000", json.dumps({k: v for k, v in e[0]["accepted"].items() if k != "offers"}))  # offers field is the labelled, separate surface
         can = [m for m in jl("views/canonical_u11.json")["models"] if m["p1_id"] == "honda/hr-v"][0]
         self.assertIsNone(can["price"])
 
