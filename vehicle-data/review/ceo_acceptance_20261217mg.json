@@ -1,0 +1,27 @@
+{
+ "task_id": "MG Mansour 17 Dec (P2-MG-20261229)",
+ "release_id": "P2-CEO-CONFIRMED-20261217-MG-R1",
+ "state": "CANDIDATE_FOR_INDEPENDENT_REVIEW",
+ "base_commit": "daa045b25605fabccdff8ea5a700e0b86e38f320",
+ "intake": "Ops Controller dispatch 29 Dec 2026 relaying CEO approval (29 Dec 10:12 Cairo, via Suzy) of the earliest website release of the verified MG correction; source observation accepted ACCEPT_EXACT_LABEL_SOURCE_OBSERVATION in the 17 Dec P2 intake",
+ "priced_observations": 15,
+ "accepted_retail_rows": 2,
+ "dispositions": {
+  "HOLD": 9,
+  "UNCHANGED": 4,
+  "ACCEPT": 2
+ },
+ "source_files": [
+  {
+   "drive": "1lBONS8NYDPfpAjQCT-q-QBsTxMBAs4yB",
+   "sha256": "e61c1eec90791dd30f10811e06b6a9e96b2a60b188695ca45b57650957fe4d22",
+   "name": "Mansour/MG Retail Price List17.12.2026"
+  }
+ ],
+ "holds": [
+  "no model year printed: kept null",
+  "no effective date printed: kept null (printed date 2026-12-17 orders documents only)",
+  "9 rows HOLD with exact reasons in review/ceo_confirmed_prices_20261217mg.csv; their accepted 15.10.2026 values stay served",
+  "original image bytes not re-hashed in this session; sha256 and file id are those recorded in the 17 Dec intake"
+ ]
+}

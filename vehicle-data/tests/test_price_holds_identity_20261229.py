@@ -7,6 +7,10 @@ PREV = "8615a99021a024d7976bb7380083b6e8e2c569a9"
 HOLDS = {"278b78620c4c": ("kia/ev6", "All new GT", "GT", 96), "4649e82f0d2e": ("kia/seltos", "HL-Turbo", "Highline Turbo", 79),
          "d911154f9fdb": ("kia/seltos", "TL-Turbo", "Topline Turbo", 80)}
 STATUS = "HOLD_IDENTITY_UNRESOLVED"
+# MG Al Mansour 17.12.2026 candidate (P2-MG-20261229): exactly two old accepted rows are superseded (PS-4) and two intake rows are added; nothing else.
+MG_OLD = {"2f660c344c77", "51ad88e22f6d"}
+MG_NEW = {"mg1217-011", "mg1217-013"}
+MG_MODELS = ("mg/rx5", "mg/7")
 EIT_SHA = "5b62a14342852a700751c8e1c23e525dca12d2083cb32416c546745af5faa824"
 
 
@@ -60,6 +64,12 @@ class HoldReceipts(unittest.TestCase):
     def test_only_these_three_rows_changed_vs_8615a99(self):
         old = {r["price_id"]: r for r in csv.DictReader(prev("registry/u11_prices.csv").splitlines())}
         self.assertEqual(len(old), 2257)
+        self.assertEqual(set(self.prices) - set(old), MG_NEW)
+        for k in MG_OLD:
+            self.assertEqual({c for c in old[k] if old[k][c] != self.prices[k][c]}, {"status", "reason"}, k)
+            self.assertEqual((old[k]["status"], self.prices[k]["status"]), ("ACCEPT", "SUPERSEDED_BY_CEO_CONFIRMED"))
+        old = {k: v for k, v in old.items() if k not in MG_OLD}
+        self.prices = {k: v for k, v in self.prices.items() if k not in MG_OLD | MG_NEW}
         self.assertEqual(set(old), set(self.prices))
         diff = {k for k in old if old[k] != self.prices[k]}
         self.assertEqual(diff, set(HOLDS))
@@ -101,8 +111,26 @@ class HoldReceipts(unittest.TestCase):
 
     def test_serving_views_byte_identical_to_8615a99(self):
         import hashlib
-        for p in ("views/canonical_u11.json", "views/catalogue-serving.release.json", "review/u11_coverage.csv", "registry/u11_models.csv"):
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), hashlib.sha256(prev(p).encode()).hexdigest(), p)
+        self.assertEqual(hashlib.sha256((ROOT / "registry/u11_models.csv").read_bytes()).hexdigest(), hashlib.sha256(prev("registry/u11_models.csv").encode()).hexdigest())
+        # MG 17 Dec candidate: views equal to 8615a99 except the two MG models' price, the build stamp and the counters derived from them
+        def norm(text, release):
+            d = json.loads(text)
+            for e in list(d["entries"]) + list(d.get("market_additions", [])) if release else d["models"]:
+                if (e.get("p1_id") or e.get("identity")) in MG_MODELS:
+                    (e["accepted"] if release else e).pop("price")
+            for k in ("generated_as_of", "accepted_intakes", "counts", "counts_market_universe", "revision"):
+                d.pop(k, None)
+            if release:
+                d.get("evidence_authority", {}).pop("counts", None)
+                d.pop("generated_as_of", None)
+            return d
+        for p, rel in (("views/canonical_u11.json", False), ("views/catalogue-serving.release.json", True)):
+            self.assertEqual(norm((ROOT / p).read_text(), rel), norm(prev(p), rel), p)
+        cut = lambda t: [l.rsplit(",", 1)[0] for l in t.splitlines()]
+        cov = cut((ROOT / "review/u11_coverage.csv").read_text())
+        old = cut(prev("review/u11_coverage.csv"))
+        self.assertEqual(len(cov), len(old))
+        self.assertEqual([i for i, (a, b) in enumerate(zip(cov, old)) if a != b and not any(f",{m}," in a for m in MG_MODELS)], [])
 
 
 if __name__ == "__main__":

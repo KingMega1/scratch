@@ -48,7 +48,12 @@ class OwnerConfirmedPowertrain(unittest.TestCase):
         old = dict(trims(old))
         self.assertEqual(set(old), set(self.now))
         pick = lambda t: (t.get("powertrain"), t.get("plug_in"), t.get("powertrain_source"), t["price_egp"], t.get("date_basis"), t.get("as_of"))
-        self.assertEqual([k for k in old if k != KEY and pick(old[k]) != pick(self.now[k])], [])
+        # MG Al Mansour 17.12.2026 (P2-MG-20261229): exactly these two trims get the new printed price/date; their powertrain fields must stay identical
+        mg = {("mg/7", None, "Trophy"): 1775000, ("mg/rx5", None, "RX5+ Luxury"): 1500000}
+        for k, v in mg.items():
+            self.assertEqual(self.now[k]["price_egp"], v)
+            self.assertEqual(pick(old[k])[:3], pick(self.now[k])[:3], k)
+        self.assertEqual([k for k in old if k != KEY and k not in mg and pick(old[k]) != pick(self.now[k])], [])
         self.assertEqual(old[KEY]["powertrain"], "Petrol")  # was generic single-powertrain inference, no source
         self.assertNotIn("powertrain_source", old[KEY])
 
