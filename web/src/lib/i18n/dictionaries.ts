@@ -77,6 +77,15 @@ const ar = {
   body: { suv: 'SUV', sedan: 'سيدان', hatch: 'هاتشباك', mpv: 'ميني فان', any: 'كل الأنواع' } as Record<string, string>,
   pt: { petrol: 'بنزين', diesel: 'ديزل', ice: 'بنزين أو ديزل', hybrid: 'هجين', phev: 'هجين قابل للشحن', reev: 'كهرباء بمدى ممتد', ev: 'كهرباء بالكامل' } as Record<string, string>,
   /* Fully electric (EV) category: verified battery-electric versions only (see lib/vehicles/verified-powertrain.ts) */
+  /* Dated, labelled offers (P2 accepted.offers): never a list price */
+  offer: {
+    h: 'عرض افتتاحي',
+    label: 'عرض افتتاحي، مش سعر القائمة الرسمي',
+    line: (amount: string, trim: string, from: string) => `${amount} لفئة ${trim} من ${from}، لفترة محدودة.`,
+    lineNoTrim: (amount: string, from: string) => `${amount} من ${from}، لفترة محدودة.`,
+    note: 'العرض منقول عن تغطية إعلامية لتوكيل هوندا مصر، مش قايمة أسعار رسمية منشورة. تاريخ انتهاء العرض مش معلن، فاسأل التوكيل لو لسه ساري قبل ما تعتمد عليه. السعر الرسمي لسه مش مؤكد عندنا.',
+    until: (to: string) => `ساري لحد ${to}.`,
+  },
   ev: {
     h: 'كهرباء بالكامل',
     sub: 'عربيات بالبطارية بس. كل نسخة معروضة مؤكدة في بياناتنا إنها كهرباء بالكامل، ومفيهاش هايبرد ولا هجين قابل للشحن ولا مدى ممتد.',
@@ -258,6 +267,14 @@ const en: Dict = {
   },
   body: { suv: 'SUV', sedan: 'Sedan', hatch: 'Hatchback', mpv: 'Minivan', any: 'All types' },
   pt: { petrol: 'Petrol', diesel: 'Diesel', ice: 'Petrol or diesel', hybrid: 'Hybrid', phev: 'Plug-in Hybrid', reev: 'Range-extended electric', ev: 'Fully electric (EV)' } as Record<string, string>,
+  offer: {
+    h: 'Introductory offer',
+    label: 'Introductory offer, not the official list price',
+    line: (amount: string, trim: string, from: string) => `${amount} for the ${trim} from ${from}, limited time.`,
+    lineNoTrim: (amount: string, from: string) => `${amount} from ${from}, limited time.`,
+    note: 'Reported by the media for the Honda Egypt distributor; it is not a published official price list. The end date is not stated, so ask the dealer whether it still applies before relying on it. We have not confirmed an official list price.',
+    until: (to: string) => `Valid until ${to}.`,
+  },
   ev: {
     h: 'Fully electric (EV)',
     sub: 'Battery-electric cars only. Every version listed is confirmed as fully electric in our data; hybrid, plug-in and range-extender versions are not included.',

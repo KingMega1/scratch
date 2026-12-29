@@ -52,6 +52,11 @@ export interface P2Content {
   brochures: P2Brochure[];                          // publicly reachable official links only
 }
 
+/* A dated, labelled offer (P2 accepted.offers). Never a list price: it does not feed priceFrom, sorting or price filters. */
+export interface PublicOffer {
+  id: string; isListPrice: false; trim: string | null; modelYear: number | null; amount: number;
+  validFrom: string; validTo: string | null; limitedTime: boolean; issuer: string;
+}
 export interface PublicCar {
   p1Id?: string;
   body?: string | null;
@@ -83,6 +88,7 @@ export interface PublicCar {
   bevOnly?: { shown: number; total: number } | null;
   /* 'ceo_confirmed': the CEO confirmed Egypt market presence (lib/vehicles/egypt-presence.ts). Never implies importer availability, price or specs. */
   marketPresence?: 'ceo_confirmed' | null;
+  offers?: PublicOffer[];
   registrations: {
     inWindow: number | null; rank: number | null; ranked: number | null; share: number | null;
     yoy: number | null; yoyCaveat: string | null; firstSeen: string | null;

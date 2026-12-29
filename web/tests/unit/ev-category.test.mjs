@@ -76,8 +76,10 @@ test('missing data and model names never make a BEV', () => {
   assert.equal(classifyTrim({ slug: null, modelPts: [], trims: [] }, { label: 'EQ Electric e-tron ID.4' }).bev, false);
   // a label that says hybrid / range-extender / plug-in vetoes even an ev-typed model
   for (const label of ['Hybrid Pro', 'DM-i Flagship', 'REEV Max', 'PHEV Hi4', '1.5T']) assert.equal(classifyTrim(m, { year: 2026, label }).bev, false, label);
-  // an accepted identity that omits ev (ROX 01 = hybrid) vetoes an ev-typed version
-  assert.deepEqual(classifyTrim(idx['rox/01'], idx['rox/01'].trims[0]), { bev: false, pt: 'ev', why: 'conflict' });
+  // ROX 01 = hybrid (P2 58d7148: label corrected from Electric): its accepted versions are typed hybrid, never BEV
+  assert.deepEqual(classifyTrim(idx['rox/01'], idx['rox/01'].trims[0]), { bev: false, pt: 'hybrid', why: 'other' });
+  // an accepted identity that omits ev vetoes an ev-typed version (synthetic: the model says hybrid, the version says ev)
+  assert.deepEqual(classifyTrim({ slug: null, modelPts: ['hybrid'], trims: [{ year: 2026, label: 'X', pt: 'ev' }] }, { year: 2026, label: 'X' }), { bev: false, pt: 'ev', why: 'conflict' });
 });
 test('R5 versions typed "ev" that P2 says are REEV / PHEV are excluded (the confusion this change exists to prevent)', () => {
   const bad = doc.audit.r5_typed_ev_but_not_bev;

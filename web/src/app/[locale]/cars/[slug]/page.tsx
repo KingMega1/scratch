@@ -140,6 +140,23 @@ export default async function CarDetail({ params }: P) {
 
       {take ? takeSection : null}
 
+      {car.offers?.length ? (
+        <section className="cd-section notice" aria-labelledby="offer-h" data-offers={car.offers.length}>
+          <h2 id="offer-h" className="h-section">{t.offer.h}</h2>
+          {car.offers.map(o => {
+            const from = date(o.validFrom, locale, new Date('2000-01-01T00:00:00Z'));
+            return (
+              <div key={o.id} data-offer-id={o.id} data-is-list-price="false">
+                <p><span className="state state-market" data-price-kind="offer">{t.offer.label}</span></p>
+                <p className="cd-price tnum">{o.trim ? t.offer.line(price(o.amount, locale), o.trim, from) : t.offer.lineNoTrim(price(o.amount, locale), from)}{o.modelYear ? <span className="small"> · {v2.modelYear} {o.modelYear}</span> : null}</p>
+                {o.validTo ? <p className="small">{t.offer.until(date(o.validTo, locale, new Date('2000-01-01T00:00:00Z')))}</p> : null}
+              </div>
+            );
+          })}
+          <p className="small">{t.offer.note}</p>
+        </section>
+      ) : null}
+
       <section className="cd-section" aria-labelledby="prices-h">
         <h2 id="prices-h" className="h-section">{c.pricesH}{car.priceFrom.modelYear ? <span className="small"> · {v2.modelYear} {car.priceFrom.modelYear}</span> : null}</h2>
         {car.trims.length ? <TrimTable trims={car.trims} locale={locale} />

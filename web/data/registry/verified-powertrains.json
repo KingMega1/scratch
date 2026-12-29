@@ -2,11 +2,11 @@
  "schema": "carindex.verified_powertrains/v1",
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
-  "serving_sha256": "ddb02dbc8241233e02405288669fb089bc32cc19270c4c86787718cbac477b98",
+  "serving_sha256": "da7f172407b9600cc2e45d4d75a85dec77c8fb1801e71a1c753f93cfd8de8835",
   "evidence_path": "data/registry/bev-model-evidence.json",
   "evidence_sha256": "be3ae44b810eff2da633504bc41ac10902f12f5a54643ec12cbb1f60481057d4",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
-  "serving_revision": "765bc533ee0a",
+  "serving_revision": "793ea46439f6",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
   "vp1_sha256": "2ab988273721b4ba69b794cf3f068ee556798740d8a4450d09a4949ff9e18cb8",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
@@ -14,11 +14,11 @@
  "rule": "bev only when the version (basis trim) or a single-powertrain ev model with no non-ev version (basis model_single) is accepted as ev, or a model with NO accepted version has an exact CONFIRMED_BEV evidence record (basis model_evidence); exact exclusions override; unknown/conflict/no-evidence are never bev",
  "audit": {
   "r5_trims": 807,
-  "bev_trim": 57,
-  "bev_model_single": 86,
-  "other_known": 273,
+  "bev_trim": 55,
+  "bev_model_single": 88,
+  "other_known": 275,
   "unknown": 380,
-  "conflict": 11,
+  "conflict": 9,
   "r5_typed_ev_but_not_bev": [
    "arcfox/alpha-s5 | Air | 2026 | verdict conflict",
    "arcfox/alpha-s5 | Pro | 2026 | verdict conflict",
@@ -4171,12 +4171,24 @@
    "trims": [
     {
      "year": null,
+     "label": "ZS COM",
+     "pt": null
+    },
+    {
+     "year": null,
      "label": "ZS Plus",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "ZS Turbo",
      "pt": null
     }
    ],
    "siblings": [
-    "ZS Plus"
+    "ZS COM",
+    "ZS Plus",
+    "ZS Turbo"
    ]
   },
   "mini/countryman": {
@@ -4894,17 +4906,29 @@
    ],
    "trims": [
     {
+     "year": null,
+     "label": "7 Seats",
+     "pt": "hybrid"
+    },
+    {
+     "year": null,
+     "label": "6 Seats",
+     "pt": "hybrid"
+    },
+    {
      "year": 2026,
      "label": "Family 7 Seats",
-     "pt": "ev"
+     "pt": "hybrid"
     },
     {
      "year": 2026,
      "label": "Aviation 6 Seats",
-     "pt": "ev"
+     "pt": "hybrid"
     }
    ],
    "siblings": [
+    "6 Seats",
+    "7 Seats",
     "Aviation 6 Seats",
     "Family 7 Seats"
    ]
@@ -4914,8 +4938,21 @@
    "modelPts": [
     "hybrid"
    ],
-   "trims": [],
+   "trims": [
+    {
+     "year": null,
+     "label": "7 Seats",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "6 Seats",
+     "pt": null
+    }
+   ],
    "siblings": [
+    "6 Seats",
+    "7 Seats",
     "Couch",
     "First Class"
    ]
@@ -5120,6 +5157,11 @@
     },
     {
      "year": 2027,
+     "label": "Highline Plus 1.5L Turbo",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
      "label": "Premium 1.6L Turbo",
      "pt": "petrol"
     },
@@ -5132,6 +5174,7 @@
    "siblings": [
     "DM Intelligent 1.5L Turbo PHEV",
     "Highline 1.5L Turbo",
+    "Highline Plus 1.5L Turbo",
     "Premium 1.6L Turbo"
    ]
   },
@@ -7498,19 +7541,21 @@
    ],
    "trims": [
     {
-     "year": 2026,
-     "label": "Standard",
+     "year": null,
+     "label": "Urban Comfort",
      "pt": "ev"
     },
     {
-     "year": 2026,
-     "label": "Luxury",
+     "year": null,
+     "label": "Urban Luxury",
      "pt": "ev"
     }
    ],
    "siblings": [
     "Luxury",
-    "Standard"
+    "Standard",
+    "Urban Comfort",
+    "Urban Luxury"
    ]
   },
   "mg/cyberster": {
@@ -8071,6 +8116,14 @@
     "RX350 AWD F-Sport",
     "RX350h AWD - Hybrid"
    ]
+  },
+  "honda/hr-v": {
+   "slug": "honda-hr-v",
+   "modelPts": [
+    "petrol"
+   ],
+   "trims": [],
+   "siblings": []
   }
  }
 }

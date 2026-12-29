@@ -6,7 +6,7 @@ import media from '@data/registry/media-verified.json';
 import verifiedPt from '@data/registry/verified-powertrains.json';
 import { classifyTrim, type PtIndex, type Pt } from '@/lib/vehicles/verified-powertrain';
 import arabicNames from '@data/registry/arabic-names.p2.json';
-import type { P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
+import type { PublicOffer, P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
 import { isCeoConfirmedSlug, isResearchOnlySlug } from '@/lib/vehicles/egypt-presence';
 import ceoOverrides from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json';
 import ceoFacts from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_fact_decisions.json';
@@ -185,6 +185,14 @@ const fact = (x: Raw, brand: string): P2Fact => ({
   value: normValue(x.value), unit: /U11|conflict/i.test(x.unit ?? '') || PLAIN_UNIT.has(String(x.unit ?? '').trim().toLowerCase()) ? '' : String(x.unit ?? '').trim(),
   scope: scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '), sourceUrl: firstUrl(x.source),
 });
+/* Dated offers (accepted.offers). Only entries that state is_list_price === false, an EGP amount and a valid_from date are served.
+   They are display-only and never feed priceFrom, trims, sorting or price filters. */
+export function p2Offers(e: Raw): PublicOffer[] {
+  return ((e?.accepted?.offers ?? []) as Raw[]).filter(o => o && o.is_list_price === false && Number.isFinite(o.amount_egp) && o.amount_egp > 0 && /^\d{4}-\d{2}-\d{2}$/.test(o.valid_from ?? ''))
+    .map(o => ({ id: String(o.offer_id), isListPrice: false as const, trim: o.trim ? String(o.trim) : null, modelYear: Number.isFinite(o.model_year) ? o.model_year : null, amount: o.amount_egp,
+      validFrom: o.valid_from, validTo: /^\d{4}-\d{2}-\d{2}$/.test(o.valid_to ?? '') ? o.valid_to : null, limitedTime: o.limited_time === true,
+      issuer: String(o.issuer ?? '') }));
+}
 export function p2Content(e: Raw): P2Content | null {
   const a = e?.accepted ?? {};
   // Same value + unit from several sources is one fact (scopes and sources combined); different values stay separate.
@@ -387,6 +395,7 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         car.gaps = [...new Set([...car.gaps, 'FROM_PRICE_IN_CONFLICT'])]; // sources disagree: say so, show no number
       }
       car.p2 = p2Content(e as Raw);
+      car.offers = p2Offers(e as Raw);
       if (car.p2?.specs.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_SPECS' && g !== 'NO_ACCEPTED_SPECS');
       if (car.p2?.warranty.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_WARRANTY');
       if (raw) {
