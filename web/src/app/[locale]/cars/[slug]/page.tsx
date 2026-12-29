@@ -63,7 +63,8 @@ export default async function CarDetail({ params }: P) {
   const t = dict(locale), c = t.car, v2 = t.v2;
   const meta = vehicles().meta();
   const brochure = brochures.entries.find(b => b.p1_id === car.p1Id);
-  const leadsOn = leadsEnabled();
+  // CEO-confirmed presence only: no importer, price or offer evidence, so no price/test-drive request CTA.
+  const leadsOn = leadsEnabled() && !car.marketPresence;
   const take = await takes().forModel(car.id);
   const alts = alternatives(car);
   const related = (await content().relatedTo(car.id)).slice(0, 3);
@@ -113,6 +114,7 @@ export default async function CarDetail({ params }: P) {
           <h1 id="car-h" className="h-page" style={{ margin: 0 }}><CarName car={car} locale={locale} /></h1>
           <p className="small" style={{ margin: 0 }}>{[car.powertrains.map(p => t.pt[p]).join(' / '), car.trims.length ? c.versions(car.trims.length) : null, car.priceFrom.modelYear ? `${v2.modelYear} ${car.priceFrom.modelYear}` : null].filter(Boolean).join(' · ')}</p>
           <div className="cd-price"><PriceFrom car={car} locale={locale} /></div>
+          {car.marketPresence ? <p className="small" style={{ margin: 0 }} data-market-presence={car.marketPresence}>{t.ev.presence}</p> : null}
           {car.priceFrom.state === 'conflict' ? <p className="small" style={{ margin: 0 }}>{v2.conflictNote}</p> : null}
           {car.lastObserved ? <div className="small">{t.state.stale}: {date(car.lastObserved, locale)}</div> : null}
           <div className="cd-ctas">

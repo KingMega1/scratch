@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { classifyTrim } from '../../src/lib/vehicles/verified-powertrain.ts';
+import { EGYPT_RESEARCH_ONLY, EGYPT_CEO_CONFIRMED, RESEARCH_ONLY_P1_IDS } from '../../src/lib/vehicles/egypt-presence.ts';
 
 const BASE = process.env.FMC_BASE_URL || 'http://localhost:3300';
 const HEADERS = { 'content-type': 'application/json' };
@@ -16,6 +17,8 @@ const T = require(R + 'buyer-decision/transport/reco.js');
 const rec = JSON.parse(fs.readFileSync(R + 'buyer-decision/release/P1-RELEASE-U12-CEO3-R5.json'));
 const ds = T.loadAcceptedDataset(R + rec.dataset.path);
 const idx = JSON.parse(fs.readFileSync(new URL('../../data/registry/verified-powertrains.json', import.meta.url))).models;
+/* The website serves Egypt: research-only global EVs are out of the engine universe (fmc.ts egyptDs). Same filter here for the comparison. */
+const dsEg = { ...ds, U: { ...ds.U, models: ds.U.models.filter(m => !RESEARCH_ONLY_P1_IDS.has(m.id)) } };
 const byId = Object.fromEntries(ds.U.models.map(m => [m.id, m]));
 const bevOK = (id, v) => {
   const m = byId[id], t = m.trims.find(x => x.label === v.label && (x.year ?? null) === v.year && x.min === v.min);
@@ -111,7 +114,7 @@ test('other powertrain answers behave as before (no_ev, hybrid, petrol, open) an
   for (const pt of ['open', 'no_ev', 'hybrid', 'petrol']) {
     const j = await api({ op: 'execute', locale: 'en', brief: { ...base, pt } });
     assert.ok(!j.result.p5_bev, pt); assert.equal(j.brief.pt, pt);
-    const direct = T.execute(T.normalize({ ...JSON.parse(JSON.stringify(base)), pt }, ds), ds, { locale: 'en' });
+    const direct = T.execute(T.normalize({ ...JSON.parse(JSON.stringify(base)), pt }, dsEg), dsEg, { locale: 'en' });
     assert.deepEqual(cars(j.result).map(c => c.id), cars(direct).map(c => c.id), `${pt} identical to the released engine`);
   }
 });
@@ -188,4 +191,31 @@ test('models typed ev at identity level but not verified BEV never show the Full
     const h = await page(`/${l}/market/catalog?brand=byd`);
     for (const m of h.matchAll(/data-model-id="(byd-song-l|byd-tang-l)"[^>]*>([\s\S]*?)<\/a>/g)) assert.ok(!m[2].includes(label), `${l} ${m[1]} card`);
   }
+});
+
+
+/* ---------- Egypt presence of the 14 global-only EVs (CEO 29 Dec 2026) ---------- */
+const RO = EGYPT_RESEARCH_ONLY.map(r => r.p1Id), RO_SLUGS = EGYPT_RESEARCH_ONLY.map(r => r.slug), CONF = EGYPT_CEO_CONFIRMED.map(r => r.p1Id);
+test('Find My Car never returns the 7 research-only EVs (EV, open and petrol briefs; all budgets and bodies)', async () => {
+  const seen = new Set();
+  for (const budget of [1500000, 3000000, 6000000, 12000000, 40000000]) for (const body of [[], ['suv'], ['sedan'], ['mpv']]) for (const pt of ['bev', 'open']) {
+    const j = await api({ op: 'execute', locale: 'en', brief: { ...base, budget, body, pt } });
+    for (const c of [...cars(j.result), ...(j.result.no_match?.nearest_above || []), ...(j.result.less ? [j.result.less] : [])]) seen.add(c.id);
+  }
+  for (const id of RO) assert.ok(!seen.has(id), `${id} must not be recommended`);
+  console.log('FMC_CONFIRMED_SEEN', CONF.filter(id => seen.has(id)).join(','), '| FMC_CONFIRMED_NOT_SEEN', CONF.filter(id => !seen.has(id)).join(','));
+});
+test('research-only 7 are absent from the EV catalogue, search and direct URLs (EN + AR); the confirmed 7 are listed with the truthful label', async () => {
+  for (const locale of ['en', 'ar']) {
+    const ids = new Set();
+    for (let p = 1; p <= 8; p++) { const h = await page(`/${locale}/cars?pt=ev&page=${p}`); for (const m of h.matchAll(/data-model-id="([^"]+)"/g)) ids.add(m[1]); }
+    for (const s of RO_SLUGS) { assert.ok(!ids.has(s), `${locale} ${s} in EV browse`); const r = await fetch(`${BASE}/${locale}/cars/${s}`); assert.equal(r.status, 404, `${locale} ${s} detail`); }
+    const label = locale === 'en' ? 'Market presence confirmed; official price not published here' : 'وجود العربية في السوق المصري مؤكد، والسعر الرسمي مش منشور هنا';
+    for (const s of EGYPT_CEO_CONFIRMED.map(r => r.slug)) {
+      const r = await fetch(`${BASE}/${locale}/cars/${s}`); assert.equal(r.status, 200, s); const h = await r.text();
+      assert.ok(h.includes(label), `${locale} ${s} label`); assert.ok(!h.includes('data-cta="car_request_jump"') && !h.includes('id="request"'), `${s} has no price/test-drive request CTA`);
+    }
+    console.log('EV_BROWSE_COUNT', locale, ids.size);
+  }
+  for (const s of RO_SLUGS) { const sr = await (await fetch(`${BASE}/api/v1/search?q=${encodeURIComponent(s.replace(/-/g, ' '))}`)).text(); assert.ok(!sr.includes(`"id":"${s}"`), `search lists ${s}`); }
 });

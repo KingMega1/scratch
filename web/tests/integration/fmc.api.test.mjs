@@ -2,6 +2,7 @@
      FMC_BASE_URL=http://localhost:3100 [FMC_SERVER_LOG=/path/to/server.log] node --test tests/integration/fmc.api.test.mjs
    Proves: release/version binding, P5 output == P1 transport output (no drop / substitute / rerank / recopy),
    normalize-before-execute, EN/AR engine copy incl. U+2019, outside-24 handling, privacy guards, share round trip. */
+import { RESEARCH_ONLY_P1_IDS } from '../../src/lib/vehicles/egypt-presence.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,7 +25,9 @@ const EXPECT = R5 ? { universe: 'U12-CEO3-R5-2026-11-08', p3: 'R5-ACCEPTED-2026-
                   : { universe: 'U11-2026-09-26', p3: '1791369522-eecc', commit: record.transport_commit };
 const corpus = JSON.parse(fs.readFileSync(new URL('../fixtures/p1-release/corpus.json', import.meta.url)));
 const snapshot = JSON.parse(fs.readFileSync(new URL('../../data/registry/universe.snapshot.json', import.meta.url)));
-const ds = R5 ? T.loadAcceptedDataset(new URL(`${ROOT}${record.dataset.path}`, import.meta.url).pathname) : T.loadLaunchSnapshot();
+const ds0 = R5 ? T.loadAcceptedDataset(new URL(`${ROOT}${record.dataset.path}`, import.meta.url).pathname) : T.loadLaunchSnapshot();
+// The website serves Egypt: the 7 research-only global EVs are out of the engine universe (src/server/recommendation/fmc.ts egyptDs).
+const ds = { ...ds0, U: { ...ds0.U, models: ds0.U.models.filter(m => !RESEARCH_ONLY_P1_IDS.has(m.id)) } };
 const serving = JSON.parse(fs.readFileSync(new URL('../../data/registry/catalogue-serving.release.json', import.meta.url)));
 // P2 market additions (R5 recommends them) are keyed by identity, not p1_id.
 const SITE = new Map([...serving.entries.map(m => [m.p1_id, m.site_slug]), ...(serving.market_additions ?? []).map(m => [m.identity, m.site_slug])]);

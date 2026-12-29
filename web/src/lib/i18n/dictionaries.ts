@@ -82,6 +82,7 @@ const ar = {
     sub: 'عربيات بالبطارية بس. كل نسخة معروضة مؤكدة في بياناتنا إنها كهرباء بالكامل، ومفيهاش هايبرد ولا هجين قابل للشحن ولا مدى ممتد.',
     cta: (n: string) => `شوف ${n} موديل كهرباء بالكامل`,
     only: (n: string, m: string) => `${n} من ${m} نسخ كهرباء بالكامل`,
+    presence: 'وجود العربية في السوق المصري مؤكد، والسعر الرسمي مش منشور هنا',
     note: 'بنعرض النسخ الكهرباء بالكامل المؤكدة بس.',
   },
   cars: {
@@ -262,6 +263,7 @@ const en: Dict = {
     sub: 'Battery-electric cars only. Every version listed is confirmed as fully electric in our data; hybrid, plug-in and range-extender versions are not included.',
     cta: (n: string) => `See ${n} fully electric models`,
     only: (n: string, m: string) => `${n} of ${m} versions are fully electric`,
+    presence: 'Market presence confirmed; official price not published here',
     note: 'Showing verified fully electric versions only.',
   },
   cars: {

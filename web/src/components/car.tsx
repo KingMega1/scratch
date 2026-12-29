@@ -89,6 +89,7 @@ export function CarCard({ car, locale, eager = false }: { car: PublicCar; locale
         {meta ? <span className="cc-meta">{meta}</span> : null}
         {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="cc-meta" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
         <span className="cc-price"><PriceFrom car={car} locale={locale} /></span>
+        {car.marketPresence ? <span className="cc-meta" data-market-presence={car.marketPresence}>{t.ev.presence}</span> : null}
       </div>
     </Link>
   );

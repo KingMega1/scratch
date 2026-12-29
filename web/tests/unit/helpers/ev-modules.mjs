@@ -12,10 +12,12 @@ const load = (rel, deps = {}) => {
 };
 const vp = load('src/lib/vehicles/verified-powertrain.ts');
 const ds = load('src/lib/recommendation/bev-dataset.ts', { '../vehicles/verified-powertrain.ts': vp });
+const presence = load('src/lib/vehicles/egypt-presence.ts');
 const copy = load('src/lib/recommendation/bev-copy.ts');
 export const evMocks = () => ({
   '@data/registry/verified-powertrains.json': JSON.parse(fs.readFileSync(new URL('data/registry/verified-powertrains.json', root), 'utf8')),
   '@/lib/vehicles/verified-powertrain': vp,
   '@/lib/recommendation/bev-dataset': ds,
   '@/lib/recommendation/bev-copy': copy,
+  '@/lib/vehicles/egypt-presence': presence,
 });

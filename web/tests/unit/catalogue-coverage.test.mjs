@@ -56,7 +56,8 @@ const V=runtime('src/server/vehicles/read-model.ts',{
  '@data/registry/catalogue-serving.release.json':release,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
 });
 const Q=runtime('src/server/vehicles/query.ts',{'./read-model':V});
-const ADD=release.market_additions??[], TOTAL=283+ADD.length;
+const RO=EV['@/lib/vehicles/egypt-presence'].RESEARCH_ONLY_SLUGS; // research-only global EVs are not served (egypt-presence.ts)
+const ADD_ALL=release.market_additions??[], ADD=ADD_ALL.filter(a=>!RO.has(a.site_slug)), TOTAL=283+ADD.length;
 test('actual website read-model: 283 U11 + P2 additions gettable, 283 recommendation bridges, 3 absent',()=>{
  assert.equal(V.vehicles().all().length,TOTAL);
  for(const a of ADD){ // P2 additions/splits: browsable with accepted fields only, no U11 data, no P1 id

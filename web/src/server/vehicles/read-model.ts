@@ -7,6 +7,7 @@ import verifiedPt from '@data/registry/verified-powertrains.json';
 import { classifyTrim, type PtIndex, type Pt } from '@/lib/vehicles/verified-powertrain';
 import arabicNames from '@data/registry/arabic-names.p2.json';
 import type { P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
+import { isCeoConfirmedSlug, isResearchOnlySlug } from '@/lib/vehicles/egypt-presence';
 import ceoOverrides from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json';
 import ceoFacts from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_fact_decisions.json';
 
@@ -408,8 +409,9 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       if (scoped) car.powertrains = scoped;
       applyVerifiedPowertrain(car, (e as Raw).p1_id ?? (e as Raw).identity);
       car.launchDate = verifiedLaunchDate(e);
+      car.marketPresence = isCeoConfirmedSlug(e.site_slug) ? 'ceo_confirmed' : null;
       return car;
-    });
+    }).filter(c => !isResearchOnlySlug(c.id)); // research-only global EVs: records stay in the data, not in Egyptian browse/detail/compare
     this.byId = new Map(this.cars.map(c => [c.id, c]));
     const b = new Map<string, BrandSummary>();
     for (const c of this.cars) {

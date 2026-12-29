@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
+import {evMocks} from './helpers/ev-modules.mjs';
 import {loadInputs} from '../../scripts/build-catalogue-release.mjs';
 // Accepted scoped powertrain (accepted.powertrains + powertrains_correction): applied ONLY to the exact allowlisted model
 // m_000261 (toyota/corolla -> Petrol). The other models that carry the same pair are findings and stay unchanged.
@@ -22,6 +23,7 @@ const V=runtime('src/server/vehicles/read-model.ts',{
  '@data/registry/universe.snapshot.json':snap,'@data/registry/display-crosswalk.TEMP.json':cw,
  '@data/registry/catalogue-serving.release.json':release,'@data/registry/arabic-names.p2.json':JSON.parse(readFileSync('data/registry/arabic-names.p2.json','utf8')),
  '@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
+ ...evMocks(),
 });
 const Q=runtime('src/server/vehicles/query.ts',{'./read-model':V});
 const rows=[...release.entries,...(release.market_additions??[])];

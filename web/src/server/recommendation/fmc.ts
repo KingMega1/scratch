@@ -2,6 +2,7 @@ import 'server-only';
 import { selectedBinding, release, type Dataset, type Transport } from '../p1/release';
 import { vehicles, p1DisplaySlug } from '../vehicles/read-model';
 import { log } from '../http/guard';
+import { RESEARCH_ONLY_P1_IDS } from '@/lib/vehicles/egypt-presence';
 import { guardPower } from './power-guard';
 import { createHash } from 'node:crypto';
 import verifiedPt from '@data/registry/verified-powertrains.json';
@@ -24,7 +25,17 @@ export class FmcError extends Error { constructor(public code: string, public st
 function bound(): { T: Transport; ds: Dataset } {
   const r = release();
   if (!r.ok) throw new FmcError('release_unavailable', 503);
-  return { T: r.T, ds: r.ds };
+  return { T: r.T, ds: egyptDs(r.ds) };
+}
+
+/* Research-only global EVs (lib/vehicles/egypt-presence.ts) are removed from the universe the engine sees, so they are never
+   recommended, named by the parser or counted. The released P1 dataset file and its hash are untouched; this is a derived view. */
+let egyptFor: Dataset | null = null, egyptOut: Dataset | null = null;
+function egyptDs(ds: Dataset): Dataset {
+  if (egyptFor === ds && egyptOut) return egyptOut;
+  const models = ds.U.models.filter((m: any) => !RESEARCH_ONLY_P1_IDS.has(m.id));
+  egyptFor = ds; egyptOut = { ...ds, U: { ...ds.U, models } };
+  return egyptOut;
 }
 
 // One presenter (released app/present.js) for UI pieces the transport does not wrap (question copy, names).

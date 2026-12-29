@@ -81,6 +81,8 @@ export interface PublicCar {
   bev?: { trims: PublicTrim[]; total: number; modelLevel: boolean } | null;
   /* Set on the copy used by the Fully electric (EV) category list: only the verified BEV versions are shown. */
   bevOnly?: { shown: number; total: number } | null;
+  /* 'ceo_confirmed': the CEO confirmed Egypt market presence (lib/vehicles/egypt-presence.ts). Never implies importer availability, price or specs. */
+  marketPresence?: 'ceo_confirmed' | null;
   registrations: {
     inWindow: number | null; rank: number | null; ranked: number | null; share: number | null;
     yoy: number | null; yoyCaveat: string | null; firstSeen: string | null;

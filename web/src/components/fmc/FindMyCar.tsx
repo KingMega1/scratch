@@ -1,4 +1,5 @@
 'use client';
+import { isCeoConfirmedSlug } from '@/lib/vehicles/egypt-presence';
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { setAnalyticsContext, track } from '@/lib/analytics/client';
@@ -349,7 +350,7 @@ function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, leadEmai
         <VerifyForm locale={locale as 'en' | 'ar'} enabled={identityEnabled} compact />
       </section> : null}
       {/* Final step (site-owned): request official price / brochure / test drive, keep or share, feedback. */}
-      <FmcNextSteps locale={locale as 'en' | 'ar'} leadsOn={leadsEnabled} emailOn={leadEmail} mode={r.mode ?? null} resultId={r.result_id ?? null} shareR={r.share?.r ?? null}
+      <FmcNextSteps locale={locale as 'en' | 'ar'} leadsOn={leadsEnabled && !cars.some((c: any) => isCeoConfirmedSlug(W[c?.id]))} emailOn={leadEmail} mode={r.mode ?? null} resultId={r.result_id ?? null} shareR={r.share?.r ?? null}
         cars={cars.filter((c: any) => c?.id).map((c: any) => ({ id: c.id, label: plain(c.name?.text || c.name?.html || [c.brand, c.model].filter(Boolean).join(' ') || c.id), slug: W[c.id] ?? null }))} />
 
       {sheet && sheetHtml ? (
