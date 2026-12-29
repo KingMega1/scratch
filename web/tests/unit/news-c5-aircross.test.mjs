@@ -14,7 +14,7 @@ test('replaced price sentence present in both languages, old blanket wording abs
  assert.ok(item.body.en.join(' ').includes("This article does not quote prices; ÉMERAUDE's current price is not yet confirmed."));
  assert.ok(item.body.ar.join(' ').includes('المقال ده مش بيذكر أسعار، وسعر ÉMERAUDE الحالي لسه ما اتأكدش منه.'));
  assert.ok(!/are not published|being confirmed|ومش منشورة|بتتأكد|بيتأكد/.test(all('en')+all('ar')));
- for(const l of ['ar','en']) assert.equal(item.body[l].filter(p=>/ÉMERAUDE/.test(p)&&/(quote prices|بيذكر أسعار)/.test(p)).length,2,'intro and source notes');
+ for(const l of ['ar','en']) assert.equal(item.body[l].filter(p=>/ÉMERAUDE/.test(p)&&/(quote prices|بيذكر أسعار)/.test(p)).length,1,'exactly one price disclaimer per language');
 });
 test('no price numerals, currency or offer keywords in text, metadata fields or alt',()=>{
  for(const l of ['ar','en']){const t=all(l);
@@ -25,16 +25,15 @@ test('no price numerals, currency or offer keywords in text, metadata fields or 
 });
 test('brochure claims pp15-16 present in both languages',()=>{
  const en=item.body.en.join(' ');
- for(const s of ['Lane change assist','lane positioning assist','extended blind spot detection','rear cross traffic alert','curve speed adaptation','anticipated speed adaptation for the road ahead','6 airbags','adaptive cruise control','Active Safety Brake','Active Lane Keeping Assist','panoramic roof','hands-free tailgate','heated steering wheel','heated front seats','ÉMERAUDE has all six, and so does ULTIMATE','pages 15 and 16','Kasrawy Group'])assert.ok(en.toLowerCase().includes(s.toLowerCase()),s);
+ for(const s of ['Lane change assist','lane positioning assist','extended blind spot detection','rear cross traffic alert','curve speed adaptation','anticipated speed adaptation for the road ahead','6 airbags','adaptive cruise control','Active Safety Brake','Active Lane Keeping Assist','panoramic roof','power tailgate with hands-free access','heated steering wheel','heated front seats','ÉMERAUDE has all six, and so does ULTIMATE','pages 15 and 16','Egypt distributor brochure','Editorial judgment'])assert.ok(en.toLowerCase().includes(s.toLowerCase()),s);
  const ar=item.body.ar.join(' ');
- for(const s of ['مساعد تغيير المسار','مساعد التمركز في الحارة','كشف النقطة العمياء الموسّع','تنبيه المرور الخلفي','ضبط السرعة في المنحنيات','ضبط ذكي للسرعة حسب الطريق قدامك','6 إيرباج','Active Safety Brake','Active Lane Keeping Assist','السقف البانوراما','تدفئة المقود','تدفئة الكراسي الأمامية','كلها موجودة في ÉMERAUDE، وكمان في ULTIMATE','صفحتي 15 و16','كسراوي جروب','كار إندكسد'])assert.ok(ar.includes(s),s);
+ for(const s of ['مساعد تغيير المسار','مساعد التمركز في الحارة','كشف النقطة العمياء الموسّع','تنبيه المرور الخلفي','ضبط السرعة في المنحنيات','ضبط ذكي للسرعة حسب الطريق قدامك','6 إيرباج','Active Safety Brake','Active Lane Keeping Assist','السقف البانوراما','تدفئة المقود','تدفئة الكراسي الأمامية','كلها موجودة في ÉMERAUDE، وكمان في ULTIMATE','صفحتي 15 و16','كتالوج الموزع في مصر','مثبت السرعة التكيّفي','رأي تحريري','Hands-free Access','كار إندكسد'])assert.ok(ar.includes(s),s);
 });
-test('image: approved existing asset, bilingual alt, no Honda or other-brand source, file exists',()=>{
- assert.equal(item.images.length,1);const im=item.images[0];
- assert.equal(im.src,'/media/p2/models/citroen-c5-aircross.webp');assert.ok(fs.existsSync('public'+im.src));
- assert.ok(im.alt.ar&&im.alt.en);assert.ok(!/ADVANCED|ULTIMATE|ÉMERAUDE/.test(im.alt.ar+im.alt.en),'not tied to a trim');
- const reg=fs.readFileSync('data/registry/catalogue-serving.release.json','utf8');
- assert.ok(reg.includes('"/media/p2/models/citroen-c5-aircross.webp"')&&reg.includes('CEO_APPROVED_OEM_OFFICIAL'));
+test('text only: no image (old-generation photo removed), no unsupported claims or wording',()=>{
+ assert.deepEqual(item.images,[]);
+ const t=all('en')+all('ar');
+ assert.ok(!/Kasrawy|كسراوي|foot|بالقدم|بتتفتح|مثبت سرعة تفاعلي|hands-free tailgate/i.test(t));
+ assert.ok(!/illustrative|توضيحية/.test(t),'no image caption left');
 });
 test('no model deep link in body (page for new-generation C5 does not exist)',()=>{
  assert.ok(!/\/cars\/|https?:\/\//.test(item.body.ar.join(' ')+item.body.en.join(' ')));

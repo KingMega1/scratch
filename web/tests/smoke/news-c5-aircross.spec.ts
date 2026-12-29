@@ -3,8 +3,8 @@ import { test, expect } from './fixtures';
 const SLUG = 'citroen-c5-aircross-advanced-vs-emeraude-egypt';
 const PRICE_SENTENCE = { en: "This article does not quote prices; ÉMERAUDE's current price is not yet confirmed.", ar: 'المقال ده مش بيذكر أسعار، وسعر ÉMERAUDE الحالي لسه ما اتأكدش منه.' } as const;
 const CLAIMS = {
-  en: ['Lane change assist', 'extended blind spot detection', 'rear cross traffic alert', 'curve speed adaptation', 'anticipated speed adaptation for the road ahead', '6 airbags', 'Active Safety Brake', 'Active Lane Keeping Assist', 'panoramic roof', 'hands-free tailgate', 'heated steering wheel', 'heated front seats', 'pages 15 and 16'],
-  ar: ['مساعد تغيير المسار', 'كشف النقطة العمياء الموسّع', 'تنبيه المرور الخلفي', 'ضبط السرعة في المنحنيات', '6 إيرباج', 'السقف البانوراما', 'تدفئة المقود', 'تدفئة الكراسي الأمامية', 'صفحتي 15 و16'],
+  en: ['Lane change assist', 'extended blind spot detection', 'rear cross traffic alert', 'curve speed adaptation', 'anticipated speed adaptation for the road ahead', '6 airbags', 'Active Safety Brake', 'Active Lane Keeping Assist', 'panoramic roof', 'power tailgate with hands-free access', 'Editorial judgment', 'heated steering wheel', 'heated front seats', 'pages 15 and 16'],
+  ar: ['مساعد تغيير المسار', 'كشف النقطة العمياء الموسّع', 'تنبيه المرور الخلفي', 'ضبط السرعة في المنحنيات', '6 إيرباج', 'السقف البانوراما', 'تدفئة المقود', 'تدفئة الكراسي الأمامية', 'صفحتي 15 و16', 'كتالوج الموزع في مصر', 'مثبت السرعة التكيّفي', 'رأي تحريري'],
 } as const;
 
 for (const l of ['en', 'ar'] as const) {
@@ -19,7 +19,8 @@ for (const l of ['en', 'ar'] as const) {
       expect(html).toMatch(/<meta name="robots" content="noindex/); // non-production build
       const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
       expect(text).toContain(PRICE_SENTENCE[l]);
-      expect(text.split(PRICE_SENTENCE[l]).length - 1).toBe(2); // intro + source notes
+      expect(text.split(PRICE_SENTENCE[l]).length - 1).toBe(1); // exactly one disclaimer
+      expect(text).not.toMatch(/Kasrawy|كسراوي|foot|بالقدم/i);
       for (const c of CLAIMS[l]) expect(text, c).toContain(c);
       expect(text).not.toMatch(/EGP|جنيه|\d{1,3},\d{3}/);
       if (l === 'ar') expect(text).not.toMatch(/[٠-٩]/);
@@ -33,19 +34,15 @@ for (const l of ['en', 'ar'] as const) {
       expect(ld.inLanguage).toBe(l);
       expect(ld.datePublished).toBe('2026-12-29');
       expect(ld.publisher.name).toBe('CarIndexed');
-      expect(ld.image.length).toBe(1);
+      expect((ld.image ?? []).length).toBe(0); // text only
       expect(ld.mainEntityOfPage).toContain(`/${l}/news/${SLUG}`);
       const s = JSON.stringify(ld);
       expect(s).not.toMatch(/"(offers?|price|priceCurrency|priceSpecification)"/i);
       expect(s).not.toMatch(/EGP|جنيه|\d{1,3},\d{3}/);
     });
-    test('image has alt and loads; internal links resolve', async ({ request }) => {
+    test('text only (no image); internal links resolve', async ({ request }) => {
       const html = await (await request.get(`/${l}/news/${SLUG}`)).text();
-      const img = html.match(/<img[^>]*citroen-c5-aircross[^>]*>/);
-      expect(img).not.toBeNull();
-      expect(img![0]).toMatch(/alt="[^"]{5,}"/);
-      const src = decodeURIComponent((img![0].match(/src="([^"]+)"/)![1].match(/url=([^&]+)/)?.[1]) ?? '/media/p2/models/citroen-c5-aircross.webp');
-      expect((await request.get(src)).status()).toBe(200);
+      expect(html).not.toMatch(/<img[^>]*citroen-c5-aircross/);
       const links = [...new Set([...html.matchAll(/<a [^>]*href="(\/[^"#?]*)"/g)].map(x => x[1]))].filter(h => h.startsWith(`/${l}`));
       expect(links.length).toBeGreaterThan(2);
       for (const h of links) expect((await request.get(h)).status(), h).toBe(200);
