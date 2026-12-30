@@ -3,6 +3,7 @@ import snapshot from '@data/registry/universe.snapshot.json';
 import crosswalk from '@data/registry/display-crosswalk.TEMP.json';
 import serving from '@data/registry/catalogue-serving.release.json';
 import media from '@data/registry/media-verified.json';
+import displayMedia from '@data/registry/media-display-overlay.release.json';
 import verifiedPt from '@data/registry/verified-powertrains.json';
 import { classifyTrim, type PtIndex, type Pt } from '@/lib/vehicles/verified-powertrain';
 import arabicNames from '@data/registry/arabic-names.p2.json';
@@ -402,6 +403,24 @@ const verifiedLaunchDate = (e: Raw): string | null => {
   return typeof d === 'string' && /^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(d) ? d : null;
 };
 
+/* P5 display-only media overlay. Pinned P1/P2 serving release bytes are immutable.
+   Each row binds the existing site slug and exact identity; it cannot change facts or replace a verified hero. */
+const displayBySlug = new Map<string, Raw>((displayMedia.entries as Raw[]).map(e => [e.site_slug, e]));
+export function displayImageRow(e: Raw): Raw | null {
+  const row = displayBySlug.get(e.site_slug);
+  if (!row || row.identity !== (e.p1_id ?? e.identity) ||
+      row.p2_model_id !== (e.p2_model_id ?? null) || e.accepted?.hero_image || e.hero_image) return null;
+  if (!p2Hero({ hero_image: row.hero })) return null;
+  if (row.hero.scope !== 'global_illustrative' && row.hero.scope != null) return null;
+  if (row.remove_gallery_src != null && (row.hero.scope === 'global_illustrative' ||
+      row.remove_gallery_src !== row.hero.src || !(e.accepted?.gallery ?? []).some((g: Raw) =>
+        g.src === row.hero.src && g.sha256 === row.hero.sha256 && g.meta?.served_file_sha256 === row.hero.meta?.served_file_sha256))) return null;
+  return row;
+}
+export function applyImageGap(gaps: string[], hero: PublicImage): string[] {
+  return hero.scope === 'global_illustrative' ? gaps : gaps.filter(g => g !== 'NO_VERIFIED_HERO_IMAGE');
+}
+
 class JsonSnapshotReadModel implements VehicleReadModel {
   private cars: PublicCar[];
   private byId: Map<string, PublicCar>;
@@ -421,8 +440,9 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       car.body = e.body;
       car.p1Id = e.p1_id;
       car.evidenceState = e.evidence_state;
-      const hero = p2Hero(e as Raw);
-      if (hero) { car.image = hero; car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_HERO_IMAGE'); } // P2-accepted materialized hero
+      const display = displayImageRow(e);
+      const hero = p2Hero(e as Raw) ?? (display ? p2Hero({ hero_image: display.hero }) : null);
+      if (hero) { car.image = hero; car.gaps = applyImageGap(car.gaps, hero); } // global fallback does not satisfy local verified-photo gap
       const pp = p2Price(e as Raw);
       if (pp) {
         // P2-accepted price is canonical: it replaces the S6 view figure and clears price gaps that no longer apply.
@@ -432,6 +452,7 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         car.gaps = [...new Set([...car.gaps, 'FROM_PRICE_IN_CONFLICT'])]; // sources disagree: say so, show no number
       }
       car.p2 = p2Content(e as Raw);
+      if (car.p2 && display?.remove_gallery_src) car.p2.gallery = car.p2.gallery.filter(g => g.src !== display.remove_gallery_src);
       car.offers = p2Offers(e as Raw);
       if (car.p2?.specs.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_SPECS' && g !== 'NO_ACCEPTED_SPECS');
       if (car.p2?.warranty.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_WARRANTY');
