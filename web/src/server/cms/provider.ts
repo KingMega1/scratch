@@ -8,14 +8,18 @@ import type { Locale } from '@/lib/i18n/config';
    with editorial workflow, scheduled publish and preview tokens (server-only CMS_API_TOKEN). */
 
 export type ContentType = 'news' | 'guide' | 'insight';
+export interface EditorialTable { caption: string; headers: string[]; rows: string[][]; }
 export interface ContentItem {
   slug: string;
   type: ContentType;
   status: 'published' | 'draft';
   publishedAt: string | null;
+  updatedAt?: string; // dateModified for Article JSON-LD; defaults to publishedAt
+  seo?: { title: Record<Locale, string>; description: Record<Locale, string> }; // optional search title/description, else title/summary
   title: Record<Locale, string>;
   summary: Record<Locale, string>;
   body: Record<Locale, string[]>;
+  comparisonTable?: Record<Locale, EditorialTable>; // optional structured, localized editorial evidence table
   relatedModelIds: string[]; // references into the vehicle registry by stable ID; no vehicle facts copied in
   tags: string[];
   images?: { src: string; alt: Record<Locale, string> }[]; // first image is the card/cover image
@@ -79,6 +83,339 @@ const STUB_CONTENT: ContentItem[] = [
       en: ["## What changed?", "The X9 Flagship was EGP 3,599,000 in September and is EGP 3,649,000 on the December list: EGP 50,000 more. The G9 AWD Performance is EGP 3,150,000 in both months.", "## How we compared", "The December price comes from the XPENG price list. The September price comes from market pages we collected between 10 and 13 September 2026, which is not an official company price. The September X9 price came from one market source, and the G9 price was confirmed by two. We compared price to price only when the version name matches in both sources.", "## What we did not compare", "We did not compare the rest of the list. The September source does not state the version for the GX, G7 and L03, and version names differ for the M03, P7 and G6. Comparing two versions that do not match gives a wrong number.", "## So, buy or wait?", "These numbers describe what happened, not what will happen. Before you buy, ask the dealer for the version price and equipment in writing."],
     },
     images: [{"src": "/media/news/xpeng-sd-1.jpg", "alt": {"ar": "اشتري ولا استنى؟ XPENG من سبتمبر لديسمبر", "en": "Buy or wait? XPENG from September to December"}}, {"src": "/media/news/xpeng-sd-2.jpg", "alt": {"ar": "X9 زاد 50,000 جنيه", "en": "X9 up EGP 50,000"}}, {"src": "/media/news/xpeng-sd-3.jpg", "alt": {"ar": "G9 ثابت على سعره", "en": "G9 price unchanged"}}, {"src": "/media/news/xpeng-sd-4.jpg", "alt": {"ar": "ليه موديلين بس؟", "en": "Why only two models?"}}],
+  },
+  {
+    slug: 'citroen-c5-aircross-advanced-vs-emeraude-egypt', type: 'news', status: 'published', publishedAt: '2026-12-29', relatedModelIds: [], tags: ["citroen", "c5-aircross", "comparison", "safety"],
+    title: { ar: "سيتروين C5 AIRCROSS في مصر: إيه اللي ناقص الفئة الأساسية ADVANCED مقارنة بـ ÉMERAUDE؟", en: "Citroën C5 AIRCROSS in Egypt: what the base ADVANCED trim lacks versus ÉMERAUDE" },
+    summary: { ar: "6 مساعدات سواقة مش موجودة في الفئة الأساسية ADVANCED، حسب كتالوج الموزع في مصر صفحتي 15 و16.", en: "Six driver assists are missing on the base ADVANCED trim, per the Egypt distributor brochure, pages 15 and 16." },
+    body: {
+      ar: [
+        "لو بتفكر تشتري سيتروين C5 AIRCROSS الجديدة في مصر، السؤال الأهم مش بس السعر: الفئة الأساسية ADVANCED ناقصها إيه عن ÉMERAUDE؟ الإجابة هنا من كتالوج الموزع في مصر صفحتي 15 و16. المقال ده مش بيذكر أسعار، وسعر ÉMERAUDE الحالي لسه ما اتأكدش منه.",
+        "## 6 مساعدات سواقة مش موجودة في ADVANCED",
+        "مساعد تغيير المسار. مساعد التمركز في الحارة. كشف النقطة العمياء الموسّع. تنبيه المرور الخلفي. ضبط السرعة في المنحنيات. ضبط ذكي للسرعة حسب الطريق قدامك.",
+        "كلها موجودة في ÉMERAUDE، وكمان في ULTIMATE بحسب الكتالوج.",
+        "اللي موجود في ADVANCED: 6 إيرباج، ومثبت السرعة التكيّفي (Adaptive Cruise Control)، وفرامل طوارئ نشطة (Active Safety Brake)، ومساعد حفظ المسار (Active Lane Keeping Assist).",
+        "4 حاجات راحة ناقصة كمان: السقف البانوراما، والشنطة الكهربا بخاصية الفتح بدون لمس (Hands-free Access)، وتدفئة المقود، وتدفئة الكراسي الأمامية.",
+        "## رأي تحريري: مين يختار إيه؟",
+        "ده رأي كار إندكسد التحريري، مش من الكتالوج: لو مشاويرك مدينة في الأغلب، الأساسية ممكن تكفيك. لو بتسافر كتير على الطرق السريعة، المساعدات الستة هي سبب مقنع تبدأ من ÉMERAUDE.",
+        "## ملاحظات المصدر",
+        "كل المعلومات في المقال من كتالوج الموزع في مصر، صفحتي 15 و16. للمقارنة بين اختياراتك زور كار إندكسد.",
+      ],
+      en: [
+        "If you are considering the new Citroën C5 AIRCROSS in Egypt, price is not the only question: what does the base ADVANCED trim lack compared with ÉMERAUDE? The answer below comes from the Egypt distributor brochure, pages 15 and 16. This article does not quote prices; ÉMERAUDE's current price is not yet confirmed.",
+        "## Six driver assists missing on ADVANCED",
+        "Lane change assist, lane positioning assist, extended blind spot detection, rear cross traffic alert, curve speed adaptation, and anticipated speed adaptation for the road ahead.",
+        "ÉMERAUDE has all six, and so does ULTIMATE, per the brochure.",
+        "What ADVANCED keeps: 6 airbags, adaptive cruise control, Active Safety Brake and Active Lane Keeping Assist.",
+        "Four comfort items are also missing: panoramic roof, power tailgate with hands-free access, heated steering wheel and heated front seats.",
+        "## Editorial judgment: who should step up?",
+        "This is CarIndexed's editorial judgment, not a brochure claim: if most trips are in the city, the base trim may be enough. If you drive long highway trips often, the six assists are a solid reason to start from ÉMERAUDE.",
+        "## Source notes",
+        "All facts in this article come from the Egypt distributor brochure, pages 15 and 16. Compare your options on CarIndexed.",
+      ],
+    },
+    images: [],
+  },
+  {
+    slug: "sedans-under-900k-egypt-december-2026", type: "guide", status: 'published', publishedAt: '2026-12-30', updatedAt: '2026-12-30', relatedModelIds: [], tags: ["budget", "sedans", "buyer-guide"],
+    title: { ar: "ميزانيتك 900 ألف جنيه؟ 5 سيدان تقارن بينهم قبل الحجز", en: "EGP 900,000 budget? Five sedans to compare before booking" },
+    summary: { ar: "قارن 5 موديلات سيدان بفئات مانيوال وأوتوماتيك وأسعار قوائم نوفمبر وديسمبر 2026، واعرف إزاي تختار حسب ميزانيتك.", en: "Compare five selected sedans, manual and automatic grades, and dated Nov–Dec 2026 list prices before booking in Egypt." },
+    seo: { title: { ar: "5 سيدان تحت 900 ألف جنيه في مصر | ديسمبر 2026", en: "5 Sedans Under EGP 900K in Egypt | Dec 2026" }, description: { ar: "قارن 5 موديلات سيدان بفئات مانيوال وأوتوماتيك وأسعار قوائم نوفمبر وديسمبر 2026، واعرف إزاي تختار حسب ميزانيتك.", en: "Compare five selected sedans, manual and automatic grades, and dated Nov–Dec 2026 list prices before booking in Egypt." } },
+    body: {
+      ar: ["معاك 900 ألف جنيه وبتدور على سيدان جديدة؟ أول قرار مش اسم الماركة، لكنه نوع الفتيس. لأن أرخص فئة في القائمة دي مانيوال، وده ممكن يوفّر جزء من الميزانية لو استخدامك يسمح. أما لو مشاويرك اليومية في الزحمة ومحتاج أوتوماتيك، فالمقارنة الصح تبدأ من الفئات الأوتوماتيك المناسبة ليك، مش أقل سعر مكتوب على كل موديل.", "## الاختيارات من قوائم الأسعار المؤرخة في نوفمبر وديسمبر 2026", "[[comparison-table]]", "## السعر وحده مش المقارنة", "أريزو 5 مثال مفيد: الفرق بين Basic مانيوال وBasic CVT هو 45,000 جنيه في نفس القائمة. لو الأوتوماتيك شرط عندك، يبقى 760,000 هو الرقم اللي تحسب عليه للفئة دي. صني AT Base أغلى منها بـ60,000 جنيه في القوائم المذكورة؛ قارن تجهيزات الفئتين، مش اسم الموديل بس. أما MG 5 Comfort فتبعد 10 جنيه عن سقف 900 ألف على القائمة، وبالتالي أي مصاريف إضافية ممكن تعدّي ميزانيتك الكلية. الأسعار دي مش عروض حجز حالية أو تكلفة نهائية على الطريق.", "## قبل ما تدفع مقدم", "حدد سقف الشراء شامل مصاريف الترخيص والتأمين اللي تخصّك. اطلب عرض مكتوب للفئة وسنة الموديل ونوع الفتيس والتجهيزات وميعاد التسليم. جرّب العربية في طريق يشبه استخدامك، وشوف مكان الجلوس والشنطة بنفسك. لو معلومة مش متاحة، متفترضش إنها موجودة في الفئة الأرخص.", "## أسئلة سريعة", "هل الخمسة تحت 900 ألف دلوقتي؟ الأرقام دي من قوائم مؤرخة في نوفمبر وديسمبر 2026، مش تأكيد لسعر الحجز النهارده. راجع الوكيل.", "هل كل الفئات أوتوماتيك؟ لأ. أريزو 5 Basic MT وبايك U5 Plus Manual مانيوال؛ أريزو Basic CVT وصني AT Base أمثلة واضحة للأوتوماتيك. اتأكد من مواصفات الفئة اللي هتحجزها.", "هل دي كل السيدان الموجودة تحت 900 ألف؟ لأ، دي 5 اختيارات محددة، مش حصر شامل للسوق.", "قارن اختياراتك على كار إندكسد: [https://carindexed.com/ar/compare](/ar/compare). وبدل ما تحصر نفسك في القائمة دي، قولّنا ميزانيتك ونوع الفتيس واستخدامك على رشّحلي عربية: [https://carindexed.com/ar/find-my-car](/ar/find-my-car).", "روابط الموديلات والبيانات: [https://carindexed.com/ar/cars/chery-arrizo-5](/ar/cars/chery-arrizo-5) | [https://carindexed.com/ar/cars/baic-u5-plus](/ar/cars/baic-u5-plus) | [https://carindexed.com/ar/cars/chevrolet-optra](/ar/cars/chevrolet-optra) | [https://carindexed.com/ar/cars/nissan-sunny](/ar/cars/nissan-sunny) | [https://carindexed.com/ar/cars/mg-5](/ar/cars/mg-5)"],
+      en: ["Start with the gearbox, not the badge. The least expensive version in this shortlist is a manual. That can make sense if you are comfortable driving one, but comparing its price directly against an automatic obscures an important buying decision. If an automatic is essential for your commute, shortlist cars using the price of the exact automatic version.", "## Five models, six dated price observations", "[[comparison-table]]", "## What the price difference buys you", "The Arrizo 5 Basic CVT is EGP 45,000 above the Basic manual in the same dated list. The Sunny AT Base is EGP 60,000 above that CVT figure in the respective dated lists. Neither difference tells you which car has better equipment. Compare the exact grades and ask for a written quote. At EGP 899,990, MG 5 Comfort has only EGP 10 of headroom against a vehicle-price budget of EGP 900,000; your all-in budget may need to allow for further costs.", "## Before booking", "Set your full budget including the registration and insurance costs applicable to you. Ask for the exact model year, gearbox, equipment, availability and written price. Test the car on a route that resembles your daily use. Sit in the back and check whether the boot fits your usual luggage; do not assume unverified specifications or equipment carry over between trims.", "## FAQ", "Are all five under EGP 900,000 today? These figures are from November–December 2026 lists, not current booking guarantees. Confirm a written quote.", "Are all automatic? No. The Arrizo Basic MT and BAIC Manual are manuals; Arrizo Basic CVT and Sunny AT Base are explicit automatic alternatives. Confirm the exact grade of any car you book.", "Is this the entire market? No. It is a selected five-model shortlist.", "Compare up to three cars at [https://carindexed.com/en/compare](/en/compare) or tell Find My Car your budget, gearbox preference and routine: [https://carindexed.com/en/find-my-car](/en/find-my-car).", "Model pages and source records: [https://carindexed.com/en/cars/chery-arrizo-5](/en/cars/chery-arrizo-5) | [https://carindexed.com/en/cars/baic-u5-plus](/en/cars/baic-u5-plus) | [https://carindexed.com/en/cars/chevrolet-optra](/en/cars/chevrolet-optra) | [https://carindexed.com/en/cars/nissan-sunny](/en/cars/nissan-sunny) | [https://carindexed.com/en/cars/mg-5](/en/cars/mg-5)"],
+    },
+    comparisonTable: {
+      "ar": {
+        "caption": "أسعار القوائم المؤرخة في نوفمبر وديسمبر 2026، وليست عروض حجز حالية",
+        "headers": [
+          "الموديل والفئة",
+          "السنة",
+          "السعر (جنيه)",
+          "المصدر والتاريخ"
+        ],
+        "rows": [
+          [
+            "شيري أريزو 5 Basic 1.5 MT",
+            "2027",
+            "715,000",
+            "GB Auto — 8 نوفمبر 2026"
+          ],
+          [
+            "شيري أريزو 5 Basic 1.5 CVT",
+            "2027",
+            "760,000",
+            "GB Auto — 8 نوفمبر 2026"
+          ],
+          [
+            "بايك U5 Plus Manual",
+            "2027",
+            "750,000",
+            "Alkan — 2 نوفمبر 2026"
+          ],
+          [
+            "شيفروليه أوبترا LS",
+            "2027",
+            "784,900",
+            "Mansour Chevrolet — 2 نوفمبر 2026"
+          ],
+          [
+            "نيسان صني AT Base",
+            "2027",
+            "820,000",
+            "Nissan Egypt — 4 نوفمبر 2026"
+          ],
+          [
+            "MG 5 Comfort",
+            "غير مثبتة",
+            "899,990",
+            "Al Mansour MG — 17 ديسمبر 2026"
+          ]
+        ]
+      },
+      "en": {
+        "caption": "Dated November–December 2026 list prices, not current booking offers",
+        "headers": [
+          "Model and grade",
+          "Model year",
+          "Price (EGP)",
+          "Source and date"
+        ],
+        "rows": [
+          [
+            "Chery Arrizo 5 Basic 1.5 MT",
+            "2027",
+            "715,000",
+            "GB Auto — 8 November 2026"
+          ],
+          [
+            "Chery Arrizo 5 Basic 1.5 CVT",
+            "2027",
+            "760,000",
+            "GB Auto — 8 November 2026"
+          ],
+          [
+            "BAIC U5 Plus Manual",
+            "2027",
+            "750,000",
+            "Alkan — 2 November 2026"
+          ],
+          [
+            "Chevrolet Optra LS",
+            "2027",
+            "784,900",
+            "Mansour Chevrolet — 2 November 2026"
+          ],
+          [
+            "Nissan Sunny AT Base",
+            "2027",
+            "820,000",
+            "Nissan Egypt — 4 November 2026"
+          ],
+          [
+            "MG 5 Comfort",
+            "Not established",
+            "899,990",
+            "Al Mansour MG — 17 December 2026"
+          ]
+        ]
+      }
+    },
+    images: [],
+  },
+  {
+    slug: "car-warranty-egypt-5-or-6-years", type: "guide", status: 'draft', publishedAt: null, updatedAt: '2026-12-30', relatedModelIds: [], tags: ["warranty", "buyer-guide"],
+    title: { ar: "ضمان العربية 5 سنين ولا 6؟ اسأل عن الكيلومترات قبل المدة", en: "Five or six years of car warranty? Check the kilometres before the years" },
+    summary: { ar: "5 فئات بحد معلن 150,000 كم ومدد مختلفة. مثال 30,000 كم في السنة وأسئلة للوكيل قبل الحجز.", en: "Five cars, a stated 150,000 km limit and different advertised periods. See a 30,000 km/year example and what to ask the dealer." },
+    seo: { title: { ar: "ضمان السيارات في مصر: 5 سنين ولا 6؟", en: "Egypt Car Warranty Guide | 5 or 6 Years?" }, description: { ar: "5 فئات بحد معلن 150,000 كم ومدد مختلفة. مثال 30,000 كم في السنة وأسئلة للوكيل قبل الحجز.", en: "Five cars, a stated 150,000 km limit and different advertised periods. See a 30,000 km/year example and what to ask the dealer." } },
+    body: {
+      ar: ["في التوكيل ممكن تسمع رقم 6 سنين وتحس إنك أخدت ضمان أحسن من عربية ضمانها 5 سنين. بس لو بتسافر كتير، الحد بالكيلومتر ممكن يبقى أهم من فرق السنة. جمعنا البيانات المتاحة لـ5 عربيات في مصر لحد 30 ديسمبر 2026: المدد مختلفة، والحد المعلن للمسافة 150,000 كم لكل واحدة. ده مش معناه إن التغطية أو الاستثناءات واحدة.", "## الأرقام للفئات الخمسة بحسب بيانات كار إندكسد المتاحة، ويُراجع الوكيل", "[[comparison-table]]", "## مثال يحوّل الرقم لحاجة مفهومة", "لو متوسط مشاويرك 30,000 كم في السنة، بعد 5 سنين هتكون مشيت 150,000 كم. حساب بسيط، لكنه مش وعد إن الضمان هيفضل ساري لحد الوقت ده أو إن السنة السادسة ملهاش قيمة. راجع الحدين وشروط الوكيل المكتوبة، وتأكد إزاي بيتطبقوا على عربيتك.", "## 4 أسئلة اسألها قبل ما تحجز", "إيه اللي الضمان بيغطيه وإيه المستثنى منه؟ إمتى بيبدأ؟ إيه شروط الصيانة والمواعيد والإثباتات المطلوبة؟ وهل فيه ضمان منفصل للمحرك أو أجزاء تانية، وإيه شروطه؟ اطلب الإجابات مكتوبة للفئة اللي هتشتريها؛ متحسبش ضمان المحرك والضمان العام حاجة واحدة.", "## أسئلة سريعة", "هل 6 سنين أحسن دايمًا؟ لأ، المدة لوحدها متقولش التغطية أو الاستثناءات.", "هل حد 150,000 كم معناه كل العربيات بنفس الضمان؟ لأ، دي قيمة مسافة معلنة مشتركة، مش شروط متطابقة.", "لو بمشي 30,000 كم في السنة هوصل للحد إمتى؟ حسابيًا بعد 5 سنين؛ تطبيق الضمان نفسه حسب الشروط المكتوبة.", "قارن العربيات حسب احتياجاتك، مش رقم الضمان بس: [https://carindexed.com/ar/compare](/ar/compare). وممكن تقولّنا عدد مشاويرك وميزانيتك على رشّحلي عربية: [https://carindexed.com/ar/find-my-car](/ar/find-my-car).", "روابط الموديلات: [https://carindexed.com/ar/cars/chevrolet-optra](/ar/cars/chevrolet-optra) | [https://carindexed.com/ar/cars/nissan-sunny](/ar/cars/nissan-sunny) | [https://carindexed.com/ar/cars/soueast-s-05](/ar/cars/soueast-s-05) | [https://carindexed.com/ar/cars/jetour-x70](/ar/cars/jetour-x70) | [https://carindexed.com/ar/cars/mg-gt](/ar/cars/mg-gt)"],
+      en: ["A six-year headline looks reassuring. But for a driver who travels frequently, the stated distance limit may deserve just as much attention. Available warranty information checked on 30 December 2026 for the following five Egypt-market cars gives each a stated 150,000 km limit, alongside two different time periods. It does not establish identical coverage.", "## Stated figures for five grades as listed in CarIndexed’s available records; confirm with the dealer", "[[comparison-table]]", "## Put the numbers into your own routine", "At an illustrative 30,000 km per year, you reach 150,000 km in five years. That is arithmetic, not a promise about warranty validity or proof that the extra year is worthless. Check both limits and their operation in the issuer’s written terms. If you drive less, the time period may be more relevant; how the limits operate still depends on the contract.", "## Four questions before you book", "What components are covered, and what is excluded? When does coverage begin? What servicing requirements and documentation apply? Is there separate engine or component coverage, and what are its conditions? Get answers for the exact grade in writing before comparing headline lengths.", "## FAQ", "Does six years always mean better cover? No: duration does not establish the components, exclusions or service conditions.", "Does the shared 150,000 km figure make the warranties equivalent? No; it only establishes the stated distance figure.", "When would 30,000 km per year reach 150,000 km? In five years mathematically; actual coverage remains subject to written terms.", "Compare more than a warranty headline at [https://carindexed.com/en/compare](/en/compare). Tell Find My Car about your budget and use: [https://carindexed.com/en/find-my-car](/en/find-my-car).", "Model pages: [https://carindexed.com/en/cars/chevrolet-optra](/en/cars/chevrolet-optra) | [https://carindexed.com/en/cars/nissan-sunny](/en/cars/nissan-sunny) | [https://carindexed.com/en/cars/soueast-s-05](/en/cars/soueast-s-05) | [https://carindexed.com/en/cars/jetour-x70](/en/cars/jetour-x70) | [https://carindexed.com/en/cars/mg-gt](/en/cars/mg-gt)"],
+    },
+    comparisonTable: {
+      "ar": {
+        "caption": "بيانات كار إندكسد المتاحة حتى 30 ديسمبر 2026 — راجع الوكيل وشروطه",
+        "headers": [
+          "الموديل والفئة",
+          "المدة المعلنة",
+          "المسافة المعلنة"
+        ],
+        "rows": [
+          [
+            "شيفروليه أوبترا LS",
+            "5 سنين",
+            "150,000 كم"
+          ],
+          [
+            "نيسان صني AT Base",
+            "5 سنين",
+            "150,000 كم"
+          ],
+          [
+            "سوايست S05 Highline",
+            "6 سنين",
+            "150,000 كم"
+          ],
+          [
+            "جيتور X70 FL Comfort",
+            "6 سنين",
+            "150,000 كم"
+          ],
+          [
+            "MG GT Luxury",
+            "6 سنين",
+            "150,000 كم"
+          ]
+        ]
+      },
+      "en": {
+        "caption": "CarIndexed available records checked 30 December 2026 — confirm written terms with dealer",
+        "headers": [
+          "Model and grade",
+          "Stated period",
+          "Stated distance"
+        ],
+        "rows": [
+          [
+            "Chevrolet Optra LS",
+            "5 years",
+            "150,000 km"
+          ],
+          [
+            "Nissan Sunny AT Base",
+            "5 years",
+            "150,000 km"
+          ],
+          [
+            "Soueast S05 Highline",
+            "6 years",
+            "150,000 km"
+          ],
+          [
+            "Jetour X70 FL Comfort",
+            "6 years",
+            "150,000 km"
+          ],
+          [
+            "MG GT Luxury",
+            "6 years",
+            "150,000 km"
+          ]
+        ]
+      }
+    },
+    images: [],
+  },
+  {
+    slug: "egypt-first-registrations-selected-models-sep2025-aug2026", type: "insight", status: 'draft', publishedAt: null, updatedAt: '2026-12-30', relatedModelIds: [], tags: ["registrations", "market-data"],
+    title: { ar: "18,124 ترخيص للصني مقابل 8,672 للإلنترا: هل ده يحدد عربيتك؟", en: "18,124 Sunny vs 8,672 Elantra first registrations: should that decide your next car?" },
+    summary: { ar: "أرقام أول ترخيص من سبتمبر 2025 لأغسطس 2026 لـ10 موديلات مختارة، والفرق بين الانتشار والاختيار المناسب ليك.", en: "Compare ten selected Egypt first-registration totals, Sep 2025–Aug 2026. Registrations are not sales or a national ranking." },
+    seo: { title: { ar: "أول ترخيص لـ10 موديلات مختارة في مصر | 2025–2026", en: "Egypt First Registrations: 10 Selected Models, 2025–26" }, description: { ar: "أرقام أول ترخيص من سبتمبر 2025 لأغسطس 2026 لـ10 موديلات مختارة، والفرق بين الانتشار والاختيار المناسب ليك.", en: "Compare ten selected Egypt first-registration totals, Sep 2025–Aug 2026. Registrations are not sales or a national ranking." } },
+    body: {
+      ar: ["بتشوف عربية في الشارع كتير، فتفكر إنها أكيد الاختيار الأفضل؟ انتشار الموديل ممكن يخلّيك مهتم تعرف عنه أكتر، لكنه مش بديل عن مقارنة احتياجاتك. بصّينا على بيانات أول ترخيص المتاحة لكار إندكسد لـ10 موديلات مختارة في مصر من سبتمبر 2025 لحد أغسطس 2026. الأرقام تسجيلات، مش مبيعات، ومش ترتيب كل عربيات السوق.", "## أول ترخيص لـ10 موديلات مختارة | سبتمبر 2025–أغسطس 2026", "[[comparison-table]]", "## الأرقام بتقول إيه، ومبتقولش إيه؟", "أول ترخيص الصني في الفترة دي حوالي 2.09 مرة الإلنترا. وفي الاختيارات العشرة، 6 موديلات سيدان و4 SUV. ده وصف للمجموعة المختارة بس؛ مش حصة السيدان من السوق، ومش دليل على الاعتمادية أو سعر إعادة البيع. الأرقام مش بتقول أي فئة أنسب ليك أو إذا كانت أسعار موديل النهارده زي أسعار وقت التسجيل.", "## حوّل الأرقام لقرار يناسبك", "استخدمها كنقطة بداية للاختيارات، وبعدين استبعد أي عربية مش مناسبة لميزانيتك أو مشاويرك. بعد كده قارن الفئات بالضبط حسب احتياجاتك: عدد الركاب، مساحة التحميل، نوع الفتيس، وتجهيزات الأمان اللي تهمك. لو قلقان من تكلفة الصيانة أو إعادة البيع، دور على بيانات خاصة بالنقطتين دول بدل ما تستنتجهم من التسجيلات.", "## أسئلة سريعة", "هل دي أعلى 10 عربيات مبيعًا؟ لأ، دي أرقام أول ترخيص لـ10 موديلات مختارة في الفترة المذكورة، مش مبيعات ولا ترتيب وطني شامل.", "هل الترخيص الأعلى يضمن اعتمادية أحسن؟ لأ، الرقم لوحده مش دليل على الاعتمادية أو إعادة البيع.", "هل الأرقام بتشمل ديسمبر 2026؟ لأ، الفترة بتنتهي في أغسطس 2026.", "ابدأ بميزانيتك واستخدامك على رشّحلي عربية: [https://carindexed.com/ar/find-my-car](/ar/find-my-car). وبعد ما تختار، قارن لحد 3 عربيات على [https://carindexed.com/ar/compare](/ar/compare).", "المصدر: بيانات أول ترخيص المتاحة لكار إندكسد للفترة المحددة. طريقة الشغل: [https://carindexed.com/ar/methodology](/ar/methodology).", "روابط الموديلات: [https://carindexed.com/ar/cars/nissan-sunny](/ar/cars/nissan-sunny) | [https://carindexed.com/ar/cars/hyundai-elantra](/ar/cars/hyundai-elantra) | [https://carindexed.com/ar/cars/mg-zs](/ar/cars/mg-zs) | [https://carindexed.com/ar/cars/chevrolet-optra](/ar/cars/chevrolet-optra) | [https://carindexed.com/ar/cars/kia-sportage](/ar/cars/kia-sportage) | [https://carindexed.com/ar/cars/toyota-corolla](/ar/cars/toyota-corolla) | [https://carindexed.com/ar/cars/hyundai-tucson](/ar/cars/hyundai-tucson) | [https://carindexed.com/ar/cars/mg-5](/ar/cars/mg-5) | [https://carindexed.com/ar/cars/chery-arrizo-5](/ar/cars/chery-arrizo-5) | [https://carindexed.com/ar/cars/soueast-s-05](/ar/cars/soueast-s-05)"],
+      en: ["Seeing a car often can be a reason to investigate it, not a substitute for making your own buying decision. We compared ten selected models in CarIndexed’s available Egyptian first-registration records from September 2025 to August 2026. These counts are registrations, not sales, and the selection is not a national market ranking.", "## Ten selected models | First registrations, Sep 2025–Aug 2026", "[[comparison-table]]", "## What can you learn from the numbers?", "Sunny’s first-registration count is approximately 2.09 times Elantra’s over the stated period. Six of the selected models are sedans and four are SUVs; that describes this selection, not the body-style share of the market. These figures alone do not establish reliability, resale value, the best trim for you, or current prices.", "## Make the shortlist yours", "Use the data to identify cars worth investigating, then remove those outside your budget or everyday needs. Compare the specific grades using passenger space, luggage needs, transmission preference and safety equipment. If maintenance costs or resale matter to you, look for evidence that directly measures those factors rather than inferring them from registration totals.", "## FAQ", "Are these Egypt’s top ten best sellers? No. These are ten selected first-registration counts from a fixed period, not sales or a verified national ranking.", "Does a higher count prove reliability? No, and it does not prove resale value either.", "Do the figures include December 2026? No. The period ends in August 2026.", "Start with your budget and daily needs at [https://carindexed.com/en/find-my-car](/en/find-my-car), then compare up to three cars at [https://carindexed.com/en/compare](/en/compare).", "Source: CarIndexed’s available first-registration records for the stated period. Methodology: [https://carindexed.com/en/methodology](/en/methodology).", "Models: [https://carindexed.com/en/cars/nissan-sunny](/en/cars/nissan-sunny) | [https://carindexed.com/en/cars/hyundai-elantra](/en/cars/hyundai-elantra) | [https://carindexed.com/en/cars/mg-zs](/en/cars/mg-zs) | [https://carindexed.com/en/cars/chevrolet-optra](/en/cars/chevrolet-optra) | [https://carindexed.com/en/cars/kia-sportage](/en/cars/kia-sportage) | [https://carindexed.com/en/cars/toyota-corolla](/en/cars/toyota-corolla) | [https://carindexed.com/en/cars/hyundai-tucson](/en/cars/hyundai-tucson) | [https://carindexed.com/en/cars/mg-5](/en/cars/mg-5) | [https://carindexed.com/en/cars/chery-arrizo-5](/en/cars/chery-arrizo-5) | [https://carindexed.com/en/cars/soueast-s-05](/en/cars/soueast-s-05)"],
+    },
+    comparisonTable: {
+      "ar": {
+        "caption": "أول ترخيص لـ10 موديلات مختارة في مصر، سبتمبر 2025–أغسطس 2026 — مش مبيعات أو ترتيب السوق",
+        "headers": [
+          "الموديل",
+          "عدد تسجيلات أول ترخيص"
+        ],
+        "rows": [
+          [
+            "نيسان صني",
+            "18,124"
+          ],
+          [
+            "هيونداي إلنترا",
+            "8,672"
+          ],
+          [
+            "MG ZS",
+            "6,861"
+          ],
+          [
+            "شيفروليه أوبترا",
+            "6,427"
+          ],
+          [
+            "كيا سبورتاج",
+            "6,345"
+          ],
+          [
+            "تويوتا كورولا",
+            "5,598"
+          ],
+          [
+            "هيونداي توسان",
+            "5,212"
+          ],
+          [
+            "MG 5",
+            "4,472"
+          ],
+          [
+            "شيري أريزو 5",
+            "4,438"
+          ],
+          [
+            "سوايست S05",
+            "4,369"
+          ]
+        ]
+      },
+      "en": {
+        "caption": "Egypt first registrations, 10 selected models, Sep 2025–Aug 2026 — not sales or a national ranking",
+        "headers": [
+          "Model",
+          "First-registration count"
+        ],
+        "rows": [
+          [
+            "Nissan Sunny",
+            "18,124"
+          ],
+          [
+            "Hyundai Elantra",
+            "8,672"
+          ],
+          [
+            "MG ZS",
+            "6,861"
+          ],
+          [
+            "Chevrolet Optra",
+            "6,427"
+          ],
+          [
+            "Kia Sportage",
+            "6,345"
+          ],
+          [
+            "Toyota Corolla",
+            "5,598"
+          ],
+          [
+            "Hyundai Tucson",
+            "5,212"
+          ],
+          [
+            "MG 5",
+            "4,472"
+          ],
+          [
+            "Chery Arrizo 5",
+            "4,438"
+          ],
+          [
+            "Soueast S05",
+            "4,369"
+          ]
+        ]
+      }
+    },
+    images: [],
   },
   {
     slug: 'official-vs-listing-prices', type: 'insight', status: 'draft', publishedAt: null, relatedModelIds: [], tags: ['prices', 'methodology'],

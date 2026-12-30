@@ -8,7 +8,7 @@ const STATIC = ['', '/cars', '/market', '/market/catalog', '/compare', '/news', 
 /* Every indexable URL in both locales, each with its ar/en/x-default alternates (hreflang must be reciprocal).
    Noindex pages (search, account, privacy/terms, drafts, Find My Car) are excluded. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const news = (await content().list({ type: 'news' })).map(c => `/news/${c.slug}`);
+  const news = (await content().list()).map(c => `/news/${c.slug}`);
   const paths = [...STATIC, ...vehicles().all().map(c => `/cars/${c.id}`), ...news];
   return paths.flatMap(p => LOCALES.map(l => ({
     url: `${SITE_URL}/${l}${p}`,
