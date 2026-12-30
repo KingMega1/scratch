@@ -1,0 +1,46 @@
+{
+  "schema": "carindex.p2.freeze-receipt/v1",
+  "snapshot": 8,
+  "cairo_date": "2026-12-30",
+  "accepted_cairo_date": "2026-12-29",
+  "data_commit": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "serving_revision": "eddc816bc88f",
+  "serving_byte_sha256": "51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e",
+  "serving_bytes": 3251692,
+  "serving_blob_sha": "afdd301746e979d493b6071e7501216a7ed9e67f",
+  "canonical_repository": "KingMega1/scratch",
+  "canonical_branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "artifact_path": "vehicle-data/views/catalogue-serving.release.json",
+  "owner": "P2-INTEGRATOR-20261228",
+  "independent_reviewer": "P2-REVIEWER-20261229 (owner record; no new reviewer pickup asserted)",
+  "owner_disposition_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "scope": "AVATR 07 RWD Luxury / AWD Premium / AWD Premium Vision: VP-1 REEV on three existing MY2027 price versions; no new price, specification or identity; brochure itself prints no MY",
+  "acceptance": "Existing exact owner/reviewer acceptance and Ops fast-forward verification, reconciled today; not a new acceptance by this audit",
+  "source": {
+    "drive_id": "1H8rhzey1ujyEn2iQ0P4G0yFGKVE-htl6",
+    "pages": [
+      7,
+      10
+    ],
+    "sha256": "6a2848b2d64e45ccc8ac509adb1a4b2a49ed2e0f3dafa52e514f79300d9da6bf",
+    "hash_attribution": "29Dec daily ledger independently hashed full original; wave3 integrator attributed provider/ledger hash; no original redownload today"
+  },
+  "tests": {
+    "fresh_this_executor": {
+      "exact_serving_byte_rehash": true,
+      "revision_parsed": true,
+      "original_bytes": 3251692,
+      "result": "MATCH 51aa73f1…c5008e",
+      "canonical_regression_rerun": false
+    },
+    "owner_ops": {
+      "independent_ACCEPT": true,
+      "fresh_clone_verification": "Reported in AT-174",
+      "test_count": "UNAVAILABLE for this exact wave3 snapshot; do not carry 152 from wave2 as wave3 count"
+    },
+    "scope_note": "Daytime light: no large rebuild or broad tests. This records an existing accepted frozen snapshot."
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "production_action": false
+}
