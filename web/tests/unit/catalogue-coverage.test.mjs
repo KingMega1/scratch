@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import ts from 'typescript';
+const MEDIA_DISPLAY=JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8'));
+const displayRow=slug=>MEDIA_DISPLAY.entries.find(x=>x.site_slug===slug);
 const ARABIC=JSON.parse((await import('node:fs')).readFileSync('data/registry/arabic-names.p2.json','utf8'));
 import {buildCatalogue,loadInputs} from '../../scripts/build-catalogue-release.mjs';
 import { evMocks } from './helpers/ev-modules.mjs';
@@ -53,7 +55,7 @@ function runtime(path, dependencies){
 }
 const V=runtime('src/server/vehicles/read-model.ts',{
  '@data/registry/universe.snapshot.json':snap,'@data/registry/display-crosswalk.TEMP.json':cw,
- '@data/registry/catalogue-serving.release.json':release,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
+ '@data/registry/catalogue-serving.release.json':release,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-display-overlay.release.json':JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8')),'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
 });
 const Q=runtime('src/server/vehicles/query.ts',{'./read-model':V});
 const RO=EV['@/lib/vehicles/egypt-presence'].RESEARCH_ONLY_SLUGS; // research-only global EVs are not served (egypt-presence.ts)
@@ -66,7 +68,7 @@ test('actual website read-model: 283 U11 + P2 additions gettable, 283 recommenda
   if(a.accepted?.price){assert.equal(car.priceFrom.value,a.accepted.price.price_from);assert.equal(car.priceFrom.state,'checked');}
   else{assert.equal(car.priceFrom.value,null);assert.equal(car.priceFrom.state,'unknown');}
   assert.deepEqual(car.specs,{});assert.equal(car.registrations,null);
-  assert.equal(car.image?.src??null,a.accepted?.hero_image?.src??null);
+  assert.equal(car.image?.src??null,a.accepted?.hero_image?.src??displayRow(a.site_slug)?.hero.src??null);
  }
  for(const e of release.entries){
   assert.equal(V.p1DisplaySlug(e.p1_id),e.site_slug);
@@ -84,7 +86,7 @@ test('actual website read-model: 283 U11 + P2 additions gettable, 283 recommenda
   if(!e.p2_evidence)assert.deepEqual(car.specs,{});
   // images: P2-accepted hero, else the P5 verified media registry, else none; never copied or inferred from U11
   const vm=JSON.parse(readFileSync('data/registry/media-verified.json','utf8')).entries.find(x=>x.site_slug===car.id);
-  assert.equal(car.image?.src??null, e.accepted?.hero_image?.src ?? (vm?vm.src:null));
+  assert.equal(car.image?.src??null, e.accepted?.hero_image?.src ?? displayRow(e.site_slug)?.hero.src ?? (vm?vm.src:null));
  }
  // U11 off-sale exclusions stay out unless P2 re-adds the identity as a market addition (P2 owns the catalogue; P1 eligibility unchanged)
  for(const e of release.excluded){const re=ADD.find(a=>a.identity===e.p1_id);
@@ -120,7 +122,7 @@ test('P2 media contract: accepted same-origin hero images are served automatical
  noHero.hero_image={src:'/media/../secret.webp'};
  const V2=runtime('src/server/vehicles/read-model.ts',{
   '@data/registry/universe.snapshot.json':snap,'@data/registry/display-crosswalk.TEMP.json':cw,
-  '@data/registry/catalogue-serving.release.json':rel2,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-verified.json':{entries:[]},
+  '@data/registry/catalogue-serving.release.json':rel2,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-display-overlay.release.json':JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8')),'@data/registry/media-verified.json':{entries:[]},
  });
  assert.deepEqual(V2.vehicles().get('kia-sportage').image,{src:'/media/models/kia-sportage.webp',credit:'Kia Egypt',sourcePage:'https://example.test/kia',flags:[]});
  assert.equal(V2.vehicles().get('hyundai-tucson').image,null);
@@ -138,7 +140,7 @@ test('Tucson: P2-accepted official list price supersedes the old U11 listing con
  // without an accepted price the U11 conflict is shown as a conflict with no figure
  const rel3=structuredClone(release);delete rel3.entries.find(x=>x.site_slug==='hyundai-tucson').accepted.price;
  const V3=runtime('src/server/vehicles/read-model.ts',{'@data/registry/universe.snapshot.json':snap,'@data/registry/display-crosswalk.TEMP.json':cw,
-  '@data/registry/catalogue-serving.release.json':rel3,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8'))});
+  '@data/registry/catalogue-serving.release.json':rel3,'@data/registry/arabic-names.p2.json':ARABIC,'@data/registry/media-display-overlay.release.json':JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8')),'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8'))});
  const c3=V3.vehicles().get('hyundai-tucson');assert.equal(c3.priceFrom.state,'conflict');assert.equal(c3.priceFrom.value,null);
 });
 test('P2 specs, warranty, gallery and brochures are served as accepted, with scope and source; nothing invented',()=>{
@@ -149,7 +151,9 @@ test('P2 specs, warranty, gallery and brochures are served as accepted, with sco
    for(const f of s.facts){assert.ok(f.issuer,e.site_slug);assert.ok(!/U11|conflict/i.test(f.unit));}}
   const wv=(a.warranty??[]).flatMap(w=>String(w.value).split(';').map(x=>x.trim()).filter(Boolean)).length+(a.specs?.warranty_battery??[]).length;
   assert.equal(c?.warranty.length??0,wv,e.site_slug); warr+=wv;
-  assert.deepEqual((c?.gallery??[]).map(g=>g.src),(a.gallery??[]).map(g=>g.src)); gal+=(a.gallery??[]).length;
+  const retained=(a.gallery??[]).filter(g=>g.src!==displayRow(e.site_slug)?.remove_gallery_src);
+  assert.deepEqual((c?.gallery??[]).map(g=>g.src),retained.map(g=>g.src)); gal+=retained.length;
+  if(displayRow(e.site_slug)?.remove_gallery_src)assert.equal(car.image?.src,displayRow(e.site_slug).remove_gallery_src);
   for(const g of a.gallery??[])assert.ok(existsSync('public'+g.src),g.src);
   const pub=(a.brochures??[]).filter(b=>!/drive\.google\.com/.test(b.url)); driveHidden+=(a.brochures??[]).length-pub.length;
   assert.deepEqual((c?.brochures??[]).map(b=>b.url),pub.map(b=>b.url)); bro+=pub.length;

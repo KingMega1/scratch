@@ -23,7 +23,7 @@ const EVM=evMocks(), P=EVM['@/lib/vehicles/egypt-presence'];
 const V=runtime('src/server/vehicles/read-model.ts',{
  '@data/registry/universe.snapshot.json':snap,'@data/registry/display-crosswalk.TEMP.json':cw,
  '@data/registry/catalogue-serving.release.json':release,'@data/registry/arabic-names.p2.json':JSON.parse(readFileSync('data/registry/arabic-names.p2.json','utf8')),
- '@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
+ '@data/registry/media-display-overlay.release.json':JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8')),'@data/registry/media-verified.json':JSON.parse(readFileSync('data/registry/media-verified.json','utf8')),
  ...EVM,
 });
 const Q=runtime('src/server/vehicles/query.ts',{'./read-model':V});
