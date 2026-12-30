@@ -79,3 +79,14 @@ for(const l of ['ar','en'] as const)for(const [key,a] of Object.entries(ART)){
   if(key==='A')expect(metrics.scroll).toBeGreaterThan(metrics.client);
  });
 }
+
+// C5's released copy is unchanged; independently check the same mobile layout boundary.
+for(const l of ['ar','en'] as const){
+ test(`390px C5/${l}: article and FMC usable without horizontal page overflow`,async({page},testInfo)=>{
+  await page.setViewportSize({width:390,height:844}); await page.goto(`/${l}/news/citroen-c5-aircross-advanced-vs-emeraude-egypt`,{waitUntil:'domcontentloaded'});
+  const article=page.locator('article'); await expect(article.locator('h1')).toBeVisible(); await expect(article.locator('h2')).toHaveCount(3);
+  await expect(article.locator(`a[href="/${l}/find-my-car"]`)).toBeVisible();
+  expect(await page.evaluate(()=>({dir:document.documentElement.dir,viewport:innerWidth,width:document.documentElement.scrollWidth}))).toEqual({dir:l==='ar'?'rtl':'ltr',viewport:390,width:390});
+  if(process.env.SMOKE_SCREENSHOTS==='1') await testInfo.attach(`news-c5-${l}-390`, {body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+ });
+}
