@@ -73,7 +73,7 @@ for(const l of ['ar','en'] as const)for(const [key,a] of Object.entries(ART)){
  test(`390px ${key}/${l}: semantic structured table, all rows visible through local scroll without page overflow`,async({page})=>{
   await page.setViewportSize({width:390,height:844}); await page.goto(`/${l}/news/${a.slug}`,{waitUntil:'domcontentloaded'});
   const table=page.locator('article table'); await expect(table).toHaveCount(1); await expect(table.locator('tbody tr')).toHaveCount(key==='A'?6:key==='B'?5:10);
-  await expect(table.locator('caption')).toBeVisible();const region=page.locator('article [role="region"]').filter({has:table}); await expect(region).toHaveAttribute('tabindex','0');
+  await expect(table.locator('caption')).toBeVisible();const region=page.locator('article [role="region"]').filter({has:page.locator('table')}); await expect(region).toHaveAttribute('tabindex','0');
   const metrics=await region.evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,viewport:innerWidth,pageWidth:document.documentElement.scrollWidth}));
   expect(metrics.pageWidth).toBeLessThanOrEqual(metrics.viewport+1);expect(metrics.client).toBeLessThanOrEqual(metrics.viewport);expect(metrics.client).toBeGreaterThan(200);
   if(key==='A')expect(metrics.scroll).toBeGreaterThan(metrics.client);
