@@ -112,13 +112,35 @@ function specs(m: Raw): Record<string, SpecValue> {
   return out;
 }
 
-/* P2 media contract: a serving-release entry may carry accepted.hero_image (or hero_image) =
-   { src: '/media/models/<site_slug>.<ext>', credit, source_url }. Only same-origin files under /media/ are served
-   (CSP img-src 'self'); anything else is ignored and the entry keeps the registry image or the unavailable treatment. */
+/* P2 hero: existing local assets retain their shape. New global illustrative assets fail closed
+   unless P2 supplies exact attribution, bilingual alt/changes, and accepted status. */
+const nonEmpty = (x: unknown): x is string => typeof x === 'string' && !!x.trim();
+function imageUrl(x: unknown): string | null {
+  if (!nonEmpty(x)) return null;
+  try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password ? u.href : null; } catch { return null; }
+}
 export function p2Hero(e: Raw): PublicImage | null {
   const h = e?.accepted?.hero_image ?? e?.hero_image;
   if (!h || typeof h.src !== 'string' || !/^\/media\/[\w./-]+\.(webp|png|jpe?g|avif)$/i.test(h.src) || h.src.includes('..')) return null;
-  return { src: h.src, credit: (h.credit ?? h.issuer) ? customerSource(String(h.credit ?? h.issuer)) : null, sourcePage: h.source_url ?? h.source_page ?? null, flags: [] as AssetFlag[] };
+  if (h.status != null && h.status !== 'ACCEPT') return null;
+  if (h.flags != null && (!Array.isArray(h.flags) || h.flags.length)) return null;
+  const out: PublicImage = { src: h.src, credit: (h.credit ?? h.issuer) ? customerSource(String(h.credit ?? h.issuer)) : null,
+    sourcePage: imageUrl(h.source_url ?? h.source_page), flags: [] };
+  const en = nonEmpty(h.meta?.alt_en) ? h.meta.alt_en : undefined, ar = nonEmpty(h.meta?.alt_ar) ? h.meta.alt_ar : undefined;
+  if (en || ar) out.alt = { en, ar };
+  if (h.fit === 'contain' || h.src === '/media/p2/models/chery-tiggo-7-pro/01.webp') out.fit = 'contain';
+  if (h.scope != null && h.scope !== 'global_illustrative' && h.scope !== 'model_local') return null;
+  if (h.scope === 'global_illustrative') {
+    const a = h.attribution, sourceUrl = imageUrl(a?.source_url), licenseUrl = imageUrl(a?.license_url);
+    if (h.status !== 'ACCEPT' || !en || !ar || !a || !sourceUrl || !licenseUrl ||
+      sourceUrl !== out.sourcePage || !nonEmpty(h.rights_basis) ||
+      !/^[a-f0-9]{64}$/i.test(h.sha256 ?? '') || !/^[a-f0-9]{64}$/i.test(h.meta?.served_file_sha256 ?? '') ||
+      !nonEmpty(a.title) || !nonEmpty(a.author) || !nonEmpty(a.license) ||
+      !nonEmpty(a.changes?.en) || !nonEmpty(a.changes?.ar)) return null;
+    out.scope = 'global_illustrative'; out.fit = 'contain';
+    out.attribution = { title: a.title, author: a.author, sourceUrl, license: a.license, licenseUrl, changes: { en: a.changes.en, ar: a.changes.ar } };
+  }
+  return out;
 }
 
 /* P2 accepted price (RC2 accepted.price). Tier A = official Egypt OEM/importer source; Tier B = the same official EGP list
@@ -232,8 +254,10 @@ export function p2Content(e: Raw): P2Content | null {
     }
   }
   for (const w of (a.specs?.warranty_battery ?? []) as Raw[]) warranty.push({ kind: 'battery', fact: fact(w, e.brand) });
-  const gallery = ((a.gallery ?? []) as Raw[]).filter(g => typeof g.src === 'string' && /^\/media\/[\w./-]+\.(webp|png|jpe?g|avif)$/i.test(g.src) && !g.src.includes('..'))
-    .map(g => ({ src: g.src, width: Number(g.width) || null, height: Number(g.height) || null, credit: g.credit ? customerSource(String(g.credit)) : null, page: g.page ?? null }));
+  const gallery = ((a.gallery ?? []) as Raw[]).flatMap(g => {
+    const img = p2Hero({ hero_image: { ...g, source_url: g.source_url ?? g.page } });
+    return img ? [{ ...img, width: Number(g.width) || null, height: Number(g.height) || null, page: g.page ?? null }] : [];
+  });
   // Drive links point at the CarIndex working archive (not public); only official public URLs reach customers.
   const brochures = ((a.brochures ?? []) as Raw[]).filter(b => /^https:\/\//.test(b.url ?? '') && !/drive\.google\.com/.test(b.url))
     .map(b => ({ title: String(b.title ?? ''), url: b.url, issuer: String(b.issuer ?? ''),
@@ -398,7 +422,7 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       car.p1Id = e.p1_id;
       car.evidenceState = e.evidence_state;
       const hero = p2Hero(e as Raw);
-      if (hero) car.image = hero; // P2-accepted hero (catalogue serving release) takes precedence over the P5 media registry
+      if (hero) { car.image = hero; car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_HERO_IMAGE'); } // P2-accepted materialized hero
       const pp = p2Price(e as Raw);
       if (pp) {
         // P2-accepted price is canonical: it replaces the S6 view figure and clears price gaps that no longer apply.

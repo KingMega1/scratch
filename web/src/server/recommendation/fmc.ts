@@ -7,6 +7,7 @@ import { guardPower } from './power-guard';
 import { guardPowertrainLabel } from './powertrain-label-guard';
 import { createHash } from 'node:crypto';
 import verifiedPt from '@data/registry/verified-powertrains.json';
+import type { ResultPhoto } from '@/lib/vehicles/types';
 import type { PtIndex } from '@/lib/vehicles/verified-powertrain';
 import { BEV_PT, bevDataset, bevModelIds, engineBrief, isBevBrief } from '@/lib/recommendation/bev-dataset';
 import { bevCopy } from '@/lib/recommendation/bev-copy';
@@ -260,12 +261,13 @@ export function websiteLinks(r: any): Record<string, string | null> {
 
 /* P2-accepted, same-origin photo for each result car that has a website page (same audited mapping as websiteLinks).
    P1's own dataset photos (external, not P2-accepted) are never shown; the result object itself is untouched. */
-export function resultPhotos(website: Record<string, string | null>, locale: Locale): Record<string, { src: string; alt: string } | null> {
-  const V = vehicles(), out: Record<string, { src: string; alt: string } | null> = {};
+export function resultPhotos(website: Record<string, string | null>, locale: Locale): Record<string, ResultPhoto | null> {
+  const V = vehicles(), out: Record<string, ResultPhoto | null> = {};
   for (const [id, slug] of Object.entries(website)) {
     const car = slug ? V.get(slug) : undefined, img = car?.image;
     const alt = car ? (locale === 'ar' ? `${car.brand.ar ?? car.brand.en} ${car.model.ar ?? car.model.en}` : `${car.brand.en} ${car.model.en}`) : '';
-    out[id] = img && img.src.startsWith('/media/') ? { src: img.src, alt } : null;
+    out[id] = img && img.src.startsWith('/media/') ? { src: img.src, alt: img.alt?.[locale] ?? alt,
+      ...(img.fit ? { fit: img.fit } : {}), ...(img.scope ? { scope: img.scope, attribution: img.attribution } : {}) } : null;
   }
   return out;
 }

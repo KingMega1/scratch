@@ -6,7 +6,8 @@ import { dict } from '@/lib/i18n/dictionaries';
 import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
 import { bevView, brandSlug, vehicles } from '@/server/vehicles/read-model';
-import { PriceFrom, arModel, photoSrcSet } from '@/components/car';
+import { PriceFrom, arModel, carNameText, photoSrcSet } from '@/components/car';
+import { ImageSummary, imageAlt } from '@/components/ImageCredit';
 import { BrandGrid, BrandMark, brandName } from '@/components/brand';
 import type { Powertrain, PublicCar } from '@/lib/vehicles/types';
 
@@ -36,11 +37,12 @@ function ModelCard({ car, locale, withBrand }: { car: PublicCar; locale: Locale;
   return (
     <li>
       <Link prefetch={false} className={`mc${car.image ? ' has-photo' : ''}`} href={`/${locale}/cars/${car.id}`} data-model-id={car.id} data-price-state={car.priceFrom.state}>
-        {car.image ? <img className="mc-photo" src={car.image.src} srcSet={photoSrcSet(car.image.src)} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 46vw, 340px" alt="" loading="lazy" decoding="async" data-verified-photo="true" /> : null}
+        {car.image ? <img className="mc-photo" src={car.image.src} srcSet={photoSrcSet(car.image.src)} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 46vw, 340px" alt={imageAlt(car.image, locale, carNameText(car, locale))} data-image-fit={car.image.fit} loading="lazy" decoding="async" data-verified-photo="true" /> : null}
         <span className="mc-name">
           {withBrand ? <span className="mc-brand">{locale === 'ar' && !car.brand.ar ? <bdi>{brand}</bdi> : brand}</span> : null}
           {locale === 'ar' && !arModel(car) ? <bdi>{model}</bdi> : model}
         </span>
+        {car.image ? <ImageSummary image={car.image} locale={locale} /> : null}
         <span className="mc-price"><span className="mc-label">{t.catalog.price}</span>{car.priceFrom.state === 'unknown' ? <span className="price-na">{t.catalog.na}</span> : <PriceFrom car={car} locale={locale} />}</span>
         {specs ? <span className="mc-specs">{specs}</span> : null}
         {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="mc-specs" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}

@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { num } from '@/lib/format';
 import type { P2Content, P2Fact } from '@/lib/vehicles/types';
 import { photoSrcSet } from '@/components/car';
+import { ImageCredit, imageAlt } from '@/components/ImageCredit';
 
 /* P2-accepted customer content on the car page: specs, warranty, gallery, brochures.
    Everything shown is an accepted value with its scope (trim) and named source; unknown keys never reach the page. */
@@ -116,12 +117,13 @@ export function P2Gallery({ c, locale, name }: { c: P2Content; locale: Locale; n
   const item = (g: P2Content['gallery'][number], i: number) => (
     <li key={g.src}>
       <a href={g.src} target="_blank" rel="noopener noreferrer">
-        <img src={g.src} srcSet={photoSrcSet(g.src)} sizes="(max-width: 720px) 46vw, 300px" alt={`${name} — ${t.photo(i + 1)}`}
+        <img src={g.src} srcSet={photoSrcSet(g.src)} sizes="(max-width: 720px) 46vw, 300px" alt={imageAlt(g, locale, `${name} — ${t.photo(i + 1)}`)} data-image-fit={g.fit}
           width={g.width ?? undefined} height={g.height ?? undefined} loading="lazy" decoding="async" data-gallery-photo="true" />
       </a>
+      {g.scope ? <ImageCredit image={g} locale={locale} /> : null}
     </li>
   );
-  const credits = [...new Set(c.gallery.map(g => g.credit).filter(Boolean))];
+  const credits = [...new Set(c.gallery.filter(g => !g.scope).map(g => g.credit).filter(Boolean))];
   return (
     <section className="cd-section" aria-labelledby="gallery-h" data-p2-gallery={c.gallery.length}>
       <h2 id="gallery-h" className="h-section">{t.gH}</h2>

@@ -9,6 +9,7 @@ import { showDrafts } from '@/lib/deploy-env';
 import { vehicles } from '@/server/vehicles/read-model';
 import { content } from '@/server/cms/provider';
 import { CarCard, CarName, carNameText, photoSrcSet } from '@/components/car';
+import { imageAlt } from '@/components/ImageCredit';
 import { BrandMark, hasLogo, sortBrands } from '@/components/brand';
 
 type P = { params: Promise<{ locale: string }> };
@@ -42,7 +43,7 @@ export default async function Home({ params }: P) {
   // current window with real volume, an official (Tier A) MY2027/current list price and an accepted exact-model photo.
   // Upcoming models without a confirmed launch are never featured. Newest first registration first.
   const heroCars = FEATURED_LAUNCHES.map(id => V.get(id))
-    .filter((c): c is NonNullable<typeof c> => !!c?.image && c.priceFrom.state === 'checked' && c.priceFrom.isOfficial !== false);
+    .filter((c): c is NonNullable<typeof c> => !!c?.image && c.image.scope !== 'global_illustrative' && c.priceFrom.state === 'checked' && c.priceFrom.isOfficial !== false);
   const items = (await content().list({ includeDrafts: showDrafts() })).slice(0, 3);
 
   return (
@@ -62,7 +63,7 @@ export default async function Home({ params }: P) {
               {heroCars.map((c, i) => (
                 <li key={c.id}>
                   <Link prefetch={false} href={`/${locale}/cars/${c.id}`} data-hero-car={c.id}>
-                    <img src={c.image!.src} srcSet={photoSrcSet(c.image!.src)} sizes="(max-width: 720px) 45vw, 300px" alt={carNameText(c, locale)} width={640} height={400} fetchPriority={i === 0 ? 'high' : 'auto'} data-verified-photo="true" />
+                    <img src={c.image!.src} srcSet={photoSrcSet(c.image!.src)} sizes="(max-width: 720px) 45vw, 300px" alt={imageAlt(c.image!, locale, carNameText(c, locale))} data-image-fit={c.image!.fit} width={640} height={400} fetchPriority={i === 0 ? 'high' : 'auto'} data-verified-photo="true" />
                     <span><CarName car={c} locale={locale} /></span>
                   </Link>
                 </li>

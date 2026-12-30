@@ -7,6 +7,8 @@ import { pushFindMyCarComplete } from '@/lib/analytics/fmc-complete';
 import { dict } from '@/lib/i18n/dictionaries';
 import VerifyForm from '@/components/VerifyForm';
 import FmcNextSteps from '@/components/growth/FmcNextSteps';
+import { ImageCredit } from '@/components/ImageCredit';
+import type { ResultPhoto } from '@/lib/vehicles/types';
 
 /* Find My Car client. Every human-facing string inside the tool is P1 engine-owned copy delivered by the server
    (uiCopy / question descriptors / ci.reco.v1 {html,text}); this component adds layout and P5 site links only.
@@ -23,7 +25,7 @@ type View =
   | { view: 'q'; brief: any; asked: string[]; path: string; q: Q }
   | { view: 'summary'; brief: any; rows: { key: string; label: string; value: Frag }[] }
   | { view: 'edit'; brief: any; form: any }
-  | { view: 'result'; brief: any; result: any; website: Record<string, string | null>; photos?: Record<string, { src: string; alt: string } | null> };
+  | { view: 'result'; brief: any; result: any; website: Record<string, string | null>; photos?: Record<string, ResultPhoto | null> };
 type SiteCopy = { carPage: string; compareOnSite: string; loading: string; error: string; retry: string; notOnSite: string };
 
 // P1 fragments are rendered as delivered, except P1 dataset photos hosted off-site: they are not P2-accepted and the CSP blocks
@@ -259,7 +261,11 @@ function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, leadEmai
   onAdjust: (a: { kind: 'budget' | 'fix' | 'relax'; key?: string; to?: number; dir?: number }) => void }) {
   const r = v.result, W = v.website, PH = v.photos ?? {};
   // P2-accepted, same-origin photo for a result car (joined through the audited website mapping), else nothing.
-  const photo = (id: string) => PH[id] ? <img className="fmc-photo" src={PH[id]!.src} alt={PH[id]!.alt} width={640} height={400} loading="lazy" decoding="async" data-fmc-photo={id} /> : null;
+  const photo = (id: string) => {
+    const p = PH[id];
+    return p ? <><img className="fmc-photo" src={p.src} alt={p.alt} data-image-fit={p.fit} width={640} height={400} loading="lazy" decoding="async" data-fmc-photo={id} />
+      {p.scope ? <ImageCredit image={p} locale={locale === 'ar' ? 'ar' : 'en'} /> : null}</> : null;
+  };
   const [cmp, setCmp] = useState(false), [sheet, setSheet] = useState<string | null>(null), [toast, setToast] = useState(false);
   const cars: any[] = r.hero ? [r.hero, ...r.alternatives] : [];
   const onSite = cars.map(c => W[c.id]).filter((x): x is string => !!x);

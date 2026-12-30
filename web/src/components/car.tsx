@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { date, num, price } from '@/lib/format';
 import type { OfficialPrice, PriceState as PS, PublicCar } from '@/lib/vehicles/types';
+import { ImageSummary, imageAlt } from '@/components/ImageCredit';
 
 export const carHref = (locale: Locale, id: string) => `/${locale}/cars/${id}`;
 
@@ -46,7 +47,7 @@ export function CarMedia({ car, locale, eager = false, sizes = '(max-width: 720p
     );
   }
   return (
-    <img className="photo" src={car.image.src} srcSet={photoSrcSet(car.image.src)} sizes={sizes} alt={carNameText(car, locale)}
+    <img className="photo" src={car.image.src} srcSet={photoSrcSet(car.image.src)} sizes={sizes} alt={imageAlt(car.image, locale, carNameText(car, locale))} data-image-fit={car.image.fit}
       loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" data-verified-photo="true" />
   );
 }
@@ -86,6 +87,7 @@ export function CarCard({ car, locale, eager = false }: { car: PublicCar; locale
       <div className="cc-media"><CarMedia car={car} locale={locale} eager={eager} /></div>
       <div className="cc-body">
         <span className="cc-name"><CarName car={car} locale={locale} /></span>
+        {car.image ? <ImageSummary image={car.image} locale={locale} /> : null}
         {meta ? <span className="cc-meta">{meta}</span> : null}
         {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="cc-meta" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
         <span className="cc-price"><PriceFrom car={car} locale={locale} /></span>

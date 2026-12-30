@@ -7,6 +7,7 @@ import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
 import { vehicles } from '@/server/vehicles/read-model';
 import { CarMedia, CarName, OfficialFigure, PriceFrom, PriceState, carNameText } from '@/components/car';
+import { ImageCredit } from '@/components/ImageCredit';
 import TrackOnMount from '@/components/TrackOnMount';
 import type { PublicCar } from '@/lib/vehicles/types';
 
@@ -78,6 +79,7 @@ export default async function Compare({ params, searchParams }: P) {
             <thead><tr><td />{cars.map(x => (
               <th key={x.id} scope="col" className="cmp-car">
                 <CarMedia car={x} locale={locale} />
+                {x.image?.scope ? <ImageCredit image={x.image} locale={locale} /> : null}
                 <Link prefetch={false} href={`/${locale}/cars/${x.id}`}><CarName car={x} locale={locale} /></Link>
                 <div><Link prefetch={false} className="small" href={`/${locale}/compare?ids=${ids.filter(i => i !== x.id).join(',')}`}>{c.remove}</Link></div>
               </th>))}</tr></thead>

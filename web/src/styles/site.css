@@ -523,6 +523,14 @@ table.t th.t-num { text-align: end; }
 .gallery { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: auto; border-radius: var(--radius-card); background: var(--ci-color-fog); }
+/* Explicit P2 photo fit token applies across all car surfaces, not to arbitrary product images. */
+.cc-media img.photo[data-image-fit="contain"], .cd-media img.photo[data-image-fit="contain"],
+.cmp-car img[data-image-fit="contain"], .mc-photo[data-image-fit="contain"],
+.hero-cars img[data-image-fit="contain"], .fmc-photo[data-image-fit="contain"] { object-fit: contain; }
+.ci-photo-credit, .ci-photo-summary { display: block; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.ci-photo-credit { margin-block: 8px; }
+.ci-photo-credit a { text-decoration: underline; }
+.ci-photo-credit bdi, .ci-photo-summary bdi { unicode-bidi: isolate; }
 .gallery-more summary { cursor: pointer; font-weight: 600; margin-block: 12px; min-height: 44px; display: flex; align-items: center; }
 .warranty-list, .brochure-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 12px; }
 .brochure-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

@@ -1,0 +1,45 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,rmSync} from 'node:fs';
+import ts from 'typescript';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {createElement} from 'react';
+// Fixture-only contract tests (no canonical data, no accepted global image exists yet): projection -> PublicImage -> FMC photo -> credit markup.
+const tr=(s,jsx)=>ts.transpileModule(s,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:jsx?ts.JsxEmit.ReactJSX:undefined}}).outputText;
+const rm=readFileSync('src/server/vehicles/read-model.ts','utf8'),fmc=readFileSync('src/server/recommendation/fmc.ts','utf8');
+const p=rm.slice(rm.indexOf('const nonEmpty ='),rm.indexOf('/* P2 accepted price'));
+const c=rm.slice(rm.indexOf('export function customerSource'),rm.indexOf('\n}',rm.indexOf('export function customerSource'))+2);
+const f=fmc.slice(fmc.indexOf('export function resultPhotos'),fmc.indexOf('export function execute(',fmc.indexOf('export function resultPhotos')));
+const cars=new Map();
+const {p2Hero,resultPhotos}=new Function('vehicles',tr([c,p,f].join('\n').replaceAll('export function','function'))+';return {p2Hero,resultPhotos};')(()=>cars);
+const t={src:'/media/p2/models/chery-tiggo-7-pro/01.webp',source_url:'https://www.chery-eg.com/en/car/tiggo-7-pro',status:'ACCEPT',flags:[],credit:'Chery Egypt',meta:{alt_en:'Grey Chery',alt_ar:'شيري رمادية'}};
+const h={...t,src:'/media/p2/models/fixture.webp',source_url:'https://example.org/photo',scope:'global_illustrative',rights_basis:'COMMONS_LICENSED',sha256:'a'.repeat(64),meta:{...t.meta,served_file_sha256:'b'.repeat(64)},attribution:{title:'Photograph',author:'Author',source_url:'https://example.org/photo',license:'CC BY-SA 4.0',license_url:'https://creativecommons.org/licenses/by-sa/4.0/',changes:{en:'Resized only',ar:'تم تغيير الحجم فقط'}}};
+test('local Tiggo 7 Pro hero keeps contain, native alt, no illustrative scope',()=>{
+  const local=p2Hero({accepted:{hero_image:t}});
+  assert.equal(local.fit,'contain');assert.equal(local.scope,undefined);assert.equal(local.alt.ar,'شيري رمادية');assert.equal(local.alt.en,'Grey Chery');
+});
+test('global illustrative fixture: contain, bilingual alt and attribution reach FMC photos',()=>{
+  const image=p2Hero({accepted:{hero_image:h}});
+  assert.equal(image.scope,'global_illustrative');assert.equal(image.fit,'contain');
+  cars.set('fixture',{image,brand:{en:'Generic',ar:'عربي'},model:{en:'Model',ar:'موديل'}});
+  assert.equal(resultPhotos({a:'fixture'},'ar').a.alt,h.meta.alt_ar);assert.equal(resultPhotos({a:'fixture'},'en').a.alt,h.meta.alt_en);
+  assert.deepEqual(resultPhotos({a:'fixture'},'ar').a.attribution,image.attribution);assert.equal(resultPhotos({a:'fixture'},'en').a.fit,'contain');
+});
+test('unsafe or incomplete global rows fail closed; legacy shape unchanged',()=>{
+  for(const bad of [{...h,status:'HOLD'},{...h,flags:['X']},{...h,src:'/media/../s.webp'},{...h,rights_basis:null},{...h,sha256:'no'},{...h,meta:{...h.meta,alt_ar:''}},{...h,attribution:{...h.attribution,license_url:'javascript:alert(1)'}},{...h,attribution:{...h.attribution,changes:{en:'Resized'}}},{...h,attribution:null}])
+    assert.equal(p2Hero({accepted:{hero_image:bad}}),null);
+  assert.deepEqual(p2Hero({accepted:{hero_image:{src:'/media/models/kia-sportage.webp',credit:'Kia Egypt',source_url:'https://example.test/kia'}}}),{src:'/media/models/kia-sportage.webp',credit:'Kia Egypt',sourcePage:'https://example.test/kia',flags:[]});
+});
+test('ImageCredit renders AR and EN illustrative label with source/license links and changes',async()=>{
+  const tmp='tests/unit/.tmp-image-credit.mjs';
+  writeFileSync(tmp,tr(readFileSync('src/components/ImageCredit.tsx','utf8'),true));
+  try{
+    const {ImageCredit,ImageSummary}=await import('./.tmp-image-credit.mjs');
+    const a=p2Hero({accepted:{hero_image:h}});
+    const en=renderToStaticMarkup(createElement(ImageCredit,{image:a,locale:'en'})),ar=renderToStaticMarkup(createElement(ImageCredit,{image:a,locale:'ar'}));
+    assert.match(en,/Illustrative model photo/);assert.match(en,/href="https:\/\/example.org\/photo"/);assert.match(en,/href="https:\/\/creativecommons.org\/licenses\/by-sa\/4.0\/"/);assert.match(en,/Resized only/);
+    assert.match(ar,/صورة توضيحية للموديل/);assert.match(ar,/تم تغيير الحجم فقط/);assert.match(ar,/CC BY-SA 4.0/);
+    const sum=renderToStaticMarkup(createElement(ImageSummary,{image:a,locale:'ar'}));assert.doesNotMatch(sum,/<a /);assert.match(sum,/صورة توضيحية/);
+    assert.equal(renderToStaticMarkup(createElement(ImageSummary,{image:p2Hero({accepted:{hero_image:t}}),locale:'en'})),'');
+  } finally { rmSync(tmp,{force:true}); }
+});
