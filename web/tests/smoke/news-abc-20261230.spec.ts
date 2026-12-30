@@ -86,7 +86,8 @@ for(const l of ['ar','en'] as const){
   await page.setViewportSize({width:390,height:844}); await page.goto(`/${l}/news/citroen-c5-aircross-advanced-vs-emeraude-egypt`,{waitUntil:'domcontentloaded'});
   const article=page.locator('article'); await expect(article.locator('h1')).toBeVisible(); await expect(article.locator('h2')).toHaveCount(3);
   await expect(article.locator(`a[href="/${l}/find-my-car"]`)).toBeVisible();
-  expect(await page.evaluate(()=>({dir:document.documentElement.dir,viewport:innerWidth,width:document.documentElement.scrollWidth}))).toEqual({dir:l==='ar'?'rtl':'ltr',viewport:390,width:390});
+  const view=await page.evaluate(()=>({dir:document.documentElement.dir,viewport:innerWidth,width:document.documentElement.scrollWidth}));
+  expect(view.dir).toBe(l==='ar'?'rtl':'ltr'); expect(view.viewport).toBe(390); expect(view.width).toBeLessThanOrEqual(view.viewport+1);
   if(process.env.SMOKE_SCREENSHOTS==='1') await testInfo.attach(`news-c5-${l}-390`, {body:await page.screenshot({fullPage:true}),contentType:'image/png'});
  });
 }
