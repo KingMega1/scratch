@@ -25,10 +25,11 @@ for (const [key, a] of Object.entries(ART)) for (const l of ['ar', 'en'] as cons
       expect(html).toMatch(/<meta property="og:type" content="article"/);
       expect(html).toContain(`<h1 class="h-page">${a.h1[l]}`.replace(/&/g, '&amp;'));
     });
-    test('Article + BreadcrumbList JSON-LD, no offers/price, no image', async ({ request }) => {
+    test('Article + BreadcrumbList JSON-LD only when published, no offers/price, no image', async ({ request }) => {
       const html = await (await request.get(`/${l}/news/${a.slug}`)).text();
       const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
       const art = lds.find(x => x['@type'] === a.type), bc = lds.find(x => x['@type'] === 'BreadcrumbList');
+      if (key !== 'A') { expect(art).toBeUndefined(); expect(bc).toBeUndefined(); return; }
       expect(art, 'Article JSON-LD').toBeTruthy(); expect(bc, 'BreadcrumbList JSON-LD').toBeTruthy();
       expect(art.inLanguage).toBe(l); expect(art.datePublished).toBe('2026-12-30'); expect(art.dateModified).toBe('2026-12-30');
       expect(art.publisher.name).toBe('CarIndexed'); expect(art.author.name).toBe('CarIndexed');
@@ -49,12 +50,15 @@ for (const [key, a] of Object.entries(ART)) for (const l of ['ar', 'en'] as cons
       expect(hrefs.has(`/${l}/find-my-car`)).toBe(true);
       expect(hrefs.has(key === 'C' ? `/${l}/methodology` : `/${l}/compare`)).toBe(true);
       for (const h of hrefs) if (h.startsWith(`/${l}`)) expect((await request.get(h)).status(), h).toBe(200);
-      expect(html).toContain('<ul>');
+      expect(html).toContain('<table');
+      expect(html).toContain('<caption');
+      expect(html).toContain('scope="col"');
+      expect(html).toContain('scope="row"');
     });
   });
 }
 
-test('A/B/C listed in News & Guides and sitemap in both locales; type filters list guides and insight', async ({ request }) => {
+test('A listed in sitemap; B/C visible as preview drafts only, type filters preserve all types', async ({ request }) => {
   for (const l of ['ar', 'en']) {
     const all = await (await request.get(`/${l}/news`)).text();
     for (const a of Object.values(ART)) expect(all).toContain(`/${l}/news/${a.slug}`);
@@ -62,5 +66,16 @@ test('A/B/C listed in News & Guides and sitemap in both locales; type filters li
     expect(await (await request.get(`/${l}/news?type=insight`)).text()).toContain(`/${l}/news/${ART.C.slug}`);
   }
   const sm = await (await request.get('/sitemap.xml')).text();
-  for (const a of Object.values(ART)) for (const l of ['ar', 'en']) expect(sm).toContain(`/${l}/news/${a.slug}`);
+  for (const l of ['ar', 'en']) { expect(sm).toContain(`/${l}/news/${ART.A.slug}`); expect(sm).not.toContain(`/${l}/news/${ART.B.slug}`); expect(sm).not.toContain(`/${l}/news/${ART.C.slug}`); }
 });
+
+for(const l of ['ar','en'] as const)for(const [key,a] of Object.entries(ART)){
+ test(`390px ${key}/${l}: semantic structured table, all rows visible through local scroll without page overflow`,async({page})=>{
+  await page.setViewportSize({width:390,height:844}); await page.goto(`/${l}/news/${a.slug}`,{waitUntil:'domcontentloaded'});
+  const table=page.locator('article table'); await expect(table).toHaveCount(1); await expect(table.locator('tbody tr')).toHaveCount(key==='A'?6:key==='B'?5:10);
+  await expect(table.locator('caption')).toBeVisible();const region=page.locator('article [role="region"]').filter({has:table}); await expect(region).toHaveAttribute('tabindex','0');
+  const metrics=await region.evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,viewport:innerWidth,pageWidth:document.documentElement.scrollWidth}));
+  expect(metrics.pageWidth).toBeLessThanOrEqual(metrics.viewport+1);expect(metrics.client).toBeLessThanOrEqual(metrics.viewport);expect(metrics.client).toBeGreaterThan(200);
+  if(key==='A')expect(metrics.scroll).toBeGreaterThan(metrics.client);
+ });
+}
