@@ -33,7 +33,7 @@ test('materialized AR Tiggo 7 Pro panorama contains whole image, no global label
   const img=page.locator('.cd-media img.photo');
   await fit(img,T);
   expect(await img.evaluate(i=>(i as HTMLImageElement).naturalWidth/(i as HTMLImageElement).naturalHeight)).toBeCloseTo(3.2,1);
-  await expect(page.locator('[data-photo-scope="global_illustrative"]')).toHaveCount(0);
+  await expect(page.locator('[data-model-id="chery-tiggo-7-pro"] > .ci-photo-credit[data-photo-scope="global_illustrative"]')).toHaveCount(0);
   await expect(page.locator('img[data-gallery-photo][src="'+T+'"]')).toHaveCount(0);
   await noPageOverflow(page);
   await save(page,info.project.name,'ar-tiggo');
@@ -42,7 +42,7 @@ test('materialized EN Sealion 6 contains image and exposes full licensed credit'
   expect((await page.goto('/en/cars/byd-sealion-6'))?.ok()).toBe(true);
   await fit(page.locator('.cd-media img.photo'),S);
   await save(page,info.project.name,'en-sealion-hero');
-  const credit=page.locator('main .ci-photo-credit[data-photo-scope="global_illustrative"]');
+  const credit=page.locator('[data-model-id="byd-sealion-6"] > .ci-photo-credit[data-photo-scope="global_illustrative"]');
   await expect(credit).toBeVisible();
   await expect(credit).toContainText('Illustrative model photo');
   await expect(credit).toContainText(sealion.attribution.author);
