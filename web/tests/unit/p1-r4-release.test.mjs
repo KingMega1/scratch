@@ -21,7 +21,7 @@ test('R5 accepted release matches all required release bytes and versions; P5 se
  assert.equal(T.TRANSPORT_VERSION,'T1.2-2026-11-03');assert.equal(T.ENGINE_VERSION,rec.engine_version);assert.equal(ds.sha256,rec.dataset.content_sha256);
  assert.equal(rec.p2_input.commit,'723748dfd32a7b88ef56b3bc55893fdd19ed7a0c');
  const source=fs.readFileSync('src/server/p1/release.ts','utf8');
- assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R5'/); assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R6'/); assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R8'/);assert.match(source,/\? ACCEPTED_R5 : ACCEPTED_R8;/);
+ assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R5'/); assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R6'/); assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R8'/);assert.match(source,/record: 'P1-RELEASE-U12-CEO3-R8-CORR1'/);assert.match(source,/\? ACCEPTED_R5 : ACCEPTED_R8_CORR1;/);
 });
 for(const suite of ['ceo_failures','buyer_scenarios','named_cars']) test('R5 independent '+suite,()=>{
  const r=spawnSync(process.execPath,[path.join(root,'buyer-decision/tests/'+suite+'.test.js'),path.join(root,rec.dataset.path)],{encoding:'utf8'});
