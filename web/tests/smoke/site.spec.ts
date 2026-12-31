@@ -6,9 +6,9 @@ async function shot(page: Page, name: string, testInfo: { project: { name: strin
   if (SHOTS) await page.screenshot({ path: `test-results/screens/${testInfo.project.name}-${name}.png`, fullPage: false });
 }
 
-// Every build binds the accepted P1 R5 + P2 723748d (8 Nov). Live production stays on the R4 deployment until a production GO.
-const P1B = { release: 'P1-RELEASE-U12-CEO3-R8', engine: 'E6.2-2026-12-29', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R8-2026-12-29',
-  p3: null, transport_commit: null } as const; // R8 candidate record (29 Dec): no transport commit / P3 artifact pinned
+// The isolated CORR1 build binds the exact new P1 record on unchanged P2 7a9eb01; production deployment remains separately gated.
+const P1B = { release: 'P1-RELEASE-U12-CEO3-R8-CORR1', engine: 'E6.2-2026-12-29', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R8-CORR1-2026-12-31',
+  p3: null, transport_commit: null } as const; // CORR1 candidate record (31 Dec): no transport commit / P3 artifact pinned
 
 test.describe('locale + direction', () => {
   test('no preview banner; one discreet Beta badge beside the logo (CEO 4 Nov) on Arabic and English pages', async ({ page }) => {
