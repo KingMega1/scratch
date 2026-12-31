@@ -15,15 +15,15 @@ const require = createRequire(import.meta.url);
 // which one from /api/health and compares the website against that exact vendored release.
 const H0 = await (await fetch(`${BASE}/api/health`, { headers: HEADERS })).json();
 const BOUND_RECORD = H0.recommendation.release;
-const R5 = /^P1-RELEASE-U12-CEO3-R(?:[5678]|8-CORR1)$/.test(BOUND_RECORD); // accepted-style binding (R5, R6 or R8)
-const R6 = /^P1-RELEASE-U12-CEO3-R(?:[678]|8-CORR1)$/.test(BOUND_RECORD); // candidate-style binding without transport commit / P3 artifact (R6, R8)
+const R5 = /^P1-RELEASE-U12-CEO3-R(?:[5678]|8-CORR[12])$/.test(BOUND_RECORD); // accepted-style binding (R5, R6 or R8)
+const R6 = /^P1-RELEASE-U12-CEO3-R(?:[678]|8-CORR[12])$/.test(BOUND_RECORD); // candidate-style binding without transport commit / P3 artifact (R6, R8)
 const RDIR = BOUND_RECORD.replace('P1-RELEASE-','');
 assert.ok(R5 || BOUND_RECORD === 'P1-RELEASE-T1', `unexpected binding ${BOUND_RECORD}`);
 const ROOT = R6 ? `../../p1-accepted/${RDIR}/` : R5 ? '../../p1-accepted/U12-CEO3-R5/' : '../../p1-release/';
 const T = require(`${ROOT}buyer-decision/transport/reco.js`);
 const record = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/release/${BOUND_RECORD}.json`, import.meta.url)));
 const schema = JSON.parse(fs.readFileSync(new URL(`${ROOT}buyer-decision/transport/ci.reco.v1.schema.json`, import.meta.url)));
-const EXPECT = R6 ? { universe: RDIR === 'U12-CEO3-R8-CORR1' ? 'U12-CEO3-R8-CORR1-2026-12-31' : `${RDIR}-2026-12-29`, p3: null, commit: null }
+const EXPECT = R6 ? { universe: RDIR.includes('CORR') ? `${RDIR}-2026-12-31` : `${RDIR}-2026-12-29`, p3: null, commit: null }
                   : R5 ? { universe: 'U12-CEO3-R5-2026-11-08', p3: 'R5-ACCEPTED-2026-11-08', commit: record.source_commit }
                   : { universe: 'U11-2026-09-26', p3: '1791369522-eecc', commit: record.transport_commit };
 const corpus = JSON.parse(fs.readFileSync(new URL('../fixtures/p1-release/corpus.json', import.meta.url)));
@@ -261,8 +261,25 @@ test('D1: DFSK E5, DFSK E5 Plus and AVATR 07 are labelled REEV (EN and AR) and n
 });
 
 // Exact user-reproduced family petrol SUV share token, captured on unchanged R8 production.
-test('R8-CORR1: previous stale Outlander recommendation is absent in both locales, approved territory stays unchanged', async () => {
-  assert.equal(BOUND_RECORD, 'P1-RELEASE-U12-CEO3-R8-CORR1');
+test('R8-CORR2: previous stale Outlander recommendation is absent in both locales, approved territory stays unchanged', async () => {
+  assert.equal(BOUND_RECORD, 'P1-RELEASE-U12-CEO3-R8-CORR2');
   const token='eyJzaXplUHJlZiI6Im1lZGl1bSIsImJ1ZGdldCI6MTgwMDAwMCwiYnVkZ2V0TW9kZSI6ImFyb3VuZCIsImJvZHkiOlsic3V2Il0sInB0IjoicGV0cm9sIiwiY2hpbmVzZSI6InByZWZlcl9ub3QiLCJwcmlvcml0aWVzIjpbInNwYWNlIl0sImNoZWNrcyI6WyJ3YXJyYW50eSIsImFmdGVyc2FsZXMiXX0';
-  for(const locale of ['en','ar']){ const j=await api({op:'shared',locale,r:token}); assert.equal(j.result.dataset.sha256,'cf78ff20d125bbca315525fad3c2a73ea1d188f8608dc5a3d0711d89fbcace72'); assert.equal(j.result.budget.ceiling,1980000); assert.deepEqual(carIds(j.result),['chevrolet/captiva','kia/seltos','renault/austral']); }
+  for(const locale of ['en','ar']){ const j=await api({op:'shared',locale,r:token}); assert.equal(j.result.dataset.sha256,'99ee6b84eec8b7f90c3819ef45f710dfba1695d395e5a205d10e44e65211bc7b'); assert.equal(j.result.budget.ceiling,1980000); assert.deepEqual(carIds(j.result),['chevrolet/captiva','kia/seltos','renault/austral']); }
+});
+
+test('CORR2 explicit pickup and SUV+Pickup guided answers, edit and shared links preserve scope; default is passenger only', async()=>{
+ for(const locale of ['en','ar']){
+  const base={budget:1800000,budgetMode:'around',sizePref:'medium',pt:'petrol',chinese:'prefer_not',priorities:['space'],checks:['warranty','aftersales']};
+  const reply=async value=>api({op:'answer',locale,brief:base,asked:['budget'],path:'guided',q:'body',value});
+  for(const [value,body] of [['pickup',['pickup']],['suv_pickup',['suv','pickup']]]){
+   const v=await reply(value);assert.deepEqual(v.brief.body,body);assert.equal(v.brief.bodyImplied,false);assert.equal(v.brief.bodyAny,false);
+  }
+  const b={...base,body:['pickup'],bodyImplied:false,bodyAny:false};
+  const pick=await api({op:'execute',locale,brief:b});assert.equal(pick.result.mode,'no_match');assert.deepEqual(carIds(pick.result),[]);assert.match(JSON.stringify(pick.result.no_match),locale==='ar'?/لسه مفيش أسعار بيك أب مؤكدة/:/Pickup prices are not confirmed yet/);
+  const shared=await api({op:'shared',locale,r:pick.result.share.r});assert.equal(shared.result.mode,'no_match');assert.deepEqual(shared.brief.body,['pickup']);
+  const mixed=await api({op:'execute',locale,brief:{...base,body:['suv','pickup'],bodyImplied:false,bodyAny:false}});
+  const passenger=await api({op:'execute',locale,brief:{...base,body:['suv']}});assert.deepEqual(carIds(mixed.result),carIds(passenger.result));
+  const form=await api({op:'edit_form',locale,brief:{...base,body:['suv','pickup'],bodyImplied:false,bodyAny:false}});
+  const g=form.groups.find(x=>x.key==='body');assert.ok(g.options.some(x=>x.v==='pickup'));assert.ok(!g.options.some(x=>x.v==='suv_pickup'));assert.deepEqual(g.sel,['suv','pickup']);
+ }
 });

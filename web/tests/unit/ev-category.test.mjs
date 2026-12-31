@@ -142,9 +142,9 @@ test('model-only fallback is fail-closed: no exact CONFIRMED_BEV record = not ad
   // a model-only model with ev identity, a "Electric/e-tron/EV" name and a price elsewhere is still not BEV without the record
   assert.equal(classifyTrim({ ...base }, { label: 'EV' }).bev, false);
 });
-test('evidence file audit: 50 model-only inputs, 32 CONFIRMED_BEV / 12 NEEDS_EVIDENCE / 6 CONFLICT; the index embeds the file exactly', () => {
+test('evidence file audit: 51 model-only inputs, 33 CONFIRMED_BEV / 12 NEEDS_EVIDENCE / 6 CONFLICT; the index embeds the file exactly', () => {
   const ms = Object.values(evFile.models), by = s => ms.filter(x => x.status === s).length;
-  assert.equal(ms.length, 50); assert.equal(by('CONFIRMED_BEV'), 32); assert.equal(by('NEEDS_EVIDENCE'), 12); assert.equal(by('CONFLICT'), 6);
+  assert.equal(ms.length, 51); assert.equal(by('CONFIRMED_BEV'), 33); assert.equal(evFile.models['riddara/rd6'].status,'CONFIRMED_BEV'); assert.equal(by('NEEDS_EVIDENCE'), 12); assert.equal(by('CONFLICT'), 6);
   for (const [id, e] of Object.entries(evFile.models)) {
     assert.ok(idx[id] && idx[id].trims.length === 0, `${id} is a model-only index entry`);
     assert.deepEqual(idx[id].bevEvidence, { status: e.status, urls: e.evidence.map(x => x.url) }, id);
@@ -153,8 +153,8 @@ test('evidence file audit: 50 model-only inputs, 32 CONFIRMED_BEV / 12 NEEDS_EVI
   }
   // every model-only model that is admitted has a CONFIRMED_BEV record; none is admitted without one
   for (const [id, m] of modelOnly) if (classifyTrim(m, { label: '' }).bev) assert.equal(evFile.models[id]?.status, 'CONFIRMED_BEV', id);
-  assert.equal(modelOnly.filter(([, m]) => classifyTrim(m, { label: '' }).bev).length, 32);
-  assert.equal(doc.website_category.models_in_category, 84); assert.equal(doc.website_category.by_model_only_no_versions, 32);
+  assert.equal(modelOnly.filter(([, m]) => classifyTrim(m, { label: '' }).bev).length, 33);
+  assert.equal(doc.website_category.models_in_category, 85); assert.equal(doc.website_category.by_model_only_no_versions, 33);
   assert.equal(doc.source.evidence_sha256, createHash('sha256').update(fs.readFileSync(new URL('../../data/registry/bev-model-evidence.json', import.meta.url))).digest('hex'), 'index is built from the committed evidence file');
 });
 

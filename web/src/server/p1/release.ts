@@ -83,14 +83,27 @@ export const ACCEPTED_R8_CORR1 = {
   dataset_content_sha256: 'cf78ff20d125bbca315525fad3c2a73ea1d188f8608dc5a3d0711d89fbcace72',
 } as const;
 export const ACCEPTED_R8_CORR1_ROOT = 'p1-accepted/U12-CEO3-R8-CORR1';
-export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6 | typeof ACCEPTED_R8 | typeof ACCEPTED_R8_CORR1;
+/* Exact independently reviewed local CORR2 candidate; remote release approval remains separate. */
+export const ACCEPTED_R8_CORR2 = {
+  ...ACCEPTED_R8_CORR1,
+  record: 'P1-RELEASE-U12-CEO3-R8-CORR2',
+  record_sha256: '8cceb955d0f269ea2b111c9fd0226431e3d063703b02e9b5190d8e6b6addea3e',
+  engine_version: 'E6.3-2026-12-31',
+  universe_version: 'U12-CEO3-R8-CORR2-2026-12-31',
+  dataset_id: 'U12-CEO3-R8-CORR2-2026-12-31/recommendation_view',
+  dataset_content_sha256: '99ee6b84eec8b7f90c3819ef45f710dfba1695d395e5a205d10e44e65211bc7b',
+  p2_revision: 'be08d092efe2',
+  p2_serving_sha256: 'c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d',
+} as const;
+export const ACCEPTED_R8_CORR2_ROOT = 'p1-accepted/U12-CEO3-R8-CORR2';
+export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6 | typeof ACCEPTED_R8 | typeof ACCEPTED_R8_CORR1 | typeof ACCEPTED_R8_CORR2;
 export const r5Enabled = () => true;
-/* The selected binding is R8-CORR1. The ONLY alternative is the isolated R5 compatibility fixture used by CI (fmc.r4 + r4-browser): it needs the explicit
-   marker below AND a non-production deploy env, and is ignored (R8-CORR1 stays bound) in production. It still verifies the real R5 bytes and record and
+/* The selected binding is R8-CORR2. The ONLY alternative is the isolated R5 compatibility fixture used by CI (fmc.r4 + r4-browser): it needs the explicit
+   marker below AND a non-production deploy env, and is ignored (R8-CORR2 stays bound) in production. It still verifies the real R5 bytes and record and
    never relaxes a check. */
 export const R5_FIXTURE_MARKER = 'ci-r5-compat-fixture';
 export const selectedBinding = (): Binding =>
-  process.env.P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process.env.VERCEL_ENV !== 'production' && process.env.CI_ENV !== 'production' ? ACCEPTED_R5 : ACCEPTED_R8_CORR1;
+  process.env.P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process.env.VERCEL_ENV !== 'production' && process.env.CI_ENV !== 'production' ? ACCEPTED_R5 : ACCEPTED_R8_CORR2;
 
 const RUNTIME_FILES = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'p5_contract', 'dataset_manifest', 'dataset_view'];
 const RUNTIME_FILES_R6 = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'dataset_manifest', 'dataset_view'];
@@ -115,7 +128,7 @@ export type ReleaseState =
   | { ok: true; T: Transport; ds: Dataset; checks: string[] }
   | { ok: false; error: string; checks: string[] };
 
-export const releaseRoot = () => path.join(process.cwd(), selectedBinding() === ACCEPTED_R5 ? ACCEPTED_R5_ROOT : ACCEPTED_R8_CORR1_ROOT);
+export const releaseRoot = () => path.join(process.cwd(), selectedBinding() === ACCEPTED_R5 ? ACCEPTED_R5_ROOT : ACCEPTED_R8_CORR2_ROOT);
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 declare const __non_webpack_require__: NodeRequire | undefined;
 // Load the vendored CommonJS at runtime from disk (not bundled), so the bytes executed are the bytes hash-checked.
@@ -123,7 +136,7 @@ const nodeRequire: NodeRequire = typeof __non_webpack_require__ === 'function' ?
 
 // `binding` is explicit only in tests (T1 tamper suite); the runtime always verifies the selected binding.
 export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequire, binding: Binding = selectedBinding()): ReleaseState {
-  const r6 = binding === ACCEPTED_R6, r8 = binding === ACCEPTED_R8, corr1 = binding === ACCEPTED_R8_CORR1, noTc = r6 || r8 || corr1, candidate = binding === ACCEPTED_R5 || noTc;
+  const r6 = binding === ACCEPTED_R6, r8 = binding === ACCEPTED_R8, corr1 = binding === ACCEPTED_R8_CORR1, corr2 = binding === ACCEPTED_R8_CORR2, noTc = r6 || r8 || corr1 || corr2, candidate = binding === ACCEPTED_R5 || noTc;
   const checks: string[] = [];
   const fail = (error: string): ReleaseState => ({ ok: false, error, checks });
   try {
@@ -142,6 +155,9 @@ export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequi
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8.p2_serving_sha256)) return fail('R8 record is not the bound release on the bound P2 input');
     if (corr1 && (rec.status !== ACCEPTED_R8_CORR1.record_status || rec.p2_input?.commit !== ACCEPTED_R8_CORR1.p2_commit ||
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8_CORR1.p2_serving_sha256)) return fail('R8-CORR1 record is not the bound release on the bound P2 input');
+    if (corr2 && (rec.status !== ACCEPTED_R8_CORR2.record_status || rec.p2_input?.commit !== ACCEPTED_R8_CORR2.p2_commit ||
+        rec.p2_input?.revision !== ACCEPTED_R8_CORR2.p2_revision ||
+        rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8_CORR2.p2_serving_sha256)) return fail('R8-CORR2 record is not the bound release on the bound P2 input');
     checks.push(`record ${rec.record} sha256 ok`);
     const runtimeFiles = noTc ? RUNTIME_FILES_R6 : RUNTIME_FILES;
     for (const k of runtimeFiles) {
@@ -163,4 +179,14 @@ export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequi
 }
 
 let state: ReleaseState | null = null;
-export const release = () => (state ??= verifyRelease());
+export const release = () => {
+  if (state) return state;
+  const binding = selectedBinding();
+  if (binding !== ACCEPTED_R5) {
+    try {
+      const actual = sha(readFileSync(path.join(process.cwd(), 'data/registry/catalogue-serving.release.json')));
+      if (!('p2_serving_sha256' in binding) || actual !== binding.p2_serving_sha256) return state = { ok: false, error: 'Selected P1 release does not match deployed P2 serving bytes', checks: [] };
+    } catch { return state = { ok: false, error: 'P2 serving bytes unavailable', checks: [] }; }
+  }
+  return state = verifyRelease();
+};

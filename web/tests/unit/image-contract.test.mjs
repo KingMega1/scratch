@@ -46,7 +46,8 @@ test('ImageCredit renders AR and EN illustrative label with source/license links
 });
 
 test('real display overlay: pinned serving bytes, exact identities, no duplicate media, 39 materialized files',()=>{
-  const baseBytes=readFileSync('data/registry/catalogue-serving.release.json');
+  const baseBytes=readFileSync('tests/fixtures/p2-pinned/7a9eb01/catalogue-serving.release.json');
+  const active=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8')); const now=new Map([...active.entries,...active.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null}))].map(e=>[e.site_slug,e]));
   const blob=createHash('sha1').update(Buffer.concat([Buffer.from('blob '+baseBytes.length+'\0'),baseBytes])).digest('hex');
   const reg=JSON.parse(baseBytes), overlay=JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8'));
   assert.equal(blob,overlay.pinned_serving_blob);
@@ -63,7 +64,7 @@ test('real display overlay: pinned serving bytes, exact identities, no duplicate
   for(const row of overlay.entries){
     const orig=map.get(row.site_slug);
     assert.ok(orig,row.site_slug);assert.equal(orig.accepted.hero_image,null,row.site_slug);
-    assert.equal(displayImageRow(orig),row);
+    assert.equal(displayImageRow(orig),row);assert.equal(displayImageRow(now.get(row.site_slug)),row,'overlay identity and original media still match exact new serving rows');
     assert.equal(displayImageRow({...orig,p1_id:'wrong/identity'}),null);
     const image=p2Hero({hero_image:row.hero});
     assert.ok(image,row.site_slug);assert.equal(image.fit,'contain');

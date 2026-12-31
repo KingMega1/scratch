@@ -143,7 +143,7 @@ export function answer(briefIn: unknown, askedIn: unknown, path: string, q: stri
   const v = String(value);
   if (!D.o || !(v in D.o)) throw new FmcError('invalid_answer');
   const patch = ({ // app.js renderQ option patch table, verbatim
-    body: v === 'any' ? { body: null, bodyAny: true } : { body: [v], bodyAny: false },
+    body: v === 'any' ? { body: null, bodyAny: true, bodyImplied: false } : { body: v === 'suv_pickup' ? ['suv', 'pickup'] : [v], bodyAny: false, bodyImplied: false },
     seats: { seats: v === 'seven' ? 7 : 5 },
     drive: { drive4: v === 'yes' },
     attraction: v === 'design' ? { attraction: v, checks: [...new Set([...(brief.checks || []), 'design'])] } : { attraction: v },
@@ -166,7 +166,7 @@ export function editForm(briefIn: unknown, locale: Locale) {
   return {
     budget: { value: b.budget || 1500000, mode: b.budgetMode === 'max' ? 'max' : 'around', stretch: !!b.stretch },
     groups: [
-      { key: 'body', label: s.s_rows.body, multi: true, options: o('body'), sel: b.body && b.body.length ? b.body : ['any'] },
+      { key: 'body', label: s.s_rows.body, multi: true, options: o('body').filter(x => x.v !== 'suv_pickup'), sel: b.body && b.body.length ? b.body : ['any'] },
       { key: 'seats', label: s.s_rows.seats, multi: false, options: [{ v: '5', t: s.s_seats[5] }, { v: '7', t: s.s_seats[7] }], sel: [String(b.seats || '')] },
       { key: 'size', label: s.s_rows.size, multi: false, options: o('size'), sel: [b.sizePref || ''] },
       { key: 'pt', label: s.s_rows.pt, multi: false, options: o('pt'), sel: [b.pt || ''] },
@@ -351,7 +351,7 @@ export function adjust(briefIn: unknown, action: { kind: string; key?: string; t
 /* ---------- engine-owned UI copy for the client (strings only; functions evaluated here) ---------- */
 export function uiCopy(locale: Locale) {
   const s = S(locale), P = presenter(locale);
-  const onSale = bound().ds.U.models.filter((m: any) => m.u).length;
+  const onSale = bound().ds.U.models.filter((m: any) => m.u && m.body !== 'pickup').length;
   const SLOT = '\u0000';
   const split = (f: (x: string) => string) => f(SLOT).split(SLOT);
   return {

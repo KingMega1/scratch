@@ -170,8 +170,11 @@ function p2Official(price: number, issuer: string, evidence: string, asOf: strin
 export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: PublicTrim[]; otherCohorts: PublicCar['otherCohorts']; modelPrice: PublicCar['modelPrice']; asOf: string } | null {
   const p = e?.accepted?.price;
   if (!p || typeof p.price_from !== 'number' || p.price_from <= 0) return null;
+  const publishedReference = (t: Raw) => (e.identity === 'mitsubishi/outlander-sport' || e.p1_id === 'mitsubishi/outlander-sport') &&
+    (e.canonical_id ?? e.p2_model_id) === 'm_000394' && t.model_year === 2027 && t.tier === 'B' &&
+    t.date_basis === 'OBSERVED' && t.as_of === '2026-12-31' && t.effective_date == null;
   const toTrim = (t: Raw): PublicTrim => ({ key: `${t.model_year ?? ''}-${t.label}`, label: String(t.label), modelYear: t.model_year ?? null,
-    official: p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), market: null });
+    official: { ...p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), ...(publishedReference(t) ? { publishedReference: true } : {}) }, market: null });
   const all: PublicTrim[] = (p.trims ?? []).filter((t: Raw) => typeof t.price_egp === 'number').map(toTrim);
   const years = [...new Set(all.map(t => t.modelYear))].sort((a, b) => (b ?? 0) - (a ?? 0));
   const latest = p.model_year ?? years[0] ?? null;
@@ -180,7 +183,7 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
   const fromOfficial = atFrom.length ? atFrom.some(t => t.official.isOfficial) : isOfficialTier(p.tier, e.brand);
   return {
     priceFrom: { state: 'checked', value: p.price_from, min: null, max: null, sortValue: p.price_from, modelYear: p.model_year ?? null,
-      isOfficial: fromOfficial },
+      isOfficial: fromOfficial, ...(all.some(t => t.modelYear === latest && t.official.value === p.price_from && t.official.publishedReference) ? { publishedReference: true } : {}) },
     trims: all.filter(t => t.modelYear === latest).sort(trimSort),
     otherCohorts: years.filter(y => y !== latest).map(y => ({ modelYear: y, trims: all.filter(t => t.modelYear === y).sort(trimSort) })),
     modelPrice: all.length ? null : p2Official(p.price_from, p.issuer, p.evidence_url, p.as_of, p.effective_date ?? null, p.date_basis, e.brand, p.tier),
@@ -192,8 +195,8 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
 export const P2_SPEC_KEYS = ['power_hp', 'system_power_hp', 'system_power_kw', 'motor_power_hp', 'motor_power_kw', 'torque_nm', 'system_torque_nm', 'motor_torque_nm',
   'engine', 'engine_cc', 'engine_l', 'cylinders', 'transmission', 'drive', 'accel_0_100_s', 'top_speed_kmh', 'fuel_consumption_l100',
   'battery_kwh', 'ev_range_km', 'total_range_km', 'energy_consumption_kwh100', 'max_ac_kw', 'max_dc_kw',
-  'length_mm', 'width_mm', 'height_mm', 'wheelbase_mm', 'ground_clearance_mm', 'kerb_weight_kg', 'seats', 'boot_l', 'boot_max_l', 'fuel_tank_l', 'wheels_in', 'airbags'] as const;
-const firstUrl = (s: string) => (s || '').split('|').map(x => x.trim()).find(x => /^https?:\/\//.test(x)) ?? null;
+  'length_mm', 'width_mm', 'height_mm', 'wheelbase_mm', 'ground_clearance_mm', 'kerb_weight_kg', 'seats', 'boot_l', 'boot_max_l', 'fuel_tank_l', 'wheels_in', 'airbags', 'cab', 'payload_kg', 'bed_volume_l', 'braked_towing_kg', 'battery_chemistry', 'dc_charge_time_30_80'] as const;
+const firstUrl = (s: string, publicOnly = false) => (s || '').split('|').map(x => x.trim()).find(x => /^https?:\/\//.test(x) && (!publicOnly || !/^https?:\/\/(?:drive|docs)\.google\.com(?:\/|$)/i.test(x))) ?? null;
 /* Applicability as the customer should read it: whole-model statements carry no qualifier; trim lists keep the trims. */
 function scopeOf(a: string): string | null {
   const x = (a || '').trim();
@@ -204,9 +207,9 @@ function scopeOf(a: string): string | null {
 // Plain unit tokens are implied by the spec key (shown localised); only qualifiers such as "km WLTP combined" are kept.
 const PLAIN_UNIT = new Set(['', 'mm', 'hp', 'l', 'nm', 'count', 'kg', 'cc', 'kw', 's', 'km/h', 'in', 'kwh', 'km']);
 const normValue = (v: unknown) => { const t = String(v).trim(); return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : t; }; // "4,770" == "4770"
-const fact = (x: Raw, brand: string): P2Fact => ({
+const fact = (x: Raw, brand: string, publicOnly = false): P2Fact => ({
   value: normValue(x.value), unit: /U11|conflict/i.test(x.unit ?? '') || PLAIN_UNIT.has(String(x.unit ?? '').trim().toLowerCase()) ? '' : String(x.unit ?? '').trim(),
-  scope: scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '), sourceUrl: firstUrl(x.source),
+  scope: scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '), sourceUrl: firstUrl(x.source, publicOnly),
 });
 /* Dated offers (accepted.offers). Only entries that state is_list_price === false, an EGP amount and a valid_from date are served.
    They are display-only and never feed priceFrom, trims, sorting or price filters. */
@@ -245,7 +248,8 @@ export function p2Content(e: Raw): P2Content | null {
     if (!specInput[key] && specInput[alias]) specInput[key] = specInput[alias];
   }
   const unlisted = UNLISTED_SOURCE_GRADES[String(e.p1_id ?? e.identity ?? '')];
-  const specs = P2_SPEC_KEYS.filter(k => Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
+  const PICKUP_KEYS = new Set<string>(['cab', 'payload_kg', 'bed_volume_l', 'braked_towing_kg', 'battery_chemistry', 'dc_charge_time_30_80']);
+  const specs = P2_SPEC_KEYS.filter(k => (e.body === 'pickup' || !PICKUP_KEYS.has(k)) && Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand, e.body === 'pickup'))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
   const warranty: P2Content['warranty'] = [];
   for (const w of (a.warranty ?? []) as Raw[]) {
     // "6 years / 150000 km; battery 7 years / 150000 km" -> vehicle + battery entries, same source and scope
@@ -326,7 +330,7 @@ const knownAr = new Map<string, string | null>(serving.entries.map(e => [e.brand
 // P2-accepted Arabic model names (registry/arabic_names.csv, vendored with its sha256): fill blanks only, never overwrite an approved name.
 const P2_AR_MODEL: Record<string, string> = (arabicNames as { names?: Record<string, string> }).names ?? {};
 const additions: Raw[] = (((serving as Raw).market_additions ?? []) as Raw[]).map(x => ({
-  p1_id: null, p2_model_id: null, id_status: x.universe, site_slug: x.site_slug, brand: x.brand, model: x.model,
+  p1_id: null, p2_model_id: null, canonical_id: x.p2_model_id, id_status: x.universe, site_slug: x.site_slug, brand: x.brand, model: x.model,
   ar: { brand: knownAr.get(x.brand) ?? null, model: P2_AR_MODEL[x.identity] ?? null }, on_sale: true, body: x.body ?? null, powertrains: x.powertrains ?? [],
   registration: null, p2_evidence: false, evidence_state: x.universe, price_status: 'UNKNOWN', conflicts: [],
   missing_evidence: x.missing_evidence ?? [], accepted: x.accepted ?? {}, identity: x.identity, parent: x.parent ?? null,
@@ -454,6 +458,26 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       car.p2 = p2Content(e as Raw);
       if (car.p2 && display?.remove_gallery_src) car.p2.gallery = car.p2.gallery.filter(g => g.src !== display.remove_gallery_src);
       car.offers = p2Offers(e as Raw);
+      // Display-only scoped month-precision EIM source; never touch priceFrom, trims, model year or ranking.
+      const dated = e.accepted?.dated_distributor_price;
+      if (e.p2_model_id === 'm_000012' && e.p1_id === 'renault/austral' && dated?.tier === 'A' &&
+          dated.date_precision === 'month' && /^\d{4}-(0[1-9]|1[0-2])$/.test(dated.source_month ?? '') &&
+          dated.model_year === null && dated.effective_date === null && dated.current_price_guaranteed === false &&
+          Array.isArray(dated.grades) && dated.grades.length > 0 &&
+          dated.grades.every((g: Raw) => typeof g.grade === 'string' && g.grade.length > 0 && Number.isFinite(g.price_egp) && g.price_egp > 0) &&
+          new Set(dated.grades.map((g: Raw) => g.grade)).size === dated.grades.length) {
+        car.datedDistributorPrice = { month: dated.source_month, issuer: 'EIM', grades: dated.grades.map((g: Raw) => ({ grade: g.grade, priceEgp: g.price_egp })) };
+      }
+      const h = e.accepted?.historical_price_observations, id = e.canonical_id ?? e.p2_model_id;
+      const historic = (id === 'm_000433' && e.identity === 'chevrolet/s10-max') || (id === 'm_000435' && e.identity === 'riddara/rd6') || (id === 'm_000434' && e.identity === 'jac/t6');
+      if (historic && e.body === 'pickup' && h?.current_price_guaranteed === false &&
+          /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(h.source_date ?? '') && Number.isInteger(h.model_year)) {
+        const rows: {grade: string; priceEgp: number}[] = id === 'm_000433' && Array.isArray(h.grades) ? h.grades.map((g: Raw) => ({grade: g.grade, priceEgp: g.price_egp}))
+          : id === 'm_000435' && Array.isArray(h.variants) ? h.variants.map((g: Raw) => ({grade: `${g.grade} · ${g.battery_kwh} kWh · ${g.drive}`, priceEgp: g.price_egp}))
+          : id === 'm_000434' && Number.isFinite(h.starting_price_egp) ? [{grade: '',priceEgp:h.starting_price_egp}] : [];
+        if (rows.length && rows.every(g => typeof g.grade === 'string' && Number.isFinite(g.priceEgp) && g.priceEgp > 0) &&
+            new Set(rows.map(g => g.grade)).size === rows.length) car.historicalPriceReference = { date: h.source_date, modelYear: h.model_year, grades: rows, startingOnly: id === 'm_000434', disagreement: id === 'm_000433' && !!h.conflicting_report, sourceUrls: (id === 'm_000433' ? h.primary_sources : id === 'm_000435' ? (h.source_urls ?? []).slice(0, 1) : [h.price_source]).filter((u: unknown) => typeof u === 'string' && /^https:\/\//.test(u) && !/drive\.google\.com/.test(u)) };
+      }
       if (car.p2?.specs.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_SPECS' && g !== 'NO_ACCEPTED_SPECS');
       if (car.p2?.warranty.length) car.gaps = car.gaps.filter(g => g !== 'NO_VERIFIED_WARRANTY');
       if (raw) {

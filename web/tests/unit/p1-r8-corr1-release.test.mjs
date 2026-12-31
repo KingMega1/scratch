@@ -23,7 +23,7 @@ test('CORR1 exact release bytes and manifest; historical R8 remains unchanged',(
  assert.deepEqual(byId.get('mitsubishi/outlander').trims,[]);assert.equal(byId.get('mitsubishi/outlander').u,true);
 });
 test('CORR1 all 276 accepted P2 price models match served P1 price sets with zero tolerated discrepancies; exact m216 absent price',()=>{
- const p=fs.readFileSync('data/registry/catalogue-serving.release.json');assert.equal(sha(p),rec.p2_input.files['catalogue-serving.release.json']);
+ const p=fs.readFileSync('tests/fixtures/p2-pinned/7a9eb01/catalogue-serving.release.json');assert.equal(sha(p),rec.p2_input.files['catalogue-serving.release.json']);
  const p2=JSON.parse(p);let n=0;const bad=[];
  const out=p2.entries.find(e=>e.p1_id==='mitsubishi/outlander');assert.ok(out);assert.equal(out.accepted.price,null);
  for(const e of [...p2.entries,...(p2.market_additions??[])]){const p=e.accepted?.price;if(!p)continue;n++;const m=byId.get(e.p1_id??e.identity);if(!m?.trims?.length){bad.push(e.site_slug+': no P1 price');continue;} const a=[...new Set(p.trims.length?p.trims.map(t=>t.price_egp):[p.price_from])].sort((x,y)=>x-y),b=[...new Set(m.trims.map(t=>t.min))].sort((x,y)=>x-y);if(JSON.stringify(a)!==JSON.stringify(b))bad.push(e.site_slug+': P2 '+a+' vs P1 '+b);}

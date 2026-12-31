@@ -1,0 +1,67 @@
+{
+ "record": "P1-RELEASE-U12-CEO3-R8-CORR2",
+ "status": "CANDIDATE (not accepted: needs the release authority)",
+ "record_sha256": "8cceb955d0f269ea2b111c9fd0226431e3d063703b02e9b5190d8e6b6addea3e",
+ "source": "Exact CORR1 scoped local delta, exact native P2 export; engine E6.3 scope gate only",
+ "p2_input": {
+  "commit": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "wave": "Approved local pickup scope and exact MY2027 Outlander Sport published-reference updates; other P2 sidecars remain non-ranking references",
+  "release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "revision": "be08d092efe2",
+  "files": {
+   "catalogue-serving.release.json": "c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d",
+   "market_universe.json": "689b06ad60a45364fef597be92e6bd8d091db213da8bd602b588c15d9dbd9e19",
+   "registration_models.csv": "e6f43df6596f3fe38f4b13f9afb7d24663379fc96db31cfb5a588f17a94571af",
+   "u11_models.csv": "48f9fa25a35ed12d4bdd64570900224e6e7d7afa6c0944f7520c6aaeb11b8224",
+   "arabic_names.csv": "91a7d71b7165da6a9b87544b2a0eb6dc1d1aaa4253ce063fce283e8a6429c188",
+   "u11_prices.csv": "d4614ec6f778e7f2a6dcbec4e6830ad96c7de7f92f6fdee10d0fee6157e77b21",
+   "identity_reservations.json": "a64843bf6f05703389b0c1c2c7876ab2f402dce0b8564b5f2f10da31225cca0e",
+   "reviewed_scoped_fields_20261231.json": "e835a888629157bfe362928650f6c04e49b720bb247b6e0d0b2bbdbeb7f3b044",
+   "price_evidence_manual.csv": "fa568e72d105db7f9bac0854374965c177ab0677ce8fd51e548b6fe1436faa8f",
+   "canonical.py": "2ec7dc7c500d06f9349212a59c53474b887590f6f1608414cf6a89a8ac2f914e",
+   "u11_spec_facts.csv": "4281866aee4e1300a5655b4a56e45d00ad793dec4c2ca4682f80eb4555cf3f2a"
+  },
+  "paths_in_p2": {
+   "catalogue-serving.release.json": "vehicle-data/views/",
+   "market_universe.json": "vehicle-data/config/",
+   "registration_models.csv": "vehicle-data/inputs/",
+   "u11_models.csv": "vehicle-data/registry/",
+   "arabic_names.csv": "vehicle-data/registry/",
+   "u11_prices.csv": "vehicle-data/registry/",
+   "identity_reservations.json": "vehicle-data/config/",
+   "reviewed_scoped_fields_20261231.json": "vehicle-data/config/",
+   "price_evidence_manual.csv": "vehicle-data/registry/",
+   "canonical.py": "vehicle-data/scripts/",
+   "u11_spec_facts.csv": "vehicle-data/registry/"
+  },
+  "source_state": "UNCOMMITTED LOCAL CANDIDATE; commit field identifies immutable source base, not candidate commit",
+  "candidate_source_receipts": {
+   "pickup_source_patch_sha256": "f32185494b6ecfda76429d6667acec0868a09db0b027755238012406ff67c0f9",
+   "outlander_three_rows_patch_sha256": "ebbdeab93ca25f956c121c781d132ba93a06bef9fc34861c98ac0ceb8fec8fe6",
+   "outlander_receipt_manifest_sha256": "8363b18f2ac2ed461309c78c36ef528e0864b9de0ace449a46c36d11e26d3b5b"
+  },
+  "public_serving": {
+   "projection": "deterministic field-scoped public serialization",
+   "private_native_sha256": "571ff746298686ae87cfd8def0571ee8d4f6e29036681aeef6c714e68a2e68f3",
+   "public_sha256": "c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d",
+   "canonical_revision": "be08d092efe2",
+   "source_ref_strings_sanitized": 22,
+   "receipt_sha256": "50d5bce97185c8f593cce932b04e629e07d5221c0190618f63a381bc8d8a7bd7",
+   "price_spec_identity_semantics_unchanged": true
+  }
+ },
+ "files": [
+  "buyer-decision/app/engine.js",
+  "buyer-decision/app/brief.js",
+  "buyer-decision/app/i18n.js",
+  "buyer-decision/app/present.js",
+  "buyer-decision/app/app.js",
+  "buyer-decision/app/redact.js",
+  "buyer-decision/app/track.js",
+  "buyer-decision/transport/reco.js",
+  "buyer-decision/transport/ci.reco.v1.schema.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR2-2026-12-31/manifest.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR2-2026-12-31/recommendation_view.json"
+ ]
+}

@@ -687,6 +687,24 @@
    "scope": "global_oem",
    "evidence": [],
    "note": "Only third-party hands-on/news items found (describe a compact EV SUV); no Denza/BYD page opened. Denza lines in Egypt (B5, B8) are plug-in hybrids."
+  },
+  "riddara/rd6": {
+   "model_id": "m_000435",
+   "brand": "Riddara",
+   "model": "RD6",
+   "status": "CONFIRMED_BEV",
+   "scope": "egypt_market",
+   "evidence": [
+    {
+     "url": "https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/",
+     "states": "Egypt-market RD6 battery-electric pickup, P2 independently accepted exact MY2027 ECON variants"
+    },
+    {
+     "url": "https://www.almasryalyoum.com/news/details/4366686",
+     "states": "Egypt launch report corroboration; exact battery and grade bindings independently P2 accepted"
+    }
+   ],
+   "note": "P2 exact model/grade evidence, not inferred from name or a global-only version; no price or stock guarantee."
   }
  }
 }

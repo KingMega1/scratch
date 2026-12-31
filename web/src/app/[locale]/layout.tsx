@@ -47,9 +47,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <a className="skip" href="#main">{t.skip}</a>
         <Header locale={locale} />
+        <ConsentBanner locale={locale} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer locale={locale} dataVersion={meta.registry_version} />
-        <ConsentBanner locale={locale} />
         <PageView universeVersion={meta.registry_version} />
         {env === 'local' ? null : <VisitCounter />}
       </body>

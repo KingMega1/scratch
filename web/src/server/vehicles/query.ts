@@ -15,7 +15,7 @@ export function parseCarQuery(sp: Record<string, string | string[] | undefined>)
   const one = (k: string) => { const v = sp[k]; return typeof v === 'string' ? v : Array.isArray(v) ? v[0] : undefined; };
   const pt = one('pt') as Powertrain; const sort = one('sort'); const brand = one('brand'); const body = one('body');
   return {
-    body: body && ['suv', 'sedan', 'hatch', 'mpv'].includes(body) ? body : undefined,
+    body: body && ['suv', 'sedan', 'hatch', 'mpv', 'pickup'].includes(body) ? body : undefined,
     brand: brand && /^[a-z0-9-]{1,40}$/.test(brand) ? brand : undefined,
     min: int(one('min')), max: int(one('max')),
     pt: PTS.includes(pt) ? pt : undefined,

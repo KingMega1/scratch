@@ -6,7 +6,7 @@ import { dict } from '@/lib/i18n/dictionaries';
 import { num } from '@/lib/format';
 import { pageMeta } from '@/lib/seo';
 import { bevView, brandSlug, vehicles } from '@/server/vehicles/read-model';
-import { PriceFrom, arModel, carNameText, photoSrcSet } from '@/components/car';
+import { PriceFrom, PriceState, arModel, carNameText, photoSrcSet } from '@/components/car';
 import { ImageSummary, imageAlt } from '@/components/ImageCredit';
 import { BrandGrid, BrandMark, brandName } from '@/components/brand';
 import type { Powertrain, PublicCar } from '@/lib/vehicles/types';
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 type Sort = 'name' | 'price_asc' | 'price_desc';
 const FUELS: Powertrain[] = ['petrol', 'diesel', 'hybrid', 'phev', 'reev', 'ev'];
-const BODIES = ['suv', 'sedan', 'hatch', 'mpv'] as const;
+const BODIES = ['suv', 'sedan', 'hatch', 'mpv', 'pickup'] as const;
 const PAGE = 24;
 const LEGACY: Record<string, Sort> = { brand: 'name', regs: 'name', price: 'price_asc' };
 const one = (v: string | string[] | undefined) => (typeof v === 'string' ? v : Array.isArray(v) ? v[0] : undefined);
@@ -44,6 +44,7 @@ function ModelCard({ car, locale, withBrand }: { car: PublicCar; locale: Locale;
         </span>
         {car.image ? <ImageSummary image={car.image} locale={locale} /> : null}
         <span className="mc-price"><span className="mc-label">{t.catalog.price}</span>{car.priceFrom.state === 'unknown' ? <span className="price-na">{t.catalog.na}</span> : <PriceFrom car={car} locale={locale} />}</span>
+        {car.priceFrom.publishedReference ? <PriceState state={car.priceFrom.state} locale={locale} official={false} publishedReference /> : null}
         {specs ? <span className="mc-specs">{specs}</span> : null}
         {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="mc-specs" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
       </Link>

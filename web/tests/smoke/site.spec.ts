@@ -7,7 +7,7 @@ async function shot(page: Page, name: string, testInfo: { project: { name: strin
 }
 
 // The isolated CORR1 build binds the exact new P1 record on unchanged P2 7a9eb01; production deployment remains separately gated.
-const P1B = { release: 'P1-RELEASE-U12-CEO3-R8-CORR1', engine: 'E6.2-2026-12-29', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R8-CORR1-2026-12-31',
+const P1B = { release: 'P1-RELEASE-U12-CEO3-R8-CORR2', engine: 'E6.3-2026-12-31', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R8-CORR2-2026-12-31',
   p3: null, transport_commit: null } as const; // CORR1 candidate record (31 Dec): no transport commit / P3 artifact pinned
 
 test.describe('locale + direction', () => {

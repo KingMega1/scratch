@@ -8,25 +8,26 @@ import ts from 'typescript';
 const require = createRequire(import.meta.url);
 function load(file, imports={}) { const mod={exports:{}}; vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,{module:mod,exports:mod.exports,require:n=>imports[n]??require(n),console,process,Buffer},{filename:file}); return mod.exports; }
 const R=load('src/server/p1/release.ts',{'server-only':{}});
-test('binding: every environment binds R8-CORR1 (E6.2, P2 7a9eb01) and verifies it; R5/R6 stay vendored and verifiable; the R5 fixture marker is honoured only outside production; T1 bytes never pass as R5/R6/R8',()=>{
+test('binding: every environment binds R8-CORR2 (E6.3, P2 d204d4d57e5b) and verifies it; R5/R6 stay vendored and verifiable; the R5 fixture marker is honoured only outside production; T1 bytes never pass as R5/R6/R8',()=>{
  const prev={...process.env};
  try {
   for(const env of [{CI_ENV:'production',VERCEL_ENV:'production'},{CI_ENV:'preview',VERCEL_ENV:'preview'},{CI_ENV:'preview',VERCEL_ENV:'production'},{CI_ENV:'development',VERCEL_ENV:''},{P1_CANDIDATE:'U12-CEO3-R3'}]){
    delete process.env.P1_FIXTURE_BINDING; Object.assign(process.env,env);
-   assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR1',JSON.stringify(env));
-   assert.ok(R.releaseRoot().endsWith('p1-accepted/U12-CEO3-R8-CORR1'));
+   assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR2',JSON.stringify(env));
+   assert.ok(R.releaseRoot().endsWith('p1-accepted/U12-CEO3-R8-CORR2'));
   }
   // The isolated R5 compatibility fixture: only with the exact marker AND never in production.
   for(const env of [{CI_ENV:'production',VERCEL_ENV:'production'},{CI_ENV:'preview',VERCEL_ENV:'production'},{CI_ENV:'production',VERCEL_ENV:'preview'},{CI_ENV:'production',VERCEL_ENV:''}]){
    Object.assign(process.env,env,{P1_FIXTURE_BINDING:R.R5_FIXTURE_MARKER});
-   assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR1','production never honours the fixture: '+JSON.stringify(env));
+   assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR2','production never honours the fixture: '+JSON.stringify(env));
   }
   Object.assign(process.env,{CI_ENV:'preview',VERCEL_ENV:'preview',P1_FIXTURE_BINDING:'R5'});
-  assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR1','a wrong marker value is ignored');
+  assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R8-CORR2','a wrong marker value is ignored');
   Object.assign(process.env,{CI_ENV:'preview',VERCEL_ENV:'preview',P1_FIXTURE_BINDING:R.R5_FIXTURE_MARKER});
   assert.equal(R.selectedBinding().record,'P1-RELEASE-U12-CEO3-R5');assert.ok(R.releaseRoot().endsWith('p1-accepted/U12-CEO3-R5'));
   delete process.env.P1_FIXTURE_BINDING;
-  const corr1=R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R8-CORR1'),require);
+  const corr2=R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R8-CORR2'),require); assert.equal(corr2.ok,true,corr2.error);assert.equal(corr2.ds.sha256,R.ACCEPTED_R8_CORR2.dataset_content_sha256);
+  const corr1=R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R8-CORR1'),require,R.ACCEPTED_R8_CORR1);
   assert.equal(corr1.ok,true,corr1.error); assert.equal(corr1.ds.sha256,R.ACCEPTED_R8_CORR1.dataset_content_sha256); assert.equal(corr1.ds.universe_version,'U12-CEO3-R8-CORR1-2026-12-31');
   assert.equal(R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R8'),require,R.ACCEPTED_R8_CORR1).ok,false);
   assert.equal(R.verifyRelease(path.resolve('p1-accepted/U12-CEO3-R8-CORR1'),require,R.ACCEPTED_R8).ok,false);
@@ -47,6 +48,6 @@ test('binding: every environment binds R8-CORR1 (E6.2, P2 7a9eb01) and verifies 
   assert.equal(R.ACCEPTED_R8.p2_serving_sha256,'51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e');
   // the source cannot fall back to T1 from configuration: only R8, or R5 behind the explicit non-production marker
   const src=fs.readFileSync('src/server/p1/release.ts','utf8');
-  assert.match(src,/P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process\.env\.VERCEL_ENV !== 'production' && process\.env\.CI_ENV !== 'production' \? ACCEPTED_R5 : ACCEPTED_R8_CORR1;/);
+  assert.match(src,/P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process\.env\.VERCEL_ENV !== 'production' && process\.env\.CI_ENV !== 'production' \? ACCEPTED_R5 : ACCEPTED_R8_CORR2;/);
  } finally { for(const k of Object.keys(process.env)) if(!(k in prev)) delete process.env[k]; Object.assign(process.env,prev); }
 });

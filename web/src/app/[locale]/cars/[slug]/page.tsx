@@ -41,7 +41,7 @@ function TrimTable({ trims, locale }: { trims: PublicTrim[]; locale: Locale }) {
           <td><bdi>{tr.label}</bdi></td>
           <td className="t-num"><OfficialFigure o={tr.official} locale={locale} /></td>
           <td>
-            <PriceState state={tr.official.state} official={tr.official.isOfficial !== false} locale={locale} />
+            <PriceState state={tr.official.state} official={tr.official.isOfficial !== false} publishedReference={tr.official.publishedReference} locale={locale} />
             {tr.official.sources.length ? (
               <ul className="src-list">{tr.official.sources.map((s, i) => (
                 <li key={i}>{s.url ? <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.name}</a> : s.name} · {date(s.observedAt, locale)}{s.effectiveDate ? ` (${date(s.effectiveDate, locale)})` : ''}</li>
@@ -111,7 +111,7 @@ export default async function CarDetail({ params }: P) {
       <section className="cd-hero" aria-labelledby="car-h">
         <div className="cd-media"><CarMedia car={car} locale={locale} eager sizes="(max-width: 900px) 100vw, 640px" /></div>
         <div className="cd-info">
-          {car.priceFrom.state !== 'conflict' ? <PriceState state={car.priceFrom.state} official={car.priceFrom.isOfficial !== false} locale={locale} /> : null}
+          {car.priceFrom.state !== 'conflict' ? <PriceState state={car.priceFrom.state} official={car.priceFrom.isOfficial !== false} publishedReference={car.priceFrom.publishedReference} locale={locale} /> : null}
           <h1 id="car-h" className="h-page" style={{ margin: 0 }}><CarName car={car} locale={locale} /></h1>
           <p className="small" style={{ margin: 0 }}>{[car.powertrains.map(p => t.pt[p]).join(' / '), car.trims.length ? c.versions(car.trims.length) : null, car.priceFrom.modelYear ? `${v2.modelYear} ${car.priceFrom.modelYear}` : null].filter(Boolean).join(' · ')}</p>
           <div className="cd-price"><PriceFrom car={car} locale={locale} /></div>
@@ -158,11 +158,37 @@ export default async function CarDetail({ params }: P) {
         </section>
       ) : null}
 
+      {car.datedDistributorPrice ? (
+        <section className="cd-section notice" aria-labelledby="dated-list-h" data-dated-distributor-list="reference-only">
+          <h2 id="dated-list-h" className="h-section">{ar ? 'قائمة أسعار الموزع — مرجع مؤرّخ' : 'Distributor price list — dated reference'}</h2>
+          <p className="small"><bdi>{car.datedDistributorPrice.issuer} · {car.datedDistributorPrice.month}</bdi></p>
+          <div className="table-scroll" role="region" tabIndex={0} aria-label={ar ? 'قائمة أسعار مؤرخة' : 'Dated price list'}><table className="t">
+            <thead><tr><th scope="col">{c.grade}</th><th scope="col" className="t-num">{c.priceCol}</th></tr></thead>
+            <tbody>{car.datedDistributorPrice.grades.map(g => <tr key={g.grade}><td><bdi>{g.grade}</bdi></td><td className="t-num tnum">{price(g.priceEgp, locale)}</td></tr>)}</tbody>
+          </table></div>
+          <p className="small">{ar ? 'القائمة منشورة في الشهر الموضّح؛ سنة الموديل وتاريخ السريان والتوافر والسعر الحالي غير مؤكدة. الأرقام دي مش أساس التوصيات أو ترتيب الأسعار.' : 'List published in the stated month; model year, effective date, availability and current price are unconfirmed. These figures do not feed recommendations or price ordering.'}</p>
+        </section>
+      ) : null}
+
+      {car.historicalPriceReference ? (
+        <section className="cd-section notice" data-historical-price-reference="reference-only" aria-labelledby="historic-price-h">
+          <h2 id="historic-price-h" className="h-section">{ar ? 'أسعار منشورة وقت سابق — مرجع تاريخي' : 'Previously published prices — historical reference'}</h2>
+          <p className="small">{date(car.historicalPriceReference.date, locale)} · {v2.modelYear} {car.historicalPriceReference.modelYear}</p>
+          <div className="table-scroll" role="region" tabIndex={0} aria-label={ar ? 'الأسعار التاريخية' : 'Historical prices'}><table className="t">
+            <thead><tr><th scope="col">{c.grade}</th><th scope="col" className="t-num">{c.priceCol}</th></tr></thead>
+            <tbody>{car.historicalPriceReference.grades.map(g => <tr key={g.grade}><td>{car.historicalPriceReference!.startingOnly ? (ar ? 'سعر بداية منشور — الفئة غير مؤكدة' : 'Reported starting price — trim unconfirmed') : <bdi>{g.grade}</bdi>}</td><td className="t-num tnum">{price(g.priceEgp, locale)}</td></tr>)}</tbody>
+          </table></div>
+          <p className="small">{ar ? 'دي أسعار مرجعية منشورة بتاريخ سابق، مش أسعار حالية أو رسمية ومش ضمان للتوافر. الأرقام دي مش أساس التوصيات أو ترتيب الأسعار.' : 'These are historical published references, not current or official prices or a stock guarantee. They do not feed recommendations or price ordering.'}</p>
+          {car.historicalPriceReference.sourceUrls.length ? <p className="small">{ar ? 'مصادر الأسعار المنشورة: ' : 'Published price sources: '}{car.historicalPriceReference.sourceUrls.map((u,i) => <span key={u}>{i ? ' · ' : ''}<a href={u} rel="nofollow noopener noreferrer" target="_blank">{ar ? 'مصدر ' : 'Source '}{i+1}</a></span>)}</p> : null}
+          {car.historicalPriceReference.disagreement ? <p className="small">{ar ? 'تقرير آخر نشر سعرًا واحدًا فقط؛ القائمة الكاملة غير مؤكدة.' : 'A separate report named only one price; the complete list is unconfirmed.'}</p> : null}
+        </section>
+      ) : null}
       <section className="cd-section" aria-labelledby="prices-h">
         <h2 id="prices-h" className="h-section">{c.pricesH}{car.priceFrom.modelYear ? <span className="small"> · {v2.modelYear} {car.priceFrom.modelYear}</span> : null}</h2>
         {car.trims.length ? <TrimTable trims={car.trims} locale={locale} />
           : car.modelPrice ? <TrimTable trims={[{ key: 'model-level', label: c.modelLevelPrice, modelYear: car.priceFrom.modelYear, official: car.modelPrice, market: null }]} locale={locale} />
           : <div className="slot-empty">{c.noPrice}</div>}
+        {car.priceFrom.publishedReference ? <p className="small">{ar ? 'أسعار فئات موديل 2027 منشورة من أكثر من مصدر وتم التحقق منها في 31 ديسمبر 2026. مش قائمة رسمية أو ضمان للسعر الحالي والتوافر؛ اسأل الموزع.' : 'Published MY2027 grade prices corroborated across sources, checked 31 Dec 2026. Not an official list or a guarantee of current price or stock; confirm with the distributor.'}</p> : null}
         <p className="small">{v2.marketNote}</p>
         {car.otherCohorts.length ? (
           <details style={{ marginBlockStart: 12 }}>

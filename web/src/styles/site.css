@@ -602,3 +602,26 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
 .fmc-bev-none h2 { margin: 0; }
 .fmc-bev-none p { margin: 0; }
 .fmc-bev-none .row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* FMC mobile: a long parsed budget/Arabic chip must not enlarge the viewport. Menus and buttons remain touch targets;
+   initial consent is visible below the header and scrolls in document flow (not a covering sheet); choice is never implied. */
+@media (max-width: 640px) {
+  .fmc-shell .fmc { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .fmc-shell .fmc :is(.fmc-welcome,.fmc-question,.fmc-summary,.fmc-edit,.fmc-result) { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .fmc-shell .fmc :is(.fmc-welcome,.fmc-question,.fmc-summary,.fmc-edit,.fmc-result) > * { min-width: 0; }
+  .fmc-shell .fmc .options { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .fmc-shell .fmc .opt { min-width: 0; overflow-wrap: anywhere; }
+  .fmc-shell .fmc :is(.fmc-heard,.chips) .chip { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .fmc-shell .fmc .fmc-heard .chip { display: inline-block; }
+  body:has(.fmc-shell) > .gh { position: relative; }
+  body:has(.fmc-shell) > .consent:is([data-consent='banner'],.consent-toast) { position: relative; inset: auto; max-height: none; overflow: visible; }
+  body:has(.fmc-shell):has(.consent[data-consent='banner']) .gf { padding-block-end: var(--ci-space-6); }
+}
+/* The normal mobile header has six visible items. On phones <=360px compact the spacing, not the touch targets. */
+@media (max-width: 360px) {
+  body:has(.fmc-shell) .gh-row { gap: 6px; padding-inline: 8px; }
+  body:has(.fmc-shell) .gh-logo img { height: 16px; }
+  body:has(.fmc-shell) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
+  body:has(.fmc-shell) .gh-tools { gap: 4px; }
+  body:has(.fmc-shell) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
+}

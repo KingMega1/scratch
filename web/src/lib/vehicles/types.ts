@@ -23,6 +23,7 @@ export interface OfficialPrice {
   /* false = P2-accepted but not an official list price (P2 Tier B/C, or a never-official brand): labelled
      "Market price, not official" — the same rule P1 R4 applies (official == Tier A). Absent = official. */
   isOfficial?: boolean;
+  publishedReference?: boolean; // exact P2 accepted dated non-official published reference
 }
 
 export interface PublicTrim {
@@ -78,6 +79,7 @@ export interface PublicCar {
     sortValue: number | null; // for ordering/filtering only; never displayed as a price
     modelYear: number | null;
     isOfficial?: boolean;     // see OfficialPrice.isOfficial
+    publishedReference?: boolean;
   };
   /* Verified Egypt-market launch date (P2 accepted.egypt_launch_date, YYYY-MM or YYYY-MM-DD). Null until P2 serves one;
      used only to order "Newest". Price refresh dates never stand in for it. */
@@ -96,6 +98,8 @@ export interface PublicCar {
   /* 'ceo_confirmed': the CEO confirmed Egypt market presence (lib/vehicles/egypt-presence.ts). Never implies importer availability, price or specs. */
   marketPresence?: 'ceo_confirmed' | null;
   offers?: PublicOffer[];
+  historicalPriceReference?: { date: string; modelYear: number; grades: { grade: string; priceEgp: number }[]; startingOnly: boolean; disagreement?: boolean; sourceUrls: string[] };
+  datedDistributorPrice?: { month: string; issuer: string; grades: { grade: string; priceEgp: number }[] };
   registrations: {
     inWindow: number | null; rank: number | null; ranked: number | null; share: number | null;
     yoy: number | null; yoyCaveat: string | null; firstSeen: string | null;

@@ -2,11 +2,11 @@
  "schema": "carindex.verified_powertrains/v1",
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
-  "serving_sha256": "51aa73f12445f5e3cf9e86d5de76eb90c64aa61b0450c90af323c2ab64c5008e",
+  "serving_sha256": "c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d",
   "evidence_path": "data/registry/bev-model-evidence.json",
-  "evidence_sha256": "be3ae44b810eff2da633504bc41ac10902f12f5a54643ec12cbb1f60481057d4",
+  "evidence_sha256": "a9ac6568592295d41b7665ac4a6776bf7b97caaa892dfd603d7d174effc21bb4",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
-  "serving_revision": "eddc816bc88f",
+  "serving_revision": "be08d092efe2",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
   "vp1_sha256": "1cd36c1ea540909f6343995c0f9d79f7f3facdec24839746a0810618446fd20c",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
@@ -76,10 +76,10 @@
   ]
  },
  "website_category": {
-  "models_in_category": 84,
+  "models_in_category": 85,
   "by_trim": 37,
   "by_model_single_version": 15,
-  "by_model_only_no_versions": 32,
+  "by_model_only_no_versions": 33,
   "model_only_blocked_no_evidence": [
    "arcfox/alpha-s5",
    "arcfox/alpha-t5",
@@ -7615,10 +7615,26 @@
      "year": 2026,
      "label": "Premium Line",
      "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Ignite Midline",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Spark High Line",
+     "pt": "petrol"
+    },
+    {
+     "year": 2027,
+     "label": "Premium Line",
+     "pt": "petrol"
     }
    ],
    "siblings": [
     "A/T / Midline",
+    "Ignite Midline",
     "Premium Line",
     "Spark High Line"
    ]
@@ -7656,7 +7672,7 @@
   "rely/r8": {
    "slug": "rely-r8",
    "modelPts": [
-    "phev"
+    "petrol"
    ],
    "trims": [],
    "siblings": [
@@ -7906,6 +7922,37 @@
     "All Rounder - 2.8 L Diesel"
    ]
   },
+  "chevrolet/s10-max": {
+   "slug": "chevrolet-s10-max",
+   "modelPts": [
+    "diesel"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "byd/shark-6-dmo": {
+   "slug": "byd-shark-6-dmo",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "riddara/rd6": {
+   "slug": "riddara-rd6",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/",
+     "https://www.almasryalyoum.com/news/details/4366686"
+    ]
+   },
+   "siblings": []
+  },
   "venucia/v-online": {
    "slug": "venucia-v-online",
    "modelPts": [
@@ -8125,6 +8172,14 @@
    "slug": "honda-hr-v",
    "modelPts": [
     "petrol"
+   ],
+   "trims": [],
+   "siblings": []
+  },
+  "jac/t6": {
+   "slug": "jac-t6",
+   "modelPts": [
+    "diesel"
    ],
    "trims": [],
    "siblings": []

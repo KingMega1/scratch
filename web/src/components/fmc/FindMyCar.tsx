@@ -313,6 +313,7 @@ function Result({ copy, site, locale, v, identityEnabled, leadsEnabled, leadEmai
       {r.mode === 'no_match' && r.no_match ? <>
         {r.no_match.nearest_html ? <H as="div" html={r.no_match.nearest_html} /> : null}
         <section className="nomatch">{r.no_match.head_html ? <H as="div" html={r.no_match.head_html} /> : null}<H as="div" html={r.no_match.fixes_html} /></section>
+        {!v.brief?.bodyAny && !v.brief?.bodyImplied && v.brief?.body?.includes('pickup') && !v.brief?.notBody?.includes('pickup') ? <Link prefetch={false} className="btn btn-ghost" href={`/${locale}/cars?body=pickup`} data-pickup-browse="true">{locale === 'ar' ? 'تصفّح موديلات البيك أب' : 'Browse pickup models'}</Link> : null}
         {r.no_match.nearest_above.length ? <ul className="fmc-site-links">{r.no_match.nearest_above.map((x: any) => <li key={x.id}>{siteLink(x.id)}</li>)}</ul> : null}
       </> : null}
 

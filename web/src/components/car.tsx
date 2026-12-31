@@ -41,7 +41,7 @@ export function CarMedia({ car, locale, eager = false, sizes = '(max-width: 720p
   if (!car.image) {
     return (
       <div className="no-photo" role="img" aria-label={`${carNameText(car, locale)} — ${dict(locale).car.noPhoto}`} data-no-photo="true">
-        <BodyIcon body={car.body} />
+        {car.body !== 'pickup' ? <BodyIcon body={car.body} /> : null}
         <span>{dict(locale).car.noPhoto}</span>
       </div>
     );
@@ -53,7 +53,8 @@ export function CarMedia({ car, locale, eager = false, sizes = '(max-width: 720p
 }
 
 /* 'checked' + isOfficial === false: a P2-accepted price that is not an official list price (Tier B/C) -> market label. */
-export function PriceState({ state, locale, official = true }: { state: PS; locale: Locale; official?: boolean }) {
+export function PriceState({ state, locale, official = true, publishedReference = false }: { state: PS; locale: Locale; official?: boolean; publishedReference?: boolean }) {
+  if (state === 'checked' && !official && publishedReference) return <span className="state state-market" data-price-kind="published-reference">{locale === 'ar' ? 'سعر منشور متحقق منه — مش رسمي' : 'Verified published reference — not official'}</span>;
   if (state === 'checked' && !official) return <span className="state state-market" data-price-kind="market">{dict(locale).state.market}</span>;
   return <span className={`state state-${state}`} data-price-kind={state === 'checked' ? 'official' : undefined}>{dict(locale).state[state]}</span>;
 }
@@ -91,6 +92,7 @@ export function CarCard({ car, locale, eager = false }: { car: PublicCar; locale
         {meta ? <span className="cc-meta">{meta}</span> : null}
         {car.bevOnly && car.bevOnly.shown < car.bevOnly.total ? <span className="cc-meta" data-bev-only={`${car.bevOnly.shown}/${car.bevOnly.total}`}>{t.ev.only(num(car.bevOnly.shown), num(car.bevOnly.total))}</span> : null}
         <span className="cc-price"><PriceFrom car={car} locale={locale} /></span>
+        {car.priceFrom.publishedReference ? <PriceState state={car.priceFrom.state} locale={locale} official={false} publishedReference /> : null}
         {car.marketPresence ? <span className="cc-meta" data-market-presence={car.marketPresence}>{t.ev.presence}</span> : null}
       </div>
     </Link>

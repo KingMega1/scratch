@@ -52848,7 +52848,49 @@
           "PB-2 CONFLICT: EgyCar=1690000",
           "PB-2 CONFLICT: EgyCar=1790000",
           "PB-2 CONFLICT: EgyCar=1890000"
-        ]
+        ],
+        "dated_distributor_price": {
+          "source_month": "2026-11",
+          "date_precision": "month",
+          "model_year": null,
+          "effective_date": null,
+          "current_availability": null,
+          "current_price_guaranteed": false,
+          "recommendation_eligibility": "PENDING_P1",
+          "source_url": "urn:carindexed:evidence:ci-p2-20261231-02",
+          "source_type": "Official EIM price list",
+          "tier": "A",
+          "grades": [
+            {
+              "grade": "Evolution",
+              "price_egp": 1550000
+            },
+            {
+              "grade": "Techno",
+              "price_egp": 1690000
+            },
+            {
+              "grade": "Iconic",
+              "price_egp": 1790000
+            },
+            {
+              "grade": "Alpine",
+              "price_egp": 1890000
+            },
+            {
+              "grade": "Alpine PLUS",
+              "price_egp": 1920000
+            }
+          ]
+        },
+        "dated_distributor_facts": {
+          "engine_l": 1.3,
+          "turbo": true,
+          "power_hp": 150,
+          "warranty_years": 5,
+          "warranty_km": 150000,
+          "warranty_condition": "whichever_first"
+        }
       }
     },
     {
@@ -64238,7 +64280,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "eddc816bc88f",
+  "revision": "be08d092efe2",
   "market_additions": [
     {
       "p1_id": null,
@@ -77064,14 +77106,14 @@
           "confidence": "HIGH"
         },
         "price": {
-          "price_from": 1275000,
-          "model_year": 2026,
+          "price_from": 1375000,
+          "model_year": 2027,
           "tier": "B",
-          "effective_date": "2026-01-24",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-14",
-          "issuer": "EgyCar+Hatla2ee",
-          "evidence_url": "https://eg.hatla2ee.com/en/new-car/mitsubishi/Outlander-Sport | https://www.egy-car.com/mitsubishi-outlander-sport",
+          "effective_date": null,
+          "date_basis": "OBSERVED",
+          "as_of": "2026-12-31",
+          "issuer": "Ellaithy + AutoExpress + Hatgebk + Al Mal",
+          "evidence_url": "https://ellaithy.com.eg/en/new-cars/mitsubishi-outlander-sport-2027-ignite-midline/ | https://www.autoexpress-eg.com/2026/12/27/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-suv-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2027/ | https://www.autoexpress-eg.com/car-prices/mitsubishi/mitsubishi-outlander-sport/ | https://hatgebk.com/ar/catalog/mitsubishi/prices | https://almalnews.com/2145318/",
           "trims": [
             {
               "model_year": 2026,
@@ -77107,6 +77149,42 @@
               "as_of": "2026-10-14",
               "issuer": "ContactCars+EgyCar+Hatla2ee",
               "evidence_url": "https://eg.hatla2ee.com/en/new-car/mitsubishi/Outlander-Sport | https://www.contactcars.com/en/new-cars/mitsubishi-outlander_sport/year-2026 | https://www.egy-car.com/mitsubishi-outlander-sport",
+              "powertrain": "Petrol"
+            },
+            {
+              "model_year": 2027,
+              "label": "Ignite Midline",
+              "price_egp": 1375000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-12-31",
+              "issuer": "Ellaithy + AutoExpress + Hatgebk + Al Mal",
+              "evidence_url": "https://ellaithy.com.eg/en/new-cars/mitsubishi-outlander-sport-2027-ignite-midline/ | https://www.autoexpress-eg.com/2026/12/27/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-suv-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2027/ | https://www.autoexpress-eg.com/car-prices/mitsubishi/mitsubishi-outlander-sport/ | https://hatgebk.com/ar/catalog/mitsubishi/prices | https://almalnews.com/2145318/",
+              "powertrain": "Petrol"
+            },
+            {
+              "model_year": 2027,
+              "label": "Spark High Line",
+              "price_egp": 1425000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-12-31",
+              "issuer": "Ellaithy + AutoExpress + Hatgebk + Al Mal",
+              "evidence_url": "https://ellaithy.com.eg/en/new-cars/mitsubishi-outlander-sport-2027-spark-high-line/ | https://www.autoexpress-eg.com/2026/12/27/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-suv-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2027/ | https://www.autoexpress-eg.com/car-prices/mitsubishi/mitsubishi-outlander-sport/ | https://hatgebk.com/ar/catalog/mitsubishi/prices | https://almalnews.com/2145318/",
+              "powertrain": "Petrol"
+            },
+            {
+              "model_year": 2027,
+              "label": "Premium Line",
+              "price_egp": 1550000,
+              "tier": "B",
+              "effective_date": null,
+              "date_basis": "OBSERVED",
+              "as_of": "2026-12-31",
+              "issuer": "Ellaithy + AutoExpress + Hatgebk + Al Mal",
+              "evidence_url": "https://ellaithy.com.eg/en/new-cars/mitsubishi-outlander-sport-2027-premium-line/ | https://www.autoexpress-eg.com/2026/12/27/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-suv-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-2027/ | https://www.autoexpress-eg.com/car-prices/mitsubishi/mitsubishi-outlander-sport/ | https://hatgebk.com/ar/catalog/mitsubishi/prices | https://almalnews.com/2145318/",
               "powertrain": "Petrol"
             }
           ],
@@ -77204,7 +77282,37 @@
         },
         "hero_image": null,
         "gallery": [],
-        "conflicts": []
+        "conflicts": [],
+        "historical_price_observations": {
+          "model_year": 2027,
+          "source_date": "2026-11-04",
+          "current_price_guaranteed": false,
+          "source_urls": [
+            "https://almalnews.com/2145318/",
+            "https://www.egy-car.com/mitsubishi-outlander-sport"
+          ],
+          "grades": [
+            {
+              "grade": "Midline",
+              "price_egp": 1375000
+            },
+            {
+              "grade": "Highline",
+              "price_egp": 1425000
+            },
+            {
+              "grade": "Premium",
+              "price_egp": 1550000
+            }
+          ]
+        },
+        "historical_confirmed_facts": {
+          "displacement_cc": 1499,
+          "powertrain": "petrol",
+          "transmission": "CVT",
+          "drive": "2WD",
+          "source_url": "https://www.mitsubishimotors-eg.com/en/cars/outlander-sport"
+        }
       },
       "missing_evidence": [
         "NO_OFFICIAL_BROCHURE",
@@ -77307,24 +77415,79 @@
       "model": "R8",
       "universe": "P2_ADDITION",
       "parent": null,
-      "body": "suv",
+      "body": "pickup",
       "powertrains": [
-        "phev"
+        "petrol"
       ],
       "evidence": [
         "Market new-car pages with priced model years 2026 (1 page(s); snapshots/UA_2026-10-14_38545206122)",
-        "P1 U11 reference id kept; P1 exclusion: no_sale_evidence (P1 eligibility unchanged)"
+        "P1 U11 reference id kept; P1 exclusion: no_sale_evidence (P1 eligibility unchanged)",
+        "Independent 31 Dec 2026 field acceptance; dedicated Egypt pickup scope; current price held. https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+        "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/",
+        "https://almalnews.com/2101656/",
+        "https://www.contactcars.com/en/new-cars/rely-r8",
+        "https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
       ],
       "accepted": {
         "market_status": "unverified",
-        "size_class": {
-          "segment": null,
-          "length_mm": "5370",
-          "basis": "single market source, 2 trim page(s) agree (ContactCars)",
-          "confidence": "MEDIUM_SINGLE_SOURCE"
-        },
+        "size_class": null,
         "price": null,
-        "specs": null,
+        "specs": {
+          "cab": [
+            {
+              "value": "double",
+              "unit": "",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ],
+          "drive": [
+            {
+              "value": "4WD",
+              "unit": "",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ],
+          "engine_l": [
+            {
+              "value": "2.4",
+              "unit": "L",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ],
+          "model_year": [
+            {
+              "value": "2026",
+              "unit": "",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ],
+          "powertrain_class": [
+            {
+              "value": "Petrol",
+              "unit": "",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "5MT",
+              "unit": "",
+              "applicability": "MY2026 Standard / Comfort",
+              "issuer": "Egypt launch: Masrawy + Al Mal + AutoExpress; ContactCars grade identity",
+              "source": "https://www.masrawy.com/autos/autos_news/details/2026/3/4/2952141/ | https://almalnews.com/2101656/ | https://www.contactcars.com/en/new-cars/rely-r8 | https://www.autoexpress-eg.com/2026/03/03/%D8%B1%D9%8A%D9%84%D8%A7%D9%8A-rely-r8-%D8%A7%D9%84%D8%A8%D9%8A%D9%83-%D8%A3%D8%A8-%D8%AA%D8%B5%D9%84-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D8%B9%D8%B1-%D9%8A%D8%A8%D8%AF%D8%A3-%D9%85%D9%86-2-15-%D9%85/"
+            }
+          ]
+        },
         "warranty": null,
         "brochures": [],
         "logo": null,
@@ -78812,6 +78975,630 @@
         "NO_ACCEPTED_SPECS",
         "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000433",
+      "identity": "chevrolet/s10-max",
+      "site_slug": "chevrolet-s10-max",
+      "brand": "Chevrolet",
+      "model": "S10 MAX",
+      "universe": "P2_ADDITION",
+      "parent": null,
+      "body": "pickup",
+      "powertrains": [
+        "diesel"
+      ],
+      "evidence": [
+        "Market new-car pages with priced model years 2026 (1 page(s); snapshots/UA_2026-10-14_38545206122)",
+        "P1 U11 reference id kept; P1 exclusion: body_not_passenger:?+no_sale_evidence (P1 eligibility unchanged)",
+        "Independent 31 Dec 2026 field acceptance; dedicated Egypt pickup scope; current price held. https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+        "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs",
+        "https://auto.ahram.org.eg/News/132295.aspx",
+        "https://www.masrawy.com/autos/autos_news/details/2026/6/19/3005029/",
+        "https://www.autoexpress-eg.com/2026/06/18/شيفروليه-s10-max-تصل-السوق-المصري/",
+        "https://eg.hatla2ee.com/news/203627/"
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": null,
+        "price": null,
+        "specs": {
+          "cab": [
+            {
+              "value": "double",
+              "unit": "",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "drive": [
+            {
+              "value": "2WD",
+              "unit": "",
+              "applicability": "MY2026 Comfort",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "4WD",
+              "unit": "",
+              "applicability": "MY2026 Comfort+",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "4WD",
+              "unit": "",
+              "applicability": "MY2026 Delux AT",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "engine": [
+            {
+              "value": "2.0 Turbo diesel",
+              "unit": "",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "engine_l": [
+            {
+              "value": "2.0",
+              "unit": "L",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "fuel_tank_l": [
+            {
+              "value": "73",
+              "unit": "L",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "model_year": [
+            {
+              "value": "2026",
+              "unit": "",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "payload_kg": [
+            {
+              "value": "1050",
+              "unit": "kg",
+              "applicability": "MY2026 Comfort",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "1050",
+              "unit": "kg",
+              "applicability": "MY2026 Comfort+",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "1020",
+              "unit": "kg",
+              "applicability": "MY2026 Delux AT",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "power_hp": [
+            {
+              "value": "159",
+              "unit": "hp",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "powertrain_class": [
+            {
+              "value": "Diesel",
+              "unit": "",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "torque_nm": [
+            {
+              "value": "400",
+              "unit": "Nm",
+              "applicability": "MY2026 all three Egypt grades",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "6MT",
+              "unit": "",
+              "applicability": "MY2026 Comfort",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "6MT",
+              "unit": "",
+              "applicability": "MY2026 Comfort+",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            },
+            {
+              "value": "8AT",
+              "unit": "",
+              "applicability": "MY2026 Delux AT",
+              "issuer": "Chevrolet Egypt specifications",
+              "source": "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [],
+        "logo": {
+          "src": "/media/p2/brands/chevrolet.png",
+          "credit": "Logo: Wikimedia Commons (Public domain)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Chevrolet_bowtie_2023.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chevrolet_bowtie_2023.svg/1280px-Chevrolet_bowtie_2023.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "5215940112ab7bd8d06b1c887b77855b5d15c33d0895276e5dd96179d1d2d360",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1280,
+            "height": 409,
+            "served_file_sha256": "597a6972a64d6bad9d374bed875ef17f02afbe7f766204783a9472fc29522bf2",
+            "alt_en": "Chevrolet logo",
+            "alt_ar": "شعار شيفروليه"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": [],
+        "historical_price_observations": {
+          "source_date": "2026-06-18",
+          "date_basis": "reported launch",
+          "model_year": 2026,
+          "grades": [
+            {
+              "grade": "Comfort",
+              "price_egp": 3900000
+            },
+            {
+              "grade": "Comfort+",
+              "price_egp": 4400000
+            },
+            {
+              "grade": "Delux AT",
+              "price_egp": 5400000
+            }
+          ],
+          "primary_sources": [
+            "https://www.autoexpress-eg.com/2026/06/18/شيفروليه-s10-max-تصل-السوق-المصري/",
+            "https://eg.hatla2ee.com/news/203627/"
+          ],
+          "conflicting_report": {
+            "source_url": "https://www.masrawy.com/autos/autos_news/details/2026/6/19/3005029/",
+            "basis": "June19 report states only one price 5.4m; not proof of full three-grade list"
+          },
+          "current_price_guaranteed": false,
+          "source_urls": [
+            "https://www.chevroletarabia.com/eg-en/trucks-and-vans/s10/specs",
+            "https://auto.ahram.org.eg/News/132295.aspx",
+            "https://www.masrawy.com/autos/autos_news/details/2026/6/19/3005029/",
+            "https://www.autoexpress-eg.com/2026/06/18/شيفروليه-s10-max-تصل-السوق-المصري/",
+            "https://eg.hatla2ee.com/news/203627/"
+          ]
+        }
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000432",
+      "identity": "byd/shark-6-dmo",
+      "site_slug": "byd-shark-6-dmo",
+      "brand": "BYD",
+      "model": "Shark 6 DM-O",
+      "universe": "P2_ADDITION",
+      "parent": null,
+      "body": "pickup",
+      "powertrains": [
+        "phev"
+      ],
+      "evidence": [
+        "Market new-car pages with priced model years 2026 (1 page(s); snapshots/UA_2026-10-14_38545206122)",
+        "P1 U11 reference id kept; P1 exclusion: no_price+body_not_passenger:?+no_sale_evidence (P1 eligibility unchanged)",
+        "Independent 31 Dec 2026 field acceptance; dedicated Egypt pickup scope; current price held. https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+        "urn:carindexed:evidence:ci-p2-20261231-01",
+        "https://www.contigoautomotive.com/shop/pickup-3/shark-6-dm-i-5"
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": {
+          "segment": null,
+          "length_mm": "5457",
+          "basis": "length_mm accepted (see specs)",
+          "confidence": "HIGH"
+        },
+        "price": null,
+        "specs": {
+          "ac_charge_kw": [
+            {
+              "value": "6.6",
+              "unit": "kW",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "battery_chemistry": [
+            {
+              "value": "LFP",
+              "unit": "",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "battery_kwh": [
+            {
+              "value": "29.6",
+              "unit": "kWh",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "bed_volume_l": [
+            {
+              "value": "1200",
+              "unit": "L",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "braked_towing_kg": [
+            {
+              "value": "2500",
+              "unit": "kg",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "cylinders": [
+            {
+              "value": "4",
+              "unit": "count",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "dc_charge_kw": [
+            {
+              "value": "40",
+              "unit": "kW",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "dc_charge_time_30_80": [
+            {
+              "value": "25",
+              "unit": "min",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "drive": [
+            {
+              "value": "AWD",
+              "unit": "",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5 Turbo",
+              "unit": "",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "engine_cc": [
+            {
+              "value": "1497",
+              "unit": "cc",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "engine_l": [
+            {
+              "value": "1.5",
+              "unit": "L",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "height_mm": [
+            {
+              "value": "1925",
+              "unit": "mm",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "length_mm": [
+            {
+              "value": "5457",
+              "unit": "mm",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "power_hp": [
+            {
+              "value": "431",
+              "unit": "hp",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "powertrain_class": [
+            {
+              "value": "Plug-in hybrid",
+              "unit": "",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "torque_nm": [
+            {
+              "value": "650",
+              "unit": "Nm",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "Automatic",
+              "unit": "",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "wheelbase_mm": [
+            {
+              "value": "3260",
+              "unit": "mm",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ],
+          "width_mm": [
+            {
+              "value": "1971",
+              "unit": "mm",
+              "applicability": "Luxury AWD (MY unstated)",
+              "issuer": "BYD Egypt reviewed brochure",
+              "source": "urn:carindexed:evidence:ci-p2-20261231-01#sha256=26031d6854a1e02437ea78991d97588f20e4f49d988229065d4bc759a3a16694"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [],
+        "logo": {
+          "src": "/media/p2/brands/byd.png",
+          "credit": "Logo: BYD Egypt official site",
+          "source_url": "https://byd-egypt.com/",
+          "image_url": "https://byd-egypt.com/front-assets/img/global/logo.svg",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "2b8ca934df800f3a3da8088817de44d971068ef7e55353495ff355fa401a5e9a",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1200,
+            "height": 242,
+            "served_file_sha256": "aea7800fb33ce44af3e0e974895eae79a440fc1bb2e0b6aa37a4530154c154a5",
+            "alt_en": "BYD logo",
+            "alt_ar": "شعار بي واي دي"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": []
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000435",
+      "identity": "riddara/rd6",
+      "site_slug": "riddara-rd6",
+      "brand": "Riddara",
+      "model": "RD6",
+      "universe": "P2_ADDITION",
+      "parent": null,
+      "body": "pickup",
+      "powertrains": [
+        "ev"
+      ],
+      "evidence": [
+        "Market new-car pages with priced model years 2027 (1 page(s); snapshots/UA_2026-10-14_38545206122)",
+        "Independent 31 Dec 2026 field acceptance; dedicated Egypt pickup scope; current price held. https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+        "https://www.almasryalyoum.com/news/details/4366686",
+        "https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77",
+        "https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095",
+        "https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": null,
+        "price": null,
+        "specs": {
+          "battery_kwh": [
+            {
+              "value": "63",
+              "unit": "kWh",
+              "applicability": "MY2027 ECON 4x2",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            },
+            {
+              "value": "73",
+              "unit": "kWh",
+              "applicability": "MY2027 ECON 4x4",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            }
+          ],
+          "drive": [
+            {
+              "value": "4x2",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x2",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            },
+            {
+              "value": "4x4",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x4",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            }
+          ],
+          "model_year": [
+            {
+              "value": "2027",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x2",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            },
+            {
+              "value": "2027",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x4",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            }
+          ],
+          "powertrain_class": [
+            {
+              "value": "Electric",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x2",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            },
+            {
+              "value": "Electric",
+              "unit": "",
+              "applicability": "MY2027 ECON 4x4",
+              "issuer": "Egypt launch and exact grade listing",
+              "source": "https://www.almasryalyoum.com/news/details/4366686 | https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77 | https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095 | https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [],
+        "logo": null,
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": [],
+        "historical_price_observations": {
+          "source_date": "2026-09-24",
+          "date_basis": "local media reported prices; retailer references corroborate grade identities only",
+          "model_year": 2027,
+          "variants": [
+            {
+              "grade": "ECON",
+              "battery_kwh": 63,
+              "drive": "4x2",
+              "price_egp": 1990000
+            },
+            {
+              "grade": "ECON",
+              "battery_kwh": 73,
+              "drive": "4x4",
+              "price_egp": 2350000
+            }
+          ],
+          "current_price_guaranteed": false,
+          "source_urls": [
+            "https://www.almasryalyoum.com/news/details/4366686",
+            "https://www.contactcars.com/en/new-cars/riddara-rd6/77fbb26ccd77",
+            "https://www.contactcars.com/en/new-cars/riddara-rd6/dfa17be8c095",
+            "https://ellaithy.com.eg/en/model/vehicle-riddara-rd6-en/"
+          ]
+        }
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
+        "NO_ACCEPTED_SPECS",
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_OFFICIAL_LOGO",
         "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"
       ]
@@ -80755,6 +81542,146 @@
       },
       "missing_evidence": [
         "NO_ACCEPTED_PRICE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000434",
+      "identity": "jac/t6",
+      "site_slug": "jac-t6",
+      "brand": "JAC",
+      "model": "T6",
+      "universe": "P2_ADDITION",
+      "parent": null,
+      "body": "pickup",
+      "powertrains": [
+        "diesel"
+      ],
+      "evidence": [
+        "Independent 31 Dec 2026 field acceptance; dedicated Egypt pickup scope; current price held. https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+        "https://almalnews.com/2120087/",
+        "https://auto.ahram.org.eg/News/132311.aspx",
+        "https://eg.hatla2ee.com/news/203680/",
+        "https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": null,
+        "price": null,
+        "specs": {
+          "engine": [
+            {
+              "value": "2.8 Turbo diesel",
+              "unit": "",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "engine_l": [
+            {
+              "value": "2.8",
+              "unit": "L",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "model_year": [
+            {
+              "value": "2026",
+              "unit": "",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "power_hp": [
+            {
+              "value": "136",
+              "unit": "hp",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "powertrain_class": [
+            {
+              "value": "Diesel",
+              "unit": "",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "torque_nm": [
+            {
+              "value": "320",
+              "unit": "Nm",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ],
+          "transmission": [
+            {
+              "value": "6MT",
+              "unit": "",
+              "applicability": "MY2026 Egypt launch; grade unstated",
+              "issuer": "Egypt launch: Al Mal + Ahram + Hatla2ee",
+              "source": "https://almalnews.com/2120087/ | https://auto.ahram.org.eg/News/132311.aspx | https://eg.hatla2ee.com/news/203680/ | https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [],
+        "logo": {
+          "src": "/media/p2/brands/jac.png",
+          "credit": "Logo: Wikimedia Commons (Public domain)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Jac_motors_textlogo.png",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Jac_motors_textlogo.png/1280px-Jac_motors_textlogo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "d9c7e1dbaaf39a18d71b973cb3177aa8c3286aa62132b6d5d02d7c8d3decd91a",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1280,
+            "height": 502,
+            "served_file_sha256": "b9e530e1879d870c682e926699068984536bdd505d5cb68c400d7ca458d8df15",
+            "alt_en": "JAC logo",
+            "alt_ar": "شعار جاك"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": [],
+        "historical_price_observations": {
+          "source_date": "2026-06-19",
+          "date_basis": "historical reported starting price (Ahram), not exact trim",
+          "model_year": 2026,
+          "starting_price_egp": 795000,
+          "price_source": "https://auto.ahram.org.eg/News/132311.aspx",
+          "current_price_guaranteed": false,
+          "source_urls": [
+            "https://almalnews.com/2120087/",
+            "https://auto.ahram.org.eg/News/132311.aspx",
+            "https://eg.hatla2ee.com/news/203680/",
+            "https://eg.instadriv.com/en/news/new-cars/jac-t6-pickup-egypt-price-specs-2025-985"
+          ]
+        }
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
+        "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
         "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"

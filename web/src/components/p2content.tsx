@@ -18,6 +18,7 @@ const LABEL: Record<string, [string, string]> = {
   total_range_km: ['Total range', 'المدى الإجمالي'], energy_consumption_kwh100: ['Energy consumption', 'استهلاك الطاقة'],
   max_ac_kw: ['AC charging', 'الشحن العادي (AC)'], max_dc_kw: ['DC fast charging', 'الشحن السريع (DC)'],
   length_mm: ['Length', 'الطول'], width_mm: ['Width', 'العرض'], height_mm: ['Height', 'الارتفاع'], wheelbase_mm: ['Wheelbase', 'قاعدة العجلات'],
+  cab: ['Cab', 'الكابينة'], payload_kg: ['Payload', 'الحمولة'], bed_volume_l: ['Load-bed volume', 'سعة صندوق الحمولة'], braked_towing_kg: ['Braked towing capacity', 'قدرة السحب بفرامل'], battery_chemistry: ['Battery chemistry', 'نوع البطارية'], dc_charge_time_30_80: ['Charging time (30–80%)', 'زمن الشحن (30–80%)'],
   ground_clearance_mm: ['Ground clearance', 'الخلوص الأرضي'], kerb_weight_kg: ['Kerb weight', 'الوزن الفارغ'], seats: ['Seats', 'عدد المقاعد'],
   boot_l: ['Boot', 'سعة الشنطة'], boot_max_l: ['Boot (max)', 'أقصى سعة للشنطة'], fuel_tank_l: ['Fuel tank', 'خزان الوقود'], wheels_in: ['Wheels', 'مقاس الجنوط'], airbags: ['Airbags', 'الوسائد الهوائية'],
 };
