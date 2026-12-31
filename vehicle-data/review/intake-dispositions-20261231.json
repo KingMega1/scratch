@@ -961,7 +961,20 @@
         "executor_recommendation": "Keep NOT-APPLIED. Reuse exact original and immutable IDs; quota-gated serial integration in next eligible overnight window, no duplicate research.",
         "risk": "Unqualified price/identity assignment or unrelated source loss if broad mutation",
         "question": "Can existing independently reviewed narrow override preserve ceo1102-074/075 and reported-date provenance without treating null effective date as verified?",
-        "canonical_promotion": false
+        "canonical_promotion": false,
+        "underlying_model_source": null,
+        "individual_media_dates": [
+          {
+            "url": "https://www.shorouknews.com/news/view.aspx?cdate=09112026&id=e66de8c9-0310-4cfd-ae7c-cee0c1233234",
+            "source_date": "2026-11-09",
+            "tier": "B claimed combined fallback; date attributed to prepared reviewed contract, not original refetch"
+          },
+          {
+            "url": "https://www.youm7.com/story/2026/11/10/شيفرولية-ترفع-أسعار-أوبترا-موديل-2027-فى-مصر-و804-9/7613504",
+            "source_date": "UNAVAILABLE as independently verified individual publication date in this audit; URL contains2026/11/10 only",
+            "tier": "B claimed combined fallback; no independent issuer/effective-date qualification"
+          }
+        ]
       },
       {
         "scope": "s06dm",
@@ -1016,7 +1029,15 @@
         "executor_recommendation": "Keep NOT-APPLIED. Reuse exact original and immutable IDs; quota-gated serial integration in next eligible overnight window, no duplicate research.",
         "risk": "Unqualified price/identity assignment or unrelated source loss if broad mutation",
         "question": "At pickup does latest head still match the reviewed commit and can one writer implement only this exact contract with scoped tests and independent reviewer?",
-        "canonical_promotion": false
+        "canonical_promotion": false,
+        "underlying_model_source": {
+          "url": "https://www.soueast-egypt.com/models/S06-dm",
+          "source_date": null,
+          "tier": "A OEM local model page, contract-attributed",
+          "page": "HTML model identity context",
+          "original_hash": "UNAVAILABLE; not re-fetched today",
+          "model_year_from_oem": null
+        }
       },
       {
         "scope": "i30wagon",
@@ -1071,7 +1092,15 @@
         "executor_recommendation": "Keep NOT-APPLIED. Reuse exact original and immutable IDs; quota-gated serial integration in next eligible overnight window, no duplicate research.",
         "risk": "Unqualified price/identity assignment or unrelated source loss if broad mutation",
         "question": "At pickup does latest head still match the reviewed commit and can one writer implement only this exact contract with scoped tests and independent reviewer?",
-        "canonical_promotion": false
+        "canonical_promotion": false,
+        "underlying_model_source": {
+          "url": "https://hyundai-egypt.net/models/i30-station-wagon/",
+          "source_date": null,
+          "tier": "A OEM local model page, contract-attributed",
+          "page": "HTML model identity context",
+          "original_hash": "UNAVAILABLE; not re-fetched today",
+          "model_year_from_oem": null
+        }
       },
       {
         "scope": "escalade-iql",
@@ -1097,7 +1126,16 @@
         "executor_recommendation": "Keep NOT-APPLIED. Reuse exact original and immutable IDs; quota-gated serial integration in next eligible overnight window, no duplicate research.",
         "risk": "Unqualified price/identity assignment or unrelated source loss if broad mutation",
         "question": "At pickup does latest head still match the reviewed commit and can one writer implement only this exact contract with scoped tests and independent reviewer?",
-        "canonical_promotion": false
+        "canonical_promotion": false,
+        "underlying_model_source": {
+          "url": "https://news.gmegypt.com/en/home/newsroom.detail.html/Pages/news/eg/en/2026/Cadillac-Returns-to-Egypt-with-a-Luxury-Portfolio",
+          "source_date": "2026-05-11",
+          "launch_date": "2026-05-10",
+          "tier": "A General Motors Egypt / Al Mansour issuer newsroom, contract-attributed",
+          "page": "Egypt launch portfolio IQL vs IQ identity mention",
+          "original_hash": "UNAVAILABLE; not re-fetched today",
+          "qualification": "Identity only; no retail inventory, MY, grade, price or equipment inference"
+        }
       }
     ],
     "checks": "Six small original JSON files,41440bytes total; index,four contracts,crosswalk independently SHA256 matched. No original issuer pages re-sourced, no image downloads/rebuild/broad tests.",
