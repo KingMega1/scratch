@@ -35,6 +35,183 @@ export interface ContentProvider {
    excluded from sitemap, noindex. They state no vehicle prices or specs. */
 const STUB_CONTENT: ContentItem[] = [
   {
+    "slug": "bmw-mini-january-2027-ga-edition-prices-egypt",
+    "type": "news",
+    "status": "published",
+    "publishedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "relatedModelIds": [
+      "mini-countryman",
+      "bmw-x1",
+      "bmw-x2"
+    ],
+    "tags": [
+      "bmw",
+      "mini",
+      "prices",
+      "price-list",
+      "ga-edition"
+    ],
+    "title": {
+      "ar": "أسعار BMW وMINI في مصر أول يناير: 7 فئات من 1.99 مليون جنيه",
+      "en": "BMW and MINI January 2027 Egypt GA Edition price list: seven grades from EGP 1.99 million"
+    },
+    "summary": {
+      "ar": "قائمة أسعار BMW Egypt المطبوعة بتاريخ 1 يناير 2027 بتحدد 7 فئات من GA Edition للموديلات MINI Countryman وBMW X1 وBMW X2، بأسعار من 1,990,000 لحد 3,990,000 جنيه. دي أسعار تجزئة للسيارات المستوردة بالكامل (CBU) بلون ميتاليك، مش قائمة كاملة لكل فئات BMW وMINI.",
+      "en": "BMW Egypt’s retail list printed on 1 January 2027 names seven GA Edition grades of MINI Countryman, BMW X1 and BMW X2, priced from EGP 1,990,000 to EGP 3,990,000. The list covers fully imported (CBU) cars in metallic paint, not the entire BMW and MINI range."
+    },
+    "seo": {
+      "title": {
+        "ar": "أسعار BMW وMINI يناير 2027 في مصر | GA Edition",
+        "en": "BMW & MINI Egypt prices January 2027 | GA Edition price list"
+      },
+      "description": {
+        "ar": "جدول 7 فئات GA Edition من MINI Countryman وBMW X1 وX2، بداية من 1,990,000 جنيه، حسب قائمة 1 يناير 2027 في مصر.",
+        "en": "See all seven Egypt GA Edition prices for MINI Countryman, BMW X1 and X2, from EGP 1,990,000, on the 1 January 2027 CBU metallic retail list."
+      }
+    },
+    "body": {
+      "ar": [
+        "## أسعار MINI Countryman وBMW X1 وBMW X2",
+        "الـ MINI Countryman (U25) بتبدأ من 1,990,000 جنيه لفئة C - Classic، والـ BMW X1 (U11) من 2,490,000 جنيه لفئة X1 sDrive18i - xLine. والـ BMW X2 (U10) موجودة في القائمة بفئة X2 sDrive18i - M Sport بسعر 2,790,000 جنيه.",
+        "[[comparison-table]]",
+        "المصدر: قائمة أسعار التجزئة GA Edition من BMW Egypt، بتاريخ مطبوع 1 يناير 2027. أكواد U25 وU11 وU10 هي أكواد أجيال الموديلات، مش سنة الموديل. القائمة ما حددتش سنة الموديل أو تاريخ بدء تطبيق السعر، والتوافر الفعلي والتكلفة النهائية محتاجين عرض مكتوب من الوكيل.",
+        "## لو ميزانيتك 2.5 مليون جنيه، ده معناه إيه؟",
+        "حسب القائمة دي فقط، في 4 فئات سعرها داخل السقف قبل أي تكلفة إضافية: C - Classic وC - Favoured وC - JCW من MINI Countryman، وX1 sDrive18i - xLine من BMW X1. لو سقف ميزانيتك 2.8 مليون جنيه، هتدخل كمان فئة X1 M Sport وX2 M Sport، بإجمالي 6 فئات من 3 موديلات.",
+        "فرق السعر بين فئتين مش معناه تلقائياً فرق في التجهيزات أو الأداء. القائمة دي ما بتأكدش نوع المحرك لكل فئة أو كل تجهيزاتها؛ اطلب من الوكيل عرض مكتوب يوضح التجهيزات وتكلفة العربية بالكامل وشروط التسليم. ما تزودش ميزانيتك لمجرد إن اسم الفئة أعلى.",
+        "لو بتدور على عربية تناسب احتياجك وميزانيتك، ابدأ من [Find My Car](/ar/find-my-car)، أو شوف تفاصيل [MINI Countryman](/ar/cars/mini-countryman) و[BMW X1](/ar/cars/bmw-x1) و[BMW X2](/ar/cars/bmw-x2) وقارن اختياراتك على [Compare](/ar/compare).",
+        "## أسئلة سريعة",
+        "هل دي كل أسعار BMW وMINI في مصر؟ لأ، القائمة بتغطي الفئات السبعة المذكورة من GA Edition باللون الميتاليك والاستيراد الكامل فقط. مش دليل على سعر أو توافر أي فئة تانية.",
+        "هل الأسعار زادت في يناير؟ مانقدرش نأكد زيادة أو انخفاض من غير قائمة سابقة قابلة للمقارنة لنفس الفئة ونفس النطاق وشروط السعر.",
+        "هل القائمة بتضمن سعر الحجز دلوقتي؟ لأ. التاريخ المطبوع مش تاريخ تطبيق مؤكد، والسعر النهائي والتوافر محتاجين تأكيد من الوكيل."
+      ],
+      "en": [
+        "## MINI Countryman, BMW X1 and BMW X2 prices",
+        "The MINI Countryman (U25) starts at EGP 1,990,000 for C - Classic in this list. BMW X1 (U11) starts at EGP 2,490,000 for X1 sDrive18i - xLine. BMW X2 (U10) appears with one listed grade, X2 sDrive18i - M Sport, at EGP 2,790,000.",
+        "[[comparison-table]]",
+        "Source: BMW Egypt GA Edition retail price list, printed 1 January 2027. U25, U11 and U10 are generation codes, not model years. The list does not state model year or the effective date, and dealer stock and the final payable amount require a written quote.",
+        "## What fits a budget of EGP 2.5 million?",
+        "Within this list alone, four grades are within that ceiling before additional costs: MINI Countryman C - Classic, C - Favoured and C - JCW, plus BMW X1 sDrive18i - xLine. A budget ceiling of EGP 2.8 million also includes the X1 M Sport and X2 M Sport, taking the total to six grades across three models.",
+        "A higher price does not establish a corresponding equipment or performance difference. This list does not confirm every grade’s powertrain or equipment. Ask the dealer for a written quote covering the exact grade, total payable amount and delivery terms. Do not stretch your budget solely for a grade name.",
+        "To narrow the shortlist around your own needs, try [Find My Car](/en/find-my-car), look up the [MINI Countryman](/en/cars/mini-countryman), [BMW X1](/en/cars/bmw-x1) and [BMW X2](/en/cars/bmw-x2), or use [Compare](/en/compare).",
+        "## Frequently asked questions",
+        "Is this every BMW and MINI price in Egypt? No. It covers only the seven named GA Edition fully imported, metallic-paint grades. It establishes neither current price nor availability for other grades.",
+        "Did prices rise in January? A change cannot be established without a comparable earlier price list for the exact same grade, scope and pricing conditions.",
+        "Does the list guarantee the price I can book today? No. The printed date is not a confirmed effective date; confirm the final price and actual availability with the dealer."
+      ]
+    },
+    "comparisonTable": {
+      "ar": {
+        "caption": "أسعار التجزئة بالجنيه المصري — GA Edition · استيراد كامل (CBU) · لون ميتاليك · قائمة مطبوعة 1 يناير 2027",
+        "headers": [
+          "الموديل",
+          "كود الجيل",
+          "السعر (جنيه)",
+          "الفئة كما وردت بالقائمة"
+        ],
+        "rows": [
+          [
+            "MINI Countryman",
+            "U25",
+            "1,990,000",
+            "C - Classic"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "2,290,000",
+            "C - Favoured"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "2,390,000",
+            "C - JCW"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "3,990,000",
+            "JCW ALL4"
+          ],
+          [
+            "BMW X1",
+            "U11",
+            "2,490,000",
+            "X1 sDrive18i - xLine"
+          ],
+          [
+            "BMW X1",
+            "U11",
+            "2,690,000",
+            "X1 sDrive18i - M Sport"
+          ],
+          [
+            "BMW X2",
+            "U10",
+            "2,790,000",
+            "X2 sDrive18i - M Sport"
+          ]
+        ],
+        "nowrapColumn": 2
+      },
+      "en": {
+        "caption": "Retail prices in EGP — GA Edition · CBU Metallic · list printed 1 January 2027",
+        "headers": [
+          "Model",
+          "Generation code",
+          "Price (EGP)",
+          "Exact listed grade"
+        ],
+        "rows": [
+          [
+            "MINI Countryman",
+            "U25",
+            "1,990,000",
+            "C - Classic"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "2,290,000",
+            "C - Favoured"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "2,390,000",
+            "C - JCW"
+          ],
+          [
+            "MINI Countryman",
+            "U25",
+            "3,990,000",
+            "JCW ALL4"
+          ],
+          [
+            "BMW X1",
+            "U11",
+            "2,490,000",
+            "X1 sDrive18i - xLine"
+          ],
+          [
+            "BMW X1",
+            "U11",
+            "2,690,000",
+            "X1 sDrive18i - M Sport"
+          ],
+          [
+            "BMW X2",
+            "U10",
+            "2,790,000",
+            "X2 sDrive18i - M Sport"
+          ]
+        ],
+        "nowrapColumn": 2
+      }
+    }
+  },
+  {
     slug: "january-car-prices-when-to-change-your-shortlist", type: 'guide', status: 'published', publishedAt: '2027-01-01', relatedModelIds: ["xpeng-x9", "xpeng-g9", "mg-zs"], tags: ["buyer-guide", "budget", "evidence"],
     title: {
       "ar": "أسعار أول السنة: إمتى تعيد ترتيب اختياراتك؟",

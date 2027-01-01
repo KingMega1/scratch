@@ -30,7 +30,7 @@ test('D3 negative controls: no other car changes label (mixed or ev-typed models
 });
 test('D3 source: the Fuel type slot never prints a price-state text',()=>{
   const page=readFileSync('src/app/[locale]/cars/[slug]/page.tsx','utf8');
-  assert.match(page,/\[c\.spec\.powertrain, car\.powertrains\.length \? car\.powertrains\.map\(p => t\.pt\[p\]\)\.join\(' \/ '\) : t\.catalog\.na\]/);
+  assert.match(page,/\[c\.spec\.powertrain, car\.priceFrom\.gaScope \? <GaPowertrainUnknown locale=\{locale\} \/> : car\.powertrains\.length \? car\.powertrains\.map\(p => t\.pt\[p\]\)\.join\(' \/ '\) : t\.catalog\.na\]/);
   assert.ok(!/c\.spec\.powertrain[^\n]*state\.unknown/.test(page));
   const d=readFileSync('src/lib/i18n/dictionaries.ts','utf8');assert.ok(d.includes("na: 'Not available yet'")&&d.includes("na: 'غير متاح بعد'"));
 });

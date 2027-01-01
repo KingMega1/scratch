@@ -6,9 +6,9 @@ async function shot(page: Page, name: string, testInfo: { project: { name: strin
   if (SHOTS) await page.screenshot({ path: `test-results/screens/${testInfo.project.name}-${name}.png`, fullPage: false });
 }
 
-// The selected CORR3 build binds the exact reviewed W3 P2 input; production deployment remains separately gated.
-const P1B = { release: 'P1-RELEASE-U12-CEO3-R8-CORR3', engine: 'E6.3-2026-12-31', transport: 'T1.2-2026-11-03', universe: 'U12-CEO3-R8-CORR3-2027-01-01',
-  p3: null, transport_commit: null } as const; // CORR3 candidate record (1 Jan): no transport commit / P3 artifact pinned
+// The selected CORR4 build binds the exact reviewed GA-W9 P2 input; production deployment remains separately gated.
+const P1B = { release: 'P1-RELEASE-U12-CEO3-R8-CORR4', engine: 'E6.4-2027-01-01', transport: 'T1.3-2027-01-01', universe: 'U12-CEO3-R8-CORR4-2027-01-01',
+  p3: null, transport_commit: null } as const; // CORR4 candidate record (1 Jan): no transport commit / P3 artifact pinned
 
 test.describe('locale + direction', () => {
   test('no preview banner; one discreet Beta badge beside the logo (CEO 4 Nov) on Arabic and English pages', async ({ page }) => {

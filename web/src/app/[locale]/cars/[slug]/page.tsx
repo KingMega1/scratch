@@ -11,7 +11,7 @@ import { takes } from '@/server/take/provider';
 import { content } from '@/server/cms/provider';
 import { P2Brochures, P2Gallery, P2Specs, P2Warranty } from '@/components/p2content';
 import { ImageCredit } from '@/components/ImageCredit';
-import { CarCard, CarMedia, CarName, OfficialFigure, PriceFrom, PriceState, carNameText } from '@/components/car';
+import { CarCard, CarMedia, CarName, OfficialFigure, PriceFrom, PriceState, GaPriceScopeText, GaPowertrainUnknown, carNameText } from '@/components/car';
 import brochures from '@data/registry/brochure-serving.release.json';
 import TrackOnMount from '@/components/TrackOnMount';
 import CarLeadCta from '@/components/growth/CarLeadCta';
@@ -41,10 +41,10 @@ function TrimTable({ trims, locale }: { trims: PublicTrim[]; locale: Locale }) {
           <td><bdi>{tr.label}</bdi></td>
           <td className="t-num"><OfficialFigure o={tr.official} locale={locale} /></td>
           <td>
-            <PriceState state={tr.official.state} official={tr.official.isOfficial !== false} publishedReference={tr.official.publishedReference} locale={locale} />
+            <PriceState state={tr.official.state} official={tr.official.isOfficial !== false} publishedReference={tr.official.publishedReference} gaScope={tr.official.gaScope} locale={locale} />
             {tr.official.sources.length ? (
               <ul className="src-list">{tr.official.sources.map((s, i) => (
-                <li key={i}>{s.url ? <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.name}</a> : s.name} · {tr.official.sourceReportDate ? (locale === 'ar' ? `نُشر ${date(tr.official.sourceReportDate, locale)}، راجعناه ${date(s.observedAt, locale)}` : `Reported ${date(tr.official.sourceReportDate, locale)}; reviewed ${date(s.observedAt, locale)}`) : date(s.observedAt, locale)}{s.effectiveDate ? ` (${date(s.effectiveDate, locale)})` : ''}</li>
+                <li key={i}>{s.url ? <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.name}</a> : s.name} · {tr.official.gaScope ? (locale === 'ar' ? 'تاريخ القائمة: 1 يناير 2027' : 'Printed list date: 1 Jan 2027') : tr.official.sourceReportDate ? (locale === 'ar' ? `نُشر ${date(tr.official.sourceReportDate, locale)}، راجعناه ${date(s.observedAt, locale)}` : `Reported ${date(tr.official.sourceReportDate, locale)}; reviewed ${date(s.observedAt, locale)}`) : date(s.observedAt, locale)}{s.effectiveDate ? ` (${date(s.effectiveDate, locale)})` : ''}</li>
               ))}</ul>
             ) : null}
           </td>
@@ -74,7 +74,7 @@ export default async function CarDetail({ params }: P) {
   const maxM = Math.max(1, ...monthly.map(x => x.count));
   const L = (p: string) => `/${locale}${p}`;
   const specRows: [string, React.ReactNode][] = [
-    [c.spec.powertrain, car.powertrains.length ? car.powertrains.map(p => t.pt[p]).join(' / ') : t.catalog.na],
+    [c.spec.powertrain, car.priceFrom.gaScope ? <GaPowertrainUnknown locale={locale} /> : car.powertrains.length ? car.powertrains.map(p => t.pt[p]).join(' / ') : t.catalog.na],
     ...Object.entries(car.specs).map(([k, s]) => [c.spec[k] ?? k, <>{s.values.map((v, i) => <div key={i}><bdi>{v.value}</bdi>{s.multiple ? <span className="small"> · {v.sources.join(', ')}</span> : null}</div>)}</>] as [string, React.ReactNode]),
   ];
 
@@ -111,13 +111,14 @@ export default async function CarDetail({ params }: P) {
       <section className="cd-hero" aria-labelledby="car-h">
         <div className="cd-media"><CarMedia car={car} locale={locale} eager sizes="(max-width: 900px) 100vw, 640px" /></div>
         <div className="cd-info">
-          {car.priceFrom.state !== 'conflict' ? <PriceState state={car.priceFrom.state} official={car.priceFrom.isOfficial !== false} publishedReference={car.priceFrom.publishedReference} locale={locale} /> : null}
+          {car.priceFrom.state !== 'conflict' ? <PriceState state={car.priceFrom.state} official={car.priceFrom.isOfficial !== false} publishedReference={car.priceFrom.publishedReference} gaScope={car.priceFrom.gaScope} locale={locale} /> : null}
           <h1 id="car-h" className="h-page" style={{ margin: 0 }}><CarName car={car} locale={locale} /></h1>
-          <p className="small" style={{ margin: 0 }}>{[car.powertrains.map(p => t.pt[p]).join(' / '), car.trims.length ? c.versions(car.trims.length) : null, car.priceFrom.modelYear ? `${v2.modelYear} ${car.priceFrom.modelYear}` : null].filter(Boolean).join(' · ')}</p>
+          <p className="small" style={{ margin: 0 }}>{[car.priceFrom.gaScope ? null : car.powertrains.map(p => t.pt[p]).join(' / '), car.trims.length ? c.versions(car.trims.length) : null, car.priceFrom.modelYear ? `${v2.modelYear} ${car.priceFrom.modelYear}` : null].filter(Boolean).join(' · ')}</p>
           <div className="cd-price"><PriceFrom car={car} locale={locale} /></div>
+          {car.priceFrom.gaScope ? <p className="small"><GaPowertrainUnknown locale={locale} /></p> : null}
           {car.marketPresence ? <p className="small" style={{ margin: 0 }} data-market-presence={car.marketPresence}>{t.ev.presence}</p> : null}
           {car.priceFrom.state === 'conflict' ? <p className="small" style={{ margin: 0 }}>{v2.conflictNote}</p> : null}
-          {car.lastObserved ? <div className="small">{t.state.stale}: {date(car.lastObserved, locale)}</div> : null}
+          {car.lastObserved && !car.priceFrom.gaScope ? <div className="small">{t.state.stale}: {date(car.lastObserved, locale)}</div> : null}
           <div className="cd-ctas">
             <Link prefetch={false} className="btn btn-primary" href={L(`/find-my-car?model=${encodeURIComponent(car.p1Id ?? car.id)}`)}>{c.fits}</Link>
             <Link prefetch={false} className="btn btn-ghost" href={L(`/compare?ids=${encodeURIComponent(car.id)}`)}>{c.compare}</Link>
@@ -188,6 +189,7 @@ export default async function CarDetail({ params }: P) {
         {car.trims.length ? <TrimTable trims={car.trims} locale={locale} />
           : car.modelPrice ? <TrimTable trims={[{ key: 'model-level', label: c.modelLevelPrice, modelYear: car.priceFrom.modelYear, official: car.modelPrice, market: null }]} locale={locale} />
           : <div className="slot-empty">{c.noPrice}</div>}
+        {car.priceFrom.gaScope ? <p className="small" data-ga-scope-note="true"><GaPriceScopeText scope={car.priceFrom.gaScope} locale={locale} />{ar ? ' · سنة الموديل وتاريخ السريان غير محددين. سعر الفئات خارج القائمة غير مؤكد.' : ' · Model year and effective date are not stated. Current prices for grades outside this list are not confirmed.'}</p> : null}
         {car.priceFrom.sourceReportDate ? <p className="small">{ar ? 'قائمة موزّع منشورة يوم 9 نوفمبر 2026، راجعناها يوم 30 ديسمبر 2026. تاريخ السريان غير مؤكد، ومش سعر حالي مؤكد أو ضمان للتوافر.' : 'Reported distributor list dated 9 Nov 2026; reviewed 30 Dec 2026. Effective date is not established; not a confirmed current price or stock guarantee.'}</p> : car.priceFrom.publishedReference ? <p className="small">{ar ? 'أسعار فئات موديل 2027 منشورة من أكثر من مصدر وتم التحقق منها في 31 ديسمبر 2026. مش قائمة رسمية أو ضمان للسعر الحالي والتوافر؛ اسأل الموزع.' : 'Published MY2027 grade prices corroborated across sources, checked 31 Dec 2026. Not an official list or a guarantee of current price or stock; confirm with the distributor.'}</p> : null}
         <p className="small">{v2.marketNote}</p>
         {car.otherCohorts.length ? (
@@ -220,6 +222,7 @@ export default async function CarDetail({ params }: P) {
       <section className="cd-section" aria-labelledby="specs-h">
         <h2 id="specs-h" className="h-section">{c.specsH}</h2>
         {car.evidenceState === 'U11_IDENTITY_ONLY' && !car.p2?.specs.length ? <p className="slot-empty">{locale === 'ar' ? 'المواصفات لم يتم التحقق منها بعد.' : 'Specifications have not been verified yet.'}</p> : null}
+        {car.priceFrom.gaScope ? <p className="small">{ar ? 'المواصفات العامة للموديل؛ مش تأكيد لمواصفات فئات GA المسعّرة.' : 'Model specifications are not a confirmation of equipment for the priced GA grades.'}</p> : null}
         {car.p2?.specs.length ? <P2Specs c={car.p2} locale={locale} lead={specRows.slice(0, 1)} />
           : <div className="spec-grid">{specRows.map(([k, v]) => <div className="spec" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div>}
       </section>

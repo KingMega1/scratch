@@ -627,9 +627,19 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
 }
 /* The normal mobile header has six visible items. On phones <=360px compact the spacing, not the touch targets. */
 @media (max-width: 360px) {
-  body:has(.fmc-shell, article.prose) .gh-row { gap: 6px; padding-inline: 8px; }
-  body:has(.fmc-shell, article.prose) .gh-logo img { height: 16px; }
-  body:has(.fmc-shell, article.prose) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
-  body:has(.fmc-shell, article.prose) .gh-tools { gap: 4px; }
-  body:has(.fmc-shell, article.prose) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
+  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-row { gap: 6px; padding-inline: 8px; }
+  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-logo img { height: 16px; }
+  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
+  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-tools { gap: 4px; }
+  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
+}
+
+/* Scoped price text wraps within existing cards and hero layout. */
+.ga-price-scope { display: block; flex-basis: 100%; font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
+
+/* Existing catalogue/Compare controls must not enlarge 320px mobile viewport.
+   Keep native complete option labels inside the chooser, and the table horizontally scrollable. */
+@media (max-width: 400px) {
+  .cmp-picker .field { min-width: 0; max-width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .cmp-picker select { min-width: 0; width: 100%; max-width: 100%; }
 }

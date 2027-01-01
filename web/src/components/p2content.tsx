@@ -22,6 +22,7 @@ const LABEL: Record<string, [string, string]> = {
   ground_clearance_mm: ['Ground clearance', 'الخلوص الأرضي'], kerb_weight_kg: ['Kerb weight', 'الوزن الفارغ'], seats: ['Seats', 'عدد المقاعد'],
   boot_l: ['Boot', 'سعة الشنطة'], boot_max_l: ['Boot (max)', 'أقصى سعة للشنطة'], fuel_tank_l: ['Fuel tank', 'خزان الوقود'], wheels_in: ['Wheels', 'مقاس الجنوط'], airbags: ['Airbags', 'الوسائد الهوائية'],
 };
+export const p2SpecLabel = (key: string, locale: Locale) => LABEL[key]?.[locale === 'ar' ? 1 : 0] ?? key;
 const UNIT: Record<string, [string, string]> = {
   mm: ['mm', 'مم'], hp: ['hp', 'حصان'], kw: ['kW', 'كيلوواط'], nm: ['Nm', 'نيوتن متر'], cc: ['cc', 'سي سي'], l: ['L', 'لتر'], s: ['s', 'ثانية'],
   kmh: ['km/h', 'كم/س'], l100: ['L/100 km', 'لتر/100 كم'], kwh: ['kWh', 'ك.و.س'], km: ['km', 'كم'], kwh100: ['kWh/100 km', 'ك.و.س/100 كم'], kg: ['kg', 'كجم'], in: ['in', 'بوصة'],
@@ -29,6 +30,25 @@ const UNIT: Record<string, [string, string]> = {
 const KEY_UNIT = (k: string) => k.endsWith('_kwh100') ? 'kwh100' : k.endsWith('_l100') ? 'l100' : k.endsWith('_kmh') ? 'kmh' : (k.match(/_(mm|hp|kw|nm|cc|l|s|kwh|km|kg|in)$/)?.[1] ?? null);
 const SIMPLE = new Set(['', 'mm', 'hp', 'l', 'nm', 'count', 'kg', 'cc', 'kw', 's', 'km/h', 'in', 'kwh', 'km']);
 
+// Keep source grade names exactly as printed, but translate their qualification and units on Arabic screens.
+function sourceGradeName(raw: string, locale: Locale) {
+  const s = raw.replace(/^Source grade: /, '');
+  const name = s.split(/; (?:Egypt brochure|model year unstated|MY (?:not printed|unstated)|no MY assertion|grade-specific only|source p2 whole grade|no price(?:-grade)? join)/)[0]
+    .replace(/ physical brochure grade$/, '').replace(/ source grade only$/, '');
+  return locale === 'ar' ? name.replace(' with optional 20-inch wheels only', ' — جنوط 20 بوصة الاختيارية فقط').replace(' (both columns)', ' (الفئتان)').replace('; 7-seat configuration', '؛ وضعية 7 مقاعد').replace(' 7-seater source equipment', ' — تجهيزات نسخة 7 مقاعد').replace(/ only$/, ' فقط') : name;
+}
+function scopedQualifier(raw: string, locale: Locale) {
+  if (raw === 'km, WLTP combined; literal plus retained') return locale === 'ar' ? 'كم، WLTP مجمع' : 'km, WLTP combined';
+  if (raw === 'L with all 7 seats upright' && locale === 'ar') return 'لتر والمقاعد الـ7 كلها في وضعها القائم';
+  if (raw === 'min' && locale === 'ar') return 'دقيقة';
+  if (locale !== 'ar') return raw;
+  return raw.replace(/^kWh\/100 km/, 'ك.و.س/100 كم').replace(/^L\/100 km/, 'لتر/100 كم')
+    .replace(/^kWh/, 'ك.و.س').replace(/^kW/, 'كيلوواط').replace(/^km/, 'كم')
+    .replace('standard wheel setup, not optional 20-inch', 'الجنوط القياسية، مش الاختيارية 20 بوصة')
+    .replace('combined; cycle unstated; Luxury only', 'مجمع؛ دورة القياس غير محددة؛ Luxury فقط')
+    .replace('WLTC combined', 'WLTC مجمع').replace('laboratory test', 'اختبار معملي')
+    .replace('printed capacity row', 'سطر السعة في الكتالوج').replace('up to', 'حتى');
+}
 function Value({ k, f, locale }: { k: string; f: P2Fact; locale: Locale }) {
   const ar = locale === 'ar';
   const numeric = /^\d+(\.\d+)?$/.test(f.value);
@@ -38,7 +58,7 @@ function Value({ k, f, locale }: { k: string; f: P2Fact; locale: Locale }) {
     <>
       {numeric ? <span className="tnum">{num(Number(f.value))}</span> : <bdi>{f.value}</bdi>}
       {u && UNIT[u] && !qualifier ? <> {UNIT[u][ar ? 1 : 0]}</> : null}
-      {qualifier ? <> <bdi>{qualifier}</bdi></> : null}
+      {qualifier ? <> <bdi>{f.sourceGradeScope ? scopedQualifier(qualifier, locale) : qualifier}</bdi></> : null}
     </>
   );
 }
@@ -59,12 +79,21 @@ const Meta = ({ f, locale }: { f: P2Fact; locale: Locale }) => {
   return (
     <span className="small fact-meta">
       {f.scope ? <span className="fm">{t.scope}: <bdi>{f.scope}</bdi></span> : null}
+      {f.sourceGradeScope ? <span className="fm" data-source-grade-scope={f.sourceGradeScope}>
+        {f.sourceGradeScope.startsWith('XPENG Egypt distributor warranty') ? (locale === 'ar' ? 'كتالوج ضمان الوكيل في مصر' : 'Egypt distributor warranty brochure')
+          : <>{locale === 'ar' ? 'فئة الكتالوج' : 'Brochure source grade'}: <bdi>{sourceGradeName(f.sourceGradeScope, locale)}</bdi></>}
+        {' · '}{locale === 'ar' ? 'سنة الموديل غير محددة؛ مش تأكيد للفئة المسعّرة' : 'Model year unstated; not a confirmation of the priced grade'}
+      </span> : null}
+
       {f.unlisted?.length ? <span className="fm" data-unlisted-grade="true">{t.unlisted}: <bdi>{f.unlisted.join(', ')}</bdi></span> : null}
       <span className="fm">{t.source}: {f.sourceUrl ? <a className="link" href={f.sourceUrl} target="_blank" rel="noopener noreferrer"><bdi>{f.issuer}</bdi></a> : <bdi>{f.issuer}</bdi>}</span>
     </span>
   );
 };
 
+export function ScopedSpecFacts({ specKey, facts, locale }: { specKey: string; facts: P2Fact[]; locale: Locale }) {
+  return <>{facts.map((f, i) => <div key={i} className="fact">{specKey === 'warranty' ? <bdi>{yearsKm(f.value, locale)}</bdi> : <Value k={specKey} f={f} locale={locale} />}<div><Meta f={f} locale={locale} /></div></div>)}</>;
+}
 export function P2Specs({ c, locale, lead }: { c: P2Content; locale: Locale; lead?: [string, React.ReactNode][] }) {
   if (!c.specs.length) return null;
   const ar = locale === 'ar';
@@ -74,7 +103,7 @@ export function P2Specs({ c, locale, lead }: { c: P2Content; locale: Locale; lea
         {(lead ?? []).map(([k, v]) => <div className="spec" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}
         {c.specs.map(s => (
           <div className="spec" key={s.key} data-spec={s.key}>
-            <div className="k">{LABEL[s.key][ar ? 1 : 0]}</div>
+            <div className="k">{p2SpecLabel(s.key, locale)}</div>
             <div className="v">{s.facts.map((f, i) => (
               <div key={i} className="fact"><Value k={s.key} f={f} locale={locale} /><div><Meta f={f} locale={locale} /></div></div>
             ))}</div>
@@ -103,7 +132,7 @@ export function P2Warranty({ c, locale }: { c: P2Content; locale: Locale }) {
         {c.warranty.map((w, i) => (
           <li key={i} data-warranty-kind={w.kind}>
             <b>{w.kind === 'battery' ? t.battery : t.vehicle}</b>: <bdi>{yearsKm(w.fact.value, locale)}</bdi>
-            <div><Meta f={{ ...w.fact, scope: w.fact.scope }} locale={locale} />{w.fact.scope ? null : <span className="small"> · {t.all}</span>}</div>
+            <div><Meta f={{ ...w.fact, scope: w.fact.scope }} locale={locale} />{w.fact.scope || w.fact.sourceGradeScope ? null : <span className="small"> · {t.all}</span>}</div>
           </li>
         ))}
       </ul>

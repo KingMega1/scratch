@@ -108,14 +108,37 @@ export const ACCEPTED_R8_CORR3 = {
   p2_serving_sha256: '8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d',
 } as const;
 export const ACCEPTED_R8_CORR3_ROOT = 'p1-accepted/U12-CEO3-R8-CORR3';
-export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6 | typeof ACCEPTED_R8 | typeof ACCEPTED_R8_CORR1 | typeof ACCEPTED_R8_CORR2 | typeof ACCEPTED_R8_CORR3;
+/* Independently accepted next-cycle CORR4 exact record and matching GA-W9 public catalogue. Local integration QA only; production GO separate. */
+export const ACCEPTED_R8_CORR4 = {
+  ...ACCEPTED_R8_CORR3,
+  record: 'P1-RELEASE-U12-CEO3-R8-CORR4',
+  record_sha256: '20cd3a03857aeba365396690960a016435e29c77a569aa3292bc2ad3ff66a843',
+  engine_version: 'E6.4-2027-01-01', transport_version: 'T1.3-2027-01-01',
+  universe_version: 'U12-CEO3-R8-CORR4-2027-01-01',
+  dataset_id: 'U12-CEO3-R8-CORR4-2027-01-01/recommendation_view',
+  dataset_content_sha256: 'ffd0df1d4a5eaa78168ed972d9a217920b142814c6cca7e8e4a95b3bbb7d604b',
+  p2_revision: '8bee88d12500',
+  p2_serving_sha256: '6db41ad380e5f6d0528883c0ed999cfc4d1fc53745dfe39932531db0d51e9da0',
+} as const;
+export const ACCEPTED_R8_CORR4_ROOT = 'p1-accepted/U12-CEO3-R8-CORR4';
+// W10 changes catalogue source metadata only. Logical CORR4 release/engine/transport/dataset bytes stay identical.
+export const ACCEPTED_R8_CORR4_W10 = {
+  ...ACCEPTED_R8_CORR4,
+  record_sha256: '2daddd417a790a6f043e329d2d56b857cd47a3a8507d3b49ad1a20bbc98bab93',
+  p2_revision: '1646947f7e4c',
+  p2_serving_sha256: '4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14',
+} as const;
+export const ACCEPTED_R8_CORR4_W10_ROOT = 'p1-accepted/U12-CEO3-R8-CORR4-W10-BINDING';
+
+
+export type Binding = typeof BOUND | typeof ACCEPTED_R5 | typeof ACCEPTED_R6 | typeof ACCEPTED_R8 | typeof ACCEPTED_R8_CORR1 | typeof ACCEPTED_R8_CORR2 | typeof ACCEPTED_R8_CORR3 | typeof ACCEPTED_R8_CORR4 | typeof ACCEPTED_R8_CORR4_W10;
 export const r5Enabled = () => true;
-/* The selected binding is R8-CORR3. The ONLY alternative is the isolated R5 compatibility fixture used by CI (fmc.r4 + r4-browser): it needs the explicit
-   marker below AND a non-production deploy env, and is ignored (R8-CORR3 stays bound) in production. It still verifies the real R5 bytes and record and
+/* The selected binding is R8-CORR4 with W10 metadata-only binding. The ONLY alternative is the isolated R5 compatibility fixture used by CI (fmc.r4 + r4-browser): it needs the explicit
+   marker below AND a non-production deploy env, and is ignored (R8-CORR4-W10 stays bound) in production. It still verifies the real R5 bytes and record and
    never relaxes a check. */
 export const R5_FIXTURE_MARKER = 'ci-r5-compat-fixture';
 export const selectedBinding = (): Binding =>
-  process.env.P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process.env.VERCEL_ENV !== 'production' && process.env.CI_ENV !== 'production' ? ACCEPTED_R5 : ACCEPTED_R8_CORR3;
+  process.env.P1_FIXTURE_BINDING === R5_FIXTURE_MARKER && process.env.VERCEL_ENV !== 'production' && process.env.CI_ENV !== 'production' ? ACCEPTED_R5 : ACCEPTED_R8_CORR4_W10;
 
 const RUNTIME_FILES = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'p5_contract', 'dataset_manifest', 'dataset_view'];
 const RUNTIME_FILES_R6 = ['engine', 'parser', 'copy_i18n', 'presentation_extracted', 'redaction', 'transport', 'schema', 'dataset_manifest', 'dataset_view'];
@@ -140,7 +163,7 @@ export type ReleaseState =
   | { ok: true; T: Transport; ds: Dataset; checks: string[] }
   | { ok: false; error: string; checks: string[] };
 
-export const releaseRoot = () => path.join(process.cwd(), selectedBinding() === ACCEPTED_R5 ? ACCEPTED_R5_ROOT : ACCEPTED_R8_CORR3_ROOT);
+export const releaseRoot = () => path.join(process.cwd(), selectedBinding() === ACCEPTED_R5 ? ACCEPTED_R5_ROOT : ACCEPTED_R8_CORR4_W10_ROOT);
 const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
 declare const __non_webpack_require__: NodeRequire | undefined;
 // Load the vendored CommonJS at runtime from disk (not bundled), so the bytes executed are the bytes hash-checked.
@@ -148,7 +171,7 @@ const nodeRequire: NodeRequire = typeof __non_webpack_require__ === 'function' ?
 
 // `binding` is explicit only in tests (T1 tamper suite); the runtime always verifies the selected binding.
 export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequire, binding: Binding = selectedBinding()): ReleaseState {
-  const r6 = binding === ACCEPTED_R6, r8 = binding === ACCEPTED_R8, corr1 = binding === ACCEPTED_R8_CORR1, corr2 = binding === ACCEPTED_R8_CORR2, corr3 = binding === ACCEPTED_R8_CORR3, noTc = r6 || r8 || corr1 || corr2 || corr3, candidate = binding === ACCEPTED_R5 || noTc;
+  const r6 = binding === ACCEPTED_R6, r8 = binding === ACCEPTED_R8, corr1 = binding === ACCEPTED_R8_CORR1, corr2 = binding === ACCEPTED_R8_CORR2, corr3 = binding === ACCEPTED_R8_CORR3, corr4 = binding === ACCEPTED_R8_CORR4, w10 = binding === ACCEPTED_R8_CORR4_W10, noTc = r6 || r8 || corr1 || corr2 || corr3 || corr4 || w10, candidate = binding === ACCEPTED_R5 || noTc;
   const checks: string[] = [];
   const fail = (error: string): ReleaseState => ({ ok: false, error, checks });
   try {
@@ -173,6 +196,14 @@ export function verifyRelease(root = releaseRoot(), req: NodeRequire = nodeRequi
     if (corr3 && (rec.status !== ACCEPTED_R8_CORR3.record_status || rec.p2_input?.commit !== ACCEPTED_R8_CORR3.p2_commit ||
         rec.p2_input?.revision !== ACCEPTED_R8_CORR3.p2_revision ||
         rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8_CORR3.p2_serving_sha256)) return fail('R8-CORR3 record is not the bound release on the bound P2 input');
+    // The nested public_serving block is the historical W3 sanitization receipt. Use ONLY current p2_input.files.
+    if (corr4 && (rec.status !== ACCEPTED_R8_CORR4.record_status || rec.p2_input?.commit !== ACCEPTED_R8_CORR4.p2_commit ||
+        rec.p2_input?.revision !== ACCEPTED_R8_CORR4.p2_revision ||
+        rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8_CORR4.p2_serving_sha256)) return fail('R8-CORR4 record is not the bound release on the exact current P2 input');
+
+    if (w10 && (rec.status !== ACCEPTED_R8_CORR4_W10.record_status || rec.p2_input?.commit !== ACCEPTED_R8_CORR4_W10.p2_commit ||
+        rec.p2_input?.revision !== ACCEPTED_R8_CORR4_W10.p2_revision ||
+        rec.p2_input?.files?.['catalogue-serving.release.json'] !== ACCEPTED_R8_CORR4_W10.p2_serving_sha256)) return fail('CORR4 W10 metadata record is not the exact current P2 input');
     checks.push(`record ${rec.record} sha256 ok`);
     const runtimeFiles = noTc ? RUNTIME_FILES_R6 : RUNTIME_FILES;
     for (const k of runtimeFiles) {

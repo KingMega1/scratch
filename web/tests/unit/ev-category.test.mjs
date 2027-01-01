@@ -274,3 +274,15 @@ test('R6 (bound) no longer types those REEV/PHEV versions as ev, and still exclu
   for (const id of ['xpeng/g7', 'xpeng/x9', 'xpeng/gx', 'byd/atto-8']) assert.ok(!by6[id].trims.some(x => x.pt === 'ev' && classifyTrim(idx[id], { year: x.year, label: x.label }, by6[id].trims.map(y => String(y.label))).bev), id);
   assert.ok(!bevModelIds(ds6, idx).some(id => ['xpeng/g7', 'xpeng/x9', 'xpeng/gx', 'byd/atto-8', 'forthing/friday', 'rox/01', 'rox/adamas'].includes(id)));
 });
+
+test('CORR4 exact GA unknown grades keep accepted prices in derived BEV input but fail hard engine eligibility',()=>{
+ const root='p1-accepted/U12-CEO3-R8-CORR4/', record=JSON.parse(fs.readFileSync(root+'buyer-decision/release/P1-RELEASE-U12-CEO3-R8-CORR4.json','utf8'));
+ const transport=require(process.cwd()+'/'+root+'buyer-decision/transport/reco.js'), source=transport.loadAcceptedDataset(process.cwd()+'/'+root+record.dataset.path), projected=bevDataset(source,idx);
+ for(const id of ['bmw/x1','bmw/x2','mini/countryman']){
+  const orig=source.U.models.find(m=>m.id===id), model=projected.U.models.find(m=>m.id===id);
+  assert.deepEqual(model,orig); assert.ok(model.trims.every(t=>t.pt==null));
+  const E=transport._internals.E,b=engineBrief({budget:5000000,budgetMode:'max',pt:'bev',shortlist:[id]});
+  assert.deepEqual(E.eligibility(model,b,E.territory(b)),{status:'unknown',reason:'ga_powertrain'});
+  assert.ok(!bevModelIds(projected,idx).includes(id));
+ }
+});

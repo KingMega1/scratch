@@ -7,7 +7,7 @@ import displayMedia from '@data/registry/media-display-overlay.release.json';
 import verifiedPt from '@data/registry/verified-powertrains.json';
 import { classifyTrim, type PtIndex, type Pt } from '@/lib/vehicles/verified-powertrain';
 import arabicNames from '@data/registry/arabic-names.p2.json';
-import type { PublicOffer, P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
+import type { GaPriceScope, PublicOffer, P2Content, P2Fact, AssetFlag, BrandSummary, OfficialPrice, PriceChange, PriceState, Powertrain, PublicCar, PublicImage, PublicTrim, RegistryMeta, SpecValue } from '@/lib/vehicles/types';
 import { isCeoConfirmedSlug, isResearchOnlySlug } from '@/lib/vehicles/egypt-presence';
 import ceoOverrides from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_price_overrides.json';
 import ceoFacts from '../../../p1-accepted/U12-CEO3-R5/buyer-decision/tools/ceo_fact_decisions.json';
@@ -120,6 +120,19 @@ function imageUrl(x: unknown): string | null {
   if (!nonEmpty(x)) return null;
   try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password ? u.href : null; } catch { return null; }
 }
+// Exactly accepted private OEM brochure image receipts. An opaque source is not a public link.
+const PRIVATE_OEM_HEROES: Readonly<Record<string, { modelId: string; sourceHash: string; ref: string; src: string }>> = {
+  '2fd1b54106993d6c9b4eb29275179887fcdb492f9f0807fe0f576ab42ccf4920': { modelId: 'm_000066', sourceHash: '9ed9dd93fcc126945c9fa1b705569758e00da2ff812dc7fe85778902882862d4', ref: 'urn:carindexed:evidence:ci-p2-20270101-w10-image-066', src: '/media/p2/models/byd-m9/hero.webp' },
+  '9a771fec5fce97db4d91196eb2cea6d4628815641f87c227efc7222703bfc322': { modelId: 'm_000115', sourceHash: '7aab100ac900bb7e3c672f717c1ef2041425e5e640b0e5d9f76e4cdabc7754cf', ref: 'urn:carindexed:evidence:ci-p2-20270101-w10-image-115', src: '/media/p2/models/exeed-lx/hero.webp' },
+  '4c57291011a30d4db09c61daa1723d71e2567ba7edb36c9e2eb7d0b42af5f2bb': { modelId: 'm_000423', sourceHash: 'b6b4d49eb4a43a4632975d324941d6341e32e4da442afddbddc5c450cfc0ff5c', ref: 'urn:carindexed:evidence:ci-p2-20270101-w10-image-423', src: '/media/p2/models/jaecoo-j7/hero.webp' },
+  '74c4bae082e67ddace808c21b921a73c5976b82c1f62f70be5bd874166810aac': { modelId: 'm_000041', sourceHash: 'bc444cf842c5588d6b5124c8c61da1f7c028ca473c1e97e7fc7c90cc6388817c', ref: 'urn:carindexed:evidence:ci-p2-20270101-w9-image-041', src: '/media/p2/models/avatr-07/hero.webp' },
+  '2b7ce0d05c33282dbb40bca09475dae77260dba70cafeeb9a6a4ca024feabdcb': { modelId: 'm_000280', sourceHash: '17810117e983eaafff858a52101d12286623ddb881fe55de3b15821c850953c5', ref: 'urn:carindexed:evidence:ci-p2-20270101-w9-image-280', src: '/media/p2/models/xpeng-g7/hero.webp' },
+  '2c9db2bc5631aad7f43b741c462a9635e2b3880c08cd758c26559303e4146707': { modelId: 'm_000401', sourceHash: '56d896cc62851654fb3bc139265b050de9fd1f76d136d6965e21f6e195f515ef', ref: 'urn:carindexed:evidence:ci-p2-20270101-w9-image-401', src: '/media/p2/models/xpeng-gx/hero.webp' },
+};
+function privateHeroReceipt(h: Raw) {
+  const r = PRIVATE_OEM_HEROES[h?.meta?.served_file_sha256];
+  return r && h.src === r.src && h.sha256 === r.sourceHash && h.source_url === r.ref && h.source_page === r.ref && h.image_url === r.ref ? r : null;
+}
 export function p2Hero(e: Raw): PublicImage | null {
   const h = e?.accepted?.hero_image ?? e?.hero_image;
   if (!h || typeof h.src !== 'string' || !/^\/media\/[\w./-]+\.(webp|png|jpe?g|avif)$/i.test(h.src) || h.src.includes('..')) return null;
@@ -142,7 +155,7 @@ export function p2Hero(e: Raw): PublicImage | null {
     out.attribution = { title: a.title, author: a.author, sourceUrl, license: a.license, licenseUrl, changes: { en: a.changes.en, ar: a.changes.ar } };
   } else if (h.scope === 'model_local') {
     // Exact website-only, local OEM model photo. Not a global illustration, not proof of trim or year.
-    if (h.status !== 'ACCEPT' || h.rights_basis !== 'CEO_APPROVED_OEM_OFFICIAL' || !out.credit || !out.sourcePage || !en || !ar ||
+    if (h.status !== 'ACCEPT' || h.rights_basis !== 'CEO_APPROVED_OEM_OFFICIAL' || !out.credit || (!out.sourcePage && !privateHeroReceipt(h)) || !en || !ar ||
       !/^[a-f0-9]{64}$/i.test(h.sha256 ?? '') || !/^[a-f0-9]{64}$/i.test(h.meta?.served_file_sha256 ?? '') ||
       h.meta?.model_year != null || h.meta?.trim != null) return null;
     if (h.meta?.variant_note != null) {
@@ -177,8 +190,35 @@ function p2Official(price: number, issuer: string, evidence: string, asOf: strin
     observedAt: asOf, effectiveDate: basis === 'SOURCE_STATED' ? eff : null }));
   return { state: 'checked', value: price, min: null, max: null, values: [], agreedBySources: names.length, sources, isOfficial: isOfficialTier(tier, brand) };
 }
+// These are the exact independently approved GA list rows, not an alias or a generic date-basis rule.
+const GA_LIST_ROWS: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  m_000059: { 'X1 sDrive18i - xLine': 2490000, 'X1 sDrive18i - M Sport': 2690000 },
+  m_000060: { 'X2 sDrive18i - M Sport': 2790000 },
+  m_000212: { 'C - Classic': 1990000, 'C - Favoured': 2290000, 'C - JCW': 2390000, 'JCW ALL4': 3990000 },
+};
+const GA_IDENTITIES: Readonly<Record<string, string>> = { m_000059: 'bmw/x1', m_000060: 'bmw/x2', m_000212: 'mini/countryman' };
+const GA_SCOPE: GaPriceScope = { edition: 'GA Edition', priceScope: 'GA_EDITION_CBU_METALLIC_RETAIL', assembly: 'CBU', paint: 'Metallic', printedListDate: '2027-01-01', modelYear: null, effectiveDate: null, gradePowertrain: null };
+export function exactGaScope(e: Raw): GaPriceScope | null {
+  const p = e?.accepted?.price, id = e?.p2_model_id, rows = GA_LIST_ROWS[id];
+  const pin = (v: Raw) => v?.edition === 'GA Edition' && v.price_scope === GA_SCOPE.priceScope &&
+    v.tier === 'A' && v.model_year === null && v.effective_date === null &&
+    v.date_basis === 'SOURCE_PRINTED_DATE' && v.as_of === GA_SCOPE.printedListDate &&
+    v.printed_date === GA_SCOPE.printedListDate && v.issuer === 'BMW EGYPT' &&
+    v.evidence_url === 'urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list' &&
+    v.source_sha256 === '61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb' &&
+    v.confirmation_status === 'P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION';
+  if (!rows || (e.p1_id ?? e.identity) !== GA_IDENTITIES[id] || !pin(p) ||
+    p.price_from !== Math.min(...Object.values(rows)) || !Array.isArray(p.trims) ||
+    p.trims.length !== Object.keys(rows).length || new Set(p.trims.map((v: Raw) => v.label)).size !== p.trims.length ||
+    p.trims.some((v: Raw) => !pin(v) || rows[v.label] !== v.price_egp || v.powertrain != null ||
+      v.source_printed_attributes?.assembly !== 'CBU' || v.source_printed_attributes?.paint !== 'Metallic')) return null;
+  return { ...GA_SCOPE };
+}
 export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: PublicTrim[]; otherCohorts: PublicCar['otherCohorts']; modelPrice: PublicCar['modelPrice']; asOf: string } | null {
   const p = e?.accepted?.price;
+  const ga = exactGaScope(e);
+  // A malformed GA-labelled cohort is unknown, never an excuse to fall back to an old current price.
+  if ((GA_LIST_ROWS[e.p2_model_id] || p?.price_scope === GA_SCOPE.priceScope) && !ga) return { priceFrom: { state: 'unknown', value: null, min: null, max: null, sortValue: null, modelYear: null }, trims: [], otherCohorts: [], modelPrice: null, asOf: '' };
   if (!p || typeof p.price_from !== 'number' || p.price_from <= 0) return null;
   const publishedReference = (t: Raw) => (e.identity === 'mitsubishi/outlander-sport' || e.p1_id === 'mitsubishi/outlander-sport') &&
     (e.canonical_id ?? e.p2_model_id) === 'm_000394' && t.model_year === 2027 && t.tier === 'B' &&
@@ -189,7 +229,7 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
     ((t.price_id === '4a772c514529' && t.label === 'LS' && t.price_egp === 804900) ||
      (t.price_id === '7410a7f2e85f' && t.label === 'LT' && t.price_egp === 829900));
   const toTrim = (t: Raw): PublicTrim => ({ key: `${t.model_year ?? ''}-${t.label}`, label: String(t.label), modelYear: t.model_year ?? null,
-    official: { ...p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), ...(publishedReference(t) || optraReport(t) ? { publishedReference: true } : {}), ...(optraReport(t) ? { sourceReportDate: t.source_report_date } : {}) }, market: null });
+    official: { ...p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), ...(publishedReference(t) || optraReport(t) ? { publishedReference: true } : {}), ...(optraReport(t) ? { sourceReportDate: t.source_report_date } : {}), ...(ga ? { gaScope: ga } : {}) }, market: null });
   const all: PublicTrim[] = (p.trims ?? []).filter((t: Raw) => typeof t.price_egp === 'number').map(toTrim);
   const years = [...new Set(all.map(t => t.modelYear))].sort((a, b) => (b ?? 0) - (a ?? 0));
   const latest = p.model_year ?? years[0] ?? null;
@@ -198,7 +238,7 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
   const fromOfficial = atFrom.length ? atFrom.some(t => t.official.isOfficial) : isOfficialTier(p.tier, e.brand);
   return {
     priceFrom: { state: 'checked', value: p.price_from, min: null, max: null, sortValue: p.price_from, modelYear: p.model_year ?? null,
-      isOfficial: fromOfficial, ...(atFrom.some(t => t.official.publishedReference) ? { publishedReference: true } : {}), ...(atFrom[0]?.official.sourceReportDate ? { sourceReportDate: atFrom[0].official.sourceReportDate } : {}) },
+      isOfficial: fromOfficial, ...(atFrom.some(t => t.official.publishedReference) ? { publishedReference: true } : {}), ...(atFrom[0]?.official.sourceReportDate ? { sourceReportDate: atFrom[0].official.sourceReportDate } : {}), ...(ga ? { gaScope: ga } : {}) },
     trims: all.filter(t => t.modelYear === latest).sort(trimSort),
     otherCohorts: years.filter(y => y !== latest).map(y => ({ modelYear: y, trims: all.filter(t => t.modelYear === y).sort(trimSort) })),
     modelPrice: all.length ? null : p2Official(p.price_from, p.issuer, p.evidence_url, p.as_of, p.effective_date ?? null, p.date_basis, e.brand, p.tier),
@@ -222,10 +262,36 @@ function scopeOf(a: string): string | null {
 // Plain unit tokens are implied by the spec key (shown localised); only qualifiers such as "km WLTP combined" are kept.
 const PLAIN_UNIT = new Set(['', 'mm', 'hp', 'l', 'nm', 'count', 'kg', 'cc', 'kw', 's', 'km/h', 'in', 'kwh', 'km']);
 const normValue = (v: unknown) => { const t = String(v).trim(); return /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : t; }; // "4,770" == "4770"
-const fact = (x: Raw, brand: string, publicOnly = false): P2Fact => ({
-  value: normValue(x.value), unit: /U11|conflict/i.test(x.unit ?? '') || PLAIN_UNIT.has(String(x.unit ?? '').trim().toLowerCase()) ? '' : String(x.unit ?? '').trim(),
-  scope: scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '), sourceUrl: firstUrl(x.source, publicOnly),
-});
+const W9_SOURCE = /^urn:carindexed:evidence:ci-p2-20270101-w9-\w+:p\d+:r\d+$/;
+const W9_IDS = new Set(['m_000041','m_000064','m_000280','m_000401','m_000424','m_000425']);
+const W10_SOURCE_PREFIX = "urn:carindexed:evidence:ci-p2-20270101-w10-";
+// W10 exact independent display allowance: 10 pre-existing whitelist observations only.
+const W10_SCOPED_ROWS = [
+  {"model":"m_000066","key":"accel_0_100_s","applicability":"Source grade: DM-i Luxury; model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r18","unit":"s","value":"8.5"},
+  {"model":"m_000066","key":"accel_0_100_s","applicability":"Source grade: DM-i Ultra; model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r15","unit":"s","value":"8.1"},
+  {"model":"m_000066","key":"dc_charge_time_30_80","applicability":"Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r10","unit":"min","value":"20"},
+  {"model":"m_000066","key":"max_ac_kw","applicability":"Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r9","unit":"kW","value":"7"},
+  {"model":"m_000066","key":"max_dc_kw","applicability":"Source grade: DM-i Luxury; model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r17","unit":"kW","value":"73"},
+  {"model":"m_000066","key":"max_dc_kw","applicability":"Source grade: DM-i Ultra; model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r14","unit":"kW","value":"41"},
+  {"model":"m_000066","key":"top_speed_kmh","applicability":"Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r12","unit":"km/h","value":"190"},
+  {"model":"m_000066","key":"total_range_km","applicability":"Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join","issuer":"BYD Egypt","source":"urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r11","unit":"km, WLTP combined; literal plus retained","value":"1,000+"},
+  {"model":"m_000226","key":"boot_l","applicability":"Source grade: Frontera 1.2T; 7-seat configuration; model year unstated; no price-grade join","issuer":"Al Mansour Automotive (Opel Egypt)","source":"urn:carindexed:evidence:ci-p2-20270101-w10-226:p10:r1","unit":"L with all 7 seats upright","value":"40"},
+  {"model":"m_000226","key":"wheels_in","applicability":"Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join","issuer":"Al Mansour Automotive (Opel Egypt)","source":"urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r2","unit":"in","value":"17"},
+] as const;
+const W10_IDS = new Set(['m_000066','m_000115','m_000226','m_000422','m_000423']);
+const isW10Source = (modelId: string, x: Raw) => String(x?.source ?? '').startsWith(W10_SOURCE_PREFIX) || (W10_IDS.has(modelId) && typeof x?.applicability === 'string' && x.applicability.startsWith('Source grade: '));
+export function exactW10ScopedSpec(modelId: string, key: string, x: Raw): boolean {
+  return W10_SCOPED_ROWS.some(r => r.model === modelId && r.key === key && r.source === x.source &&
+    r.value === x.value && r.unit === x.unit && r.applicability === x.applicability && r.issuer === x.issuer);
+}
+
+const fact = (x: Raw, brand: string, publicOnly = false, w9 = false, w10Exact = false): P2Fact => {
+  const scoped = w10Exact || (w9 && W9_SOURCE.test(String(x.source ?? '')) && typeof x.applicability === 'string' &&
+    (x.applicability.startsWith('Source grade: ') || x.applicability.startsWith('XPENG Egypt distributor warranty brochure;')));
+  return { value: normValue(x.value), unit: /U11|conflict/i.test(x.unit ?? '') || PLAIN_UNIT.has(String(x.unit ?? '').trim().toLowerCase()) ? '' : String(x.unit ?? '').trim(),
+    scope: scoped ? null : scopeOf(x.applicability), issuer: issuerNames(String(x.issuer ?? ''), brand).join(' + '),
+    sourceUrl: scoped ? null : firstUrl(x.source, publicOnly), ...(scoped ? { sourceGradeScope: x.applicability } : {}) };
+};
 /* Dated offers (accepted.offers). Only entries that state is_list_price === false, an EGP amount and a valid_from date are served.
    They are display-only and never feed priceFrom, trims, sorting or price filters. */
 export function p2Offers(e: Raw): PublicOffer[] {
@@ -247,11 +313,13 @@ export function withUnlisted(f: P2Fact, names: readonly string[]): P2Fact {
 }
 export function p2Content(e: Raw): P2Content | null {
   const a = e?.accepted ?? {};
+  const modelId = e.canonical_id ?? e.p2_model_id;
+  const w9 = W9_IDS.has(modelId);
   // Same value + unit from several sources is one fact (scopes and sources combined); different values stay separate.
   const merge = (fs: P2Fact[]): P2Fact[] => {
     const m = new Map<string, P2Fact>();
     for (const f of fs) {
-      const k = `${f.value}|${f.unit}`, o = m.get(k);
+      const k = `${f.value}|${f.unit}|${f.sourceGradeScope ?? ''}`, o = m.get(k);
       if (!o) { m.set(k, { ...f }); continue; }
       o.scope = o.scope === null || f.scope === null ? null : [...new Set([...o.scope.split(/,\s*/), ...f.scope.split(/,\s*/)])].join(', ');
       o.issuer = [...new Set([...o.issuer.split(' · '), f.issuer])].join(' · ');
@@ -265,16 +333,29 @@ export function p2Content(e: Raw): P2Content | null {
   const unlisted = UNLISTED_SOURCE_GRADES[String(e.p1_id ?? e.identity ?? '')];
   const PICKUP_KEYS = new Set<string>(['cab', 'payload_kg', 'bed_volume_l', 'braked_towing_kg', 'battery_chemistry', 'dc_charge_time_30_80']);
   const specKeys = (e.canonical_id ?? e.p2_model_id) === 'm_000429' && e.identity === 'soueast/s-06-dm' ? [...P2_SPEC_KEYS, 'range_cycle'] : P2_SPEC_KEYS;
-  const specs = specKeys.filter(k => (e.body === 'pickup' || !PICKUP_KEYS.has(k)) && Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand, e.body === 'pickup'))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
+  // Existing pickup-only keys remain unchanged. Allow only M9's exact reviewed scoped 20-minute
+  // DC (30–80%) observation, not prior generic non-pickup facts or other W10 native-only keys.
+  const eligibleRows = (k: string): Raw[] => {
+    const rows = Array.isArray(specInput[k]) ? specInput[k] as Raw[] : [];
+    return rows.filter(x => {
+      const exact = exactW10ScopedSpec(modelId, k, x);
+      if (isW10Source(modelId, x)) return exact;
+      return e.body === 'pickup' || !PICKUP_KEYS.has(k);
+    });
+  };
+  const specs = specKeys.flatMap(k => {
+    const rows = eligibleRows(k);
+    return rows.length ? [{ key: k as string, facts: merge(rows.map(x => fact(x, e.brand, e.body === 'pickup', w9, exactW10ScopedSpec(modelId, k, x)))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }] : [];
+  });
   const warranty: P2Content['warranty'] = [];
   for (const w of (a.warranty ?? []) as Raw[]) {
     // "6 years / 150000 km; battery 7 years / 150000 km" -> vehicle + battery entries, same source and scope
     for (const part of String(w.value).split(';').map(p => p.trim()).filter(Boolean)) {
       const battery = /^battery\b/i.test(part);
-      warranty.push({ kind: battery ? 'battery' : 'vehicle', fact: { ...fact(w, e.brand), value: part.replace(/^battery\s*/i, '') } });
+      warranty.push({ kind: battery ? 'battery' : 'vehicle', fact: { ...fact(w, e.brand, false, w9), value: part.replace(/^battery\s*/i, '') } });
     }
   }
-  for (const w of (a.specs?.warranty_battery ?? []) as Raw[]) warranty.push({ kind: 'battery', fact: fact(w, e.brand) });
+  for (const w of (a.specs?.warranty_battery ?? []) as Raw[]) warranty.push({ kind: 'battery', fact: fact(w, e.brand, false, w9) });
   const gallery = ((a.gallery ?? []) as Raw[]).flatMap(g => {
     const img = p2Hero({ hero_image: { ...g, source_url: g.source_url ?? g.page } });
     return img ? [{ ...img, width: Number(g.width) || null, height: Number(g.height) || null, page: g.page ?? null }] : [];
@@ -434,6 +515,9 @@ export function displayImageRow(e: Raw): Raw | null {
   // legacy null-ID overlays keep their previously accepted exact site_slug/identity guard.
   const overlayModelId = e.p2_model_id ?? (row.p2_model_id != null && e.p1_id === null ? e.canonical_id ?? null : null);
   if (row.p2_model_id !== overlayModelId) return null;
+  const privateReceipt = privateHeroReceipt(row.hero);
+  if (privateReceipt && privateReceipt.modelId !== overlayModelId) return null;
+
   if (!p2Hero({ hero_image: row.hero })) return null;
   if (row.hero.scope !== 'global_illustrative' && row.hero.scope !== 'model_local' && row.hero.scope != null) return null;
   if (row.remove_gallery_src != null && (row.hero.scope != null ||
@@ -470,8 +554,10 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       const pp = p2Price(e as Raw);
       if (pp) {
         // P2-accepted price is canonical: it replaces the S6 view figure and clears price gaps that no longer apply.
-        car.priceFrom = pp.priceFrom; car.trims = pp.trims; car.otherCohorts = pp.otherCohorts; car.modelPrice = pp.modelPrice; car.lastObserved = pp.asOf;
-        car.gaps = car.gaps.filter(g => !PRICE_GAPS.has(g));
+        car.priceFrom = pp.priceFrom; car.trims = pp.trims; car.otherCohorts = pp.otherCohorts; car.modelPrice = pp.modelPrice; car.lastObserved = pp.asOf || null;
+        if (GA_LIST_ROWS[e.p2_model_id]) car.changes = [];
+        if (pp.priceFrom.state === 'checked') car.gaps = car.gaps.filter(g => !PRICE_GAPS.has(g));
+        else car.gaps = [...new Set([...car.gaps, 'NO_ACCEPTED_PRICE'])];
       } else if (((e as Raw).accepted?.conflicts ?? []).length && car.priceFrom.state === 'unknown') {
         car.gaps = [...new Set([...car.gaps, 'FROM_PRICE_IN_CONFLICT'])]; // sources disagree: say so, show no number
       }

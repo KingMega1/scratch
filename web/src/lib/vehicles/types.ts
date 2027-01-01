@@ -12,6 +12,11 @@ export type AssetFlag = 'TEMP_UNVERIFIED' | 'PHOTO_NEEDS_ENRICHMENT' | 'EXACT_CA
 
 export interface SourceRef { name: string; url: string | null; observedAt: string; effectiveDate: string | null }
 
+/** Exact BMW Egypt GA price-list cohort; current grade year, effective date and powertrain are unknown. */
+export interface GaPriceScope {
+  edition: 'GA Edition'; priceScope: 'GA_EDITION_CBU_METALLIC_RETAIL'; assembly: 'CBU'; paint: 'Metallic';
+  printedListDate: '2027-01-01'; modelYear: null; effectiveDate: null; gradePowertrain: null;
+}
 export interface OfficialPrice {
   state: PriceState;
   value: number | null;      // single figure (AGREED / SINGLE_SOURCE)
@@ -25,6 +30,7 @@ export interface OfficialPrice {
   isOfficial?: boolean;
   publishedReference?: boolean; // exact P2 accepted dated non-official published reference
   sourceReportDate?: string; // exact reported distributor list date, not effective date
+  gaScope?: GaPriceScope; // scoped printed list, never generic official/current grade inference
 }
 
 export interface PublicTrim {
@@ -51,7 +57,7 @@ export type ResultPhoto = { src: string; alt: string; credit?: string | null; so
 export type GapCode = 'SINGLE_SOURCE_MODEL' | 'FROM_PRICE_IN_CONFLICT' | 'REGISTRATION_UNLINKED' | 'PRICE_RULE_NOT_MET' | 'NO_OFFICIAL_PRICE' | 'UNRESOLVED_TRIMS_IN_PRICED_COHORT' | string;
 
 /* P2-accepted customer content (catalogue serving release `accepted`). Values are shown as accepted; never inferred. */
-export interface P2Fact { value: string; unit: string; scope: string | null; issuer: string; sourceUrl: string | null; unlisted?: string[] /* source grades that are not listed versions of the model */ }
+export interface P2Fact { value: string; unit: string; scope: string | null; issuer: string; sourceUrl: string | null; unlisted?: string[] /* source grades that are not listed versions of the model */; sourceGradeScope?: string /* exact W9 brochure scope, not a priced-grade join */ }
 export interface P2GalleryImage extends PublicImage { width: number | null; height: number | null; page: string | null }
 export interface P2Brochure { title: string; url: string; issuer: string; scope: string | null }
 export interface P2Content {
@@ -82,6 +88,7 @@ export interface PublicCar {
     isOfficial?: boolean;     // see OfficialPrice.isOfficial
     publishedReference?: boolean;
     sourceReportDate?: string;
+    gaScope?: GaPriceScope;
   };
   /* Verified Egypt-market launch date (P2 accepted.egypt_launch_date, YYYY-MM or YYYY-MM-DD). Null until P2 serves one;
      used only to order "Newest". Price refresh dates never stand in for it. */

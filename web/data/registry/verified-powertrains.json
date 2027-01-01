@@ -2,11 +2,11 @@
  "schema": "carindex.verified_powertrains/v1",
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
-  "serving_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
+  "serving_sha256": "4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14",
   "evidence_path": "data/registry/bev-model-evidence.json",
   "evidence_sha256": "adfa09a25869dca9272133669e5b98a61bc6f3ef9ac9666a3e6099070fa82b9c",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
-  "serving_revision": "6ff1611f4889",
+  "serving_revision": "1646947f7e4c",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
   "vp1_sha256": "1cd36c1ea540909f6343995c0f9d79f7f3facdec24839746a0810618446fd20c",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
@@ -16,8 +16,8 @@
   "r5_trims": 807,
   "bev_trim": 55,
   "bev_model_single": 85,
-  "other_known": 277,
-  "unknown": 381,
+  "other_known": 276,
+  "unknown": 382,
   "conflict": 9,
   "r5_typed_ev_but_not_bev": [
    "arcfox/alpha-s5 | Air | 2026 | verdict conflict",
@@ -764,13 +764,20 @@
    ],
    "trims": [
     {
-     "year": 2025,
-     "label": "1.5 A/T sDrive18i M Sport",
-     "pt": "petrol"
+     "year": null,
+     "label": "X1 sDrive18i - xLine",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "X1 sDrive18i - M Sport",
+     "pt": null
     }
    ],
    "siblings": [
-    "1.5 A/T sDrive18i M Sport"
+    "1.5 A/T sDrive18i M Sport",
+    "X1 sDrive18i - M Sport",
+    "X1 sDrive18i - xLine"
    ]
   },
   "bmw/x2": {
@@ -778,9 +785,16 @@
    "modelPts": [
     "petrol"
    ],
-   "trims": [],
+   "trims": [
+    {
+     "year": null,
+     "label": "X2 sDrive18i - M Sport",
+     "pt": null
+    }
+   ],
    "siblings": [
     "M35i Sport",
+    "X2 sDrive18i - M Sport",
     "sDrive18i - M Sport X"
    ]
   },
@@ -4190,12 +4204,37 @@
    "modelPts": [
     "petrol"
    ],
-   "trims": [],
+   "trims": [
+    {
+     "year": null,
+     "label": "C - Classic",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "C - Favoured",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "C - JCW",
+     "pt": null
+    },
+    {
+     "year": null,
+     "label": "JCW ALL4",
+     "pt": null
+    }
+   ],
    "siblings": [
     "C",
+    "C - Classic",
+    "C - Favoured",
+    "C - JCW",
     "E-Favoured",
     "E-JWC",
-    "JCW ALL 4"
+    "JCW ALL 4",
+    "JCW ALL4"
    ]
   },
   "mitsubishi/attrage": {

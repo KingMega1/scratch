@@ -12,9 +12,9 @@ import { EGYPT_RESEARCH_ONLY, EGYPT_CEO_CONFIRMED, RESEARCH_ONLY_P1_IDS } from '
 const BASE = process.env.FMC_BASE_URL || 'http://localhost:3300';
 const HEADERS = { 'content-type': 'application/json' };
 const require = createRequire(import.meta.url);
-const R = new URL('../../p1-accepted/U12-CEO3-R8-CORR3/', import.meta.url).pathname;
+const R = new URL('../../p1-accepted/U12-CEO3-R8-CORR4-W10-BINDING/', import.meta.url).pathname;
 const T = require(R + 'buyer-decision/transport/reco.js');
-const rec = JSON.parse(fs.readFileSync(R + 'buyer-decision/release/P1-RELEASE-U12-CEO3-R8-CORR3.json'));
+const rec = JSON.parse(fs.readFileSync(R + 'buyer-decision/release/P1-RELEASE-U12-CEO3-R8-CORR4.json'));
 const ds = T.loadAcceptedDataset(R + rec.dataset.path);
 const idx = JSON.parse(fs.readFileSync(new URL('../../data/registry/verified-powertrains.json', import.meta.url))).models;
 /* The website serves Egypt: research-only global EVs are out of the engine universe (fmc.ts egyptDs). Same filter here for the comparison. */

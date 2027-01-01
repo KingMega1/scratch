@@ -6,7 +6,7 @@ import ts from 'typescript';
 import {evMocks} from './helpers/ev-modules.mjs';
 const J = p => JSON.parse(readFileSync(p,'utf8'));
 const dataPath = 'data/registry/catalogue-serving.release.json';
-const exact = '8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d';
+const exact = '4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14';
 const d = J(dataPath), EV = evMocks();
 const runtime = (file,deps={}) => {
  const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
@@ -27,7 +27,7 @@ const EXPECTED={'rely-r8':'petrol','byd-shark-6-dmo':'phev','chevrolet-s10-max':
 const sorted=x=>[...x].sort();
 test('exact accepted P2 bytes + same revision and no duplicate IDs',()=>{
  assert.equal(createHash('sha256').update(readFileSync(dataPath)).digest('hex'),exact);
- assert.equal(d.revision,'6ff1611f4889'); const r=[...d.entries,...d.market_additions]; assert.equal(new Set(r.map(x=>x.site_slug)).size,r.length);
+ assert.equal(d.revision,'1646947f7e4c'); const r=[...d.entries,...d.market_additions]; assert.equal(new Set(r.map(x=>x.site_slug)).size,r.length);
 });
 test('Browse All and pickup exact count/pagination, price unknown; no other car drops',()=>{
  const all=V.vehicles().all(); assert.equal(Q.queryCars({}).total,all.length); assert.equal(new Set(all.map(c=>c.id)).size,all.length);
@@ -61,7 +61,7 @@ test('verified powertrain source bound and only exact new or changed model rows'
  const index=J('data/registry/verified-powertrains.json');assert.equal(index.source.serving_sha256,exact);
  const old=J('tests/fixtures/p2-pinned/7a9eb01/verified-powertrains.json');
  assert.deepEqual(sorted(Object.keys(index.models).filter(k=>!old.models[k])),sorted(['riddara/rd6','jac/t6','chevrolet/s10-max','byd/shark-6-dmo','cadillac/escalade-iql','hyundai/i30-station-wagon','soueast/s-06-dm']));
- assert.deepEqual(sorted(Object.keys(old.models).filter(k=>JSON.stringify(old.models[k])!==JSON.stringify(index.models[k]))),sorted(['mitsubishi/outlander-sport','rely/r8','hyundai/i30','soueast/s-06','toyota/corolla']));
+ assert.deepEqual(sorted(Object.keys(old.models).filter(k=>JSON.stringify(old.models[k])!==JSON.stringify(index.models[k]))),sorted(['mitsubishi/outlander-sport','rely/r8','hyundai/i30','soueast/s-06','toyota/corolla','bmw/x1','bmw/x2','mini/countryman']));
 });
 
 test('W3 reviewed exact split children and Optra reported list: no cross-binding, price or fuel leakage',()=>{

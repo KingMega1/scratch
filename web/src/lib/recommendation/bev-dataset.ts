@@ -18,6 +18,16 @@ export interface DsLike { U: { models: any[]; [k: string]: any }; [k: string]: a
 
 export function bevDataset<D extends DsLike>(ds: D, idx: PtIndex): D {
   const models = ds.U.models.map((m: any) => {
+    // CORR4's exact GA Edition rows deliberately have null grade fuel. Preserve those rows
+    // for P1's own exact GA validator and hard fuel exclusion, instead of replacing null
+    // with 'hybrid' (which falsely makes the valid scoped price appear missing). No BEV
+    // eligibility is conferred: the normalized engine brief still excludes unknown GA fuel.
+    if (['bmw/x1','bmw/x2','mini/countryman'].includes(m.id) &&
+        m.current_price_scope === 'GA_EDITION_CBU_METALLIC_RETAIL' &&
+        (m.trims ?? []).length &&
+        m.trims.every((t: any) => t.price_scope === m.current_price_scope && t.pt == null && t.source_powertrain == null && t.year == null)) {
+      return m;
+    }
     const im = idx[m.id];
     const labels = (m.trims ?? []).map((t: any) => String(t.label ?? ''));
     const trims = (m.trims ?? []).map((t: any) => {

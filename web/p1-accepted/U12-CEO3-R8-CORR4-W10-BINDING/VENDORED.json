@@ -1,0 +1,83 @@
+{
+ "record": "P1-RELEASE-U12-CEO3-R8-CORR4",
+ "status": "CANDIDATE (not accepted: needs the release authority)",
+ "record_sha256": "2daddd417a790a6f043e329d2d56b857cd47a3a8507d3b49ad1a20bbc98bab93",
+ "source": "Exact metadata-only W10 P2 binding with CORR4 runtime/dataset unchanged",
+ "p2_input": {
+  "commit": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "wave": "W10 exact source-grade specs-only append; P1 model, price, class, eligibility, scoring and presentation payload unchanged",
+  "release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "revision": "1646947f7e4c",
+  "files": {
+   "catalogue-serving.release.json": "4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14",
+   "market_universe.json": "2e92cb1a52fd091e18377ebe05a1e44806b04b3e85edacebaee90529cb7ac149",
+   "registration_models.csv": "e6f43df6596f3fe38f4b13f9afb7d24663379fc96db31cfb5a588f17a94571af",
+   "u11_models.csv": "ef2b00b1671e9cbfb488fd78edb051a7238c222ca6cdb1b8549f9ea8a04dfd64",
+   "arabic_names.csv": "91a7d71b7165da6a9b87544b2a0eb6dc1d1aaa4253ce063fce283e8a6429c188",
+   "u11_prices.csv": "d1b17764ca3714910ec3869dde65e404ad84c0c044831ddd9216d80e445b4b49",
+   "identity_reservations.json": "9301eeaf4a5c53264ccc1cb87e7d3f86e0fba0c26fd4f45e361bbe53cff7fb7b",
+   "reviewed_scoped_fields_20261231.json": "e835a888629157bfe362928650f6c04e49b720bb247b6e0d0b2bbdbeb7f3b044",
+   "price_evidence_manual.csv": "fa568e72d105db7f9bac0854374965c177ab0677ce8fd51e548b6fe1436faa8f",
+   "canonical.py": "83d9e74cccc236530db55a73b4366749b54a43438beaae666705029285915299",
+   "u11_spec_facts.csv": "39ec04d7df1e4bfc6de8f517505c10b6ce097003254a7ee4907850723bca528e",
+   "GA-W9-safe-public-exact-delta.json": "fa6644493607d127de31fb363b57b93abe9bcfd3ca454bd64079a7d4aebfb71d",
+   "W10-safe-public-exact-delta.json": "c281bbd2ef688730e89b798c90999b8c6c54d2518d3757cd1bb15de1f82c6231"
+  },
+  "paths_in_p2": {
+   "catalogue-serving.release.json": "vehicle-data/views/",
+   "market_universe.json": "vehicle-data/config/",
+   "registration_models.csv": "vehicle-data/inputs/",
+   "u11_models.csv": "vehicle-data/registry/",
+   "arabic_names.csv": "vehicle-data/registry/",
+   "u11_prices.csv": "vehicle-data/registry/",
+   "identity_reservations.json": "vehicle-data/config/",
+   "reviewed_scoped_fields_20261231.json": "vehicle-data/config/",
+   "price_evidence_manual.csv": "vehicle-data/registry/",
+   "canonical.py": "vehicle-data/scripts/",
+   "u11_spec_facts.csv": "vehicle-data/registry/",
+   "GA-W9-safe-public-exact-delta.json": "accepted scoped handoff",
+   "W10-safe-public-exact-delta.json": "accepted scoped handoff"
+  },
+  "source_state": "LOCAL exact W10 public projection; prior source commit is retained source base, not a new Git commit",
+  "candidate_source_receipts": {
+   "safe_delta_sha256": "fa6644493607d127de31fb363b57b93abe9bcfd3ca454bd64079a7d4aebfb71d",
+   "native_combined_revision": "8bee88d12500",
+   "prior_serving_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
+   "w10_safe_delta_sha256": "c281bbd2ef688730e89b798c90999b8c6c54d2518d3757cd1bb15de1f82c6231",
+   "native_w10_revision": "1646947f7e4c",
+   "prior_public_serving_sha256": "6db41ad380e5f6d0528883c0ed999cfc4d1fc53745dfe39932531db0d51e9da0",
+   "w10_scope": "72 source-grade spec facts only; 5 exact existing model records; no price/identity/classification/rank changes"
+  },
+  "public_serving": {
+   "projection": "deterministic W3 V2 public serialization",
+   "private_native_sha256": "5053654f08c83644ef759f77dcd3c0f079fec1aa3e5470f147b4c976d609a355",
+   "public_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
+   "canonical_revision": "6ff1611f4889",
+   "source_ref_strings_sanitized": 42,
+   "receipt_sha256": "477dbe927846ab77fa92543b37f821005f325c3746ebf5c8fb3a1436acf15723",
+   "price_spec_identity_semantics_unchanged": true
+  }
+ },
+ "files": [
+  "buyer-decision/app/engine.js",
+  "buyer-decision/app/brief.js",
+  "buyer-decision/app/i18n.js",
+  "buyer-decision/app/present.js",
+  "buyer-decision/app/app.js",
+  "buyer-decision/app/redact.js",
+  "buyer-decision/app/track.js",
+  "buyer-decision/transport/reco.js",
+  "buyer-decision/transport/ci.reco.v1.schema.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR4-2027-01-01/manifest.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR4-2027-01-01/recommendation_view.json"
+ ],
+ "binding_id": "CORR4-W10-P2-REBIND-20270101",
+ "dataset_origin": {
+  "purpose": "Historical actual dataset generation provenance retained byte-for-byte; the current serving binding is r.p2_input above.",
+  "p2_revision": "8bee88d12500",
+  "p2_serving_sha256": "6db41ad380e5f6d0528883c0ed999cfc4d1fc53745dfe39932531db0d51e9da0",
+  "dataset_manifest_sha256": "e4371c47a944e7bc539ca3fd4bce39a246274e258ddcb9108afcff79ea51fe09",
+  "dataset_content_sha256": "ffd0df1d4a5eaa78168ed972d9a217920b142814c6cca7e8e4a95b3bbb7d604b"
+ }
+}

@@ -18,9 +18,9 @@
     "counts": {
       "models": 283,
       "id_accepted": 283,
-      "price_accepted": 216,
-      "price_tier_a": 132,
-      "price_source_dated": 124,
+      "price_accepted": 218,
+      "price_tier_a": 135,
+      "price_source_dated": 123,
       "market_status_official": 37,
       "specs_accepted": 200,
       "warranty_accepted": 110,
@@ -39,7 +39,7 @@
     "p2_evidence": 21,
     "identity_only": 262,
     "excluded": 3,
-    "price_accepted": 216,
+    "price_accepted": 218,
     "id_accepted": 283
   },
   "entries": [
@@ -2569,6 +2569,49 @@
           ]
         },
         "specs": {
+          "ac_charge_kw": [
+            {
+              "value": "6.6",
+              "unit": "kW",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r11"
+            }
+          ],
+          "accel_0_100_s": [
+            {
+              "value": "7.1",
+              "unit": "s",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r21"
+            },
+            {
+              "value": "5.5",
+              "unit": "s",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r29"
+            }
+          ],
+          "air_suspension": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r32"
+            }
+          ],
+          "battery_kwh": [
+            {
+              "value": "39.05",
+              "unit": "kWh (LFP; 1C (printed capacity row))",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r6"
+            }
+          ],
           "boot_l": [
             {
               "value": "500",
@@ -2576,6 +2619,51 @@
               "applicability": "market trim pages: AWD Premium, AWD Premium Vision, RWD Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
+            }
+          ],
+          "boot_max_l": [
+            {
+              "value": "1325",
+              "unit": "L",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r7"
+            }
+          ],
+          "cdc": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r33"
+            }
+          ],
+          "charge_connector": [
+            {
+              "value": "CCS2 European Protocol",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r12"
+            }
+          ],
+          "dc_charge_kw": [
+            {
+              "value": "120",
+              "unit": "kW",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r9"
+            }
+          ],
+          "dc_charge_time_30_80": [
+            {
+              "value": "15",
+              "unit": "min",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r10"
             }
           ],
           "drive": [
@@ -2594,6 +2682,15 @@
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d"
             }
           ],
+          "engine": [
+            {
+              "value": "1.5T range extender",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r14"
+            }
+          ],
           "engine_cc": [
             {
               "value": "1500",
@@ -2603,11 +2700,43 @@
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
             }
           ],
+          "ev_range_km": [
+            {
+              "value": "207",
+              "unit": "km (NEDC)",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r20"
+            },
+            {
+              "value": "197",
+              "unit": "km (NEDC)",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r28"
+            }
+          ],
+          "front_suspension": [
+            {
+              "value": "double wishbone independent",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r15"
+            }
+          ],
           "height_mm": [
+            {
+              "value": "1610",
+              "unit": "mm",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r24"
+            },
             {
               "value": "1620",
               "unit": "",
-              "applicability": "market trim pages: AWD Premium, AWD Premium Vision, RWD Luxury",
+              "applicability": "market trim pages: RWD Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
             }
@@ -2619,6 +2748,38 @@
               "applicability": "market trim pages: AWD Premium, AWD Premium Vision, RWD Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
+            }
+          ],
+          "motor_count": [
+            {
+              "value": "1",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r18"
+            },
+            {
+              "value": "2",
+              "unit": "",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r26"
+            }
+          ],
+          "motor_power_kw": [
+            {
+              "value": "231",
+              "unit": "kW",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r17"
+            },
+            {
+              "value": "369",
+              "unit": "kW",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r25"
             }
           ],
           "power_hp": [
@@ -2635,6 +2796,24 @@
               "applicability": "market trim pages: RWD Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d"
+            }
+          ],
+          "range_cycle": [
+            {
+              "value": "NEDC",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r8"
+            }
+          ],
+          "rear_suspension": [
+            {
+              "value": "multi-link independent",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r16"
             }
           ],
           "seats": [
@@ -2662,6 +2841,22 @@
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d"
             }
           ],
+          "total_range_km": [
+            {
+              "value": "932",
+              "unit": "km (NEDC)",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r19"
+            },
+            {
+              "value": "900",
+              "unit": "km (NEDC)",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r27"
+            }
+          ],
           "transmission": [
             {
               "value": "Automatic",
@@ -2671,6 +2866,31 @@
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
             }
           ],
+          "tyre_size": [
+            {
+              "value": "255/50 R20",
+              "unit": "",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r22"
+            },
+            {
+              "value": "265/45 R21",
+              "unit": "",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r30"
+            }
+          ],
+          "v2l_kw": [
+            {
+              "value": "3.3",
+              "unit": "kW",
+              "applicability": "Source grade: Luxury-RWD; Premium-AWD; Premium Vision-AWD; Egypt brochure; no MY assertion; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r13"
+            }
+          ],
           "wheelbase_mm": [
             {
               "value": "2940",
@@ -2678,6 +2898,22 @@
               "applicability": "market trim pages: AWD Premium, AWD Premium Vision, RWD Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/avatr-07/6e3e14155a26 | https://www.contactcars.com/en/new-cars/avatr-07/acdf50c2172d | https://www.contactcars.com/en/new-cars/avatr-07/c4b1b3dfdecf"
+            }
+          ],
+          "wheels_in": [
+            {
+              "value": "20",
+              "unit": "in",
+              "applicability": "Source grade: Luxury-RWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r23"
+            },
+            {
+              "value": "21",
+              "unit": "in",
+              "applicability": "Source grade: Premium-AWD; Premium Vision-AWD only; model year unstated; no price-grade join",
+              "issuer": "AVATR Egypt / Kasrawy Group",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-041:p10:r31"
             }
           ],
           "width_mm": [
@@ -5468,29 +5704,82 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 3350000,
-          "model_year": 2025,
-          "tier": "B",
-          "effective_date": "2026-01-31",
-          "date_basis": "SOURCE_STATED",
-          "as_of": "2026-10-22",
-          "issuer": "ContactCars+EgyCar",
-          "evidence_url": "https://www.contactcars.com/en/new-cars/bmw-x1 | https://www.egy-car.com/bmw-x1",
+          "price_from": 2490000,
+          "model_year": null,
+          "tier": "A",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2027-01-01",
+          "issuer": "BMW EGYPT",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
           "trims": [
             {
-              "model_year": 2025,
-              "label": "1.5 A/T sDrive18i M Sport",
-              "price_egp": 3350000,
-              "tier": "B",
-              "effective_date": "2026-01-31",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-22",
-              "issuer": "ContactCars+EgyCar",
-              "evidence_url": "https://www.contactcars.com/en/new-cars/bmw-x1 | https://www.egy-car.com/bmw-x1",
-              "powertrain": "Petrol"
+              "model_year": null,
+              "label": "X1 sDrive18i - xLine",
+              "price_egp": 2490000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "9c409d69e51d",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U11",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
+            },
+            {
+              "model_year": null,
+              "label": "X1 sDrive18i - M Sport",
+              "price_egp": 2690000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "f96ad23d45f5",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U11",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
             }
           ],
-          "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
+          "edition": "GA Edition",
+          "price_kind": "Retail Price",
+          "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+          "source_type": "Official branded retail price list",
+          "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+          "printed_date": "2027-01-01",
+          "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+          "release_id": "P2-GA-20270101-LOCAL-CANDIDATE",
+          "historical_observation_count": 6,
+          "scope_note": "Listed GA Edition metallic CBU trims only; non-GA availability and other grades not asserted."
         },
         "specs": {
           "boot_l": [
@@ -5671,10 +5960,9 @@
       },
       "p2_evidence": false,
       "evidence_state": "U11_IDENTITY_ONLY",
-      "price_status": "UNKNOWN",
+      "price_status": "ACCEPTED",
       "conflicts": [],
       "missing_evidence": [
-        "NO_ACCEPTED_PRICE",
         "NO_OFFICIAL_BROCHURE",
         "GENERATION_UNKNOWN"
       ],
@@ -5685,7 +5973,56 @@
           "basis": "registration segment, last 12 months (144 registrations)",
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
-        "price": null,
+        "price": {
+          "price_from": 2790000,
+          "model_year": null,
+          "tier": "A",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2027-01-01",
+          "issuer": "BMW EGYPT",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+          "trims": [
+            {
+              "model_year": null,
+              "label": "X2 sDrive18i - M Sport",
+              "price_egp": 2790000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "486ba0ec82fa",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U10",
+              "source_printed_attributes": {
+                "body_type": "SAC",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
+            }
+          ],
+          "edition": "GA Edition",
+          "price_kind": "Retail Price",
+          "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+          "source_type": "Official branded retail price list",
+          "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+          "printed_date": "2027-01-01",
+          "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+          "release_id": "P2-GA-20270101-LOCAL-CANDIDATE",
+          "historical_observation_count": 3,
+          "scope_note": "Listed GA Edition metallic CBU trims only; non-GA availability and other grades not asserted."
+        },
         "specs": {
           "boot_l": [
             {
@@ -6628,6 +6965,22 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "7",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r103"
+            }
+          ],
+          "battery_chemistry": [
+            {
+              "value": "BYD Blade LFP",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r105"
             }
           ],
           "battery_kwh": [
@@ -6637,6 +6990,13 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "19",
+              "unit": "kWh",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r104"
             }
           ],
           "boot_l": [
@@ -6646,6 +7006,13 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "270",
+              "unit": "L",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r106"
             }
           ],
           "boot_max_l": [
@@ -6655,6 +7022,61 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "1960",
+              "unit": "L",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r108"
+            }
+          ],
+          "boot_third_row_folded_l": [
+            {
+              "value": "960",
+              "unit": "L",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r107"
+            },
+            {
+              "value": "960",
+              "unit": "L",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r91"
+            }
+          ],
+          "climate_zones": [
+            {
+              "value": "3",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r184"
+            },
+            {
+              "value": "3",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r100"
+            }
+          ],
+          "cylinders": [
+            {
+              "value": "4",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r111"
+            },
+            {
+              "value": "4",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r90"
             }
           ],
           "drive": [
@@ -6668,9 +7090,48 @@
             {
               "value": "FWD",
               "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r109"
+            },
+            {
+              "value": "FWD",
+              "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "driver_seat_power_adjustment_ways": [
+            {
+              "value": "8",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r129"
+            },
+            {
+              "value": "6",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r176"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5T",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r110"
+            },
+            {
+              "value": "1.5T",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r89"
             }
           ],
           "engine_cc": [
@@ -6689,6 +7150,65 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "~100",
+              "unit": "km (combined; cycle unstated; Luxury only)",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r112"
+            }
+          ],
+          "front_rear_seat_massage": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r182"
+            }
+          ],
+          "front_rear_seat_ventilation": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r183"
+            }
+          ],
+          "front_seat_memory": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r181"
+            }
+          ],
+          "front_seat_ventilation": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r178"
+            }
+          ],
+          "front_suspension": [
+            {
+              "value": "Double Wishbone",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r118"
+            },
+            {
+              "value": "Double Wishbone",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r93"
             }
           ],
           "ground_clearance_mm": [
@@ -6698,6 +7218,13 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "184",
+              "unit": "mm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p6:r124"
             },
             {
               "value": "184",
@@ -6717,10 +7244,49 @@
             },
             {
               "value": "1760",
+              "unit": "mm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p6:r122"
+            },
+            {
+              "value": "1760",
               "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "value": "15.6",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r126"
+            },
+            {
+              "value": "15.6",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r96"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "value": "10.25",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r125"
+            },
+            {
+              "value": "10.25",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r95"
             }
           ],
           "length_mm": [
@@ -6733,10 +7299,33 @@
             },
             {
               "value": "5040",
+              "unit": "mm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p6:r120"
+            },
+            {
+              "value": "5040",
               "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "passenger_seat_power_adjustment_ways": [
+            {
+              "value": "6",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r180"
+            },
+            {
+              "value": "6",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r177"
             }
           ],
           "power_hp": [
@@ -6757,6 +7346,22 @@
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
             }
           ],
+          "rear_suspension": [
+            {
+              "value": "Multi-Link System",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r119"
+            },
+            {
+              "value": "Multi-Link System",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r94"
+            }
+          ],
           "seats": [
             {
               "value": "7",
@@ -6768,9 +7373,32 @@
             {
               "value": "7",
               "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p3:r130"
+            },
+            {
+              "value": "7",
+              "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "speakers": [
+            {
+              "value": "21",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r179"
+            },
+            {
+              "value": "10",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r97"
             }
           ],
           "system_power_hp": [
@@ -6780,6 +7408,13 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "275",
+              "unit": "hp",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r114"
             }
           ],
           "system_torque_nm": [
@@ -6789,15 +7424,61 @@
               "applicability": "DM-i Ultra",
               "issuer": "BYD Egypt",
               "source": "drive:1McudK_l0dYvIGO7wLpZjgbkllnZkj56s"
+            },
+            {
+              "value": "315",
+              "unit": "Nm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r115"
+            }
+          ],
+          "third_row_independent_ac": [
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r185"
+            },
+            {
+              "value": "standard",
+              "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r101"
             }
           ],
           "transmission": [
             {
               "value": "Automatic",
               "unit": "",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r116"
+            },
+            {
+              "value": "Automatic",
+              "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "turning_circle_m": [
+            {
+              "value": "5.9",
+              "unit": "m",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; MY not printed; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p5:r117"
+            },
+            {
+              "value": "5.9",
+              "unit": "m",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p5:r92"
             }
           ],
           "warranty_battery": [
@@ -6819,10 +7500,33 @@
             },
             {
               "value": "2950",
+              "unit": "mm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p6:r123"
+            },
+            {
+              "value": "2950",
               "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "wheels_in": [
+            {
+              "value": "20",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r128"
+            },
+            {
+              "value": "20",
+              "unit": "in",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r99"
             }
           ],
           "width_mm": [
@@ -6835,10 +7539,33 @@
             },
             {
               "value": "1996",
+              "unit": "mm",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p6:r121"
+            },
+            {
+              "value": "1996",
               "unit": "",
               "applicability": "market trim pages: Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-atto_8/c92b730f559c"
+            }
+          ],
+          "wireless_charge_w": [
+            {
+              "value": "50",
+              "unit": "W",
+              "applicability": "Source grade: ATTO 8 DM-i Luxury physical brochure grade; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064b:p4:r127"
+            },
+            {
+              "value": "50",
+              "unit": "W",
+              "applicability": "Source grade: ATTO 8 DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt / ManDream",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-064:p4:r98"
             }
           ]
         },
@@ -7107,6 +7834,70 @@
           "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
         },
         "specs": {
+          "ac_charge_time_20_100_h": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r16",
+              "unit": "h at 7 kW, SOC 20–100%",
+              "value": "5.4"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r13",
+              "unit": "h at 7 kW, SOC 20–100%",
+              "value": "3.1"
+            }
+          ],
+          "accel_0_100_s": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r18",
+              "unit": "s",
+              "value": "8.5"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r15",
+              "unit": "s",
+              "value": "8.1"
+            }
+          ],
+          "adaptive_cruise_control": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r22",
+              "unit": "",
+              "value": "Standard (●)"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r21",
+              "unit": "",
+              "value": "Not marked standard (-)"
+            }
+          ],
+          "aeb": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r20",
+              "unit": "",
+              "value": "Standard (●)"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r19",
+              "unit": "",
+              "value": "Not marked standard (-)"
+            }
+          ],
           "airbags": [
             {
               "value": "6 | 8",
@@ -7123,6 +7914,22 @@
               "applicability": "DM-i Ultra | DM-i Luxury",
               "issuer": "BYD Egypt",
               "source": "drive:1qOQf1rK-62b05QMWTJQh2TqZIvY5W6Lv"
+            }
+          ],
+          "blind_spot_detection": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r26",
+              "unit": "",
+              "value": "Standard (●)"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r25",
+              "unit": "",
+              "value": "Not marked standard (-)"
             }
           ],
           "boot_l": [
@@ -7148,6 +7955,15 @@
               "applicability": "DM-i (Ultra and Luxury)",
               "issuer": "BYD Egypt",
               "source": "drive:1qOQf1rK-62b05QMWTJQh2TqZIvY5W6Lv"
+            }
+          ],
+          "dc_charge_time_30_80": [
+            {
+              "applicability": "Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r10",
+              "unit": "min",
+              "value": "20"
             }
           ],
           "drive": [
@@ -7209,6 +8025,22 @@
               "source": "drive:1qOQf1rK-62b05QMWTJQh2TqZIvY5W6Lv"
             }
           ],
+          "lane_keep_assist": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r24",
+              "unit": "",
+              "value": "Standard (●)"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r23",
+              "unit": "",
+              "value": "Not marked standard (-)"
+            }
+          ],
           "length_mm": [
             {
               "value": "5145",
@@ -7223,6 +8055,31 @@
               "applicability": "market trim pages:  Luxury, Luxury, Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-m9/62b2ce774705 | https://www.contactcars.com/en/new-cars/byd-m9/b81c114c4acd | https://www.contactcars.com/en/new-cars/byd-m9/ba069eb7911e | https://www.contactcars.com/en/new-cars/byd-m9/ec4badd8b0ab"
+            }
+          ],
+          "max_ac_kw": [
+            {
+              "applicability": "Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r9",
+              "unit": "kW",
+              "value": "7"
+            }
+          ],
+          "max_dc_kw": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r17",
+              "unit": "kW",
+              "value": "73"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r14",
+              "unit": "kW",
+              "value": "41"
             }
           ],
           "power_hp": [
@@ -7259,6 +8116,22 @@
               "source": "https://www.contactcars.com/en/new-cars/byd-m9/62b2ce774705 | https://www.contactcars.com/en/new-cars/byd-m9/b81c114c4acd | https://www.contactcars.com/en/new-cars/byd-m9/ba069eb7911e | https://www.contactcars.com/en/new-cars/byd-m9/ec4badd8b0ab"
             }
           ],
+          "speakers": [
+            {
+              "applicability": "Source grade: DM-i Luxury; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p4:r28",
+              "unit": "",
+              "value": "12"
+            },
+            {
+              "applicability": "Source grade: DM-i Ultra; model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p4:r27",
+              "unit": "",
+              "value": "8"
+            }
+          ],
           "system_power_hp": [
             {
               "value": "275",
@@ -7277,6 +8150,15 @@
               "source": "drive:1qOQf1rK-62b05QMWTJQh2TqZIvY5W6Lv"
             }
           ],
+          "top_speed_kmh": [
+            {
+              "applicability": "Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r12",
+              "unit": "km/h",
+              "value": "190"
+            }
+          ],
           "torque_nm": [
             {
               "value": "315",
@@ -7284,6 +8166,15 @@
               "applicability": "market trim pages:  Luxury, Luxury, Ultra",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/byd-m9/62b2ce774705 | https://www.contactcars.com/en/new-cars/byd-m9/b81c114c4acd | https://www.contactcars.com/en/new-cars/byd-m9/ba069eb7911e | https://www.contactcars.com/en/new-cars/byd-m9/ec4badd8b0ab"
+            }
+          ],
+          "total_range_km": [
+            {
+              "applicability": "Source grade: DM-i Ultra and Luxury (both columns); model year unstated; no price-grade join",
+              "issuer": "BYD Egypt",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-066:p5:r11",
+              "unit": "km, WLTP combined; literal plus retained",
+              "value": "1,000+"
             }
           ],
           "transmission": [
@@ -22479,6 +23370,33 @@
           "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
         },
         "specs": {
+          "adaptive_cruise_control": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r33",
+              "unit": "",
+              "value": "Adaptive"
+            }
+          ],
+          "aeb": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r34",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
+          "blind_spot_detection": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r36",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
           "boot_l": [
             {
               "value": "351",
@@ -22504,6 +23422,15 @@
               "source": "drive:1TcfrZiOf0Hng6JzQjPPVQckSOGuaxX8p"
             }
           ],
+          "camera_540": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r39",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
           "drive": [
             {
               "value": "FWD",
@@ -22518,6 +23445,15 @@
               "applicability": "market trim pages: Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/exeed-lx/6df753f8c049"
+            }
+          ],
+          "driver_front_passenger_airbags": [
+            {
+              "applicability": "Source grade: LX Comfort and Luxury (S in both columns); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p20:r32",
+              "unit": "",
+              "value": "Standard"
             }
           ],
           "engine": [
@@ -22536,6 +23472,24 @@
               "applicability": "market trim pages: Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/exeed-lx/6df753f8c049"
+            }
+          ],
+          "forward_collision_warning": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r35",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
+          "front_side_airbags": [
+            {
+              "applicability": "Source grade: LX Comfort and Luxury (S in both columns); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p20:r31",
+              "unit": "",
+              "value": "Standard"
             }
           ],
           "fuel_tank_l": [
@@ -22568,6 +23522,15 @@
               "applicability": "market trim pages: Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/exeed-lx/6df753f8c049"
+            }
+          ],
+          "lane_departure_prevention": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r37",
+              "unit": "",
+              "value": "Standard"
             }
           ],
           "length_mm": [
@@ -22611,6 +23574,15 @@
               "source": "https://www.contactcars.com/en/new-cars/exeed-lx/6df753f8c049"
             }
           ],
+          "rear_cross_collision_warning": [
+            {
+              "applicability": "Source grade: LX Luxury only (Luxury column marked); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p22:r38",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
           "seats": [
             {
               "value": "5",
@@ -22625,6 +23597,15 @@
               "applicability": "market trim pages: Luxury",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/exeed-lx/6df753f8c049"
+            }
+          ],
+          "side_curtain_airbags": [
+            {
+              "applicability": "Source grade: LX Luxury only (S in Luxury column; Comfort cell blank); model year unstated; no price-grade join",
+              "issuer": "Natco (EXEED Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-115:p20:r30",
+              "unit": "",
+              "value": "Standard"
             }
           ],
           "torque_nm": [
@@ -45408,10 +46389,9 @@
       },
       "p2_evidence": false,
       "evidence_state": "U11_IDENTITY_ONLY",
-      "price_status": "UNKNOWN",
+      "price_status": "ACCEPTED",
       "conflicts": [],
       "missing_evidence": [
-        "NO_ACCEPTED_PRICE",
         "NO_ACCEPTED_SPECS",
         "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
@@ -45425,7 +46405,140 @@
           "basis": "registration segment, last 12 months (205 registrations)",
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
-        "price": null,
+        "price": {
+          "price_from": 1990000,
+          "model_year": null,
+          "tier": "A",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2027-01-01",
+          "issuer": "BMW EGYPT",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+          "trims": [
+            {
+              "model_year": null,
+              "label": "C - Classic",
+              "price_egp": 1990000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "42e759d30287",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U25",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
+            },
+            {
+              "model_year": null,
+              "label": "C - Favoured",
+              "price_egp": 2290000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "5676be9d1552",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U25",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
+            },
+            {
+              "model_year": null,
+              "label": "C - JCW",
+              "price_egp": 2390000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "eb6e6298064a",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U25",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1499,
+                "cylinders": 3,
+                "hp": 156
+              }
+            },
+            {
+              "model_year": null,
+              "label": "JCW ALL4",
+              "price_egp": 3990000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2027-01-01",
+              "issuer": "BMW EGYPT",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-ga-edition-price-list",
+              "price_id": "2828c53c48ab",
+              "edition": "GA Edition",
+              "price_kind": "Retail Price",
+              "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+              "source_type": "Official branded retail price list",
+              "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+              "printed_date": "2027-01-01",
+              "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+              "source_generation_code": "U25",
+              "source_printed_attributes": {
+                "body_type": "SAV",
+                "assembly": "CBU",
+                "paint": "Metallic",
+                "engine_cc": 1998,
+                "cylinders": 4,
+                "hp": 300
+              }
+            }
+          ],
+          "edition": "GA Edition",
+          "price_kind": "Retail Price",
+          "price_scope": "GA_EDITION_CBU_METALLIC_RETAIL",
+          "source_type": "Official branded retail price list",
+          "source_sha256": "61dcf0e782e2a30806d482cfb940be713ca3d1389baee4ea960b9ac6e60f82bb",
+          "printed_date": "2027-01-01",
+          "confirmation_status": "P2_INDEPENDENT_ACCEPT_EXACT_PRICE_OBSERVATION",
+          "release_id": "P2-GA-20270101-LOCAL-CANDIDATE",
+          "historical_observation_count": 29,
+          "scope_note": "Listed GA Edition metallic CBU trims only; non-GA availability and other grades not asserted."
+        },
         "specs": null,
         "warranty": null,
         "brochures": [],
@@ -50632,6 +51745,15 @@
               "source": "drive:1w1PUCt_R0GPOZzwNjHAEMEsS-_Uc4n2Q"
             }
           ],
+          "blind_spot_detection": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r3",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
           "boot_l": [
             {
               "value": "460",
@@ -50639,6 +51761,13 @@
               "applicability": "Frontera 1.2T",
               "issuer": "Al Mansour Automotive",
               "source": "drive:1w1PUCt_R0GPOZzwNjHAEMEsS-_Uc4n2Q"
+            },
+            {
+              "applicability": "Source grade: Frontera 1.2T; 7-seat configuration; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p10:r1",
+              "unit": "L with all 7 seats upright",
+              "value": "40"
             }
           ],
           "boot_max_l": [
@@ -50675,6 +51804,15 @@
               "applicability": "market trim pages: 1.2 A/T",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/opel-frontera/b73a2e078979"
+            }
+          ],
+          "front_rear_parking_sensors": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r4",
+              "unit": "",
+              "value": "Standard"
             }
           ],
           "fuel_consumption_l100": [
@@ -50718,6 +51856,33 @@
               "source": "https://www.contactcars.com/en/new-cars/opel-frontera/b73a2e078979"
             }
           ],
+          "high_beam_assist": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r8",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r7",
+              "unit": "in",
+              "value": "10"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r6",
+              "unit": "in",
+              "value": "10"
+            }
+          ],
           "length_mm": [
             {
               "value": "4385",
@@ -50757,6 +51922,15 @@
               "applicability": "market trim pages: 1.2 A/T",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/opel-frontera/b73a2e078979"
+            }
+          ],
+          "rear_view_camera": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r5",
+              "unit": "",
+              "value": "Panoramic rear-view"
             }
           ],
           "seats": [
@@ -50830,6 +52004,15 @@
               "applicability": "market trim pages: 1.2 A/T",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/opel-frontera/b73a2e078979"
+            }
+          ],
+          "wheels_in": [
+            {
+              "applicability": "Source grade: Frontera 1.2T 7-seater source equipment; model year unstated; no price-grade join",
+              "issuer": "Al Mansour Automotive (Opel Egypt)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-226:p4:r2",
+              "unit": "in",
+              "value": "17"
             }
           ],
           "width_mm": [
@@ -63172,6 +64355,33 @@
           ]
         },
         "specs": {
+          "accel_0_100_s": [
+            {
+              "value": "6.9",
+              "unit": "s",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r43"
+            }
+          ],
+          "battery_chemistry": [
+            {
+              "value": "LFP",
+              "unit": "",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r37"
+            }
+          ],
+          "battery_kwh": [
+            {
+              "value": "55.8",
+              "unit": "kWh",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r36"
+            }
+          ],
           "boot_l": [
             {
               "value": "779",
@@ -63179,6 +64389,24 @@
               "applicability": "market trim pages: Super REEV",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
+            }
+          ],
+          "boot_max_l": [
+            {
+              "value": "2237",
+              "unit": "L",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r38"
+            }
+          ],
+          "charging_connector_dc": [
+            {
+              "value": "GB/T",
+              "unit": "DC only",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding; DC only",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r46"
             }
           ],
           "drive": [
@@ -63190,6 +64418,24 @@
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
             }
           ],
+          "energy_consumption_kwh100": [
+            {
+              "value": "14",
+              "unit": "kWh/100 km (CLTC; laboratory test)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r42"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5T range extender",
+              "unit": "",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r47"
+            }
+          ],
           "engine_cc": [
             {
               "value": "1500",
@@ -63197,6 +64443,40 @@
               "applicability": "market trim pages: Super REEV",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
+            }
+          ],
+          "ev_range_km": [
+            {
+              "value": "410",
+              "unit": "km (CLTC)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV with optional 20-inch wheels only; model year unstated; no price-grade join",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p2:r50"
+            },
+            {
+              "value": "430",
+              "unit": "km (CLTC; standard wheel setup, not optional 20-inch)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r40"
+            }
+          ],
+          "fuel_consumption_l100": [
+            {
+              "value": "2.24",
+              "unit": "L/100 km (WLTC combined)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; source p2 whole grade; model year unstated; no price-grade join",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p2:r53"
+            }
+          ],
+          "fuel_tank_l": [
+            {
+              "value": "60",
+              "unit": "L",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; source p2 whole grade; model year unstated; no price-grade join",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p2:r52"
             }
           ],
           "height_mm": [
@@ -63217,6 +64497,15 @@
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
             }
           ],
+          "motor_type": [
+            {
+              "value": "permanent magnet synchronous",
+              "unit": "",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r48"
+            }
+          ],
           "power_hp": [
             {
               "value": "293",
@@ -63224,6 +64513,22 @@
               "applicability": "market trim pages: Super REEV",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
+            }
+          ],
+          "range_cycle": [
+            {
+              "value": "CLTC",
+              "unit": "",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV with optional 20-inch wheels only; model year unstated; no price-grade join",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p2:r51"
+            },
+            {
+              "value": "CLTC",
+              "unit": "",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r41"
             }
           ],
           "seats": [
@@ -63235,6 +64540,15 @@
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
             }
           ],
+          "top_speed_kmh": [
+            {
+              "value": "200",
+              "unit": "km/h",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r44"
+            }
+          ],
           "torque_nm": [
             {
               "value": "450",
@@ -63244,6 +64558,22 @@
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
             }
           ],
+          "total_range_km": [
+            {
+              "value": "1647",
+              "unit": "km (CLTC)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV with optional 20-inch wheels only; model year unstated; no price-grade join",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p2:r49"
+            },
+            {
+              "value": "1704",
+              "unit": "km (CLTC; standard wheel setup, not optional 20-inch)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r39"
+            }
+          ],
           "transmission": [
             {
               "value": "Automatic",
@@ -63251,6 +64581,15 @@
               "applicability": "market trim pages: Super REEV",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/xpeng-g7/560a5c773006"
+            }
+          ],
+          "v2l_kw": [
+            {
+              "value": "6",
+              "unit": "kW (separate reverse charging adapter required)",
+              "applicability": "Source grade: 1704 Max Flagship Edition REEV; grade-specific only; no MY/price binding",
+              "issuer": "XPENG (official brochure)",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-280:p5:r45"
             }
           ],
           "wheelbase_mm": [
@@ -64178,7 +65517,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "6ff1611f4889",
+  "revision": "1646947f7e4c",
   "market_additions": [
     {
       "p1_id": null,
@@ -77703,8 +79042,269 @@
           ],
           "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
         },
-        "specs": null,
-        "warranty": null,
+        "specs": {
+          "ac_charge_kw": [
+            {
+              "value": "7",
+              "unit": "kW (up to)",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r69"
+            }
+          ],
+          "accel_0_100_s": [
+            {
+              "value": "4.98",
+              "unit": "s",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r72"
+            }
+          ],
+          "battery_chemistry": [
+            {
+              "value": "LFP",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r68"
+            }
+          ],
+          "battery_kwh": [
+            {
+              "value": "63.3",
+              "unit": "kWh",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r67"
+            }
+          ],
+          "boot_max_l": [
+            {
+              "value": "1748",
+              "unit": "L",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r61"
+            }
+          ],
+          "charging_connector_dc": [
+            {
+              "value": "GB/T",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r70"
+            }
+          ],
+          "drive": [
+            {
+              "value": "dual motor AWD",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r63"
+            }
+          ],
+          "energy_consumption_kwh100": [
+            {
+              "value": "16.8",
+              "unit": "kWh/100 km",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r71"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5T turbocharged intercooled range extender",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r76"
+            }
+          ],
+          "ev_range_km": [
+            {
+              "value": "430",
+              "unit": "km (CLTC)",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r65"
+            }
+          ],
+          "fuel_grade": [
+            {
+              "value": "95# and above",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p7:r79"
+            }
+          ],
+          "fuel_tank_l": [
+            {
+              "value": "60",
+              "unit": "L",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p7:r77"
+            }
+          ],
+          "height_mm": [
+            {
+              "value": "1800",
+              "unit": "mm",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r58"
+            }
+          ],
+          "hud_in": [
+            {
+              "value": "88",
+              "unit": "in",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p8:r81"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "value": "17.3",
+              "unit": "in",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p8:r82"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "value": "8.8",
+              "unit": "in",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p8:r80"
+            }
+          ],
+          "range_cycle": [
+            {
+              "value": "CLTC",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r66"
+            }
+          ],
+          "rear_control_display_in": [
+            {
+              "value": "8",
+              "unit": "in",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p8:r84"
+            }
+          ],
+          "rear_entertainment_display_in": [
+            {
+              "value": "21.4",
+              "unit": "in",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; model year unstated; no price-grade join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p8:r83"
+            }
+          ],
+          "roadside_assistance": [
+            {
+              "value": "5 years unlimited",
+              "unit": "",
+              "applicability": "XPENG Egypt distributor warranty brochure; model year unstated; no price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p14:r87"
+            }
+          ],
+          "seats": [
+            {
+              "value": "6",
+              "unit": "",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r60"
+            }
+          ],
+          "system_power_hp": [
+            {
+              "value": "503",
+              "unit": "hp",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r74"
+            }
+          ],
+          "system_torque_nm": [
+            {
+              "value": "695",
+              "unit": "Nm",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r73"
+            }
+          ],
+          "top_speed_kmh": [
+            {
+              "value": "200",
+              "unit": "km/h",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r75"
+            }
+          ],
+          "total_range_km": [
+            {
+              "value": "1585",
+              "unit": "km (CLTC)",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r64"
+            }
+          ],
+          "warranty_battery_powertrain": [
+            {
+              "value": "8 years / 160000 km",
+              "unit": "",
+              "applicability": "XPENG Egypt distributor warranty brochure; model year unstated; no price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p14:r86"
+            }
+          ],
+          "wheelbase_mm": [
+            {
+              "value": "3115",
+              "unit": "mm",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r59"
+            }
+          ],
+          "width_mm": [
+            {
+              "value": "1999",
+              "unit": "mm",
+              "applicability": "Source grade: AWD Flagship REEV source grade only; MY unstated; no grade price join",
+              "issuer": "XPENG Egypt / RAYA Auto",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p6:r57"
+            }
+          ]
+        },
+        "warranty": [
+          {
+            "value": "5 years / 120000 km",
+            "unit": "",
+            "applicability": "XPENG Egypt distributor warranty brochure; model year unstated; no price join",
+            "issuer": "XPENG Egypt / RAYA Auto",
+            "source": "urn:carindexed:evidence:ci-p2-20270101-w9-401:p14:r85"
+          }
+        ],
         "brochures": [],
         "logo": {
           "src": "/media/p2/brands/xpeng.png",
@@ -77747,10 +79347,8 @@
         }
       },
       "missing_evidence": [
-        "NO_ACCEPTED_SPECS",
         "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
-        "NO_VERIFIED_WARRANTY",
         "GENERATION_UNKNOWN"
       ]
     },
@@ -80118,6 +81716,22 @@
               "source": "drive:1hag5pAVmq_nyTK-7kYTGq7jTtZb0mi8N#page=2&sha256=d2acd50e343ab7f73271b39cb8f727c6e36e59e7fe2e1f43f218e48f931945c2"
             }
           ],
+          "camera_540": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r69",
+              "unit": "",
+              "value": "Yes (S)"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r68",
+              "unit": "",
+              "value": "No (-)"
+            }
+          ],
           "drive": [
             {
               "value": "FWD",
@@ -80136,6 +81750,22 @@
               "source": "drive:1hag5pAVmq_nyTK-7kYTGq7jTtZb0mi8N#page=2&sha256=d2acd50e343ab7f73271b39cb8f727c6e36e59e7fe2e1f43f218e48f931945c2"
             }
           ],
+          "forward_collision_warning": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r61",
+              "unit": "",
+              "value": "Yes (S)"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r60",
+              "unit": "",
+              "value": "No (-)"
+            }
+          ],
           "height_mm": [
             {
               "value": "1650",
@@ -80143,6 +81773,70 @@
               "applicability": "Urban; Elite; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1hag5pAVmq_nyTK-7kYTGq7jTtZb0mi8N#page=2&sha256=d2acd50e343ab7f73271b39cb8f727c6e36e59e7fe2e1f43f218e48f931945c2"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r74",
+              "unit": "in",
+              "value": "13.2"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r71",
+              "unit": "in",
+              "value": "8"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r73",
+              "unit": "in",
+              "value": "8.8"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r70",
+              "unit": "in",
+              "value": "8"
+            }
+          ],
+          "lane_departure_warning": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r65",
+              "unit": "",
+              "value": "Yes (S)"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r64",
+              "unit": "",
+              "value": "No (-)"
+            }
+          ],
+          "lane_keep_assist": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r63",
+              "unit": "",
+              "value": "Yes (S)"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r62",
+              "unit": "",
+              "value": "No (-)"
             }
           ],
           "length_mm": [
@@ -80172,6 +81866,22 @@
               "source": "drive:1hag5pAVmq_nyTK-7kYTGq7jTtZb0mi8N#page=2&sha256=d2acd50e343ab7f73271b39cb8f727c6e36e59e7fe2e1f43f218e48f931945c2"
             }
           ],
+          "rear_collision_warning": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r67",
+              "unit": "",
+              "value": "Yes (S)"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r66",
+              "unit": "",
+              "value": "No (-)"
+            }
+          ],
           "seats": [
             {
               "value": "5",
@@ -80179,6 +81889,22 @@
               "applicability": "Urban; Elite; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1hag5pAVmq_nyTK-7kYTGq7jTtZb0mi8N#page=2&sha256=d2acd50e343ab7f73271b39cb8f727c6e36e59e7fe2e1f43f218e48f931945c2"
+            }
+          ],
+          "speakers": [
+            {
+              "applicability": "Source grade: J5 Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r75",
+              "unit": "",
+              "value": "6"
+            },
+            {
+              "applicability": "Source grade: J5 Urban; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-422:p2:r72",
+              "unit": "",
+              "value": "4"
             }
           ],
           "torque_nm": [
@@ -80378,6 +82104,38 @@
               "source": "drive:1ftZl6FBcmmn8puu6ZVus9iowpRY8rBMX#page=2&sha256=6ccf72f4fad732a13f4f6ce5ab981666a28679fc777e80d0b16a879dccba189f"
             }
           ],
+          "driver_monitoring_system": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r50",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r51",
+              "unit": "",
+              "value": "Yes (S)"
+            }
+          ],
+          "emergency_lane_keeping": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r48",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r49",
+              "unit": "",
+              "value": "Yes (S)"
+            }
+          ],
           "engine_l": [
             {
               "value": "1.6",
@@ -80387,6 +82145,31 @@
               "source": "drive:1ftZl6FBcmmn8puu6ZVus9iowpRY8rBMX#page=2&sha256=6ccf72f4fad732a13f4f6ce5ab981666a28679fc777e80d0b16a879dccba189f"
             }
           ],
+          "forward_collision_warning": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r42",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r43",
+              "unit": "",
+              "value": "Yes (S)"
+            }
+          ],
+          "front_side_airbags": [
+            {
+              "applicability": "Source grade: J7 ICE Elite and Premium (both grade columns); model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r54",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
           "height_mm": [
             {
               "value": "1680",
@@ -80394,6 +82177,56 @@
               "applicability": "Elite; Premium; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1ftZl6FBcmmn8puu6ZVus9iowpRY8rBMX#page=2&sha256=6ccf72f4fad732a13f4f6ce5ab981666a28679fc777e80d0b16a879dccba189f"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "applicability": "Source grade: J7 ICE Elite and Premium (both grade columns); model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r57",
+              "unit": "in",
+              "value": "14.8"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "applicability": "Source grade: J7 ICE Elite and Premium (both grade columns); model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r56",
+              "unit": "in",
+              "value": "10.25"
+            }
+          ],
+          "lane_change_assist": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r52",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r53",
+              "unit": "",
+              "value": "Yes (S)"
+            }
+          ],
+          "lane_keep_assist": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r44",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r45",
+              "unit": "",
+              "value": "Yes (S)"
             }
           ],
           "length_mm": [
@@ -80423,6 +82256,22 @@
               "source": "drive:1ftZl6FBcmmn8puu6ZVus9iowpRY8rBMX#page=2&sha256=6ccf72f4fad732a13f4f6ce5ab981666a28679fc777e80d0b16a879dccba189f"
             }
           ],
+          "rear_collision_warning": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r46",
+              "unit": "",
+              "value": "No (-)"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r47",
+              "unit": "",
+              "value": "Yes (S)"
+            }
+          ],
           "seats": [
             {
               "value": "5",
@@ -80430,6 +82279,31 @@
               "applicability": "Elite; Premium; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1ftZl6FBcmmn8puu6ZVus9iowpRY8rBMX#page=2&sha256=6ccf72f4fad732a13f4f6ce5ab981666a28679fc777e80d0b16a879dccba189f"
+            }
+          ],
+          "side_curtain_airbags": [
+            {
+              "applicability": "Source grade: J7 ICE Elite and Premium (both grade columns); model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r55",
+              "unit": "",
+              "value": "Standard"
+            }
+          ],
+          "speakers": [
+            {
+              "applicability": "Source grade: J7 ICE Elite; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r58",
+              "unit": "",
+              "value": "6"
+            },
+            {
+              "applicability": "Source grade: J7 ICE Premium; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w10-423:p2:r59",
+              "unit": "",
+              "value": "8"
             }
           ],
           "torque_nm": [
@@ -80658,6 +82532,24 @@
               "applicability": "Smart; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1DIVaZShwtqlDI2sqwAsmH6GrxhCkCzMV#page=2&sha256=e45fc3de2a9d84a9aa01963c018fd1d72589dd035e27ce9c299f9bc4eddb611a"
+            }
+          ],
+          "infotainment_display_in": [
+            {
+              "value": "14.8",
+              "unit": "in",
+              "applicability": "Source grade: Smart PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-424:p2:r1"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "value": "10.25",
+              "unit": "in",
+              "applicability": "Source grade: Smart PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-424:p2:r0"
             }
           ],
           "length_mm": [
@@ -80890,6 +82782,24 @@
               "source": "drive:1omhxNzxrv0ZwwpYtXFEii3w22uo4NsrA#page=2&sha256=accc9459f010085f0fd2a3f757e7b54fd980230c9956c14db906b864295c9205"
             }
           ],
+          "infotainment_display_in": [
+            {
+              "value": "12.3",
+              "unit": "in",
+              "applicability": "Source grade: Flagship AWD PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-425:p3:r3"
+            }
+          ],
+          "instrument_display_in": [
+            {
+              "value": "12.3",
+              "unit": "in",
+              "applicability": "Source grade: Flagship AWD PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-425:p3:r2"
+            }
+          ],
           "length_mm": [
             {
               "value": "4820",
@@ -80944,6 +82854,15 @@
               "source": "drive:1omhxNzxrv0ZwwpYtXFEii3w22uo4NsrA#page=2&sha256=accc9459f010085f0fd2a3f757e7b54fd980230c9956c14db906b864295c9205"
             }
           ],
+          "speakers": [
+            {
+              "value": "14",
+              "unit": "",
+              "applicability": "Source grade: Flagship AWD PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-425:p3:r4"
+            }
+          ],
           "torque_nm": [
             {
               "value": "915",
@@ -80987,6 +82906,15 @@
               "applicability": "Flagship AWD; supplied Egypt brochure p2; model year unstated",
               "issuer": "ESI / Ezz Elarab Elsewedy Investments",
               "source": "drive:1omhxNzxrv0ZwwpYtXFEii3w22uo4NsrA#page=2&sha256=accc9459f010085f0fd2a3f757e7b54fd980230c9956c14db906b864295c9205"
+            }
+          ],
+          "wireless_charge_w": [
+            {
+              "value": "50",
+              "unit": "W",
+              "applicability": "Source grade: Flagship AWD PHEV; model year unstated; no price-grade join",
+              "issuer": "ESI / Ezz Elarab Elsewedy Investments",
+              "source": "urn:carindexed:evidence:ci-p2-20270101-w9-425:p3:r5"
             }
           ]
         },

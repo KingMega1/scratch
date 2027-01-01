@@ -1,0 +1,69 @@
+{
+ "record": "P1-RELEASE-U12-CEO3-R8-CORR4",
+ "status": "CANDIDATE (not accepted: needs the release authority)",
+ "record_sha256": "20cd3a03857aeba365396690960a016435e29c77a569aa3292bc2ad3ff66a843",
+ "source": "Exact GA/W9 scoped local CORR3 delta",
+ "p2_input": {
+  "commit": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "branch": "claude/carindex-buyer-vehicle-data-97yinp",
+  "wave": "GA exact current scoped price cohort + W9 source-grade facts; no W9 P1 ranking/classification change",
+  "release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "revision": "8bee88d12500",
+  "files": {
+   "catalogue-serving.release.json": "6db41ad380e5f6d0528883c0ed999cfc4d1fc53745dfe39932531db0d51e9da0",
+   "market_universe.json": "2e92cb1a52fd091e18377ebe05a1e44806b04b3e85edacebaee90529cb7ac149",
+   "registration_models.csv": "e6f43df6596f3fe38f4b13f9afb7d24663379fc96db31cfb5a588f17a94571af",
+   "u11_models.csv": "ef2b00b1671e9cbfb488fd78edb051a7238c222ca6cdb1b8549f9ea8a04dfd64",
+   "arabic_names.csv": "91a7d71b7165da6a9b87544b2a0eb6dc1d1aaa4253ce063fce283e8a6429c188",
+   "u11_prices.csv": "d1b17764ca3714910ec3869dde65e404ad84c0c044831ddd9216d80e445b4b49",
+   "identity_reservations.json": "9301eeaf4a5c53264ccc1cb87e7d3f86e0fba0c26fd4f45e361bbe53cff7fb7b",
+   "reviewed_scoped_fields_20261231.json": "e835a888629157bfe362928650f6c04e49b720bb247b6e0d0b2bbdbeb7f3b044",
+   "price_evidence_manual.csv": "fa568e72d105db7f9bac0854374965c177ab0677ce8fd51e548b6fe1436faa8f",
+   "canonical.py": "196db6ef37431428c2cdc9178bfa23433885c7c0134282718b1872f7c276b3fd",
+   "u11_spec_facts.csv": "314f8ab12458e91e75f17e80ab9161259f21ac61628d2ae7a002f55c393e8100",
+   "GA-W9-safe-public-exact-delta.json": "fa6644493607d127de31fb363b57b93abe9bcfd3ca454bd64079a7d4aebfb71d"
+  },
+  "paths_in_p2": {
+   "catalogue-serving.release.json": "vehicle-data/views/",
+   "market_universe.json": "vehicle-data/config/",
+   "registration_models.csv": "vehicle-data/inputs/",
+   "u11_models.csv": "vehicle-data/registry/",
+   "arabic_names.csv": "vehicle-data/registry/",
+   "u11_prices.csv": "vehicle-data/registry/",
+   "identity_reservations.json": "vehicle-data/config/",
+   "reviewed_scoped_fields_20261231.json": "vehicle-data/config/",
+   "price_evidence_manual.csv": "vehicle-data/registry/",
+   "canonical.py": "vehicle-data/scripts/",
+   "u11_spec_facts.csv": "vehicle-data/registry/",
+   "GA-W9-safe-public-exact-delta.json": "accepted scoped handoff"
+  },
+  "source_state": "Local combined public candidate; prior source commit retained as source base only",
+  "candidate_source_receipts": {
+   "safe_delta_sha256": "fa6644493607d127de31fb363b57b93abe9bcfd3ca454bd64079a7d4aebfb71d",
+   "native_combined_revision": "8bee88d12500",
+   "prior_serving_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d"
+  },
+  "public_serving": {
+   "projection": "deterministic W3 V2 public serialization",
+   "private_native_sha256": "5053654f08c83644ef759f77dcd3c0f079fec1aa3e5470f147b4c976d609a355",
+   "public_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
+   "canonical_revision": "6ff1611f4889",
+   "source_ref_strings_sanitized": 42,
+   "receipt_sha256": "477dbe927846ab77fa92543b37f821005f325c3746ebf5c8fb3a1436acf15723",
+   "price_spec_identity_semantics_unchanged": true
+  }
+ },
+ "files": [
+  "buyer-decision/app/engine.js",
+  "buyer-decision/app/brief.js",
+  "buyer-decision/app/i18n.js",
+  "buyer-decision/app/present.js",
+  "buyer-decision/app/app.js",
+  "buyer-decision/app/redact.js",
+  "buyer-decision/app/track.js",
+  "buyer-decision/transport/reco.js",
+  "buyer-decision/transport/ci.reco.v1.schema.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR4-2027-01-01/manifest.json",
+  "buyer-decision/datasets/U12-CEO3-R8-CORR4-2027-01-01/recommendation_view.json"
+ ]
+}

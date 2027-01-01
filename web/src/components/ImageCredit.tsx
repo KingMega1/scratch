@@ -26,8 +26,8 @@ export function ImageCredit({ image, locale, legacyLabel }: { image: CreditImage
     {' · '}{t.license}: <a href={a.licenseUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.license}</bdi></a>
     {' · '}{t.changes}: {a.changes[locale]}
   </p>;
-  if (image.scope === 'model_local' && 'credit' in image && image.credit && image.sourcePage) return <p className="ci-photo-credit" data-photo-scope="model_local">
-    <strong>{t.local}</strong>{image.variantNote ? <><br />{image.variantNote[locale]}</> : null}<br />{t.source}: <a href={image.sourcePage} target="_blank" rel="noopener noreferrer"><bdi>{image.credit}</bdi></a>
+  if (image.scope === 'model_local' && 'credit' in image && image.credit) return <p className="ci-photo-credit" data-photo-scope="model_local">
+    <strong>{t.local}</strong>{image.variantNote ? <><br />{image.variantNote[locale]}</> : null}<br />{t.source}: {image.sourcePage ? <a href={image.sourcePage} target="_blank" rel="noopener noreferrer"><bdi>{image.credit}</bdi></a> : <bdi>{image.credit}</bdi>}
   </p>;
   if (!('credit' in image) || !image.credit) return null;
   return <p className="ci-photo-credit">{legacyLabel ?? t.source}{' '}

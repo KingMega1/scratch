@@ -49,7 +49,7 @@ test('ImageCredit renders AR and EN illustrative label with source/license links
   } finally { rmSync(tmp,{force:true}); }
 });
 
-test('real display overlay: pinned serving bytes, exact identities, no duplicate media, 60 materialized files',()=>{
+test('real display overlay: pinned serving bytes, exact identities, no duplicate media, 67 materialized files',()=>{
   const baseBytes=readFileSync('tests/fixtures/p2-pinned/7a9eb01/catalogue-serving.release.json');
   const active=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8')); const now=new Map([...active.entries,...active.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null,canonical_id:e.p2_model_id}))].map(e=>[e.site_slug,e]));
   const blob=createHash('sha1').update(Buffer.concat([Buffer.from('blob '+baseBytes.length+'\0'),baseBytes])).digest('hex');
@@ -59,12 +59,12 @@ test('real display overlay: pinned serving bytes, exact identities, no duplicate
   const oldRows=[...reg.entries,...reg.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null,canonical_id:e.p2_model_id}))];
   const map=new Map(oldRows.map(e=>[e.site_slug,e]));
   const s=rm.slice(rm.indexOf('const displayBySlug ='),rm.indexOf('class JsonSnapshotReadModel'));
-  const {displayImageRow,applyImageGap}=new Function('p2Hero','displayMedia',tr(s).replaceAll('export function','function')+';return {displayImageRow,applyImageGap};')(p2Hero,overlay);
-  assert.equal(overlay.entries.length,60);
+  const {displayImageRow,applyImageGap}=new Function('p2Hero','displayMedia',tr(rm.slice(rm.indexOf('const PRIVATE_OEM_HEROES:'),rm.indexOf('export function p2Hero'))+'\n'+s).replaceAll('export function','function')+';return {displayImageRow,applyImageGap};')(p2Hero,overlay);
+  assert.equal(overlay.entries.length,67);
   assert.equal(overlay.entries.filter(r=>r.hero.scope==='global_illustrative').length,44);
-  assert.equal(new Set(overlay.entries.map(r=>r.site_slug)).size,60);
-  assert.equal(new Set(overlay.entries.map(r=>r.hero.meta.served_file_sha256)).size,60);
-  assert.equal(new Set(overlay.entries.map(r=>r.hero.src)).size,60);
+  assert.equal(new Set(overlay.entries.map(r=>r.site_slug  )).size,67);
+  assert.equal(new Set(overlay.entries.map(r=>r.hero.meta.served_file_sha256  )).size,67);
+  assert.equal(new Set(overlay.entries.map(r=>r.hero.src  )).size,67);
   for(const row of overlay.entries){
     const orig=map.get(row.site_slug);
     assert.ok(orig,row.site_slug);assert.equal(orig.accepted.hero_image,null,row.site_slug);
