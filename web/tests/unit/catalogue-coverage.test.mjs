@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import ts from 'typescript';
 const MEDIA_DISPLAY=JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8'));
 const displayRow=slug=>MEDIA_DISPLAY.entries.find(x=>x.site_slug===slug);
@@ -152,7 +153,13 @@ test('P2 specs, warranty, gallery and brochures are served as accepted, with sco
   const wv=(a.warranty??[]).flatMap(w=>String(w.value).split(';').map(x=>x.trim()).filter(Boolean)).length+(a.specs?.warranty_battery??[]).length;
   assert.equal(c?.warranty.length??0,wv,e.site_slug); warr+=wv;
   const retained=(a.gallery??[]).filter(g=>g.src!==displayRow(e.site_slug)?.remove_gallery_src);
-  assert.deepEqual((c?.gallery??[]).map(g=>g.src),retained.map(g=>g.src)); gal+=retained.length;
+  const actual=c?.gallery??[];
+  if(e.site_slug==='nissan-sentra'){
+   assert.deepEqual(actual.slice(0,5).map(g=>g.src),retained.map(g=>g.src));assert.equal(actual.length,6);
+   const extra=actual[5];assert.equal(extra.src,'/media/p2/models/nissan-sentra/rear-global.webp');assert.equal(extra.scope,'global_illustrative');assert.equal(extra.attribution.license,'CC BY-SA 4.0');
+   assert.equal(createHash('sha256').update(readFileSync('public'+extra.src)).digest('hex'),'60e1e1f15eed15033a5b43a7d4cafdfc6604d5b4b7773f8ca658fe168fc1ef83');
+  }else assert.deepEqual(actual.map(g=>g.src),retained.map(g=>g.src));
+  gal+=retained.length;
   if(displayRow(e.site_slug)?.remove_gallery_src)assert.equal(car.image?.src,displayRow(e.site_slug).remove_gallery_src);
   for(const g of a.gallery??[])assert.ok(existsSync('public'+g.src),g.src);
   const pub=(a.brochures??[]).filter(b=>!/drive\.google\.com/.test(b.url)); driveHidden+=(a.brochures??[]).length-pub.length;

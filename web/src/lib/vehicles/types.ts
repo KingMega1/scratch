@@ -46,7 +46,7 @@ export interface PriceChange { modelYear: number | null; trim: string; from: num
 export interface SpecValue { values: { value: string; sources: string[] }[]; multiple: boolean }
 
 export interface ImageAttribution {
-  title: string; author: string; sourceUrl: string; license: string; licenseUrl: string; changes: { en: string; ar: string };
+  title: string; author: string; authorUrl?: string; sourceUrl: string; license: string; licenseUrl: string; changes: { en: string; ar: string };
 }
 export interface PublicImage {
   src: string; credit: string | null; sourcePage: string | null; flags: AssetFlag[];

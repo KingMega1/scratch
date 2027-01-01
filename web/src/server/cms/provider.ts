@@ -9,6 +9,8 @@ import type { Locale } from '@/lib/i18n/config';
 
 export type ContentType = 'news' | 'guide' | 'insight';
 export interface EditorialTable { caption: string; headers: string[]; rows: string[][]; nowrapColumn?: number; }
+export interface EditorialImage { src: string; alt: Record<Locale, string>; width?: number; height?: number;
+  press?: { credit: string; sourceUrl: string; termsUrl: string; scope: Record<Locale, string>; changes: Record<Locale, string>; originalSha256: string; servedSha256: string }; }
 export interface ContentItem {
   slug: string;
   type: ContentType;
@@ -22,7 +24,7 @@ export interface ContentItem {
   comparisonTable?: Record<Locale, EditorialTable>; // optional structured, localized editorial evidence table
   relatedModelIds: string[]; // references into the vehicle registry by stable ID; no vehicle facts copied in
   tags: string[];
-  images?: { src: string; alt: Record<Locale, string> }[]; // first image is the card/cover image
+  images?: EditorialImage[]; // first image is the card/cover image
 }
 
 export interface ContentProvider {
@@ -34,6 +36,141 @@ export interface ContentProvider {
 /* Placeholder editorial items for layout review. status 'draft': rendered with a visible "Draft" tag,
    excluded from sitemap, noindex. They state no vehicle prices or specs. */
 const STUB_CONTENT: ContentItem[] = [
+  {
+    "slug": "sentra-vs-hyundai-elantra-commute-transmission-guide",
+    "type": "guide",
+    "status": "published",
+    "publishedAt": "2027-01-02",
+    "relatedModelIds": [
+      "nissan-sentra",
+      "hyundai-elantra"
+    ],
+    "tags": [
+      "egypt",
+      "sedans",
+      "test-drive",
+      "transmission",
+      "nissan",
+      "hyundai",
+      "buyer-guide"
+    ],
+    "title": {
+      "ar": "Nissan Sentra ولا Hyundai Elantra AD؟ جرّب الفتيسين في نفس المشوار",
+      "en": "Nissan Sentra vs Hyundai Elantra AD: test both transmissions on the same commute"
+    },
+    "summary": {
+      "ar": "لو أغلب مشاويرك في الزحمة، Nissan Sentra Premium فيها Xtronic CVT، ومواصفات الفئة Hyundai Elantra AD Baseline موديل 2027 بتحدد أوتوماتيك 6 نقلات. قبل ما تختار، جرّب العربيتين في نفس ظروف يومك.",
+      "en": "The Nissan Sentra Premium has Xtronic CVT; an Egyptian dealer specification identifies the Hyundai Elantra AD Baseline MY2027 as six-speed automatic. Before choosing, compare both on a route that represents your everyday driving."
+    },
+    "seo": {
+      "title": {
+        "ar": "Nissan Sentra ولا Hyundai Elantra AD؟ دليل تجربة الفتيس",
+        "en": "Nissan Sentra vs Hyundai Elantra AD: test-drive guide"
+      },
+      "description": {
+        "ar": "قارن Nissan Sentra Premium CVT وHyundai Elantra AD Baseline 2027 أوتوماتيك 6 نقلات، واختبر إحساس السواقة في مشوارك اليومي بقائمة عملية وآمنة.",
+        "en": "Sentra Premium Xtronic CVT vs Elantra AD Baseline 2027 six-speed automatic: a safe commute test-drive checklist to help buyers in Egypt decide."
+      }
+    },
+    "body": {
+      "ar": [
+        "## الفرق اللي يستاهل تجربته",
+        "مواصفات Nissan Egypt بتحدد Xtronic CVT لفئة Nissan Sentra Premium. صفحة مواصفات الموزع المحلي Ellaithy Auto Group لفئة Hyundai Elantra AD 1.6 AT Baseline موديل 2027 بتحدد أوتوماتيك 6 نقلات، ومراجعة إخبارية محلية بتاريخ 6 نوفمبر 2026 بتدعم مواصفة الفتيس لموديل AD المذكور. راجعنا المصدرين في 1 يناير 2027. المعلومة التانية تخص Baseline موديل 2027 بالضبط، ومش بنعممها على باقي الفئات أو على CN7.",
+        "الـ CVT هو نوع أوتوماتيك بيغير نسبة النقل بشكل متصل؛ وناقل الحركة ذو 6 نقلات بيستخدم نسب نقل ثابتة. طريقة الاستجابة بتعتمد على نظام العربية بالكامل وطريقة السواقة. المواصفات مش دليل كافي على مين أريح أو أوفر أو أسرع. إحنا ما عملناش اختبار قيادة مقارن للعربيتين.",
+        "## 1. جرّب مشوار شبه يومك",
+        "اتفق مع المعرضين على تجربة قيادة بطريق آمن ومسموح، قريب من استخدامك: شوارع فيها وقوف وحركة، تقاطع، وجزء من طريق أسرع لو متاح بأمان. حاول تجرّب في ظروف متقاربة، بنفس السائق وعدد الركاب واستخدام التكييف العادي. لو واحدة اتجربت في طريق فاضي والتانية في الزحمة، سجّل الاختلاف وما تعتبرش المقارنة عادلة.",
+        "## 2. ركّز على 3 مواقف",
+        "[[comparison-table]]",
+        "لو تقدر، خلي شخص معاك يلاحظ راحته في الكرسي الخلفي. ممكن العربية تكون مريحة للسائق بس إحساس العيلة مختلف. ما تعملش تسارع مفاجئ أو اندماج غير آمن عشان تختبرها. التزم بالسرعة ومسافات الأمان وتعليمات المعرض. سجل كل حاجة بعد ما تركن في مكان آمن.",
+        "## 3. سجّل اللي يهمك قبل ما تنسى",
+        "ادي كل موقف تقييم شخصي من 1 لـ5 لكل عربية: 1 يعني غير مريح بالنسبالك، 3 يعني مقبول، و5 يعني مريح جداً. حدد أهم موقفين بالنسبة لك قبل التجربة، واعطيهم وزن أكبر في قرارك. جنب التقييم اكتب سبب قصير، زي «في الزحمة كنت مرتاح في بداية الحركة». لو موقف ما حصلش، اكتب «لم يتم التقييم» بدل ما تخمّن. ده تقييم لراحتك الشخصية، مش قياس للأداء.",
+        "## 4. لو عربية التجربة مش نفس الفئة",
+        "اطلب من المعرض تأكيد اسم الفئة وسنة الموديل ونوع الفتيس وفرق التجهيزات في عرض مكتوب. ما تعتمدش على تجربة فئة مختلفة أو كتالوج قديم في تحديد مواصفات العربية اللي هتشتريها. لو فرق التجهيز أو الفتيس ممكن يغيّر إحساسك، اطلب تجربة للفئة المقصودة أو تأكيد المواصفة.",
+        "## القرار",
+        "لو معظم استخدامك في الزحمة، خلي سهولة التحكم وراحة بداية الحركة والوقوف والتحرك أهم من اسم الفتيس. لو معظم مشاويرك فيها طريق أسرع، اهتم بالتحكم في الاندماج الطبيعي الآمن. لو الفرق بالنسبة لك بسيط، خلّي باقي احتياجاتك والميزانية والتجهيزات وشروط الضمان المكتوبة تحسم الاختيار.",
+        "شوف تفاصيل [Nissan Sentra](/ar/cars/nissan-sentra) و[Hyundai Elantra](/ar/cars/hyundai-elantra)، واعمل [مقارنة بين العربيتين](/ar/compare?ids=nissan-sentra,hyundai-elantra). ولو لسه محتار، جرب [رشّحلي عربية](/ar/find-my-car) وقولنا ميزانيتك واستخدامك اليومي عشان تضيق الاختيارات على اللي يناسبك.",
+        "## أسئلة شائعة",
+        "هل Nissan Sentra Premium فيها CVT؟ أيوه، مواصفات Nissan Egypt للفئة Premium بتذكر Automatic Xtronic CVT.",
+        "هل Hyundai Elantra AD Baseline موديل 2027 فيها 6 نقلات؟ صفحة مواصفات الموزع المحلي لنفس الفئة والسنة بتذكر أوتوماتيك 6 نقلات. اتأكد من مواصفات العربية نفسها في عرض مكتوب قبل الحجز.",
+        "هل CVT أريح أو أوفر في الزحمة؟ مش بالضرورة. النوع لوحده ما يكفيش نحكم على إحساس السواقة أو استهلاك البنزين. التجربة دي مش قياس لاستهلاك الوقود أو الاعتمادية.",
+        "هل التقييم بيحدد أحسن عربية للجميع؟ لأ. هو طريقة تقارن بيها راحتك على استخدامك الشخصي؛ مش اختبار أداء أو حكم عام."
+      ],
+      "en": [
+        "## The difference worth testing",
+        "Nissan Egypt specifies Xtronic CVT for the Nissan Sentra Premium. The Egyptian dealer Ellaithy Auto Group's specification for Hyundai Elantra AD 1.6 AT Baseline MY2027 identifies a six-speed automatic, corroborated at model-range level by Egyptian motoring reporting dated 6 November 2026. Both sources were checked on 1 January 2027. The six-speed fact is bound to MY2027 Baseline only; it is not extended to other grades or the CN7.",
+        "A CVT is an automatic transmission that varies its ratio continuously; a six-speed automatic uses six fixed forward ratios. How either car feels depends on the whole powertrain and the driver's inputs. The labels cannot establish which car is smoother, quicker or more economical. We have not road-tested these two cars against each other.",
+        "## 1. Choose a route that resembles your day",
+        "Ask both dealers for a safe, approved route that reflects your routine: a street with repeated stops, an ordinary junction and a faster section if one is available safely. Keep the driver, passenger load and normal air-conditioning use similar if possible. If one car is tested on an empty road and the other in heavy traffic, note that difference rather than treating them as equivalent trials.",
+        "## 2. Observe three everyday situations",
+        "[[comparison-table]]",
+        "If possible, take someone who usually travels with you and ask them how the back seat feels. Your own driving comfort may be different from your passengers' experience. Do not force a merge or accelerate abruptly for the sake of this checklist. Follow speed limits, safe distances, traffic rules and dealer instructions. Record your notes only when parked safely.",
+        "## 3. Keep a simple scorecard",
+        "Give each car a personal comfort score from 1 to 5 for each situation: 1 means uncomfortable, 3 acceptable and 5 very comfortable. Decide which two situations matter most before the drives, and give them greater weight when choosing. Add one sentence explaining each score, such as 'pulling away in traffic felt easy to control'. Mark any situation you could not observe as 'not assessed', rather than guessing. These are personal comfort ratings, not measured performance.",
+        "## 4. Confirm the exact car on offer",
+        "Ask the dealer to identify the model year, grade, transmission and relevant equipment in the written offer. A drive in another grade or an older brochure does not automatically establish the specification of the car you plan to buy. If the demonstrator differs in a way that matters, request the matching grade or written specification confirmation.",
+        "## Make your decision",
+        "If your weekday routine is mostly stop-go traffic, give ease of control and repeated stops and starts the most weight. If you frequently join a faster road, prioritise how comfortable ordinary, lawful merging feels. If neither feels meaningfully different for you, let your other needs, budget, equipment and written warranty terms decide.",
+        "See the [Nissan Sentra](/en/cars/nissan-sentra) and [Hyundai Elantra](/en/cars/hyundai-elantra) details, then [compare both cars](/en/compare?ids=nissan-sentra,hyundai-elantra). If you still have not settled on a shortlist, use [Find My Car](/en/find-my-car) with your actual budget and driving needs to narrow the options.",
+        "## Frequently asked questions",
+        "Does the Nissan Sentra Premium have a CVT? Yes. Nissan Egypt specifies Automatic Xtronic CVT for Premium.",
+        "Does the Hyundai Elantra AD Baseline MY2027 have six gears? The exact-grade Egyptian dealer specification lists a six-speed automatic. Confirm the specification of the actual vehicle in writing before committing.",
+        "Is a CVT always smoother or more economical in traffic? Not necessarily. Transmission type alone is not evidence of driving comfort or fuel use. This checklist does not measure fuel economy or reliability.",
+        "Does the scorecard prove which car is best for everybody? No. It helps you compare your comfort against your own driving routine; it is not a performance test or general verdict."
+      ]
+    },
+    "comparisonTable": {
+      "ar": {
+        "caption": "قائمة تجربة قيادة عملية: سجل النتيجة بعد الوقوف",
+        "headers": [
+          "الموقف",
+          "إيه اللي تلاحظه؟",
+          "سؤال لنفسك"
+        ],
+        "rows": [
+          [
+            "التحرك من الوقوف بهدوء",
+            "الاستجابة لدعسة طبيعية وسهولة التحكم",
+            "هل قدرت أتحرك بالراحة اللي تناسبني؟"
+          ],
+          [
+            "الوقوف والتحرك المتكرر",
+            "إحساس الانتقال بين الوقوف والحركة",
+            "هل اتحركت بسهولة بشكل مريح ومناسب لي؟"
+          ],
+          [
+            "الدخول لطريق أسرع بأمان",
+            "استجابة العربية في موقف عادي وآمن",
+            "هل حسيت بالراحة والتحكم في المناورة الطبيعية؟"
+          ]
+        ]
+      },
+      "en": {
+        "caption": "Practical test-drive checklist: record observations after parking",
+        "headers": [
+          "Situation",
+          "What to notice",
+          "Ask yourself"
+        ],
+        "rows": [
+          [
+            "Pull away gently from a stop",
+            "Response to ordinary throttle input and ease of control",
+            "Was setting off comfortable for me?"
+          ],
+          [
+            "Repeated stops and starts",
+            "How it feels transitioning between moving and stopping",
+            "Was the behaviour easy to live with?"
+          ],
+          [
+            "Safe merge onto a faster road",
+            "Response in an ordinary, lawful manoeuvre with enough space",
+            "Did I feel comfortable and in control?"
+          ]
+        ]
+      }
+    }
+  },
   {
     "slug": "bmw-mini-january-2027-ga-edition-prices-egypt",
     "type": "news",
@@ -100,6 +237,152 @@ const STUB_CONTENT: ContentItem[] = [
         "Does the list guarantee the price I can book today? No. The printed date is not a confirmed effective date; confirm the final price and actual availability with the dealer."
       ]
     },
+    "images": [
+      {
+        "src": "/media/news/ga-20270101-p90479890.webp",
+        "alt": {
+          "en": "BMW X1 U11 sDrive18d moving front three-quarter view, international press image",
+          "ar": "بي إم دبليو X1 U11 sDrive18d أثناء السير من زاوية أمامية جانبية، صورة صحفية عالمية"
+        },
+        "width": 1800,
+        "height": 1201,
+        "press": {
+          "credit": "Wolfgang Groeger-Meier / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/866463a1-2061-44f1-8859-a196562ba11b/P90479890_highRes_bmw-x1-sdrive-18d-09",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "350ef5761aeb5938687f4b7001161af49282ea53fc51335815b652797643ab80",
+          "servedSha256": "02309398404c9889e6b629e11160a642f0078472cd329911280af067773da9bb"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90535112.webp",
+        "alt": {
+          "en": "MINI Countryman C U25 front three-quarter, international press image",
+          "ar": "ميني كانتريمان C U25 من زاوية أمامية جانبية، صورة صحفية عالمية"
+        },
+        "width": 1200,
+        "height": 1800,
+        "press": {
+          "credit": "Bernhard Filser / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/ee692b3c-e09f-45b3-a84a-2bde4068513e/P90535112_highRes_mini-countryman-c-12",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "7f657658dbde99b4225bdf2d55be30de39e2a0492f8343fc36301fde0bf61173",
+          "servedSha256": "789f0b0b65f33425c22a2a062bffc81f4bd9f6a174f30fc96617880a85b0477b"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90479851.webp",
+        "alt": {
+          "en": "BMW X1 U11 sDrive18d front view, international press image",
+          "ar": "بي إم دبليو X1 U11 sDrive18d من الأمام، صورة صحفية عالمية"
+        },
+        "width": 1800,
+        "height": 1200,
+        "press": {
+          "credit": "Wolfgang Groeger-Meier / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/a302eedc-7b42-4b62-ab62-afe52ca5b10e/P90479851_highRes_bmw-x1-sdrive-18d-09",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "12d7830e05ca9a970f86ed6aba160773d99421b15f817bc213d1ed6420550404",
+          "servedSha256": "08b14f2415e68cbc11ee9db81eafaadd52d3cd253fa7b8e4be117af45a3d0999"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90535114.webp",
+        "alt": {
+          "en": "MINI Countryman C U25 rear view, international press image",
+          "ar": "ميني كانتريمان C U25 من الخلف، صورة صحفية عالمية"
+        },
+        "width": 1200,
+        "height": 1800,
+        "press": {
+          "credit": "Bernhard Filser / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/06c4a5e7-0329-49fe-aa02-bc3bd543cee2/P90535114_highRes_mini-countryman-c-12",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "62728734bdc671f68e2e4bd76f3845308067e31e195cca9b82718cffe1ed77b7",
+          "servedSha256": "65f65de0321a49d4432525ac5aeaa4e345209450909b9c81983a88eb263c89e1"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90479884.webp",
+        "alt": {
+          "en": "BMW X1 U11 sDrive18d left-hand-drive cabin, international press image",
+          "ar": "مقصورة بي إم دبليو X1 U11 sDrive18d بمقود يسار، صورة صحفية عالمية"
+        },
+        "width": 1800,
+        "height": 1201,
+        "press": {
+          "credit": "BMW Group Newsroom (no photographer named in supplied original)",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/d27f9fee-937e-486e-bc77-12505c138060/P90479884_highRes_bmw-x1-sdrive-18d-09",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "33e21f97c357cbcb5fdd34101dbd9af550973a28f2b12983effe36e37ada3a8b",
+          "servedSha256": "ac5f33c4a6c65fe96cd72a614088f4591da29b5ad45022462f4c1b33eef7bb0c"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90535121.webp",
+        "alt": {
+          "en": "MINI Countryman C U25 rear three-quarter moving view, international press image",
+          "ar": "ميني كانتريمان C U25 أثناء السير من زاوية خلفية جانبية، صورة صحفية عالمية"
+        },
+        "width": 1200,
+        "height": 1800,
+        "press": {
+          "credit": "Bernhard Filser / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/e4fa12f8-35f6-4a5d-a013-ae6e958c0307/P90535121_highRes_mini-countryman-c-12",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية"
+          },
+          "changes": {
+            "en": "Resized and converted to WebP; no crop or vehicle modification.",
+            "ar": "تغيير الحجم وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة."
+          },
+          "originalSha256": "af72b1e29301f3783cec5c3e2d8f9bb701465316bf729687b4c1ab5b29eb6bbd",
+          "servedSha256": "21f2b3c93fac3bba8eb9ea6451414d6a9370a3f1ef5362b33fd2085fc2a352db"
+        }
+      }
+    ],
     "comparisonTable": {
       "ar": {
         "caption": "أسعار التجزئة بالجنيه المصري — GA Edition · استيراد كامل (CBU) · لون ميتاليك · قائمة مطبوعة 1 يناير 2027",

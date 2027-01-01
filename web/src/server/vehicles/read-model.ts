@@ -153,6 +153,12 @@ export function p2Hero(e: Raw): PublicImage | null {
       !nonEmpty(a.changes?.en) || !nonEmpty(a.changes?.ar)) return null;
     out.scope = 'global_illustrative'; out.fit = 'contain';
     out.attribution = { title: a.title, author: a.author, sourceUrl, license: a.license, licenseUrl, changes: { en: a.changes.en, ar: a.changes.ar } };
+    // Duster source explicitly requests a creator link in addition to the original file and licence.
+    if (a.author_url != null) { const authorUrl = imageUrl(a.author_url); if (!authorUrl) return null; out.attribution.authorUrl = authorUrl; }
+    if (h.meta?.variant_note != null) {
+      if (!nonEmpty(h.meta.variant_note.en) || !nonEmpty(h.meta.variant_note.ar)) return null;
+      out.variantNote = { en: h.meta.variant_note.en, ar: h.meta.variant_note.ar };
+    }
   } else if (h.scope === 'model_local') {
     // Exact website-only, local OEM model photo. Not a global illustration, not proof of trim or year.
     if (h.status !== 'ACCEPT' || h.rights_basis !== 'CEO_APPROVED_OEM_OFFICIAL' || !out.credit || (!out.sourcePage && !privateHeroReceipt(h)) || !en || !ar ||
@@ -520,10 +526,35 @@ export function displayImageRow(e: Raw): Raw | null {
 
   if (!p2Hero({ hero_image: row.hero })) return null;
   if (row.hero.scope !== 'global_illustrative' && row.hero.scope !== 'model_local' && row.hero.scope != null) return null;
+  // W1 exact Shark 6 only: additive gallery, never overwrite existing media or reuse on another identity.
+  if (row.gallery != null) {
+    if (row.site_slug !== 'byd-shark-6-dmo' || row.identity !== 'byd/shark-6-dmo' ||
+        overlayModelId !== 'm_000432' || row.hero.scope !== 'global_illustrative' || row.remove_gallery_src != null ||
+        !Array.isArray(row.gallery) || row.gallery.length !== 3 ||
+        (e.accepted?.gallery ?? []).length !== 0 ||
+        new Set([row.hero.src, ...row.gallery.map((g: Raw) => g.src)]).size !== 4 ||
+        row.gallery.some((g: Raw) => g.scope !== 'global_illustrative' || !p2Hero({ hero_image: g }))) return null;
+  }
   if (row.remove_gallery_src != null && (row.hero.scope != null ||
       row.remove_gallery_src !== row.hero.src || !(e.accepted?.gallery ?? []).some((g: Raw) =>
         g.src === row.hero.src && g.sha256 === row.hero.sha256 && g.meta?.served_file_sha256 === row.hero.meta?.served_file_sha256))) return null;
   return row;
+}
+// Exact gallery-only receipt: retain Sentra's current local hero and five pinned gallery images.
+export function displayGalleryAppend(e: Raw): Raw[] {
+  const row = (displayMedia.gallery_only_entries as Raw[] | undefined)?.find(x => x.site_slug === e.site_slug);
+  if (!row || e.site_slug !== 'nissan-sentra' || e.p1_id !== 'nissan/sentra' || e.p2_model_id !== 'm_000221' ||
+      row.identity !== e.p1_id || row.p2_model_id !== e.p2_model_id) return [];
+  const h = e.accepted?.hero_image, existing = e.accepted?.gallery ?? [];
+  if (!h || h.src !== row.existing_hero.src || h.meta?.served_file_sha256 !== row.existing_hero.served_sha256 ||
+      existing.length !== 5 || row.existing_gallery.length !== existing.length ||
+      existing.some((g: Raw, i: number) => g.src !== row.existing_gallery[i]?.src || g.meta?.served_file_sha256 !== row.existing_gallery[i]?.served_sha256) ||
+      !Array.isArray(row.append) || row.append.length !== 1) return [];
+  const g = row.append[0];
+  if (g.src !== '/media/p2/models/nissan-sentra/rear-global.webp' || g.scope !== 'global_illustrative' ||
+      g.meta?.served_file_sha256 !== '60e1e1f15eed15033a5b43a7d4cafdfc6604d5b4b7773f8ca658fe168fc1ef83' ||
+      g.sha256 !== 'b25903c60660142edec925dc3ad04ed04c04cfdb220b7bc92440991e9477045e' || !p2Hero({ hero_image: g })) return [];
+  return row.append;
 }
 export function applyImageGap(gaps: string[], hero: PublicImage): string[] {
   return hero.scope === 'global_illustrative' ? gaps : gaps.filter(g => g !== 'NO_VERIFIED_HERO_IMAGE');
@@ -571,6 +602,14 @@ class JsonSnapshotReadModel implements VehicleReadModel {
       }
 
       if (car.p2 && display?.remove_gallery_src) car.p2.gallery = car.p2.gallery.filter(g => g.src !== display.remove_gallery_src);
+      if (car.p2 && display?.gallery) car.p2.gallery = [...car.p2.gallery, ...display.gallery.flatMap((g: Raw) => {
+        const img = p2Hero({ hero_image: g });
+        return img ? [{ ...img, width: Number(g.meta?.width) || null, height: Number(g.meta?.height) || null, page: null }] : [];
+      })];
+      if (car.p2) car.p2.gallery = [...car.p2.gallery, ...displayGalleryAppend(e).flatMap(g => {
+        const img = p2Hero({ hero_image: g });
+        return img ? [{ ...img, width: Number(g.meta?.width) || null, height: Number(g.meta?.height) || null, page: null }] : [];
+      })];
       car.offers = p2Offers(e as Raw);
       // Display-only scoped month-precision EIM source; never touch priceFrom, trims, model year or ranking.
       const dated = e.accepted?.dated_distributor_price;

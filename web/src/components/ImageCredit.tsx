@@ -21,8 +21,9 @@ export function ImageSummary({ image, locale }: { image: CreditImage; locale: Lo
 export function ImageCredit({ image, locale, legacyLabel }: { image: CreditImage | ResultPhoto; locale: Locale; legacyLabel?: string }) {
   const t = copy[locale], a = image.attribution;
   if (image.scope === 'global_illustrative' && a) return <p className="ci-photo-credit" data-photo-scope="global_illustrative">
-    <strong>{t.illustrative}</strong><br />
-    {t.source}: <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.title} — {a.author}</bdi></a>
+    <strong>{t.illustrative}</strong>{image.variantNote ? <><br />{image.variantNote[locale]}</> : null}<br />
+    {t.source}: <a href={a.sourceUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.authorUrl ? a.title : a.title + ' — ' + a.author}</bdi></a>
+    {a.authorUrl ? <> · <a href={a.authorUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.author}</bdi></a></> : null}
     {' · '}{t.license}: <a href={a.licenseUrl} target="_blank" rel="noopener noreferrer"><bdi>{a.license}</bdi></a>
     {' · '}{t.changes}: {a.changes[locale]}
   </p>;

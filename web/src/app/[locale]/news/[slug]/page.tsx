@@ -6,7 +6,7 @@ import { isLocale, type Locale } from '@/lib/i18n/config';
 import { dict } from '@/lib/i18n/dictionaries';
 import { pageMeta } from '@/lib/seo';
 import { showDrafts, siteUrl } from '@/lib/deploy-env';
-import { content, type EditorialTable } from '@/server/cms/provider';
+import { content, type EditorialTable, type EditorialImage } from '@/server/cms/provider';
 
 /* Body is an array of blocks: '## ' heading, '- ' list item (consecutive items form one list), otherwise a paragraph.
    Inline [text](/internal/path) renders a same-site link; anything else is plain text. */
@@ -48,6 +48,21 @@ function blocks(body: string[], locale: Locale, table?: EditorialTable) {
   });
   flush();
   return out;
+}
+
+function editorialImage(im: EditorialImage, locale: Locale, lead = false) {
+  const photo = <img src={im.src} alt={im.alt[locale]} width={im.width ?? 1080} height={im.height ?? 1350}
+    loading={lead ? undefined : 'lazy'} decoding="async" style={{ width: '100%', ...(lead && !im.press ? { maxWidth: 480 } : {}), height: 'auto', borderRadius: 12, ...(lead && !im.press ? { marginBlockEnd: 16 } : {}) }} />;
+  if (!im.press) return photo;
+  return <figure style={{ margin: 0, marginBlockEnd: 16, minWidth: 0 }} data-editorial-press-photo="true">
+    {photo}
+    <figcaption className="small" style={{ marginBlockStart: 6, overflowWrap: 'anywhere' }}>
+      <strong>{im.press.scope[locale]}</strong><br />
+      {locale === 'ar' ? 'الصورة: ' : 'Photo: '}<a href={im.press.sourceUrl} target="_blank" rel="noopener noreferrer"><bdi>{im.press.credit}</bdi></a>
+      {' · '}<a href={im.press.termsUrl} target="_blank" rel="noopener noreferrer">{locale === 'ar' ? 'شروط الاستخدام الصحفي' : 'Press-use terms'}</a>
+      <br />{im.press.changes[locale]}
+    </figcaption>
+  </figure>;
 }
 
 type P = { params: Promise<{ locale: string; slug: string }> };
@@ -94,7 +109,7 @@ export default async function Article({ params }: P) {
       </div>
       <h1 className="h-page">{item.title[locale]}</h1>
       <p className="lede">{item.summary[locale]}</p>
-      {item.images?.[0] ? <img src={item.images[0].src} alt={item.images[0].alt[locale]} width={1080} height={1350} style={{ width: '100%', maxWidth: 480, height: 'auto', borderRadius: 12, marginBlockEnd: 16 }} decoding="async" /> : null}
+      {item.images?.[0] ? editorialImage(item.images[0], locale, true) : null}
       {blocks(item.body[locale], locale, item.comparisonTable?.[locale])}
       <p>
         <Link prefetch={false} href={`/${locale}/find-my-car`}>{locale === 'ar' ? 'جرّب Find My Car' : 'Try Find My Car'}</Link>
@@ -103,7 +118,8 @@ export default async function Article({ params }: P) {
       </p>
       {item.images && item.images.length > 1 ? (
         <div style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', marginBlockStart: 20 }}>
-          {item.images.slice(1).map(im => <img key={im.src} src={im.src} alt={im.alt[locale]} width={1080} height={1350} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', borderRadius: 12 }} />)}
+          {item.images.slice(1).map(im => im.press ? <div key={im.src}>{editorialImage(im, locale)}</div> :
+            <img key={im.src} src={im.src} alt={im.alt[locale]} width={1080} height={1350} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', borderRadius: 12 }} />)}
         </div>
       ) : null}
     </article>
