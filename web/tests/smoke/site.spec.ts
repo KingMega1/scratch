@@ -355,9 +355,13 @@ test.describe('CEO QC: P2 accepted data on public pages', () => {
       await page.goto(`/${l}/cars/${slug}`);
       const imgs = page.locator(`main img[src*="/media/p2/models/${slug}"], main img[srcset*="${encodeURIComponent(`/media/p2/models/${slug}`)}"]`);
       await expect(imgs).toHaveCount(1 + e.accepted.gallery.length);
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      // lazy gallery images: allow for a loaded server (full parallel suite) before declaring a broken photo
-      await expect.poll(() => imgs.evaluateAll(xs => xs.every(i => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0)), { timeout: 15_000 }).toBe(true);
+      // Each lazy photo is tested through its actual mobile/desktop viewport and decoded; a jump to
+      // the footer can skip intermediate images under the parallel CI load.
+      for (const img of await imgs.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect.poll(() => img.evaluate(i => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0), { timeout: 15_000 }).toBe(true);
+        await img.evaluate(i => (i as HTMLImageElement).decode());
+      }
     });
   }
   // The 14 models whose P2 "from" price (latest model year) differs from P1's lowest version (includes previous-MY
@@ -480,9 +484,18 @@ test.describe('CEO 5 Nov website fixes', () => {
   test('price labels follow the P2 tier (same rule as P1 R5): Tier A official, Tier B/C market', async ({ page }) => {
     await page.goto('/en/cars/hyundai-tucson'); // Tier A
     await expect(page.locator('tr[data-official-state="checked"] [data-price-kind="official"]').first()).toHaveText('Official price');
-    await page.goto('/en/cars/bmw-x1'); // Tier B (price sites)
+    await page.goto('/en/cars/alfa-romeo-giulia'); // unchanged Tier B (price sites)
     await expect(page.locator('tr[data-official-state] [data-price-kind="official"]')).toHaveCount(0);
+    await expect(page.locator('tr[data-official-state] [data-price-kind="ga-edition-scope"]')).toHaveCount(0);
     await expect(page.locator('tr[data-official-state] [data-price-kind="market"]').first()).toHaveText('Market price, not official');
+    for (const [slug, count] of [['bmw-x1', 2], ['bmw-x2', 1], ['mini-countryman', 4]] as const) {
+      await page.goto('/en/cars/' + slug);
+      await expect(page.locator('tr[data-official-state] [data-price-kind="official"]')).toHaveCount(0);
+      await expect(page.locator('tr[data-official-state] [data-price-kind="market"]')).toHaveCount(0);
+      await expect(page.locator('tr[data-official-state="checked"] [data-price-kind="ga-edition-scope"]')).toHaveCount(count);
+      await expect(page.locator('[data-ga-scope-note]')).toContainText('Model year and effective date are not stated');
+      await expect(page.locator('[data-ga-grade-powertrain="unknown"]').first()).toBeVisible();
+    }
     await page.goto('/ar/cars/kia-sportage'); // Tier C (CEO-confirmed)
     await expect(page.locator('tr[data-official-state] [data-price-kind="market"]').first()).toHaveText('سعر سوق، مش رسمي');
   });
@@ -502,7 +515,7 @@ test.describe('Find My Car -> car page parity (price, version, model year) on th
     };
     const norm = (x: string) => x.replace(/\s+/g, ' ').trim().toLowerCase();
     const digits = (x: string) => x.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^\d]/g, '');
-    const seen = new Set<string>(); let officialChecked = 0, marketOnly = 0; const bad: string[] = [];
+    const seen = new Set<string>(); let officialChecked = 0, marketOnly = 0, gaChecked = 0; const bad: string[] = [];
     for (const [i, c] of corpus.entries()) for (const locale of i % 4 === 0 ? ['en', 'ar'] : ['en']) {
       const j = await exec(c.brief, locale);
       if (j.view !== 'result') continue;
@@ -520,12 +533,21 @@ test.describe('Find My Car -> car page parity (price, version, model year) on th
         for (const v of (car.versions || []).filter((x: { official?: boolean }) => x.official !== true)) {
           marketOnly++;
           const same = rows.filter(r => digits(r.price) === String(v.min));
-          if (same.some(r => r.kind === 'official')) bad.push(`${k}: ${v.label} ${v.min} is market in P1 but labelled official on the car page`);
+          if (same.some(r => r.kind === 'official' || r.kind === 'ga-edition-scope')) bad.push(`${k}: ${v.label} ${v.min} is market in P1 but labelled official on the car page`);
         }
         for (const v of official) {
           officialChecked++;
-          const hit = rows.find(r => r.state === 'checked' && r.kind === 'official' && digits(r.price) === String(v.min) &&
-            (v.label === 'Unspecified trim' || norm(r.label) === norm(v.label) || rows.length === 1));
+          const ga = v.price_context?.price_scope === 'GA_EDITION_CBU_METALLIC_RETAIL';
+          if (ga) {
+            gaChecked++;
+            expect(['bmw/x1', 'bmw/x2', 'mini/countryman']).toContain(car.id);
+            expect(v.price_context).toEqual({ edition: 'GA Edition', price_scope: 'GA_EDITION_CBU_METALLIC_RETAIL', printed_date: '2027-01-01', effective_date: null, assembly: 'CBU', paint: 'Metallic', grade_powertrain: null });
+            expect(v.year).toBeNull(); expect(v.powertrain).toBeNull();
+            await expect(page.locator('[data-ga-scope-note]')).toContainText('GA');
+            await expect(page.locator('[data-ga-grade-powertrain="unknown"]').first()).toBeVisible();
+          }
+          const hit = rows.find(r => r.state === 'checked' && r.kind === (ga ? 'ga-edition-scope' : 'official') && digits(r.price) === String(v.min) &&
+            (ga ? norm(r.label) === norm(v.label) : (v.label === 'Unspecified trim' || norm(r.label) === norm(v.label) || rows.length === 1)));
           if (!hit) bad.push(`${k}: ${v.label} ${v.min} not on page [${rows.map(r => `${r.label}=${digits(r.price)}`).join('; ')}]`);
           const myLabel = locale === 'ar' ? 'موديل' : 'Model year';
           if (v.year && !main.includes(`${myLabel} ${v.year}`) && !main.includes(`${myLabel} ${Number(v.year).toLocaleString('ar-EG', { useGrouping: false })}`)) bad.push(`${k}: model year ${v.year} not on page`);
@@ -534,6 +556,7 @@ test.describe('Find My Car -> car page parity (price, version, model year) on th
     }
     console.log(`parity: ${officialChecked} official versions checked, ${marketOnly} market versions checked, ${seen.size} car pages`);
     expect(officialChecked).toBeGreaterThan(50);
+    expect(gaChecked).toBeGreaterThan(0);
     expect(bad).toEqual([]);
   });
 });
