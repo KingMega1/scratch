@@ -176,7 +176,7 @@ const STUB_CONTENT: ContentItem[] = [
     "type": "news",
     "status": "published",
     "publishedAt": "2027-01-01",
-    "updatedAt": "2027-01-01",
+    "updatedAt": "2027-01-02",
     "relatedModelIds": [
       "mini-countryman",
       "bmw-x1",
@@ -190,51 +190,65 @@ const STUB_CONTENT: ContentItem[] = [
       "ga-edition"
     ],
     "title": {
-      "ar": "أسعار BMW وMINI في مصر أول يناير: 7 فئات من 1.99 مليون جنيه",
-      "en": "BMW and MINI January 2027 Egypt GA Edition price list: seven grades from EGP 1.99 million"
+      "ar": "عروض BMW وMINI في مصر: خصومات تصل إلى 25%، وأنهي GA Edition تناسبك؟",
+      "en": "BMW and MINI GA Edition Egypt: up to 25% off for a limited period, and what to compare"
     },
     "summary": {
-      "ar": "قائمة أسعار BMW Egypt المطبوعة بتاريخ 1 يناير 2027 بتحدد 7 فئات من GA Edition للموديلات MINI Countryman وBMW X1 وBMW X2، بأسعار من 1,990,000 لحد 3,990,000 جنيه. دي أسعار تجزئة للسيارات المستوردة بالكامل (CBU) بلون ميتاليك، مش قائمة كاملة لكل فئات BMW وMINI.",
-      "en": "BMW Egypt’s retail list printed on 1 January 2027 names seven GA Edition grades of MINI Countryman, BMW X1 and BMW X2, priced from EGP 1,990,000 to EGP 3,990,000. The list covers fully imported (CBU) cars in metallic paint, not the entire BMW and MINI range."
+      "ar": "Global Auto أعلنت عروض GA Edition على فئات مختارة من BMW X1 وX2 وMINI Countryman من 1 يناير 2027 لفترة محدودة. الأسعار المعلنة تبدأ من 1,990,000 جنيه، ومعاها باقة صيانة دورية وضمان. التخفيضات تصل إلى 25%، مش نفس الخصم لكل فئة.",
+      "en": "Global Auto announced limited-period GA Edition offers starting 1 January 2027 on selected BMW X1, X2 and MINI Countryman grades. Listed prices start at EGP 1,990,000, with announced periodic maintenance and warranty coverage. Discounts are up to 25%, not uniform across the grades."
     },
     "seo": {
       "title": {
-        "ar": "أسعار BMW وMINI يناير 2027 في مصر | GA Edition",
-        "en": "BMW & MINI Egypt prices January 2027 | GA Edition price list"
+        "ar": "عروض BMW وMINI في مصر يناير 2027 | خصومات تصل إلى 25% على GA Edition",
+        "en": "BMW & MINI GA Edition Egypt January 2027 | up to 25% off"
       },
       "description": {
-        "ar": "جدول 7 فئات GA Edition من MINI Countryman وBMW X1 وX2، بداية من 1,990,000 جنيه، حسب قائمة 1 يناير 2027 في مصر.",
-        "en": "See all seven Egypt GA Edition prices for MINI Countryman, BMW X1 and X2, from EGP 1,990,000, on the 1 January 2027 CBU metallic retail list."
+        "ar": "قارن 7 أسعار GA Edition من 1,990,000 جنيه، والصيانة الدورية 3 سنين/60,000 كم والضمان 5 سنين/200,000 كم، وحدد الفئة اللي تناسبك. العرض لفترة محدودة.",
+        "en": "Limited GA Edition offers from EGP 1,990,000: seven exact prices, 3-year/60,000 km periodic maintenance, 5-year/200,000 km warranty and a practical shortlist."
       }
     },
     "body": {
       "ar": [
-        "## أسعار MINI Countryman وBMW X1 وBMW X2",
-        "الـ MINI Countryman (U25) بتبدأ من 1,990,000 جنيه لفئة C - Classic، والـ BMW X1 (U11) من 2,490,000 جنيه لفئة X1 sDrive18i - xLine. والـ BMW X2 (U10) موجودة في القائمة بفئة X2 sDrive18i - M Sport بسعر 2,790,000 جنيه.",
+        "## إيه الجديد في عرض GA Edition؟",
+        "احتفالًا بمرور 5 سنين على نشاطها في مصر، أعلنت Global Auto، الوكيل الرسمي للعلامتين، إصدارات GA Edition مختارة بأسعار خاصة من 1 يناير 2027 لفترة محدودة، حسب الإعلان المنقول بتاريخ 31 ديسمبر و1 يناير. التخفيضات تصل إلى 25%، ودي أقصى نسبة معلنة، مش خصم ثابت لكل فئة. ما عندناش تاريخ انتهاء مؤكد أو سعر سابق رسمي بنفس نطاق كل فئة نحسب منه خصمها.",
+        "## الأسعار: MINI Countryman وBMW X1 وBMW X2",
         "[[comparison-table]]",
-        "المصدر: قائمة أسعار التجزئة GA Edition من BMW Egypt، بتاريخ مطبوع 1 يناير 2027. أكواد U25 وU11 وU10 هي أكواد أجيال الموديلات، مش سنة الموديل. القائمة ما حددتش سنة الموديل أو تاريخ بدء تطبيق السعر، والتوافر الفعلي والتكلفة النهائية محتاجين عرض مكتوب من الوكيل.",
-        "## لو ميزانيتك 2.5 مليون جنيه، ده معناه إيه؟",
-        "حسب القائمة دي فقط، في 4 فئات سعرها داخل السقف قبل أي تكلفة إضافية: C - Classic وC - Favoured وC - JCW من MINI Countryman، وX1 sDrive18i - xLine من BMW X1. لو سقف ميزانيتك 2.8 مليون جنيه، هتدخل كمان فئة X1 M Sport وX2 M Sport، بإجمالي 6 فئات من 3 موديلات.",
-        "فرق السعر بين فئتين مش معناه تلقائياً فرق في التجهيزات أو الأداء. القائمة دي ما بتأكدش نوع المحرك لكل فئة أو كل تجهيزاتها؛ اطلب من الوكيل عرض مكتوب يوضح التجهيزات وتكلفة العربية بالكامل وشروط التسليم. ما تزودش ميزانيتك لمجرد إن اسم الفئة أعلى.",
-        "لو بتدور على عربية تناسب احتياجك وميزانيتك، ابدأ من [Find My Car](/ar/find-my-car)، أو شوف تفاصيل [MINI Countryman](/ar/cars/mini-countryman) و[BMW X1](/ar/cars/bmw-x1) و[BMW X2](/ar/cars/bmw-x2) وقارن اختياراتك على [Compare](/ar/compare).",
+        "المصدر: قائمة أسعار التجزئة GA Edition من BMW Egypt المطبوعة 1 يناير 2027؛ الأسعار للسيارات المستوردة بالكامل (CBU) بلون ميتاليك، مش لكل فئات BMW وMINI. أكواد U25 وU11 وU10 أكواد أجيال، مش سنة الموديل. القائمة نفسها ما بتحددش سنة الموديل أو تاريخ تطبيق السعر؛ إعلان بداية العرض منفصل عن التاريخ المطبوع. اطلب عرض مكتوب لتأكيد السعر النهائي وتوافر الفئة.",
+        "## الصيانة والضمان: إيه اللي تستفيد منه؟",
+        "بحسب إعلان Global Auto، الباقة تشمل تكاليف الصيانة الدورية لمدة 3 سنين أو 60,000 كم وضمان 5 سنين أو 200,000 كم، أيهما أقرب في الحالتين. لو استخدامك 20,000 كم كل سنة، هتوصل لحد الصيانة في حوالي 3 سنين؛ لو بتسوق أكتر، هتبلغ حد المسافة قبلها. اطلب من المعرض تفاصيل الصيانة المشمولة والاستثناءات وشروط التغطية للفئة اللي هتشتريها. مش كل مصاريف التشغيل بالضرورة مشمولة.",
+        "## أنهي فئة تناسب ميزانيتك واستخدامك؟",
+        "- سقف ميزانيتك 2 مليون؟ MINI Countryman C - Classic بـ1,990,000 جنيه هو الاختيار الوحيد تحت السقف في القائمة، قبل أي تكاليف إضافية. اتأكد من الإجمالي قبل الحجز.",
+        "- لو بتقارن Countryman C - Favoured بـ2,290,000 جنيه وC - JCW بـ2,390,000 جنيه مع BMW X1 xLine بـ2,490,000 جنيه، ركز على المساحة والتجهيزات اللي هتستخدمها. الفرق بين Countryman C - Classic وX1 xLine هو 500,000 جنيه في سعر الشراء، مش خصم ولا توفير مؤكد في التكلفة الإجمالية.",
+        "- BMW X1 M Sport بـ2,690,000 جنيه أغلى من xLine بـ200,000 جنيه. BMW X2 M Sport بـ2,790,000 جنيه أغلى من X1 M Sport بـ100,000 جنيه. القائمة بتذكر سعة 1,499 سي سي و156 حصان للفئات الست غير ALL4، وده مش ضمان إن التجهيزات أو تجربة السواقة متطابقة. جرّب وضع الجلوس والركوب والتحميل، وشوف هل شكل X2 يستاهل فرق السعر بالنسبالك.",
+        "- MINI Countryman JCW ALL4 بـ3,990,000 جنيه، بمحرك 1,998 سي سي و300 حصان حسب القائمة. دي فئة مختلفة عن C - JCW؛ اسأل نفسك إذا كانت القوة الأعلى مهمة لاستخدامك، وقارن التجهيزات بعرض مكتوب.",
+        "## لو هتوسع القائمة القصيرة",
+        "Volkswagen Tiguan وAudi Q3 ممكن تضيفهم للمقارنة. هل العربية عملية للركاب والشنط؟ هل التجهيزات والصيانة والضمان تناسب استخدامك؟ مفيش مقارنة سعر حالية مؤكدة لنفس الفئة والسنة هنا؛ اطلب عروض مكتوبة عشان تقارن تكلفة الشراء الفعلية. الأسماء دي بدائل للمراجعة، مش ترشيح مؤكد بنفس السعر.",
+        "قرار كار إندكسد: ابدأ من استخدامك وسقف ميزانيتك. شوف تفاصيل [MINI Countryman](/ar/cars/mini-countryman) و[BMW X1](/ar/cars/bmw-x1) و[BMW X2](/ar/cars/bmw-x2)، أو [قارن العربيات التلاتة](/ar/compare?ids=mini-countryman,bmw-x1,bmw-x2). لو لسه محتار، [رشّحلي عربية](/ar/find-my-car) حسب احتياجك الفعلي.",
         "## أسئلة سريعة",
-        "هل دي كل أسعار BMW وMINI في مصر؟ لأ، القائمة بتغطي الفئات السبعة المذكورة من GA Edition باللون الميتاليك والاستيراد الكامل فقط. مش دليل على سعر أو توافر أي فئة تانية.",
-        "هل الأسعار زادت في يناير؟ مانقدرش نأكد زيادة أو انخفاض من غير قائمة سابقة قابلة للمقارنة لنفس الفئة ونفس النطاق وشروط السعر.",
-        "هل القائمة بتضمن سعر الحجز دلوقتي؟ لأ. التاريخ المطبوع مش تاريخ تطبيق مؤكد، والسعر النهائي والتوافر محتاجين تأكيد من الوكيل."
+        "هل التخفيض نفسه لكل الفئات؟ لأ. التخفيضات تصل إلى 25% على إصدارات مختارة، من غير نسبة مؤكدة لكل فئة أو مقارنة رسمية سابقة بنفس النطاق.",
+        "هل الصيانة والضمان بيستمروا للمدة كاملة؟ كل تغطية مرتبطة بحد زمني وحد مسافة، وتنتهي عند أيهما أقرب. راجع تفاصيل الشروط المكتوبة.",
+        "هل فرق سعر X1 وX2 دليل على تجهيزات أغنى؟ لأ. القائمة بتذكر سعر وقدرة المحرك، مش كل تجهيزات كل فئة أو نتيجة تجربة قيادة. اتأكد من التجهيزات وسنة الموديل والسعر النهائي والتوافر قبل القرار."
       ],
       "en": [
+        "## What actually changed with GA Edition?",
+        "Marking five years of operations in Egypt, Global Auto, the official distributor of both brands, announced special prices on selected GA Edition grades for a limited period beginning 1 January 2027, as reported on 31 December and 1 January. Discounts are up to 25%, not a uniform reduction across all grades. No verified end date or comparable previous official price for every exact GA grade is available to establish its individual discount.",
         "## MINI Countryman, BMW X1 and BMW X2 prices",
-        "The MINI Countryman (U25) starts at EGP 1,990,000 for C - Classic in this list. BMW X1 (U11) starts at EGP 2,490,000 for X1 sDrive18i - xLine. BMW X2 (U10) appears with one listed grade, X2 sDrive18i - M Sport, at EGP 2,790,000.",
         "[[comparison-table]]",
-        "Source: BMW Egypt GA Edition retail price list, printed 1 January 2027. U25, U11 and U10 are generation codes, not model years. The list does not state model year or the effective date, and dealer stock and the final payable amount require a written quote.",
-        "## What fits a budget of EGP 2.5 million?",
-        "Within this list alone, four grades are within that ceiling before additional costs: MINI Countryman C - Classic, C - Favoured and C - JCW, plus BMW X1 sDrive18i - xLine. A budget ceiling of EGP 2.8 million also includes the X1 M Sport and X2 M Sport, taking the total to six grades across three models.",
-        "A higher price does not establish a corresponding equipment or performance difference. This list does not confirm every grade’s powertrain or equipment. Ask the dealer for a written quote covering the exact grade, total payable amount and delivery terms. Do not stretch your budget solely for a grade name.",
-        "To narrow the shortlist around your own needs, try [Find My Car](/en/find-my-car), look up the [MINI Countryman](/en/cars/mini-countryman), [BMW X1](/en/cars/bmw-x1) and [BMW X2](/en/cars/bmw-x2), or use [Compare](/en/compare).",
+        "Source: BMW Egypt GA Edition retail list printed 1 January 2027. It covers fully imported (CBU), metallic-paint vehicles, not the entire BMW and MINI range. U25, U11 and U10 are generation codes, not model years. The price list itself specifies neither model year nor an effective date; the announced offer launch is separate from the printed date. Get the final payable price and availability in a written dealer quote.",
+        "## What does the ownership package add?",
+        "Global Auto announced coverage of periodic maintenance costs for 3 years or 60,000 km and a warranty for 5 years or 200,000 km, whichever comes first in each case. If you drive 20,000 km annually, you would reach the maintenance mileage limit in about three years; more annual mileage reaches it earlier. Ask which service items and exclusions apply to your exact vehicle. The package does not establish every running cost.",
+        "## Which grade fits your budget and routine?",
+        "- EGP 2 million ceiling? MINI Countryman C - Classic at EGP 1,990,000 is the only grade below that ceiling in this list, before additional costs. Confirm the final amount before booking.",
+        "- MINI Countryman C - Favoured at EGP 2,290,000 and C - JCW at EGP 2,390,000 sit below BMW X1 xLine at EGP 2,490,000. The Countryman C - Classic and X1 xLine are EGP 500,000 apart in listed purchase price, not a discount or verified ownership-cost saving. Compare usable space and the equipment you actually need.",
+        "- BMW X1 M Sport at EGP 2,690,000 is EGP 200,000 above xLine. BMW X2 M Sport at EGP 2,790,000 is EGP 100,000 above X1 M Sport. The six non-ALL4 grades list the same engine capacity and rating, 1,499 cc and 156 hp; that does not establish identical equipment or driving experience. Check seating position, passenger access and cargo loading, then decide whether the X2 silhouette is worth that difference to you.",
+        "- MINI Countryman JCW ALL4 at EGP 3,990,000 lists 1,998 cc and 300 hp. It is a distinct grade from C - JCW. Consider whether the higher rated power is relevant to your routine, and verify the actual equipment in a written offer.",
+        "## What else belongs on your shortlist?",
+        "Volkswagen Tiguan and Audi Q3 are useful additional models to consider. Which has the passenger access and cargo space you need? Which exact grade includes the equipment and ownership package you value? We do not have a verified current like-for-like grade price comparison here; obtain written current quotes. These are shortlist names, not confirmed same-price alternatives.",
+        "CarIndexed take: start with your routine and budget ceiling. See [MINI Countryman](/en/cars/mini-countryman), [BMW X1](/en/cars/bmw-x1) and [BMW X2](/en/cars/bmw-x2), or [compare all three](/en/compare?ids=mini-countryman,bmw-x1,bmw-x2). Use [Find My Car](/en/find-my-car) to narrow your options around your actual needs.",
         "## Frequently asked questions",
-        "Is this every BMW and MINI price in Egypt? No. It covers only the seven named GA Edition fully imported, metallic-paint grades. It establishes neither current price nor availability for other grades.",
-        "Did prices rise in January? A change cannot be established without a comparable earlier price list for the exact same grade, scope and pricing conditions.",
-        "Does the list guarantee the price I can book today? No. The printed date is not a confirmed effective date; confirm the final price and actual availability with the dealer."
+        "Is the discount the same for every grade? No. Discounts are up to 25% on selected editions, without a confirmed per-grade discount or earlier comparable official price.",
+        "Does maintenance or warranty automatically last the full term? Each has a time and mileage limit, whichever comes first. Confirm written coverage and exclusions.",
+        "Does the X1-to-X2 price difference guarantee more equipment? No. The list states price and engine rating, not every grade feature or a road-test result. Confirm equipment, model year, final payable price and availability before choosing."
       ]
     },
     "images": [
@@ -380,6 +394,54 @@ const STUB_CONTENT: ContentItem[] = [
           },
           "originalSha256": "af72b1e29301f3783cec5c3e2d8f9bb701465316bf729687b4c1ab5b29eb6bbd",
           "servedSha256": "21f2b3c93fac3bba8eb9ea6451414d6a9370a3f1ef5362b33fd2085fc2a352db"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90479854.webp",
+        "alt": {
+          "en": "BMW X1 U11 green side profile, foreign-market model illustration",
+          "ar": "بي إم دبليو X1 خضراء من الجيل U11 من الجانب، صورة توضيحية للموديل من سوق آخر"
+        },
+        "width": 1800,
+        "height": 1201,
+        "press": {
+          "credit": "Wolfgang Groeger-Meier / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/emea/pt-pt/asset/6a209530-b877-4fb2-829c-b68b42a62c8b/P90479854_highRes_bmw-x1-sdrive-18d-09",
+          "termsUrl": "https://newsroom.bmwgroup.com/emea/pt-pt/aviso-legal-pt/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim. Foreign diesel model pictured; not proof of GA engine.",
+            "ar": "صورة صحفية للطراز خارج مصر وليست للفئة المحلية؛ السيارة المصورة بمحرك ديزل ولا تثبت محرك GA في مصر."
+          },
+          "changes": {
+            "en": "Resized proportionally and converted to WebP; no crop or vehicle modification. Press-purpose editorial use only.",
+            "ar": "تغيير الحجم بالتناسب وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة. للاستخدام الصحفي التحريري فقط."
+          },
+          "originalSha256": "d10b53751d76cab5d3b309a73e04a63a3718240bb3785e6016bde7570b60442b",
+          "servedSha256": "fdd39bceebeef34d80410fc18eb6e2c50827470fe9324a70d2477114624a5f17"
+        }
+      },
+      {
+        "src": "/media/news/ga-20270101-p90535119.webp",
+        "alt": {
+          "en": "MINI Countryman U25 grey side profile, foreign-market model illustration",
+          "ar": "ميني كانتريمان رمادية من الجيل U25 من الجانب، صورة توضيحية للموديل من سوق آخر"
+        },
+        "width": 1800,
+        "height": 1200,
+        "press": {
+          "credit": "Bernhard Filser / BMW Group Newsroom",
+          "sourceUrl": "https://newsroom.bmwgroup.com/global/asset/f92dc948-76cb-4554-82bd-44599ee7c671/P90535119_highRes_mini-countryman-c-12",
+          "termsUrl": "https://newsroom.bmwgroup.com/global/legal-notice/",
+          "scope": {
+            "en": "International model press illustration; not Egypt-market trim.",
+            "ar": "صورة صحفية للطراز خارج مصر، وليست للفئة المحلية."
+          },
+          "changes": {
+            "en": "Resized proportionally and converted to WebP; no crop or vehicle modification. Press-purpose editorial use only.",
+            "ar": "تغيير الحجم بالتناسب وتحويل الصورة إلى WebP دون اقتطاع أو تعديل السيارة. للاستخدام الصحفي التحريري فقط."
+          },
+          "originalSha256": "57e771b49d60df8c9db3dee62c00692ce2608a86cfe099c1da97809e361f35c2",
+          "servedSha256": "061c304b92a4061ab488a7e681c71ad6313ce8750f1a0b17aa51380b34b54f7e"
         }
       }
     ],

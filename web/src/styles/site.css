@@ -215,6 +215,7 @@ html[lang='ar'] .path h3 { font-weight: 800; font-size: 22px; line-height: 1.5; 
 
 /* ---------- market ---------- */
 .brand-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 360px) { .brand-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 600px) { .brand-grid { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 1024px) { .brand-grid { grid-template-columns: repeat(6, 1fr); } }
 .brand-chip { border: 1px solid var(--ci-color-line); border-radius: var(--radius-card); padding: 14px 12px; text-decoration: none; color: inherit; display: grid; gap: 2px; min-height: 64px; }
@@ -627,11 +628,11 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
 }
 /* The normal mobile header has six visible items. On phones <=360px compact the spacing, not the touch targets. */
 @media (max-width: 360px) {
-  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-row { gap: 6px; padding-inline: 8px; }
-  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-logo img { height: 16px; }
-  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
-  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .gh-tools { gap: 4px; }
-  body:has(.fmc-shell, article.prose, .cd-hero, .filters, .cmp-picker) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
+  html[lang] .gh-row { gap: 6px; padding-inline: 8px; }
+  html[lang] .gh-logo img { height: 16px; }
+  html[lang] .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
+  html[lang] .gh-tools { gap: 4px; }
+  html[lang] .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
 }
 
 /* Scoped price text wraps within existing cards and hero layout. */
