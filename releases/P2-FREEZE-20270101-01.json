@@ -1,0 +1,44 @@
+{
+  "schema": "carindex.p2.freeze-receipt/v2",
+  "cairo_date": "2027-01-01",
+  "snapshot_scope": "CORR3 first accepted integrated serving snapshot",
+  "data_commit": "0d4455f96c49d9f3afb36b88af0e7972223bc583",
+  "artifact_path": "web/data/registry/catalogue-serving.release.json",
+  "serving_revision": "6ff1611f4889",
+  "serving_byte_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
+  "serving_bytes": 3298696,
+  "serving_blob_sha": "01e10cb9241d5b736f228008ccf5dd2140668831",
+  "primary_entries": 283,
+  "market_additions": 150,
+  "total_records": 433,
+  "canonical_repository": "KingMega1/scratch",
+  "serving_branch": "main",
+  "legacy_native_factory_branch_head": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "owner": "Suzy — acting Ops Controller (standing user authority)",
+  "builder_identity": "UNAVAILABLE exact current builder ID; historical acceptance is attributed to existing owner receipts, not a new pickup",
+  "independent_reviewer": "Existing independent P2/P1/P5 reviewers per AT174; current audit is metadata-only, no builder self-approval",
+  "acceptance_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "production_receipt": {
+    "deployment": "dpl_2cEjoEf8cb12GFHvaBT4oJsF2oRV",
+    "exact_GO": "1Jan09:38Cairo per owner receipt",
+    "observed_live": "1Jan09:42Cairo per owner receipt"
+  },
+  "tests": {
+    "this_executor": {
+      "full_original_serving_bytes_rehashed": true,
+      "revision_parsed": true,
+      "canonical_regression_rerun": false,
+      "new_fact_acceptance": false
+    },
+    "owner_reported": {
+      "CI": "https://github.com/KingMega1/scratch/actions/runs/53061338153",
+      "status": "Full green, independently reviewed per AT174; not rerun by this audit"
+    }
+  },
+  "private_native": {
+    "exact_native_git_commit": "UNAVAILABLE; archived local/private workflow"
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "new_release_or_production_action": false
+}
