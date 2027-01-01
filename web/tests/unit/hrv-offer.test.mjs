@@ -39,7 +39,7 @@ test('HR-V offer is labelled, dated, not a list price, with the exact P2 values'
     {id:'offer-hrv-ex-20261220',isListPrice:false,trim:'EX',modelYear:2027,amount:1499000,validFrom:'2026-12-20',validTo:null,limitedTime:true});
   assert.equal(hrv().priceFrom.value,null,'the offer never becomes the from-price');
 });
-test('no hero or gallery for HR-V (no accepted media rows)',()=>{ const c=hrv();assert.equal(c.image??null,null);assert.equal((c.p2?.gallery??[]).length,0); });
+test('HR-V exact W4 website hero, no unaccepted gallery or price inference',()=>{ const c=hrv();assert.equal(c.image.src,'/media/p2/models/honda-hr-v/hero.webp');assert.equal(c.image.scope,'model_local');assert.equal(c.image.credit,'Honda Egypt (official)');assert.equal((c.p2?.gallery??[]).length,0);assert.equal(c.priceFrom.value,null); });
 test('offers are served only when explicitly not a list price (is_list_price === false) and dated',()=>{
   const bad={accepted:{offers:[{offer_id:'a',is_list_price:true,amount_egp:1,valid_from:'2026-12-20'},{offer_id:'b',is_list_price:false,amount_egp:0,valid_from:'2026-12-20'},{offer_id:'c',is_list_price:false,amount_egp:5,valid_from:'x'},{offer_id:'d'}]}};
   assert.deepEqual(V.p2Offers(bad),[]);

@@ -267,7 +267,8 @@ export function resultPhotos(website: Record<string, string | null>, locale: Loc
     const car = slug ? V.get(slug) : undefined, img = car?.image;
     const alt = car ? (locale === 'ar' ? `${car.brand.ar ?? car.brand.en} ${car.model.ar ?? car.model.en}` : `${car.brand.en} ${car.model.en}`) : '';
     out[id] = img && img.src.startsWith('/media/') ? { src: img.src, alt: img.alt?.[locale] ?? alt,
-      ...(img.fit ? { fit: img.fit } : {}), ...(img.scope ? { scope: img.scope, attribution: img.attribution } : {}) } : null;
+      ...(img.fit ? { fit: img.fit } : {}), ...(img.scope ? { scope: img.scope, attribution: img.attribution } : {}),
+      ...(img.scope === 'model_local' ? { credit: img.credit, sourcePage: img.sourcePage, ...(img.variantNote ? { variantNote: img.variantNote } : {}) } : {}) } : null;
   }
   return out;
 }

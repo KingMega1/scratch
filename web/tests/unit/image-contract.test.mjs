@@ -42,30 +42,107 @@ test('ImageCredit renders AR and EN illustrative label with source/license links
     assert.match(ar,/صورة توضيحية للموديل/);assert.match(ar,/تم تغيير الحجم فقط/);assert.match(ar,/CC BY-SA 4.0/);
     const sum=renderToStaticMarkup(createElement(ImageSummary,{image:a,locale:'ar'}));assert.doesNotMatch(sum,/<a /);assert.match(sum,/صورة توضيحية/);
     assert.equal(renderToStaticMarkup(createElement(ImageSummary,{image:p2Hero({accepted:{hero_image:t}}),locale:'en'})),'');
+    const local=p2Hero({hero_image:{...h,scope:'model_local',rights_basis:'CEO_APPROVED_OEM_OFFICIAL',credit:'Chery (official)'}});
+    const localEn=renderToStaticMarkup(createElement(ImageCredit,{image:local,locale:'en'})),localAr=renderToStaticMarkup(createElement(ImageCredit,{image:local,locale:'ar'}));
+    assert.match(localEn,/Official model photo — trim and model year may differ/);assert.match(localAr,/صورة رسمية للموديل/);assert.match(localEn,/Chery/);assert.doesNotMatch(localEn,/License:/);
+    const localSum=renderToStaticMarkup(createElement(ImageSummary,{image:local,locale:'ar'}));assert.match(localSum,/model_local/);assert.doesNotMatch(localSum,/<a /);
   } finally { rmSync(tmp,{force:true}); }
 });
 
-test('real display overlay: pinned serving bytes, exact identities, no duplicate media, 39 materialized files',()=>{
+test('real display overlay: pinned serving bytes, exact identities, no duplicate media, 60 materialized files',()=>{
   const baseBytes=readFileSync('tests/fixtures/p2-pinned/7a9eb01/catalogue-serving.release.json');
-  const active=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8')); const now=new Map([...active.entries,...active.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null}))].map(e=>[e.site_slug,e]));
+  const active=JSON.parse(readFileSync('data/registry/catalogue-serving.release.json','utf8')); const now=new Map([...active.entries,...active.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null,canonical_id:e.p2_model_id}))].map(e=>[e.site_slug,e]));
   const blob=createHash('sha1').update(Buffer.concat([Buffer.from('blob '+baseBytes.length+'\0'),baseBytes])).digest('hex');
   const reg=JSON.parse(baseBytes), overlay=JSON.parse(readFileSync('data/registry/media-display-overlay.release.json','utf8'));
   assert.equal(blob,overlay.pinned_serving_blob);
   assert.equal(blob,'afdd301746e979d493b6071e7501216a7ed9e67f');
-  const oldRows=[...reg.entries,...reg.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null}))];
+  const oldRows=[...reg.entries,...reg.market_additions.map(e=>({...e,p1_id:null,p2_model_id:null,canonical_id:e.p2_model_id}))];
   const map=new Map(oldRows.map(e=>[e.site_slug,e]));
   const s=rm.slice(rm.indexOf('const displayBySlug ='),rm.indexOf('class JsonSnapshotReadModel'));
   const {displayImageRow,applyImageGap}=new Function('p2Hero','displayMedia',tr(s).replaceAll('export function','function')+';return {displayImageRow,applyImageGap};')(p2Hero,overlay);
-  assert.equal(overlay.entries.length,39);
-  assert.equal(overlay.entries.filter(r=>r.hero.scope==='global_illustrative').length,38);
-  assert.equal(new Set(overlay.entries.map(r=>r.site_slug)).size,39);
-  assert.equal(new Set(overlay.entries.map(r=>r.hero.meta.served_file_sha256)).size,39);
-  assert.equal(new Set(overlay.entries.map(r=>r.hero.src)).size,39);
+  assert.equal(overlay.entries.length,60);
+  assert.equal(overlay.entries.filter(r=>r.hero.scope==='global_illustrative').length,44);
+  assert.equal(new Set(overlay.entries.map(r=>r.site_slug)).size,60);
+  assert.equal(new Set(overlay.entries.map(r=>r.hero.meta.served_file_sha256)).size,60);
+  assert.equal(new Set(overlay.entries.map(r=>r.hero.src)).size,60);
   for(const row of overlay.entries){
     const orig=map.get(row.site_slug);
     assert.ok(orig,row.site_slug);assert.equal(orig.accepted.hero_image,null,row.site_slug);
     assert.equal(displayImageRow(orig),row);assert.equal(displayImageRow(now.get(row.site_slug)),row,'overlay identity and original media still match exact new serving rows');
     assert.equal(displayImageRow({...orig,p1_id:'wrong/identity'}),null);
+    assert.equal(displayImageRow({...orig,accepted:{...orig.accepted,hero_image:{src:'/media/protected.jpg'}}}),null);
+    if(row.site_slug==='chery-tiggo-7-pro-max'){
+      assert.equal(orig.p2_model_id,null);assert.equal(orig.canonical_id,'m_000362');
+      assert.equal(now.get(row.site_slug).canonical_id,'m_000362');
+      assert.equal(displayImageRow({...orig,canonical_id:'m_000087'}),null);
+      assert.equal(orig.accepted.gallery.length,2);assert.equal(now.get(row.site_slug).accepted.gallery.length,2);
+      assert.ok(orig.accepted.gallery.every(g=>g.src!==row.hero.src));
+      assert.equal(row.remove_gallery_src,null);
+      assert.equal(row.hero.scope,'model_local');assert.equal(row.hero.quality_class,'WEB');
+      assert.equal(row.hero.meta.model_year,null);assert.equal(row.hero.meta.trim,null);
+      assert.equal(row.hero.sha256,'8ada076faec13117f06714a6c3e077cf172c07a699c4281adfee438f1858486d');
+      assert.equal(row.hero.meta.served_file_sha256,'dc095bd40e00f3d2919434d5f5b2b9767a3156de7b1743cc0cf1e923220b0794');
+      for(const bad of [{...row.hero,status:'HOLD'},{...row.hero,rights_basis:'not accepted'},{...row.hero,credit:''},{...row.hero,source_url:'javascript:alert(1)'},{...row.hero,meta:{...row.hero.meta,trim:'Comfort'}},{...row.hero,meta:{...row.hero.meta,model_year:2027}},{...row.hero,meta:{...row.hero.meta,alt_ar:''}}]) assert.equal(p2Hero({hero_image:bad}),null);
+      const local=p2Hero({hero_image:row.hero});assert.equal(local.scope,'model_local');assert.equal(local.credit,'Chery (official)');assert.equal(local.attribution,undefined);
+      cars.set('chery-tiggo-7-pro-max',{image:local,brand:{en:'Chery',ar:'شيري'},model:{en:'Tiggo 7 Pro Max',ar:'تيجو 7 برو ماكس'}});
+      const f=resultPhotos({'chery/tiggo-7-pro-max':'chery-tiggo-7-pro-max'},'ar')['chery/tiggo-7-pro-max'];
+      assert.equal(f.scope,'model_local');assert.equal(f.credit,local.credit);assert.equal(f.sourcePage,local.sourcePage);assert.equal(f.alt,local.alt.ar);
+    }
+    const w3 = {
+      'hyundai-ioniq-5':['m_000155','WEB','708f64d49734ebb653f13a525131d3b8414088e2a10f98c9bec0d99e25a3f6e8'],
+      'hyundai-ioniq-6':['m_000156','HQ','368b9087596b9dfaf2feb2b451f52e74e9ff72c543d76baaf0bb901a51bf40c2'],
+      'toyota-land-cruiser-prado':['m_000412','HQ','1c2b0cf939ce6e554ab6e5a00f4b952b99444eab4ebb414b61776d8f7e9e8bcc']
+    }[row.site_slug];
+    if(w3){
+      assert.equal(row.p2_model_id,w3[0]);assert.equal(orig.p2_model_id??orig.canonical_id,w3[0]);
+      assert.equal(row.hero.scope,'model_local');assert.equal(row.hero.rights_basis,'CEO_APPROVED_OEM_OFFICIAL');
+      assert.equal(row.hero.quality_class,w3[1]);assert.equal(row.hero.meta.served_file_sha256,w3[2]);
+      assert.equal(row.hero.meta.model_year,null);assert.equal(row.hero.meta.trim,null);
+      assert.equal(row.remove_gallery_src,null);assert.deepEqual(row.hero.flags,[]);if(w3[1]==='WEB')assert.equal(row.hero.meta.source_quality_class,'LOW_RES');
+      assert.equal(displayImageRow({...orig,p2_model_id:'wrong-id'}),null);
+    }
+    const w4 = {
+      'toyota-fortuner':['m_000262','HQ','bdd71840a405fd24345c56a41b1067dec3409b8e2cdf80a57a1a6f33304e8bbe'],
+      'hyundai-staria':['m_000381','HQ','07ad0a8f0f09971ed4fd65ed01bb6dbf586f1cc52994b3f6b5277ba1ab1287dc'],
+      'honda-hr-v':['m_000428','HQ','2300505106bfc626382e0e33b6237fef64ced7913493f36ead9cad0a7427ddbf'],
+      'honda-cr-v':['m_000295','HQ','6b20d409ae9d8d533e063b9620cae61bfc5d06fb1415f8409fce48dba7f49947'],
+      'hyundai-santa-fe':['m_000158','WEB','de7dbdcde612d4575b3dac50bb310d7f28beffb4a81a63993afd36396367d702'],
+      'hyundai-i30':['m_000153','HQ','c926fb6dd79489c48b33994ab910adb3c5dbb8dd5a185f449d44c0d09b7174f0']
+    }[row.site_slug];
+    if(w4){
+      assert.equal(row.p2_model_id,w4[0]);assert.equal(orig.p2_model_id??orig.canonical_id,w4[0]);
+      assert.equal(row.hero.scope,'model_local');assert.equal(row.hero.rights_basis,'CEO_APPROVED_OEM_OFFICIAL');
+      assert.equal(row.hero.quality_class,w4[1]);assert.equal(row.hero.meta.served_file_sha256,w4[2]);
+      assert.equal(row.hero.meta.model_year,null);assert.equal(row.hero.meta.trim,null);assert.equal(row.remove_gallery_src,null);
+      assert.deepEqual(row.hero.flags,[]);if(w4[1]==='WEB')assert.equal(row.hero.meta.source_quality_class,'LOW_RES');
+      assert.equal(displayImageRow({...orig,p2_model_id:'wrong-id'}),null);
+      if(row.site_slug==='hyundai-i30'){
+        const img=p2Hero({hero_image:row.hero});
+        assert.match(img.variantNote.en,/Hatchback pictured.*Fastback/);assert.match(img.variantNote.ar,/هاتشباك.*الفاستباك/);
+        assert.equal(displayImageRow({...orig,p2_model_id:'m_000430'}),null);
+        assert.equal(p2Hero({hero_image:{...row.hero,meta:{...row.hero.meta,variant_note:{en:'Hatchback'}}}}),null);
+      }
+    }
+    const last5 = {
+      'jac-js8-pro':['m_000164','3efe2b06fd37b02e4bd6baadcfb1c536f27ae3465ebbc47996b05157eaf9e55a'],
+      'kgm-torres':['m_000017','c5714b36ed2d2b73d43baa9798b1559de7f2867c26984a786fdd0dfc1b651eff'],
+      'dfsk-600':['m_000104','58960f89c7575a561a4278535f9a594139e98e1229523eec4de962ef96d3994b'],
+      'hongqi-e-hs9':['m_000148','b13491529fa51125ab7f252ad2cb319f54e8b222e266c0055040f3fd493f0cba'],
+      'hongqi-hs3':['m_000149','9b99a1f98eda16bbc5edb8ec4a4d1ba5734457b07b8bf3a04177d20d254d8a7b']
+    }[row.site_slug];
+    if(last5){
+      assert.equal(row.p2_model_id,last5[0]);assert.equal(orig.p2_model_id??orig.canonical_id,last5[0]);
+      assert.equal(row.hero.scope,'model_local');assert.equal(row.hero.rights_basis,'CEO_APPROVED_OEM_OFFICIAL');assert.equal(row.hero.quality_class,'WEB');assert.equal(row.hero.meta.source_quality_class,'LOW_RES');assert.equal(row.hero.meta.served_file_sha256,last5[1]);
+      assert.equal(row.hero.meta.model_year,null);assert.equal(row.hero.meta.trim,null);assert.equal(row.remove_gallery_src,null);assert.deepEqual(row.hero.flags,[]);
+      assert.equal(displayImageRow({...orig,p2_model_id:'wrong-id'}),null);
+    }
+    if(row.site_slug==='bmw-1-series'){
+      assert.equal(orig.p2_model_id,null);assert.equal(orig.canonical_id,'m_000316');
+      assert.equal(now.get(row.site_slug).canonical_id,'m_000316');
+      assert.equal(displayImageRow({...orig,canonical_id:'m_000315'}),null);
+      assert.equal(displayImageRow({...orig,canonical_id:null}),null);
+      assert.equal(displayImageRow({...orig,p2_model_id:'m_000315'}),null);
+    }
     const image=p2Hero({hero_image:row.hero});
     assert.ok(image,row.site_slug);assert.equal(image.fit,'contain');
     const sha=createHash('sha256').update(readFileSync('public'+image.src)).digest('hex');

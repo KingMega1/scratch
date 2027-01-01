@@ -140,6 +140,16 @@ export function p2Hero(e: Raw): PublicImage | null {
       !nonEmpty(a.changes?.en) || !nonEmpty(a.changes?.ar)) return null;
     out.scope = 'global_illustrative'; out.fit = 'contain';
     out.attribution = { title: a.title, author: a.author, sourceUrl, license: a.license, licenseUrl, changes: { en: a.changes.en, ar: a.changes.ar } };
+  } else if (h.scope === 'model_local') {
+    // Exact website-only, local OEM model photo. Not a global illustration, not proof of trim or year.
+    if (h.status !== 'ACCEPT' || h.rights_basis !== 'CEO_APPROVED_OEM_OFFICIAL' || !out.credit || !out.sourcePage || !en || !ar ||
+      !/^[a-f0-9]{64}$/i.test(h.sha256 ?? '') || !/^[a-f0-9]{64}$/i.test(h.meta?.served_file_sha256 ?? '') ||
+      h.meta?.model_year != null || h.meta?.trim != null) return null;
+    if (h.meta?.variant_note != null) {
+      if (!nonEmpty(h.meta.variant_note.en) || !nonEmpty(h.meta.variant_note.ar)) return null;
+      out.variantNote = { en: h.meta.variant_note.en, ar: h.meta.variant_note.ar };
+    }
+    out.scope = 'model_local'; out.fit = 'contain';
   }
   return out;
 }
@@ -173,8 +183,13 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
   const publishedReference = (t: Raw) => (e.identity === 'mitsubishi/outlander-sport' || e.p1_id === 'mitsubishi/outlander-sport') &&
     (e.canonical_id ?? e.p2_model_id) === 'm_000394' && t.model_year === 2027 && t.tier === 'B' &&
     t.date_basis === 'OBSERVED' && t.as_of === '2026-12-31' && t.effective_date == null;
+  const optraReport = (t: Raw) => e.p1_id === 'chevrolet/optra' && e.p2_model_id === 'm_000093' &&
+    t.model_year === 2027 && t.tier === 'B' && t.date_basis === 'SOURCE_REPORT_DATE' &&
+    t.as_of === '2026-12-30' && t.source_report_date === '2026-11-09' && t.effective_date == null &&
+    ((t.price_id === '4a772c514529' && t.label === 'LS' && t.price_egp === 804900) ||
+     (t.price_id === '7410a7f2e85f' && t.label === 'LT' && t.price_egp === 829900));
   const toTrim = (t: Raw): PublicTrim => ({ key: `${t.model_year ?? ''}-${t.label}`, label: String(t.label), modelYear: t.model_year ?? null,
-    official: { ...p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), ...(publishedReference(t) ? { publishedReference: true } : {}) }, market: null });
+    official: { ...p2Official(t.price_egp, t.issuer, t.evidence_url, t.as_of, t.effective_date ?? null, t.date_basis, e.brand, t.tier ?? p.tier), ...(publishedReference(t) || optraReport(t) ? { publishedReference: true } : {}), ...(optraReport(t) ? { sourceReportDate: t.source_report_date } : {}) }, market: null });
   const all: PublicTrim[] = (p.trims ?? []).filter((t: Raw) => typeof t.price_egp === 'number').map(toTrim);
   const years = [...new Set(all.map(t => t.modelYear))].sort((a, b) => (b ?? 0) - (a ?? 0));
   const latest = p.model_year ?? years[0] ?? null;
@@ -183,7 +198,7 @@ export function p2Price(e: Raw): { priceFrom: PublicCar['priceFrom']; trims: Pub
   const fromOfficial = atFrom.length ? atFrom.some(t => t.official.isOfficial) : isOfficialTier(p.tier, e.brand);
   return {
     priceFrom: { state: 'checked', value: p.price_from, min: null, max: null, sortValue: p.price_from, modelYear: p.model_year ?? null,
-      isOfficial: fromOfficial, ...(all.some(t => t.modelYear === latest && t.official.value === p.price_from && t.official.publishedReference) ? { publishedReference: true } : {}) },
+      isOfficial: fromOfficial, ...(atFrom.some(t => t.official.publishedReference) ? { publishedReference: true } : {}), ...(atFrom[0]?.official.sourceReportDate ? { sourceReportDate: atFrom[0].official.sourceReportDate } : {}) },
     trims: all.filter(t => t.modelYear === latest).sort(trimSort),
     otherCohorts: years.filter(y => y !== latest).map(y => ({ modelYear: y, trims: all.filter(t => t.modelYear === y).sort(trimSort) })),
     modelPrice: all.length ? null : p2Official(p.price_from, p.issuer, p.evidence_url, p.as_of, p.effective_date ?? null, p.date_basis, e.brand, p.tier),
@@ -249,7 +264,8 @@ export function p2Content(e: Raw): P2Content | null {
   }
   const unlisted = UNLISTED_SOURCE_GRADES[String(e.p1_id ?? e.identity ?? '')];
   const PICKUP_KEYS = new Set<string>(['cab', 'payload_kg', 'bed_volume_l', 'braked_towing_kg', 'battery_chemistry', 'dc_charge_time_30_80']);
-  const specs = P2_SPEC_KEYS.filter(k => (e.body === 'pickup' || !PICKUP_KEYS.has(k)) && Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand, e.body === 'pickup'))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
+  const specKeys = (e.canonical_id ?? e.p2_model_id) === 'm_000429' && e.identity === 'soueast/s-06-dm' ? [...P2_SPEC_KEYS, 'range_cycle'] : P2_SPEC_KEYS;
+  const specs = specKeys.filter(k => (e.body === 'pickup' || !PICKUP_KEYS.has(k)) && Array.isArray(specInput[k]) && specInput[k].length).map(k => ({ key: k as string, facts: merge((specInput[k] as Raw[]).map(x => fact(x, e.brand, e.body === 'pickup'))).map(f => unlisted ? withUnlisted(f, unlisted) : f) }));
   const warranty: P2Content['warranty'] = [];
   for (const w of (a.warranty ?? []) as Raw[]) {
     // "6 years / 150000 km; battery 7 years / 150000 km" -> vehicle + battery entries, same source and scope
@@ -354,7 +370,7 @@ function typeFromVersionLabels(car: PublicCar, e: Raw): void {
    (rc1) mix or the S6 registration mix. A split child (e.g. toyota/corolla-hybrid) keeps its own entry and its own fuel.
    Applied ONLY to the exact allowlisted P2 models below; other models that carry the same pair are findings, not applied
    (CEO/P2 to confirm before they are added). Canonical vehicle data and trims are never touched. */
-export const ACCEPTED_PT_ALLOWLIST: ReadonlySet<string> = new Set(['m_000261']); // toyota/corolla (petrol); hybrid split child is m_000413
+export const ACCEPTED_PT_ALLOWLIST: ReadonlySet<string> = new Set(['m_000261','m_000019']); // exact accepted petrol parent scopes: Corolla and S06
 export function scopedPowertrains(e: Raw, allow: ReadonlySet<string> | null = ACCEPTED_PT_ALLOWLIST): Powertrain[] | null {
   const a = e?.accepted, accepted: unknown = a?.powertrains, corr = a?.powertrains_correction;
   if (!Array.isArray(accepted) || !accepted.length || !corr || typeof corr !== 'object' || !Array.isArray(corr.to)) return null;
@@ -412,11 +428,15 @@ const verifiedLaunchDate = (e: Raw): string | null => {
 const displayBySlug = new Map<string, Raw>((displayMedia.entries as Raw[]).map(e => [e.site_slug, e]));
 export function displayImageRow(e: Raw): Raw | null {
   const row = displayBySlug.get(e.site_slug);
-  if (!row || row.identity !== (e.p1_id ?? e.identity) ||
-      row.p2_model_id !== (e.p2_model_id ?? null) || e.accepted?.hero_image || e.hero_image) return null;
+  if (!row || row.identity !== (e.p1_id ?? e.identity) || e.accepted?.hero_image || e.hero_image) return null;
+  // Market additions intentionally keep p2_model_id null to avoid joining S6 data.
+  // For an overlay with an explicit canonical model ID, bind that retained identity instead;
+  // legacy null-ID overlays keep their previously accepted exact site_slug/identity guard.
+  const overlayModelId = e.p2_model_id ?? (row.p2_model_id != null && e.p1_id === null ? e.canonical_id ?? null : null);
+  if (row.p2_model_id !== overlayModelId) return null;
   if (!p2Hero({ hero_image: row.hero })) return null;
-  if (row.hero.scope !== 'global_illustrative' && row.hero.scope != null) return null;
-  if (row.remove_gallery_src != null && (row.hero.scope === 'global_illustrative' ||
+  if (row.hero.scope !== 'global_illustrative' && row.hero.scope !== 'model_local' && row.hero.scope != null) return null;
+  if (row.remove_gallery_src != null && (row.hero.scope != null ||
       row.remove_gallery_src !== row.hero.src || !(e.accepted?.gallery ?? []).some((g: Raw) =>
         g.src === row.hero.src && g.sha256 === row.hero.sha256 && g.meta?.served_file_sha256 === row.hero.meta?.served_file_sha256))) return null;
   return row;
@@ -456,6 +476,14 @@ class JsonSnapshotReadModel implements VehicleReadModel {
         car.gaps = [...new Set([...car.gaps, 'FROM_PRICE_IN_CONFLICT'])]; // sources disagree: say so, show no number
       }
       car.p2 = p2Content(e as Raw);
+      if (e.p2_model_id === 'm_000019' && e.p1_id === 'soueast/s-06' && scopedPowertrains(e)?.join(',') === 'petrol') {
+        const exact: Record<string, SpecValue> = {};
+        const keys: Record<string,string> = {power_hp:'horsepower',torque_nm:'torque',engine_cc:'engine_capacity',transmission:'transmission',drive:'drive_type',seats:'seats',boot_l:'trunk_capacity',length_mm:'length',wheelbase_mm:'wheelbase'};
+        for (const spec of car.p2?.specs ?? []) if (keys[spec.key]) exact[keys[spec.key]] = {multiple:spec.facts.length>1,values:spec.facts.map(f=>({value:f.value,sources:[f.issuer]}))};
+        car.specs = exact;
+        car.changes = car.changes.filter(c => !/\b(?:DM(?:-i)?|Intelligent)\b/i.test(c.trim));
+      }
+
       if (car.p2 && display?.remove_gallery_src) car.p2.gallery = car.p2.gallery.filter(g => g.src !== display.remove_gallery_src);
       car.offers = p2Offers(e as Raw);
       // Display-only scoped month-precision EIM source; never touch priceFrom, trims, model year or ranking.

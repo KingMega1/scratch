@@ -29,8 +29,8 @@ const Q=runtime('src/server/vehicles/query.ts',{'./read-model':V});
 const rows=[...release.entries,...(release.market_additions??[])];
 const withPair=rows.filter(e=>V.scopedPowertrains(e,null));
 
-test('allowlist is exactly m_000261 and the rule needs accepted.powertrains AND powertrains_correction',()=>{
- assert.deepEqual([...V.ACCEPTED_PT_ALLOWLIST],['m_000261']);
+test('allowlist is exactly m_000261 and m_000019, and the rule needs accepted.powertrains AND powertrains_correction',()=>{
+ assert.deepEqual([...V.ACCEPTED_PT_ALLOWLIST],['m_000261','m_000019']);
  assert.equal(V.scopedPowertrains({p2_model_id:'m_000261',accepted:{powertrains:['petrol']}}),null,'no correction record: no change');
  assert.equal(V.scopedPowertrains({p2_model_id:'m_000261',accepted:{powertrains_correction:{to:['petrol']}}}),null,'no accepted list: no change');
  assert.equal(V.scopedPowertrains({p2_model_id:'m_000999',accepted:{powertrains:['petrol'],powertrains_correction:{to:['petrol']}}}),null,'not allowlisted: no change');
@@ -61,7 +61,7 @@ test('FINDINGS: every other model carrying the pair would change if the rule wer
  let others=0;
  for(const e of withPair){
   const car=V.vehicles().get(e.site_slug);
-  if(e.p2_model_id==='m_000261'){assert.deepEqual(car.powertrains,V.scopedPowertrains(e,null));continue;}
+  if(['m_000261','m_000019'].includes(e.p2_model_id)){assert.deepEqual(car.powertrains,V.scopedPowertrains(e,null));continue;}
   assert.equal(V.scopedPowertrains(e),null,e.site_slug+' is not allowlisted'); // default allowlist: no change
   others++;
  }

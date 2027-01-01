@@ -6,7 +6,7 @@ import ts from 'typescript';
 import {evMocks} from './helpers/ev-modules.mjs';
 const J = p => JSON.parse(readFileSync(p,'utf8'));
 const dataPath = 'data/registry/catalogue-serving.release.json';
-const exact = 'c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d';
+const exact = '8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d';
 const d = J(dataPath), EV = evMocks();
 const runtime = (file,deps={}) => {
  const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
@@ -27,7 +27,7 @@ const EXPECTED={'rely-r8':'petrol','byd-shark-6-dmo':'phev','chevrolet-s10-max':
 const sorted=x=>[...x].sort();
 test('exact accepted P2 bytes + same revision and no duplicate IDs',()=>{
  assert.equal(createHash('sha256').update(readFileSync(dataPath)).digest('hex'),exact);
- assert.equal(d.revision,'be08d092efe2'); const r=[...d.entries,...d.market_additions]; assert.equal(new Set(r.map(x=>x.site_slug)).size,r.length);
+ assert.equal(d.revision,'6ff1611f4889'); const r=[...d.entries,...d.market_additions]; assert.equal(new Set(r.map(x=>x.site_slug)).size,r.length);
 });
 test('Browse All and pickup exact count/pagination, price unknown; no other car drops',()=>{
  const all=V.vehicles().all(); assert.equal(Q.queryCars({}).total,all.length); assert.equal(new Set(all.map(c=>c.id)).size,all.length);
@@ -60,6 +60,19 @@ test('separate Sport published ref MY27 only, old cohorts unchanged, plain Outla
 test('verified powertrain source bound and only exact new or changed model rows',()=>{
  const index=J('data/registry/verified-powertrains.json');assert.equal(index.source.serving_sha256,exact);
  const old=J('tests/fixtures/p2-pinned/7a9eb01/verified-powertrains.json');
- assert.deepEqual(sorted(Object.keys(index.models).filter(k=>!old.models[k])),sorted(['riddara/rd6','jac/t6','chevrolet/s10-max','byd/shark-6-dmo']));
- assert.deepEqual(sorted(Object.keys(old.models).filter(k=>JSON.stringify(old.models[k])!==JSON.stringify(index.models[k]))),sorted(['mitsubishi/outlander-sport','rely/r8']));
+ assert.deepEqual(sorted(Object.keys(index.models).filter(k=>!old.models[k])),sorted(['riddara/rd6','jac/t6','chevrolet/s10-max','byd/shark-6-dmo','cadillac/escalade-iql','hyundai/i30-station-wagon','soueast/s-06-dm']));
+ assert.deepEqual(sorted(Object.keys(old.models).filter(k=>JSON.stringify(old.models[k])!==JSON.stringify(index.models[k]))),sorted(['mitsubishi/outlander-sport','rely/r8','hyundai/i30','soueast/s-06','toyota/corolla']));
+});
+
+test('W3 reviewed exact split children and Optra reported list: no cross-binding, price or fuel leakage',()=>{
+ const p=V.vehicles().get('soueast-s06'),d=V.vehicles().get('soueast-s-06-dm'),i=V.vehicles().get('hyundai-i30'),w=V.vehicles().get('hyundai-i30-station-wagon'),q=V.vehicles().get('cadillac-escalade-iql'),o=V.vehicles().get('chevrolet-optra');
+ assert.deepEqual(p.powertrains,['petrol']);assert.deepEqual(p.trims.map(t=>t.official.value),[1370000,1390000,1510000]);assert.deepEqual(p.specs.horsepower.values.map(v=>v.value),['156','197']);assert.doesNotMatch(JSON.stringify(p.specs),/355/);
+ assert.deepEqual(d.powertrains,['phev']);assert.equal(d.priceFrom.value,1689000);assert.equal(d.p2.specs.find(s=>s.key==='range_cycle').facts[0].value,'NEDC');assert.equal(d.p2.specs.find(s=>s.key==='ev_range_km').facts[0].value,'114');assert.ok(!d.bev);
+ assert.equal(i.trims.length,6);assert.ok(i.trims.every(t=>!t.label.startsWith('Wagon')));assert.equal(i.image.variantNote.en,'Hatchback pictured; Fastback and other versions differ.');
+ assert.equal(w.body,'wagon');assert.deepEqual(w.trims.map(t=>t.official.value),[1200000,1400000]);assert.deepEqual(w.powertrains,[]);assert.equal(w.image,null);assert.equal(w.registrations,null);
+ assert.deepEqual(Q.queryCars({body:'wagon'}).items.map(c=>c.id),['hyundai-i30-station-wagon']);
+ assert.deepEqual(q.powertrains,['ev']);assert.ok(q.bev?.modelLevel);assert.equal(q.priceFrom.value,null);assert.equal(q.registrations,null);assert.deepEqual(q.trims,[]);assert.equal(q.image,null);
+ assert.equal(o.priceFrom.value,804900);assert.equal(o.priceFrom.publishedReference,true);assert.equal(o.priceFrom.sourceReportDate,'2026-11-09');assert.deepEqual(o.trims.map(t=>t.official.value),[804900,829900]);assert.ok(o.trims.every(t=>!t.official.isOfficial&&t.official.sourceReportDate==='2026-11-09'&&t.official.sources.every(s=>s.effectiveDate===null&&s.observedAt==='2026-12-30')));
+ assert.equal(V.vehicles().get('cadillac-escalade').priceFrom.value,null);
+ for(const c of [d,w,q])assert.equal(c.p1Id??null,null);
 });

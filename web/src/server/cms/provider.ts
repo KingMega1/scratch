@@ -8,7 +8,7 @@ import type { Locale } from '@/lib/i18n/config';
    with editorial workflow, scheduled publish and preview tokens (server-only CMS_API_TOKEN). */
 
 export type ContentType = 'news' | 'guide' | 'insight';
-export interface EditorialTable { caption: string; headers: string[]; rows: string[][]; }
+export interface EditorialTable { caption: string; headers: string[]; rows: string[][]; nowrapColumn?: number; }
 export interface ContentItem {
   slug: string;
   type: ContentType;
@@ -34,6 +34,162 @@ export interface ContentProvider {
 /* Placeholder editorial items for layout review. status 'draft': rendered with a visible "Draft" tag,
    excluded from sitemap, noindex. They state no vehicle prices or specs. */
 const STUB_CONTENT: ContentItem[] = [
+  {
+    slug: "january-car-prices-when-to-change-your-shortlist", type: 'guide', status: 'published', publishedAt: '2027-01-01', relatedModelIds: ["xpeng-x9", "xpeng-g9", "mg-zs"], tags: ["buyer-guide", "budget", "evidence"],
+    title: {
+      "ar": "أسعار أول السنة: إمتى تعيد ترتيب اختياراتك؟",
+      "en": "January car prices: when should your shortlist change?"
+    },
+    summary: {
+      "ar": "الخلاصة: غيّر قائمة اختياراتك لما تتأكد من سعر مكتوب وحديث لنفس الفئة ويكون فوق سقف ميزانيتك، أو لما العربية ما تحققش احتياج أساسي عندك. رقم قديم لوحده مش سبب إنك تزود الميزانية أو تستعجل تدفع مقدم. اعرف الأول إذا الرقم رصد سوق ولا قائمة أسعار مؤرخة، وبعدها اطلب عرض مكتوب من الوكيل.",
+      "en": "The answer: Change your shortlist only when a comparable, current quote for the exact trim falls outside your real budget or no longer meets a non-negotiable need. A number posted months ago is not a reason on its own to raise your budget or rush a deposit. First distinguish historical market observations from dated official price lists, then ask for a written quote."
+    },
+    seo: {
+      "title": {
+        "ar": "أسعار السيارات أول السنة: إمتى تغيّر اختياراتك؟",
+        "en": "January car prices in Egypt: when to change your shortlist"
+      },
+      "description": {
+        "ar": "اعرف إمتى تغيّر قائمة اختياراتك، وافرق بين رصد السوق وقائمة السعر المكتوبة مع أمثلة مؤرخة من XPENG وMG.",
+        "en": "Learn when a dated price should change your car shortlist, with source-type comparisons and hard-budget examples for XPENG X9, G9 and MG ZS."
+      }
+    },
+    body: {
+      "ar": [
+        "## 1. رقم قريب من سقف ميزانيتك ممكن يغيّر ترتيب اختياراتك",
+        "ناخد XPENG X9 Flagship مثال. كار إندكسد سجّل رقم 3,599,000 جنيه في رصد السوق من 10 لـ13 سبتمبر 2026 (مصدر واحد)، وفي قائمة أسعار XPENG لديسمبر 2026، نفس اسم الفئة موجود بـ3,649,000 جنيه. الفرق بين الرقمين 50,000 جنيه. لكن دي مقارنة بين نوعين مختلفين من الأدلة، مش مقارنة بين قائمتين رسميتين.",
+        "لو سقف ميزانيتك الافتراضي 3,600,000 جنيه، رقم سبتمبر أقل منه بـ1,000 جنيه، ورقم ديسمبر أعلى منه بـ49,000 جنيه. سبب كافي إنك تتأكد من السعر الحالي المكتوب قبل الحجز. مش دليل إن سعر يناير هيقل أو يزيد.",
+        "[[comparison-table]]",
+        "## 2. حتى لو الرقم متساوي، لازم تتأكد من العرض الحالي",
+        "بالنسبة لـG9 AWD Performance، رصد السوق في سبتمبر من مصدرين وقائمة XPENG في ديسمبر سجّلوا نفس الرقم: 3,150,000 جنيه لنفس اسم الفئة. ده مش معناه إن السعر الرسمي فضل ثابت من سبتمبر لديسمبر. ومش ضمان إن التجهيزات وشروط العرض والتسليم النهارده نفسها.",
+        "وأنت بتقارن عرضين، اكتب اسم الموديل والفئة زي ما هو في كل مصدر، تاريخ السعر، ونوع الدليل (قائمة رسمية، رصد سوق، أو عرض مكتوب من الوكيل) والتجهيزات وشروط التسليم. لو الفئة أو نوع الدليل مش متطابق، ما تحسبش زيادة رسمية من الرقمين.",
+        "## 3. «لحد مليون» مش زي «في حدود مليون»",
+        "افترض إنك محتاج SUV ومعاك سقف مليون جنيه. حسب قائمة 17 ديسمبر 2026، MG ZS COM بـ1,050,000 جنيه، يعني فوق السقف الافتراضي بـ50,000. الحساب واضح، لكن ده مثال تاريخي، مش عرض حالي أو نتيجة فعلية من أداة كار إندكسد. اتأكد من آخر سعر مكتوب الأول.",
+        "لو السقف ثابت، خليه ثابت وإنت بتدوّر وقارن البدائل. لو عندك مرونة، اسأل الزيادة في الميزانية هتقدّم قيمة إيه فعلاً لاستخدامك، مش لمجرد إن اسم الفئة أعلى. واطلب من الوكيل يوضح التكلفة اللي يشملها العرض.",
+        "## 4. أربعة قرارات واضحة لقائمة اختياراتك",
+        "- خليها: لو السعر المكتوب مناسب والاحتياجات الأساسية متوفرة.",
+        "- راجعها: لو السعر قديم، نوع الدليل مختلف، أو شروط العرض والفئة مش متطابقة.",
+        "- شيلها أو أجّلها: لو سعر حديث ومقارن لنفس الفئة فعلاً فوق سقفك الثابت، أو العربية ناقصها احتياج أساسي.",
+        "- دوّر تاني: لو احتياجاتك أو ميزانيتك اتغيرت بقرار منك، اكتب التغيير بوضوح في [رشّحلي عربية](/ar/find-my-car)، وبعدها [قارن](/ar/compare) البدائل اللي تناسبك. النتيجة حسب طلبك، مش نتيجة افتراضية بنقولها قبل ما تستعمل الأداة.",
+        "## أسئلة متكررة",
+        "فرق سعر X9 يخليني أتوقع سعر يناير؟ لأ. الأرقام من رصد سوق في سبتمبر وقائمة في ديسمبر 2026 لنفس اسم الفئة. ما نقدرش نتوقع سعر يناير منها.",
+        "نفس رقم G9 دليل إن السعر الرسمي ثابت؟ لأ. نوع الدليل مختلف في الشهرين، حتى لو الرقم متساوي.",
+        "لو عربية فوق سقفي بـ50,000 أشيلها؟ لو عندك سعر حالي مكتوب لنفس الفئة، فعلاً فوق سقف ثابت، قارن البدائل في الميزانية. لو ممكن تزودها، حدّد القيمة اللي عايزها مقابل الفرق. مثال MG ZS تاريخي وحسابي، مش نتيجة ترشيح.",
+        "أراجع الأسعار فين؟ شوف [مقارنة XPENG من سبتمبر لديسمبر](/ar/news/xpeng-september-vs-december-2026-prices) و[فئات وأسعار MG ZS](/ar/cars/mg-zs). الرابطين والأرقام المقصودة اتراجعوا مباشرة على الموقع وقت تجهيز الدليل. اطلب سعر حديث مكتوب قبل الحجز.",
+        "الخلاصة: جودة الدليل ووضوح سقف الميزانية أهم من عنوان بيقول إن السعر اتحرك. [رشّحلي عربية](/ar/find-my-car) بيبدأ من احتياجاتك."
+      ],
+      "en": [
+        "## 1. A figure near your ceiling can alter your shortlist",
+        "Take XPENG X9 Flagship. CarIndexed collected a September market observation (10–13 September 2026, one source) of EGP 3,599,000. The December 2026 XPENG list for the same named grade recorded EGP 3,649,000. The numerical difference is EGP 50,000. The comparison is between different evidence types, not a change demonstrated by two official lists.",
+        "If EGP 3,600,000 is your hypothetical hard ceiling, the first observation is EGP 1,000 under and the second is EGP 49,000 over. That is enough reason to verify the written price before placing the car on your final shortlist. It is not evidence that January will be cheaper or more expensive.",
+        "[[comparison-table]]",
+        "## 2. An equal figure still needs a fresh check",
+        "For G9 AWD Performance, the two September market observations and the December XPENG list both show EGP 3,150,000 for the same named grade. That does not establish that the official price remained unchanged between September and December. It also does not establish the same dealer terms, availability or equipment package today.",
+        "When comparing quotes, write down the model and grade exactly as quoted; the date; whether the number is an official list, a market observation or a dealer's written offer; and the equipment and delivery obligations included. Compare like with like. If the grade or evidence cannot be matched, do not calculate a price increase from those two figures.",
+        "## 3. A hard ceiling is not an average",
+        "Suppose your budget is no more than EGP 1,000,000 and you need an SUV. The MG ZS COM at EGP 1,050,000 on the 17 December 2026 list is EGP 50,000 above that hypothetical ceiling. The arithmetic is clear. But it is a dated example, not a current offer or an actual CarIndexed tool result. Verify the latest written quote first.",
+        "If your ceiling is fixed, keep it fixed in the search and compare alternatives rather than silently increasing it. If your budget is flexible, ask what extra value the additional money delivers for your actual use, not merely for a higher trim. Remember that purchase costs and the amount you can spend are personal; ask the dealer to itemize what the quote includes.",
+        "## 4. Decide what deserves a place in the shortlist",
+        "- Keep it: the written quote fits your ceiling and the car meets your must-haves.",
+        "- Review it: the figure is historical, the source is not comparable, or the trim and terms differ.",
+        "- Remove or defer it: a current, comparable written quote exceeds your hard ceiling or the car misses a necessary requirement.",
+        "- Re-run your search: if your needs or budget genuinely changed, enter those changes explicitly on [Find My Car](/en/find-my-car). Use [Compare](/en/compare) to examine the shortlisted alternatives; do not infer a particular result before actually using the tool.",
+        "## FAQ",
+        "Does the X9 difference predict January prices? No. It compares two historical figures for the same named variant, one market observation and one official list. A forecast cannot be inferred from this comparison.",
+        "Does the G9 matching number prove its official price was stable? No. September is market observations; December is an official list. Equal values do not make the source types equal.",
+        "Should I remove a car EGP 50,000 over my ceiling? If a current comparable written price genuinely exceeds a hard ceiling, consider alternatives within the ceiling. If you have flexibility, deliberately adjust the budget after deciding what additional value is important. The MG ZS example above is historical arithmetic, not a live recommendation.",
+        "Where can I find the underlying prices? See the [XPENG September–December source comparison](/en/news/xpeng-september-vs-december-2026-prices) and the [MG ZS versions and prices](/en/cars/mg-zs). Both routes and the cited figures were directly read in the current public site at preparation. Ask the dealer for a written current quote before booking.",
+        "Bottom line: Better evidence and a clear budget improve your decision more than a headline about a price move. [Find My Car](/en/find-my-car) starts with your actual needs."
+      ]
+    },
+    comparisonTable: {
+      "ar": {
+        "caption": "أمثلة من مصادر مؤرخة، وليست عروض حجز حالية",
+        "nowrapColumn": 1,
+        "headers": [
+          "المثال وتاريخه",
+          "السعر بالجنيه",
+          "نوع الدليل",
+          "الرقم يفيدنا بإيه؟"
+        ],
+        "rows": [
+          [
+            "XPENG X9 Flagship، 10–13 سبتمبر 2026",
+            "3,599,000",
+            "رصد سوق، مصدر واحد",
+            "رقم تاريخي مرصود، مش قائمة رسمية"
+          ],
+          [
+            "XPENG X9 Flagship، ديسمبر 2026",
+            "3,649,000",
+            "قائمة أسعار XPENG مؤرخة",
+            "رقم قائمة ديسمبر، مش عرض حالي مكتوب"
+          ],
+          [
+            "XPENG G9 AWD Performance، 10–13 سبتمبر 2026",
+            "3,150,000",
+            "رصد سوق، مصدران",
+            "مصدران في سبتمبر سجّلوا نفس الرقم"
+          ],
+          [
+            "XPENG G9 AWD Performance، ديسمبر 2026",
+            "3,150,000",
+            "قائمة أسعار XPENG مؤرخة",
+            "نفس الرقم، لكن نوع الدليل مختلف"
+          ],
+          [
+            "MG ZS COM، 17 ديسمبر 2026",
+            "1,050,000",
+            "قائمة Al Mansour / MG Egypt",
+            "سعر الفئة المذكورة في ديسمبر"
+          ]
+        ]
+      },
+      "en": {
+        "caption": "Historical source examples, not current offers",
+        "nowrapColumn": 1,
+        "headers": [
+          "Dated example",
+          "Figure (EGP)",
+          "Evidence type",
+          "What the number establishes"
+        ],
+        "rows": [
+          [
+            "XPENG X9 Flagship, 10–13 Sep 2026",
+            "3,599,000",
+            "Market observation, 1 source",
+            "A historical observed figure, not an official list"
+          ],
+          [
+            "XPENG X9 Flagship, Dec 2026",
+            "3,649,000",
+            "XPENG dated price list",
+            "December's list figure, not a current written quote"
+          ],
+          [
+            "XPENG G9 AWD Performance, 10–13 Sep 2026",
+            "3,150,000",
+            "Market observations, 2 sources",
+            "Two September sources report the same figure"
+          ],
+          [
+            "XPENG G9 AWD Performance, Dec 2026",
+            "3,150,000",
+            "XPENG dated price list",
+            "Same numeric figure, different evidence type"
+          ],
+          [
+            "MG ZS COM, 17 Dec 2026",
+            "1,050,000",
+            "Al Mansour / MG Egypt dated list",
+            "The named version's recorded December price"
+          ]
+        ]
+      }
+    },
+    images: [],
+  },
   {
     slug: 'xpeng-l03-egypt-launch', type: 'news', status: 'published', publishedAt: '2026-11-22', relatedModelIds: [], tags: ["xpeng", "launch", "prices"],
     title: { ar: "XPENG L03 وصلت مصر بسعر 1,750,000 جنيه", en: "XPENG L03 arrives in Egypt at EGP 1,750,000" },
@@ -76,11 +232,11 @@ const STUB_CONTENT: ContentItem[] = [
   },
   {
     slug: 'xpeng-september-vs-december-2026-prices', type: 'news', status: 'published', publishedAt: '2026-12-06', relatedModelIds: [], tags: ["xpeng", "prices", "price-change"],
-    title: { ar: "XPENG من سبتمبر لديسمبر: إيه اللي اتغير في السعر؟", en: "XPENG from September to December: what changed in price?" },
-    summary: { ar: "قارنّا سعر فئتين من XPENG بين سبتمبر وديسمبر 2026: X9 Flagship زاد 50,000 جنيه، وG9 AWD Performance ثابت.", en: "We compared two XPENG versions between September and December 2026: the X9 Flagship rose EGP 50,000, and the G9 AWD Performance is unchanged." },
+    title: { ar: "XPENG من سبتمبر لديسمبر: مقارنة رصد السوق وقائمة الأسعار", en: "XPENG September to December: market observations versus list prices" },
+    summary: { ar: "قارنّا رصد سوق سبتمبر وقائمة أسعار ديسمبر 2026 لفئتين من XPENG. الفرق بين رقمي X9 Flagship هو 50,000 جنيه، ورقما G9 AWD Performance متساويان؛ مش دليل على تغير أو ثبات السعر الرسمي.", en: "We compared September market observations with the December 2026 XPENG list for two matching grades. The X9 Flagship figures differ by EGP 50,000; the G9 AWD Performance figures match. Neither establishes an official price change or stability." },
     body: {
-      ar: ["## إيه اللي اتغير؟", "X9 Flagship كان 3,599,000 جنيه في سبتمبر، وبقى 3,649,000 جنيه في قائمة ديسمبر. يعني زيادة 50,000 جنيه. أما G9 AWD Performance فسعره 3,150,000 جنيه في الشهرين.", "## إزاي قارنّا؟", "سعر ديسمبر من قائمة أسعار XPENG. سعر سبتمبر من صفحات السوق اللي جمعناها بين 10 و13 سبتمبر 2026، وده مش سعر رسمي من الشركة. سعر X9 في سبتمبر جه من مصدر سوق واحد، وسعر G9 اتأكد من مصدرين. قارنّا سعر بسعر لما اسم الفئة يتطابق في المصدرين، وبس.", "## إيه اللي ما قارنّاهوش؟", "باقي موديلات القائمة ما قارنّاهاش. مصدر سبتمبر ما حدّدش الفئة في GX وG7 وL03، وأسماء الفئات مختلفة في M03 وP7 وG6. المقارنة بين فئتين مش متطابقتين بتدّي رقم غلط.", "## يعني اشتري ولا استنى؟", "الأرقام دي بتوصف اللي حصل، مش اللي هيحصل. قبل ما تشتري، اطلب من الوكيل سعر الفئة والتجهيزات مكتوبين."],
-      en: ["## What changed?", "The X9 Flagship was EGP 3,599,000 in September and is EGP 3,649,000 on the December list: EGP 50,000 more. The G9 AWD Performance is EGP 3,150,000 in both months.", "## How we compared", "The December price comes from the XPENG price list. The September price comes from market pages we collected between 10 and 13 September 2026, which is not an official company price. The September X9 price came from one market source, and the G9 price was confirmed by two. We compared price to price only when the version name matches in both sources.", "## What we did not compare", "We did not compare the rest of the list. The September source does not state the version for the GX, G7 and L03, and version names differ for the M03, P7 and G6. Comparing two versions that do not match gives a wrong number.", "## So, buy or wait?", "These numbers describe what happened, not what will happen. Before you buy, ask the dealer for the version price and equipment in writing."],
+      ar: ["## الأرقام بتقول إيه؟", "رصد سوق X9 Flagship في سبتمبر سجّل 3,599,000 جنيه، وقائمة ديسمبر الرسمية سجّلت 3,649,000 جنيه: الفرق بين الرقمين 50,000 جنيه. رصد السوق في سبتمبر وقائمة ديسمبر سجّلوا نفس الرقم لـG9 AWD Performance: 3,150,000 جنيه. المقارنة مش بين قائمتين رسميتين.", "## إزاي قارنّا؟", "سعر ديسمبر من قائمة أسعار XPENG. سعر سبتمبر من صفحات السوق اللي جمعناها بين 10 و13 سبتمبر 2026، وده مش سعر رسمي من الشركة. سعر X9 في سبتمبر جه من مصدر سوق واحد، وسعر G9 اتأكد من مصدرين. قارنّا سعر بسعر لما اسم الفئة يتطابق في المصدرين، وبس.", "## إيه اللي ما قارنّاهوش؟", "باقي موديلات القائمة ما قارنّاهاش. مصدر سبتمبر ما حدّدش الفئة في GX وG7 وL03، وأسماء الفئات مختلفة في M03 وP7 وG6. المقارنة بين فئتين مش متطابقتين بتدّي رقم غلط.", "## يعني اشتري ولا استنى؟", "الأرقام دي من مصادر تاريخية مختلفة؛ مش توقع لسعر مستقبلي. قبل ما تشتري، اطلب من الوكيل سعر الفئة والتجهيزات مكتوبين."],
+      en: ["## What do the figures show?", "The September market observation for X9 Flagship was EGP 3,599,000, and the official December list recorded EGP 3,649,000: a numerical difference of EGP 50,000. September market observations and the December list both recorded EGP 3,150,000 for G9 AWD Performance. These are not two official lists.", "## How we compared", "The December price comes from the XPENG price list. The September price comes from market pages we collected between 10 and 13 September 2026, which is not an official company price. The September X9 price came from one market source, and the G9 price was confirmed by two. We compared price to price only when the version name matches in both sources.", "## What we did not compare", "We did not compare the rest of the list. The September source does not state the version for the GX, G7 and L03, and version names differ for the M03, P7 and G6. Comparing two versions that do not match gives a wrong number.", "## So, buy or wait?", "These historical figures come from different source types; they do not predict future prices. Before you buy, ask the dealer for the version price and equipment in writing."],
     },
     images: [{"src": "/media/news/xpeng-sd-1.jpg", "alt": {"ar": "اشتري ولا استنى؟ XPENG من سبتمبر لديسمبر", "en": "Buy or wait? XPENG from September to December"}}, {"src": "/media/news/xpeng-sd-2.jpg", "alt": {"ar": "X9 زاد 50,000 جنيه", "en": "X9 up EGP 50,000"}}, {"src": "/media/news/xpeng-sd-3.jpg", "alt": {"ar": "G9 ثابت على سعره", "en": "G9 price unchanged"}}, {"src": "/media/news/xpeng-sd-4.jpg", "alt": {"ar": "ليه موديلين بس؟", "en": "Why only two models?"}}],
   },

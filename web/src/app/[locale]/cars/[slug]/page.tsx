@@ -44,7 +44,7 @@ function TrimTable({ trims, locale }: { trims: PublicTrim[]; locale: Locale }) {
             <PriceState state={tr.official.state} official={tr.official.isOfficial !== false} publishedReference={tr.official.publishedReference} locale={locale} />
             {tr.official.sources.length ? (
               <ul className="src-list">{tr.official.sources.map((s, i) => (
-                <li key={i}>{s.url ? <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.name}</a> : s.name} · {date(s.observedAt, locale)}{s.effectiveDate ? ` (${date(s.effectiveDate, locale)})` : ''}</li>
+                <li key={i}>{s.url ? <a href={s.url} rel="nofollow noopener noreferrer" target="_blank">{s.name}</a> : s.name} · {tr.official.sourceReportDate ? (locale === 'ar' ? `نُشر ${date(tr.official.sourceReportDate, locale)}، راجعناه ${date(s.observedAt, locale)}` : `Reported ${date(tr.official.sourceReportDate, locale)}; reviewed ${date(s.observedAt, locale)}`) : date(s.observedAt, locale)}{s.effectiveDate ? ` (${date(s.effectiveDate, locale)})` : ''}</li>
               ))}</ul>
             ) : null}
           </td>
@@ -188,7 +188,7 @@ export default async function CarDetail({ params }: P) {
         {car.trims.length ? <TrimTable trims={car.trims} locale={locale} />
           : car.modelPrice ? <TrimTable trims={[{ key: 'model-level', label: c.modelLevelPrice, modelYear: car.priceFrom.modelYear, official: car.modelPrice, market: null }]} locale={locale} />
           : <div className="slot-empty">{c.noPrice}</div>}
-        {car.priceFrom.publishedReference ? <p className="small">{ar ? 'أسعار فئات موديل 2027 منشورة من أكثر من مصدر وتم التحقق منها في 31 ديسمبر 2026. مش قائمة رسمية أو ضمان للسعر الحالي والتوافر؛ اسأل الموزع.' : 'Published MY2027 grade prices corroborated across sources, checked 31 Dec 2026. Not an official list or a guarantee of current price or stock; confirm with the distributor.'}</p> : null}
+        {car.priceFrom.sourceReportDate ? <p className="small">{ar ? 'قائمة موزّع منشورة يوم 9 نوفمبر 2026، راجعناها يوم 30 ديسمبر 2026. تاريخ السريان غير مؤكد، ومش سعر حالي مؤكد أو ضمان للتوافر.' : 'Reported distributor list dated 9 Nov 2026; reviewed 30 Dec 2026. Effective date is not established; not a confirmed current price or stock guarantee.'}</p> : car.priceFrom.publishedReference ? <p className="small">{ar ? 'أسعار فئات موديل 2027 منشورة من أكثر من مصدر وتم التحقق منها في 31 ديسمبر 2026. مش قائمة رسمية أو ضمان للسعر الحالي والتوافر؛ اسأل الموزع.' : 'Published MY2027 grade prices corroborated across sources, checked 31 Dec 2026. Not an official list or a guarantee of current price or stock; confirm with the distributor.'}</p> : null}
         <p className="small">{v2.marketNote}</p>
         {car.otherCohorts.length ? (
           <details style={{ marginBlockStart: 12 }}>

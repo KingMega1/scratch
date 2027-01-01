@@ -14,7 +14,7 @@ const LABEL: Record<string, [string, string]> = {
   torque_nm: ['Torque', 'العزم'], system_torque_nm: ['System torque', 'العزم الكلي'], motor_torque_nm: ['Electric motor torque', 'عزم المحرك الكهربائي'],
   engine: ['Engine', 'المحرك'], engine_cc: ['Engine capacity', 'سعة المحرك'], engine_l: ['Engine capacity', 'سعة المحرك'], cylinders: ['Cylinders', 'عدد السلندرات'],
   transmission: ['Transmission', 'ناقل الحركة'], drive: ['Drive', 'الدفع'], accel_0_100_s: ['0–100 km/h', 'التسارع 0–100 كم/س'], top_speed_kmh: ['Top speed', 'السرعة القصوى'],
-  fuel_consumption_l100: ['Fuel consumption', 'استهلاك الوقود'], battery_kwh: ['Battery', 'البطارية'], ev_range_km: ['Electric range', 'المدى الكهربائي'],
+  fuel_consumption_l100: ['Fuel consumption', 'استهلاك الوقود'], battery_kwh: ['Battery', 'البطارية'], ev_range_km: ['Electric range', 'المدى الكهربائي'], range_cycle: ['Range test cycle', 'دورة اختبار المدى'],
   total_range_km: ['Total range', 'المدى الإجمالي'], energy_consumption_kwh100: ['Energy consumption', 'استهلاك الطاقة'],
   max_ac_kw: ['AC charging', 'الشحن العادي (AC)'], max_dc_kw: ['DC fast charging', 'الشحن السريع (DC)'],
   length_mm: ['Length', 'الطول'], width_mm: ['Width', 'العرض'], height_mm: ['Height', 'الارتفاع'], wheelbase_mm: ['Wheelbase', 'قاعدة العجلات'],

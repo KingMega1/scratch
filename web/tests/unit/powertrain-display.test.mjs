@@ -17,9 +17,10 @@ const LABELLED={'avatr-07':['reev'],'byd-atto-8':['phev'],'xpeng-g7':['reev'],'x
 test('D3: the 25 affected pages: verified label only where every accepted version agrees, otherwise empty (rendered as "Not available yet")',()=>{
   assert.equal(D3_SLUGS.length,25);assert.equal(new Set(D3_SLUGS).size,25);
   const empty=V.vehicles().all().filter(c=>c.powertrains.length===0).map(c=>c.id), labelled=Object.keys(LABELLED);
-  assert.deepEqual([...empty,...labelled].sort(),[...D3_SLUGS].sort(),'no car outside the 25 has a blank powertrain, and none of the 25 is unaccounted for');
+  assert.deepEqual([...empty,...labelled].sort(),[...D3_SLUGS,'hyundai-i30-station-wagon'].sort(),'only the historic 25 plus new exact unknown-fuel Wagon; none of the historic 25 lost');
   for(const [s,pt] of Object.entries(LABELLED)){const c=V.vehicles().get(s);assert.deepEqual(c.powertrains,pt,s);assert.equal(!!c.bev,false,s);
     const m=idx[c.p1Id];assert.ok(m.trims.length&&m.trims.every(t=>t.pt===pt[0]),s+' label is supported by every accepted version');}
+  assert.deepEqual(V.vehicles().get('hyundai-i30-station-wagon').powertrains,[],'Wagon source does not establish fuel');
   for(const s of D3_SLUGS.filter(x=>!LABELLED[x]))assert.deepEqual(V.vehicles().get(s).powertrains,[],s+' stays unlabelled (no verified single non-ev powertrain)');
 });
 test('D3 negative controls: no other car changes label (mixed or ev-typed models keep exactly the previous display); EV stays excluded',()=>{

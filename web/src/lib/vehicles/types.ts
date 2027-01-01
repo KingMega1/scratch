@@ -24,6 +24,7 @@ export interface OfficialPrice {
      "Market price, not official" — the same rule P1 R4 applies (official == Tier A). Absent = official. */
   isOfficial?: boolean;
   publishedReference?: boolean; // exact P2 accepted dated non-official published reference
+  sourceReportDate?: string; // exact reported distributor list date, not effective date
 }
 
 export interface PublicTrim {
@@ -43,9 +44,9 @@ export interface ImageAttribution {
 }
 export interface PublicImage {
   src: string; credit: string | null; sourcePage: string | null; flags: AssetFlag[];
-  alt?: { en?: string; ar?: string }; fit?: 'contain'; scope?: 'global_illustrative'; attribution?: ImageAttribution;
+  alt?: { en?: string; ar?: string }; fit?: 'contain'; scope?: 'global_illustrative' | 'model_local'; attribution?: ImageAttribution; variantNote?: { en: string; ar: string };
 }
-export type ResultPhoto = { src: string; alt: string; fit?: 'contain'; scope?: 'global_illustrative'; attribution?: ImageAttribution };
+export type ResultPhoto = { src: string; alt: string; credit?: string | null; sourcePage?: string | null; fit?: 'contain'; scope?: 'global_illustrative' | 'model_local'; attribution?: ImageAttribution; variantNote?: { en: string; ar: string } };
 
 export type GapCode = 'SINGLE_SOURCE_MODEL' | 'FROM_PRICE_IN_CONFLICT' | 'REGISTRATION_UNLINKED' | 'PRICE_RULE_NOT_MET' | 'NO_OFFICIAL_PRICE' | 'UNRESOLVED_TRIMS_IN_PRICED_COHORT' | string;
 
@@ -80,6 +81,7 @@ export interface PublicCar {
     modelYear: number | null;
     isOfficial?: boolean;     // see OfficialPrice.isOfficial
     publishedReference?: boolean;
+    sourceReportDate?: string;
   };
   /* Verified Egypt-market launch date (P2 accepted.egypt_launch_date, YYYY-MM or YYYY-MM-DD). Null until P2 serves one;
      used only to order "Newest". Price refresh dates never stand in for it. */

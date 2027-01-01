@@ -18,7 +18,8 @@ const models = {};
 for (const e of [...serving.entries, ...(serving.market_additions ?? [])]) {
   const key = e.p1_id ?? e.identity;
   const trims = (e.accepted?.price?.trims ?? []).map(t => ({ year: t.model_year ?? null, label: String(t.label ?? ''), pt: normPt(t.powertrain) }));
-  const modelPts = [...new Set((e.powertrains ?? []).map(normPt).filter(Boolean))];
+  const scoped = ['m_000261','m_000019'].includes(e.p2_model_id) && Array.isArray(e.accepted?.powertrains) && Array.isArray(e.accepted?.powertrains_correction?.to);
+  const modelPts = [...new Set((scoped ? e.accepted.powertrains : e.powertrains ?? []).map(normPt).filter(Boolean))];
   if (!trims.length && !modelPts.length) continue;
   models[key] = { slug: e.site_slug ?? null, modelPts, trims };
 }

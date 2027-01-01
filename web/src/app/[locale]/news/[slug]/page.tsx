@@ -23,12 +23,18 @@ function inline(text: string) {
 function comparisonTable(table: EditorialTable, locale: Locale) {
   const label = locale === 'ar' ? 'جدول المقارنة' : 'Comparison table';
   const cell = { textAlign: 'start' as const, padding: '8px 6px', borderBlockEnd: '1px solid currentColor', overflowWrap: 'anywhere' as const, verticalAlign: 'top' as const };
-  return <div key="comparison-table" role="region" aria-label={label} tabIndex={0} style={{ maxWidth: '100%', minWidth: 0, overflowX: 'auto', marginBlock: 16 }}>
-    <table style={{ width: '100%', minWidth: table.headers.length > 3 ? 470 : 0, borderCollapse: 'collapse', fontSize: '0.9em' }}>
+  const dataCell = (i: number) => i === table.nowrapColumn ? { ...cell, whiteSpace: 'nowrap' as const, overflowWrap: 'normal' as const, fontVariantNumeric: 'tabular-nums' } : cell;
+  const isGuideTable = table.nowrapColumn !== undefined;
+  return <div key="comparison-table" className={isGuideTable ? 'ci-guide-wide-table' : undefined}>
+  {isGuideTable && <p className="ci-guide-table-hint small">{locale === 'ar' ? 'حرّك الجدول يمين وشمال لعرض كل الأعمدة.' : 'Swipe sideways to see all columns.'}</p>}
+  <div role="region" aria-label={label} tabIndex={0} style={{ maxWidth: '100%', minWidth: 0, overflowX: 'auto', marginBlock: 16 }}>
+    <table style={{ width: '100%', minWidth: table.nowrapColumn !== undefined ? 620 : table.headers.length > 3 ? 470 : 0, borderCollapse: 'collapse', fontSize: '0.9em', ...(isGuideTable ? { tableLayout: 'fixed' as const } : {}) }}>
       <caption style={{ textAlign: 'start', marginBlockEnd: 8 }}>{table.caption}</caption>
+      {isGuideTable && <colgroup>{[29, 16, 25, 30].map((width, i) => <col key={i} style={{ width: width + '%' }} />)}</colgroup>}
       <thead><tr>{table.headers.map((h, i) => <th key={i} scope="col" style={cell}>{h}</th>)}</tr></thead>
-      <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((v, j) => j === 0 ? <th key={j} scope="row" style={cell}>{inline(v)}</th> : <td key={j} style={cell}>{inline(v)}</td>)}</tr>)}</tbody>
+      <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((v, j) => j === 0 ? <th key={j} scope="row" style={cell}>{inline(v)}</th> : <td key={j} style={dataCell(j)}>{inline(v)}</td>)}</tr>)}</tbody>
     </table>
+  </div>
   </div>;
 }
 function blocks(body: string[], locale: Locale, table?: EditorialTable) {

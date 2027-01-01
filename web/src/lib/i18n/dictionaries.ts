@@ -74,7 +74,7 @@ const ar = {
     gaps: { SINGLE_SOURCE_MODEL: 'السعر جاي من مصدر واحد بس.', FROM_PRICE_IN_CONFLICT: 'المصادر مختلفة على سعر أرخص فئة.', REGISTRATION_UNLINKED: 'مش قادرين نربط أرقام التسجيل بالموديل ده بشكل مؤكد.', PRICE_RULE_NOT_MET: 'ما عندناش سعر رسمي في نطاق الشريحة.', NO_OFFICIAL_PRICE: 'مفيش سعر رسمي منشور.', UNRESOLVED_TRIMS_IN_PRICED_COHORT: 'فيه فئات أسعارها لسه مش محسومة.' } as Record<string, string>,
     slice: (n: number) => `الشريحة الحالية: عربيات SUV في حدود 2 مليون ج.م (${n} موديل).`,
   },
-  body: { suv: 'SUV', sedan: 'سيدان', hatch: 'هاتشباك', mpv: 'ميني فان', pickup: 'بيك أب', any: 'كل الأنواع' } as Record<string, string>,
+  body: { suv: 'SUV', sedan: 'سيدان', hatch: 'هاتشباك', wagon: 'ستيشن واجن', mpv: 'ميني فان', pickup: 'بيك أب', any: 'كل الأنواع' } as Record<string, string>,
   pt: { petrol: 'بنزين', diesel: 'ديزل', ice: 'بنزين أو ديزل', hybrid: 'هجين', phev: 'هجين قابل للشحن', reev: 'كهرباء بمدى ممتد', ev: 'كهرباء بالكامل' } as Record<string, string>,
   /* Fully electric (EV) category: verified battery-electric versions only (see lib/vehicles/verified-powertrain.ts) */
   /* Dated, labelled offers (P2 accepted.offers): never a list price */
@@ -265,7 +265,7 @@ const en: Dict = {
     gaps: { SINGLE_SOURCE_MODEL: 'Price comes from one source only.', FROM_PRICE_IN_CONFLICT: 'Sources disagree on the entry version’s price.', REGISTRATION_UNLINKED: 'Registrations can’t be linked to this model with certainty.', PRICE_RULE_NOT_MET: 'No official price inside the slice band.', NO_OFFICIAL_PRICE: 'No published official price.', UNRESOLVED_TRIMS_IN_PRICED_COHORT: 'Some versions’ prices are still unresolved.' },
     slice: (n: number) => `Current slice: SUVs around EGP 2M (${n} models).`,
   },
-  body: { suv: 'SUV', sedan: 'Sedan', hatch: 'Hatchback', mpv: 'Minivan', pickup: 'Pickup', any: 'All types' },
+  body: { suv: 'SUV', sedan: 'Sedan', hatch: 'Hatchback', wagon: 'Station Wagon', mpv: 'Minivan', pickup: 'Pickup', any: 'All types' },
   pt: { petrol: 'Petrol', diesel: 'Diesel', ice: 'Petrol or diesel', hybrid: 'Hybrid', phev: 'Plug-in Hybrid', reev: 'Range-extended electric', ev: 'Fully electric (EV)' } as Record<string, string>,
   offer: {
     h: 'Introductory offer',

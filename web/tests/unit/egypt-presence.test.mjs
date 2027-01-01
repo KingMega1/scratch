@@ -64,13 +64,13 @@ test('CEO-confirmed 7: marketPresence set, gettable, no invented price; in the E
   assert.ok(inEv.length>0);
   for(const c of V.vehicles().all())if(!CONFIRMED.includes(c.id))assert.ok(!c.marketPresence,c.id);
 });
-test('EV category count = historical 84 + independently accepted RD6 BEV - 7 research-only models', () => {
+test('EV category count = historical 84 + independently accepted RD6 and IQL BEV - 7 research-only models', () => {
   const ev=evAll(), set=new Set(ev.map(c=>c.id));
   assert.equal(ev.length,set.size);
   for(const c of ev)assert.ok(c.bev,c.id+' must be verified BEV');
   const doc=JSON.parse(readFileSync('data/registry/verified-powertrains.json','utf8')).website_category;
-  assert.equal(doc.models_in_category,85,'exactly one new confirmed BEV pickup RD6');assert.ok(set.has('riddara-rd6'));
-  assert.equal(ev.length,85-7);
+  assert.equal(doc.models_in_category,86,'exactly two confirmed new BEV identities RD6 and IQL');assert.ok(set.has('riddara-rd6'));assert.ok(set.has('cadillac-escalade-iql'));
+  assert.equal(ev.length,86-7);
   assert.ok(!set.has('avatr-07'),'AVATR 07 (REEV per exact grade, P2 7a9eb01) is not in the fully-electric category');
 });
 test('ROX rox/01 and rox/adamas (contradictory powertrain data) are in the EV category only if the verified-BEV rule passes', () => {

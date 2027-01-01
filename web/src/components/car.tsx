@@ -41,7 +41,7 @@ export function CarMedia({ car, locale, eager = false, sizes = '(max-width: 720p
   if (!car.image) {
     return (
       <div className="no-photo" role="img" aria-label={`${carNameText(car, locale)} — ${dict(locale).car.noPhoto}`} data-no-photo="true">
-        {car.body !== 'pickup' ? <BodyIcon body={car.body} /> : null}
+        {!['pickup','wagon'].includes(car.body??'') ? <BodyIcon body={car.body} /> : null}
         <span>{dict(locale).car.noPhoto}</span>
       </div>
     );

@@ -9,14 +9,16 @@ const require=createRequire(import.meta.url);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const recBytes=readFileSync(path.join(root,'buyer-decision/release/P1-RELEASE-U12-CEO3-R8-CORR2.json')), rec=JSON.parse(recBytes);
 const T=require(path.join(root,'buyer-decision/transport/reco.js')),ds=T.loadAcceptedDataset(path.join(root,rec.dataset.path));
-const p2Bytes=readFileSync('data/registry/catalogue-serving.release.json'),p2=JSON.parse(p2Bytes);
+const p2Bytes=readFileSync('tests/fixtures/p2-pinned/be08d092efe2/catalogue-serving.release.json'),p2=JSON.parse(p2Bytes);
 const byId=new Map(ds.U.models.map(m=>[m.id,m]));
 const pickups=['byd/shark-6-dmo','chevrolet/s10-max','jac/t6','rely/r8','riddara/rd6'];
 const ids=r=>[r.hero?.id,...(r.alternatives??[]).map(x=>x.id),r.less?.id,...(r.no_match?.nearest_above??[]).map(x=>x.id)].filter(Boolean);
 test('CORR2 exact record/data/engine, every runtime hash, no mismatched P2 binding or sidecar price',()=>{
  assert.equal(sha(recBytes),'8cceb955d0f269ea2b111c9fd0226431e3d063703b02e9b5190d8e6b6addea3e');
- assert.equal(sha(p2Bytes),'c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d');assert.equal(p2.revision,'be08d092efe2');
- assert.equal(rec.p2_input.files['catalogue-serving.release.json'],sha(p2Bytes));assert.equal(rec.p2_input.revision,p2.revision);assert.equal(rec.status,'CANDIDATE (not accepted: needs the release authority)');
+ // Historic CORR2 source was c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d; fixture is its exact 47-source-value privacy derivative.
+ assert.equal(sha(p2Bytes),'bb625daa29f60d628fb75f0e607a6ced736b6be2f10c9f8cf5ee6c1623f488e0');assert.equal(p2.revision,'be08d092efe2');
+ assert.equal(rec.p2_input.files['catalogue-serving.release.json'],'c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d');
+ const fixtureText=p2Bytes.toString('utf8');for(const [urn,n] of Object.entries({"urn:carindexed:evidence:ci-p2-20270101-03": 23, "urn:carindexed:evidence:ci-p2-20270101-01": 14, "urn:carindexed:evidence:ci-p2-20270101-02": 10}))assert.equal(fixtureText.split(urn).length-1,n,urn);assert.equal(rec.p2_input.revision,p2.revision);assert.equal(rec.status,'CANDIDATE (not accepted: needs the release authority)');
  for(const f of Object.values(rec.files)){const b=readFileSync(path.join(root,f.path));assert.equal(sha(b),f.sha256);assert.equal(b.length,f.bytes);}
  assert.equal(T.ENGINE_VERSION,'E6.3-2026-12-31');assert.equal(ds.sha256,'99ee6b84eec8b7f90c3819ef45f710dfba1695d395e5a205d10e44e65211bc7b');
  assert.equal(ds.U.models.length,430);assert.equal(ds.U.meta.models_in_universe,429);assert.equal(ds.U.meta.models_priced_in_universe,394);

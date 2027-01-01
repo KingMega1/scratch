@@ -19,7 +19,7 @@
       "models": 283,
       "id_accepted": 283,
       "price_accepted": 216,
-      "price_tier_a": 133,
+      "price_tier_a": 132,
       "price_source_dated": 124,
       "market_status_official": 37,
       "specs_accepted": 200,
@@ -17346,60 +17346,52 @@
           "source": "inputs/registration_models.csv (Vehicle_Registration_Explorer)"
         },
         "price": {
-          "price_from": 784900,
+          "price_from": 804900,
           "model_year": 2027,
-          "tier": "A",
+          "tier": "B",
           "effective_date": null,
-          "date_basis": "SOURCE_PRINTED_DATE",
-          "as_of": "2026-11-02",
-          "issuer": "Mansour / Chevrolet",
-          "evidence_url": "https://drive.google.com/file/d/1ldx0Wa23sDo2y9dz-446YIDStey5Na8h/view",
+          "date_basis": "SOURCE_REPORT_DATE",
+          "as_of": "2026-12-30",
+          "issuer": "Al Mansour / Chevrolet (reported distributor list)",
+          "evidence_url": "https://www.shorouknews.com/news/view.aspx?cdate=09112026&id=e66de8c9-0310-4cfd-ae7c-cee0c1233234 | https://www.youm7.com/story/2026/11/10/شيفرولية-ترفع-أسعار-أوبترا-موديل-2027-فى-مصر-و804-9/7613504",
           "trims": [
             {
               "model_year": 2027,
               "label": "LS",
-              "price_egp": 784900,
-              "tier": "A",
+              "price_egp": 804900,
+              "tier": "B",
               "effective_date": null,
-              "date_basis": "SOURCE_PRINTED_DATE",
-              "as_of": "2026-11-02",
-              "issuer": "Mansour / Chevrolet",
-              "evidence_url": "https://drive.google.com/file/d/1ldx0Wa23sDo2y9dz-446YIDStey5Na8h/view",
-              "price_id": "ceo1102-074",
-              "source_type": "Official Pricelist",
-              "source_carrier": "CEO-supplied screenshot of branded price list",
-              "source_sha256": "6837674f5d8861f6fc42029cbc1639882db385c8863776222be0e7545fbd5975",
-              "confirmation_status": "CEO_CONFIRMED",
-              "confirmation_authority": "Moustafa Megahed / CEO instruction in CEO Strategy 2026-11-02",
-              "ledger_row_id": "CEO1102-074",
-              "printed_date": "2026-10-27"
+              "date_basis": "SOURCE_REPORT_DATE",
+              "as_of": "2026-12-30",
+              "issuer": "Al Mansour / Chevrolet (reported distributor list)",
+              "evidence_url": "https://www.shorouknews.com/news/view.aspx?cdate=09112026&id=e66de8c9-0310-4cfd-ae7c-cee0c1233234 | https://www.youm7.com/story/2026/11/10/شيفرولية-ترفع-أسعار-أوبترا-موديل-2027-فى-مصر-و804-9/7613504",
+              "price_id": "4a772c514529",
+              "source_report_date": "2026-11-09",
+              "source_observation_id": "ceo1102-074",
+              "confirmation_status": "P2_SCOPED_REVIEW_ACCEPTED",
+              "source_type": "Reported distributor price list"
             },
             {
               "model_year": 2027,
               "label": "LT",
-              "price_egp": 809900,
-              "tier": "A",
+              "price_egp": 829900,
+              "tier": "B",
               "effective_date": null,
-              "date_basis": "SOURCE_PRINTED_DATE",
-              "as_of": "2026-11-02",
-              "issuer": "Mansour / Chevrolet",
-              "evidence_url": "https://drive.google.com/file/d/1ldx0Wa23sDo2y9dz-446YIDStey5Na8h/view",
-              "price_id": "ceo1102-075",
-              "source_type": "Official Pricelist",
-              "source_carrier": "CEO-supplied screenshot of branded price list",
-              "source_sha256": "6837674f5d8861f6fc42029cbc1639882db385c8863776222be0e7545fbd5975",
-              "confirmation_status": "CEO_CONFIRMED",
-              "confirmation_authority": "Moustafa Megahed / CEO instruction in CEO Strategy 2026-11-02",
-              "ledger_row_id": "CEO1102-075",
-              "printed_date": "2026-10-27"
+              "date_basis": "SOURCE_REPORT_DATE",
+              "as_of": "2026-12-30",
+              "issuer": "Al Mansour / Chevrolet (reported distributor list)",
+              "evidence_url": "https://www.shorouknews.com/news/view.aspx?cdate=09112026&id=e66de8c9-0310-4cfd-ae7c-cee0c1233234 | https://www.youm7.com/story/2026/11/10/شيفرولية-ترفع-أسعار-أوبترا-موديل-2027-فى-مصر-و804-9/7613504",
+              "price_id": "7410a7f2e85f",
+              "source_report_date": "2026-11-09",
+              "source_observation_id": "ceo1102-075",
+              "confirmation_status": "P2_SCOPED_REVIEW_ACCEPTED",
+              "source_type": "Reported distributor price list"
             }
           ],
-          "printed_date": "2026-10-27",
-          "confirmation_status": "CEO_CONFIRMED",
-          "source_type": "Official Pricelist",
-          "source_sha256": "6837674f5d8861f6fc42029cbc1639882db385c8863776222be0e7545fbd5975",
-          "price_scope": "confirmed_intake_trim_cohort",
-          "release_id": "P2-CEO-CONFIRMED-20261102-R1"
+          "source_report_date": "2026-11-09",
+          "price_scope": "P2_scoped_dual_source_fallback",
+          "confirmation_status": "P2_SCOPED_REVIEW_ACCEPTED",
+          "source_type": "Reported distributor price list"
         },
         "specs": {
           "boot_l": [
@@ -29763,7 +29755,7 @@
           "date_basis": "SOURCE_STATED",
           "as_of": "2026-10-15",
           "issuer": "GB Auto official distributor list (CEO-supplied)",
-          "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
           "trims": [
             {
               "model_year": 2026,
@@ -29774,7 +29766,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             },
             {
@@ -29786,19 +29778,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
-              "powertrain": "Petrol"
-            },
-            {
-              "model_year": 2026,
-              "label": "Wagon Blaze",
-              "price_egp": 1200000,
-              "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
-              "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             },
             {
@@ -29810,7 +29790,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             },
             {
@@ -29822,19 +29802,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
-              "powertrain": "Petrol"
-            },
-            {
-              "model_year": 2026,
-              "label": "Wagon Redline",
-              "price_egp": 1400000,
-              "tier": "A",
-              "effective_date": "2026-10-15",
-              "date_basis": "SOURCE_STATED",
-              "as_of": "2026-10-15",
-              "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             },
             {
@@ -29846,7 +29814,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             },
             {
@@ -29858,7 +29826,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Petrol"
             }
           ],
@@ -30177,7 +30145,7 @@
           "date_basis": "SOURCE_STATED",
           "as_of": "2026-10-15",
           "issuer": "GB Auto official distributor list (CEO-supplied)",
-          "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
           "trims": [
             {
               "model_year": 2025,
@@ -30188,7 +30156,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             },
             {
@@ -30200,7 +30168,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             },
             {
@@ -30212,7 +30180,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             },
             {
@@ -30224,7 +30192,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             }
           ],
@@ -30339,7 +30307,7 @@
           "date_basis": "SOURCE_STATED",
           "as_of": "2026-10-15",
           "issuer": "GB Auto official distributor list (CEO-supplied)",
-          "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
           "trims": [
             {
               "model_year": 2025,
@@ -30350,7 +30318,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             },
             {
@@ -30362,7 +30330,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             },
             {
@@ -30374,7 +30342,7 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "Electric"
             }
           ],
@@ -30844,7 +30812,7 @@
           "date_basis": "SOURCE_STATED",
           "as_of": "2026-10-15",
           "issuer": "GB Auto official distributor list (CEO-supplied)",
-          "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
           "trims": [
             {
               "model_year": 2025,
@@ -30855,12 +30823,12 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "hybrid",
               "plug_in": false,
               "powertrain_source": {
                 "wording": "SANTA FE MX5 1.6T EXECUTIVE HEV RWD",
-                "url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-03",
                 "sha256": "45e574f64406098920a99d8e16b7545920474262af0d03bc954ce3724d9b1ddf",
                 "rule": "VP-1"
               }
@@ -30874,12 +30842,12 @@
               "date_basis": "SOURCE_STATED",
               "as_of": "2026-10-15",
               "issuer": "GB Auto official distributor list (CEO-supplied)",
-              "evidence_url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
               "powertrain": "hybrid",
               "plug_in": false,
               "powertrain_source": {
                 "wording": "SANTA FE MX5 1.6T CALLIGRAPHY HEV AWD",
-                "url": "https://drive.google.com/file/d/1mvAbzBvYGYKLtVlxEf3T0sIHgOpo3iLH/view?usp=drivesdk",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-03",
                 "sha256": "45e574f64406098920a99d8e16b7545920474262af0d03bc954ce3724d9b1ddf",
                 "rule": "VP-1"
               }
@@ -56245,7 +56213,7 @@
           "date_basis": "SOURCE_PRINTED_DATE",
           "as_of": "2026-11-18",
           "issuer": "MANEAST / SOUEAST CEO-supplied list",
-          "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
           "trims": [
             {
               "model_year": 2027,
@@ -56256,7 +56224,7 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "Petrol"
             }
           ],
@@ -56403,7 +56371,7 @@
             "unit": "",
             "applicability": "petrol trims (Soueast Egypt (issuer logo not shown) price list)",
             "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
+            "source": "urn:carindexed:evidence:ci-p2-20270101-02"
           }
         ],
         "brochures": [],
@@ -56488,7 +56456,7 @@
           "date_basis": "SOURCE_PRINTED_DATE",
           "as_of": "2026-11-18",
           "issuer": "MANEAST / SOUEAST CEO-supplied list",
-          "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
           "trims": [
             {
               "model_year": 2027,
@@ -56499,12 +56467,12 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "petrol",
               "plug_in": false,
               "powertrain_source": {
                 "wording": "GASOLINE-POWERED VEHICLES: S06 Highline 1.5L Turbo",
-                "url": "https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-02",
                 "sha256": "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562",
                 "rule": "VP-1"
               }
@@ -56518,7 +56486,7 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "petrol",
               "plug_in": false,
               "powertrain_source": {
@@ -56542,31 +56510,12 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "petrol",
               "plug_in": false,
               "powertrain_source": {
                 "wording": "GASOLINE-POWERED VEHICLES: S06 Premium 1.6L Turbo",
-                "url": "https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view",
-                "sha256": "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562",
-                "rule": "VP-1"
-              }
-            },
-            {
-              "model_year": 2027,
-              "label": "DM Intelligent 1.5L Turbo PHEV",
-              "price_egp": 1689000,
-              "tier": "A",
-              "effective_date": null,
-              "date_basis": "SOURCE_PRINTED_DATE",
-              "as_of": "2026-11-18",
-              "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
-              "powertrain": "phev",
-              "plug_in": true,
-              "powertrain_source": {
-                "wording": "PLUG-IN HYBRID VEHICLES (PHEV): S06DM Intelligent",
-                "url": "https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-02",
                 "sha256": "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562",
                 "rule": "VP-1"
               }
@@ -56576,13 +56525,6 @@
         },
         "specs": {
           "boot_l": [
-            {
-              "value": "907",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
             {
               "value": "486",
               "unit": "",
@@ -56595,7 +56537,7 @@
             {
               "value": "FWD",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline, Premium",
+              "applicability": "market trim pages: Highline, Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
@@ -56604,7 +56546,7 @@
             {
               "value": "1500",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline",
+              "applicability": "market trim pages: Highline",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             },
@@ -56618,13 +56560,6 @@
           ],
           "fuel_tank_l": [
             {
-              "value": "60",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
-            {
               "value": "57",
               "unit": "",
               "applicability": "market trim pages: Highline, Premium",
@@ -56633,13 +56568,6 @@
             }
           ],
           "ground_clearance_mm": [
-            {
-              "value": "145",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
             {
               "value": "190",
               "unit": "",
@@ -56650,37 +56578,30 @@
           ],
           "height_mm": [
             {
-              "value": "1690",
-              "unit": "",
-              "applicability": "market trim pages: DM, Premium",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
-            {
               "value": "1685",
               "unit": "",
               "applicability": "market trim pages: Highline",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6"
+            },
+            {
+              "value": "1690",
+              "unit": "",
+              "applicability": "market trim pages: Premium",
+              "issuer": "ContactCars+Hatla2ee",
+              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
           ],
           "length_mm": [
             {
               "value": "4616",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline, Premium",
+              "applicability": "market trim pages: Highline, Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
           ],
           "power_hp": [
-            {
-              "value": "355",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
             {
               "value": "156",
               "unit": "",
@@ -56709,19 +56630,12 @@
             {
               "value": "5",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline, Premium",
+              "applicability": "market trim pages: Highline, Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
           ],
           "torque_nm": [
-            {
-              "value": "530",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
             {
               "value": "230",
               "unit": "",
@@ -56739,13 +56653,6 @@
           ],
           "transmission": [
             {
-              "value": "Automatic",
-              "unit": "",
-              "applicability": "market trim pages: DM",
-              "issuer": "ContactCars+Hatla2ee",
-              "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
-            },
-            {
               "value": "DCT",
               "unit": "",
               "applicability": "market trim pages: Highline, Premium",
@@ -56757,7 +56664,7 @@
             {
               "value": "2720",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline, Premium",
+              "applicability": "market trim pages: Highline, Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
@@ -56766,20 +56673,13 @@
             {
               "value": "1910",
               "unit": "",
-              "applicability": "market trim pages: DM, Highline, Premium",
+              "applicability": "market trim pages: Highline, Premium",
               "issuer": "ContactCars+Hatla2ee",
               "source": "https://www.contactcars.com/en/new-cars/soueast-s_06/1bab410868c6 | https://www.contactcars.com/en/new-cars/soueast-s_06/50166ab19c79 | https://www.contactcars.com/en/new-cars/soueast-s_06/7623c28b58a5"
             }
           ]
         },
         "warranty": [
-          {
-            "value": "6 years / 150000 km; battery 8 years / 160000 km",
-            "unit": "",
-            "applicability": "S06 DM PHEV (Soueast Egypt (issuer logo not shown) price list)",
-            "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
-          },
           {
             "value": "6 years / 150000 km",
             "unit": "",
@@ -56792,7 +56692,7 @@
             "unit": "",
             "applicability": "petrol trims (Soueast Egypt (issuer logo not shown) price list)",
             "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
+            "source": "urn:carindexed:evidence:ci-p2-20270101-02"
           }
         ],
         "brochures": [],
@@ -56856,9 +56756,7 @@
           "PB-2 CONFLICT: EgyCar=1510000;Hatla2ee=1510000"
         ],
         "powertrains": [
-          "petrol",
-          "hybrid",
-          "phev"
+          "petrol"
         ],
         "powertrains_correction": {
           "rc1": [
@@ -56866,12 +56764,12 @@
             "petrol"
           ],
           "to": [
-            "petrol",
-            "hybrid",
-            "phev"
+            "petrol"
           ],
-          "rule": "VP-2",
-          "basis": "AT-39 version powertrains from accepted price lists (registry/version_powertrains_20261108.csv)"
+          "split_children": [
+            "soueast/s-06-dm"
+          ],
+          "basis": "accepted P2 trims/powertrain_class: petrol"
         }
       }
     },
@@ -56923,7 +56821,7 @@
           "date_basis": "SOURCE_PRINTED_DATE",
           "as_of": "2026-11-18",
           "issuer": "MANEAST / SOUEAST CEO-supplied list",
-          "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
           "trims": [
             {
               "model_year": 2027,
@@ -56934,7 +56832,7 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "Petrol"
             },
             {
@@ -56946,7 +56844,7 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "Petrol"
             }
           ],
@@ -57096,7 +56994,7 @@
             "unit": "",
             "applicability": "petrol trims (Soueast Egypt (issuer logo not shown) price list)",
             "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
+            "source": "urn:carindexed:evidence:ci-p2-20270101-02"
           }
         ],
         "brochures": [],
@@ -57212,7 +57110,7 @@
           "date_basis": "SOURCE_PRINTED_DATE",
           "as_of": "2026-11-18",
           "issuer": "MANEAST / SOUEAST CEO-supplied list",
-          "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
           "trims": [
             {
               "model_year": 2027,
@@ -57223,12 +57121,12 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "phev",
               "plug_in": true,
               "powertrain_source": {
                 "wording": "PLUG-IN HYBRID VEHICLES (PHEV): S08DM Intelligent",
-                "url": "https://drive.google.com/file/d/1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe/view",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-02",
                 "sha256": "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562",
                 "rule": "VP-1"
               }
@@ -57242,7 +57140,7 @@
             "unit": "",
             "applicability": "all trims, PHEV (Soueast Egypt (issuer logo not shown) price list)",
             "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
+            "source": "urn:carindexed:evidence:ci-p2-20270101-02"
           }
         ],
         "brochures": [],
@@ -57325,7 +57223,7 @@
           "date_basis": "SOURCE_PRINTED_DATE",
           "as_of": "2026-11-18",
           "issuer": "MANEAST / SOUEAST CEO-supplied list",
-          "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
           "trims": [
             {
               "model_year": 2027,
@@ -57336,7 +57234,7 @@
               "date_basis": "SOURCE_PRINTED_DATE",
               "as_of": "2026-11-18",
               "issuer": "MANEAST / SOUEAST CEO-supplied list",
-              "evidence_url": "https://drive.google.com/file/d/1EXsdvbaiE8vMm1jF0ex0fTIV46zQc1ZJ/view",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
               "powertrain": "Petrol"
             }
           ],
@@ -57465,7 +57363,7 @@
             "unit": "",
             "applicability": "petrol trims (Soueast Egypt (issuer logo not shown) price list)",
             "issuer": "Soueast Egypt (issuer logo not shown)",
-            "source": "drive:1J0jxomzyG9QwYyfRg0bCBQ9acAVkjMIe"
+            "source": "urn:carindexed:evidence:ci-p2-20270101-02"
           }
         ],
         "brochures": [],
@@ -64280,7 +64178,7 @@
       "retained_in_p2": true
     }
   ],
-  "revision": "be08d092efe2",
+  "revision": "6ff1611f4889",
   "market_additions": [
     {
       "p1_id": null,
@@ -81681,6 +81579,302 @@
       },
       "missing_evidence": [
         "NO_ACCEPTED_PRICE",
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000429",
+      "identity": "soueast/s-06-dm",
+      "site_slug": "soueast-s-06-dm",
+      "brand": "Soueast",
+      "model": "S06 DM",
+      "universe": "P2_SPLIT",
+      "parent": "soueast/s-06",
+      "body": "suv",
+      "powertrains": [
+        "phev"
+      ],
+      "evidence": [
+        "Exact independently reviewed Egypt identity: https://www.soueast-egypt.com/models/S06-dm",
+        "Independent P2 accepted exact identity scope only; internal receipt held in private contract."
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": {
+          "segment": null,
+          "length_mm": "4616",
+          "basis": "length_mm accepted (see specs)",
+          "confidence": "HIGH"
+        },
+        "price": {
+          "price_from": 1689000,
+          "model_year": 2027,
+          "tier": "A",
+          "effective_date": null,
+          "date_basis": "SOURCE_PRINTED_DATE",
+          "as_of": "2026-11-18",
+          "issuer": "MANEAST / SOUEAST CEO-supplied list",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
+          "trims": [
+            {
+              "model_year": 2027,
+              "label": "Intelligent",
+              "price_egp": 1689000,
+              "tier": "A",
+              "effective_date": null,
+              "date_basis": "SOURCE_PRINTED_DATE",
+              "as_of": "2026-11-18",
+              "issuer": "MANEAST / SOUEAST CEO-supplied list",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-01",
+              "powertrain": "phev",
+              "plug_in": true,
+              "powertrain_source": {
+                "wording": "PLUG-IN HYBRID VEHICLES (PHEV): S06DM Intelligent",
+                "url": "urn:carindexed:evidence:ci-p2-20270101-02",
+                "sha256": "2adfa42e9105ed3cbc6bfd1056dce18dd69ce0f30e44f780d505116c2a0e0562",
+                "rule": "VP-1"
+              }
+            }
+          ],
+          "powertrain_basis": "model has a single accepted powertrain (specs powertrain_class or P2 identity decision)"
+        },
+        "specs": {
+          "battery_kwh": [
+            {
+              "value": "19.4",
+              "unit": "kWh",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "engine": [
+            {
+              "value": "1.5TD hybrid",
+              "unit": "",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "ev_range_km": [
+            {
+              "value": "114",
+              "unit": "km",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "height_mm": [
+            {
+              "value": "1690",
+              "unit": "mm",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "length_mm": [
+            {
+              "value": "4616",
+              "unit": "mm",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "range_cycle": [
+            {
+              "value": "NEDC",
+              "unit": "",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "wheelbase_mm": [
+            {
+              "value": "2720",
+              "unit": "mm",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ],
+          "width_mm": [
+            {
+              "value": "1910",
+              "unit": "mm",
+              "applicability": "exact Egypt model page (model scope only; no grade/MY assertion)",
+              "issuer": "SOUEAST Egypt",
+              "source": "https://www.soueast-egypt.com/models/S06-dm"
+            }
+          ]
+        },
+        "warranty": null,
+        "brochures": [],
+        "logo": null,
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": []
+      },
+      "missing_evidence": [
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_OFFICIAL_LOGO",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000430",
+      "identity": "hyundai/i30-station-wagon",
+      "site_slug": "hyundai-i30-station-wagon",
+      "brand": "Hyundai",
+      "model": "i30 Station Wagon",
+      "universe": "P2_SPLIT",
+      "parent": "hyundai/i30",
+      "body": "wagon",
+      "powertrains": [],
+      "evidence": [
+        "Exact independently reviewed Egypt identity: https://hyundai-egypt.net/models/i30-station-wagon/",
+        "Independent P2 accepted exact identity scope only; internal receipt held in private contract."
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": null,
+        "price": {
+          "price_from": 1200000,
+          "model_year": 2026,
+          "tier": "A",
+          "effective_date": "2026-10-15",
+          "date_basis": "SOURCE_STATED",
+          "as_of": "2026-10-15",
+          "issuer": "GB Auto official distributor list (CEO-supplied)",
+          "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03",
+          "trims": [
+            {
+              "model_year": 2026,
+              "label": "Blaze",
+              "price_egp": 1200000,
+              "tier": "A",
+              "effective_date": "2026-10-15",
+              "date_basis": "SOURCE_STATED",
+              "as_of": "2026-10-15",
+              "issuer": "GB Auto official distributor list (CEO-supplied)",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03"
+            },
+            {
+              "model_year": 2026,
+              "label": "Redline",
+              "price_egp": 1400000,
+              "tier": "A",
+              "effective_date": "2026-10-15",
+              "date_basis": "SOURCE_STATED",
+              "as_of": "2026-10-15",
+              "issuer": "GB Auto official distributor list (CEO-supplied)",
+              "evidence_url": "urn:carindexed:evidence:ci-p2-20270101-03"
+            }
+          ]
+        },
+        "specs": null,
+        "warranty": null,
+        "brochures": [],
+        "logo": {
+          "src": "/media/p2/brands/hyundai.png",
+          "credit": "Logo: Wikimedia Commons (Public domain)",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hyundai_Motor_Company_logo.svg/1280px-Hyundai_Motor_Company_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "e9d207d5667deda1907b6caf8d5a0e57e253ba4851f03559c4574a87a4846c36",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1280,
+            "height": 165,
+            "served_file_sha256": "3c30fd648f04a34844bff7c4e1952f6d7bb5cd89ad437b47028f3f447fb37b0f",
+            "alt_en": "Hyundai logo",
+            "alt_ar": "شعار هيونداي"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": []
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_SPECS",
+        "NO_OFFICIAL_BROCHURE",
+        "NO_VERIFIED_HERO_IMAGE",
+        "NO_VERIFIED_WARRANTY",
+        "GENERATION_UNKNOWN"
+      ]
+    },
+    {
+      "p1_id": null,
+      "p2_model_id": "m_000431",
+      "identity": "cadillac/escalade-iql",
+      "site_slug": "cadillac-escalade-iql",
+      "brand": "Cadillac",
+      "model": "Escalade IQL",
+      "universe": "P2_SPLIT",
+      "parent": "cadillac/escalade-iq",
+      "body": "suv",
+      "powertrains": [
+        "ev"
+      ],
+      "evidence": [
+        "Exact independently reviewed Egypt identity: https://news.gmegypt.com/en/home/newsroom.detail.html/Pages/news/eg/en/2026/Cadillac-Returns-to-Egypt-with-a-Luxury-Portfolio",
+        "Independent P2 accepted exact identity scope only; internal receipt held in private contract."
+      ],
+      "accepted": {
+        "market_status": "unverified",
+        "size_class": null,
+        "price": null,
+        "specs": null,
+        "warranty": null,
+        "brochures": [],
+        "logo": {
+          "src": "/media/p2/brands/cadillac.png",
+          "credit": "commons.wikimedia.org",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Cadillac_Logo_2021.svg",
+          "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cadillac_Logo_2021.svg/1920px-Cadillac_Logo_2021.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "flags": [],
+          "status": "ACCEPT",
+          "quality_class": "HQ",
+          "sha256": "e17fa11abeacebaa53d0e3ac70f6ad083f0057848cbc7b47bc76f1cc618132d1",
+          "meta": {
+            "view_angle": "logo",
+            "color": null,
+            "setting": "logo",
+            "people": false,
+            "model_year": null,
+            "trim": null,
+            "width": 1920,
+            "height": 786,
+            "served_file_sha256": "41f62d11e0f3f9bfec329a8fd4f76177db8d220fd25e85f06b0f73497f4c0b78",
+            "alt_en": "Cadillac logo",
+            "alt_ar": "شعار كاديلاك"
+          }
+        },
+        "hero_image": null,
+        "gallery": [],
+        "conflicts": []
+      },
+      "missing_evidence": [
+        "NO_ACCEPTED_PRICE",
+        "NO_ACCEPTED_SPECS",
         "NO_OFFICIAL_BROCHURE",
         "NO_VERIFIED_HERO_IMAGE",
         "NO_VERIFIED_WARRANTY",

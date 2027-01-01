@@ -67,7 +67,7 @@ export default async function Cars({ params, searchParams }: P) {
         <div className="filter-row">
           <span className="label">{t.compare.rows.body}</span>
           <Link prefetch={false} className="chip" href={href(locale, q, { body: undefined })} aria-current={!q.body ? 'true' : undefined}>{c.all}</Link>
-          {(['suv', 'sedan', 'hatch', 'mpv', 'pickup'] as const).map(b => (
+          {(['suv', 'sedan', 'hatch', 'wagon', 'mpv', 'pickup'] as const).map(b => (
             <Link prefetch={false} key={b} className="chip" href={href(locale, q, { body: b })} aria-current={q.body === b ? 'true' : undefined}>{t.body[b]}</Link>
           ))}
         </div>

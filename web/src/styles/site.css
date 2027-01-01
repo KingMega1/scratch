@@ -311,6 +311,14 @@ html[lang='ar'] .result-group h2 { text-transform: none; letter-spacing: 0; }
 @keyframes sk { to { background-position: -200% 0; } }
 
 .prose { max-width: 68ch; }
+/* Editorial evidence guide only: let the source table extend beyond the reading column on desktop.
+   On phones keep the table container inside the viewport and scroll its columns, not the page. */
+.ci-guide-wide-table { width: min(740px, calc(100vw - 2 * var(--gutter))); margin-inline: calc((100% - min(740px, calc(100vw - 2 * var(--gutter)))) / 2); }
+.ci-guide-table-hint { display: none; }
+@media (max-width: 680px) {
+  .ci-guide-table-hint { display: block; }
+}
+
 .prose p { margin: 0 0 14px; }
 .breadcrumb { font-size: 13px; margin-block-end: 12px; color: var(--ci-semantic-text-secondary); }
 .breadcrumb a { color: var(--ci-semantic-text-link); }
@@ -619,9 +627,9 @@ body:has(.consent[data-consent]) .gf { padding-block-end: 60vh; }
 }
 /* The normal mobile header has six visible items. On phones <=360px compact the spacing, not the touch targets. */
 @media (max-width: 360px) {
-  body:has(.fmc-shell) .gh-row { gap: 6px; padding-inline: 8px; }
-  body:has(.fmc-shell) .gh-logo img { height: 16px; }
-  body:has(.fmc-shell) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
-  body:has(.fmc-shell) .gh-tools { gap: 4px; }
-  body:has(.fmc-shell) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
+  body:has(.fmc-shell, article.prose) .gh-row { gap: 6px; padding-inline: 8px; }
+  body:has(.fmc-shell, article.prose) .gh-logo img { height: 16px; }
+  body:has(.fmc-shell, article.prose) .gh-beta { margin-inline-start: 0; padding-inline: 4px; font-size: 10px; }
+  body:has(.fmc-shell, article.prose) .gh-tools { gap: 4px; }
+  body:has(.fmc-shell, article.prose) .lang { min-width: 44px; min-height: 44px; padding-inline: 6px; font-size: 11px; justify-content: center; }
 }

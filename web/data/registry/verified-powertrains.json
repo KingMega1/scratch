@@ -2,11 +2,11 @@
  "schema": "carindex.verified_powertrains/v1",
  "source": {
   "serving_path": "vehicle-data/views/catalogue-serving.release.json",
-  "serving_sha256": "c2e724b34973589054310f92be6916ffa1f7e2c3470710b3cd86d441be8b777d",
+  "serving_sha256": "8d92a32fbb5c21e4a1844667c072084607994771c68c07b63a5187b84cb7b59d",
   "evidence_path": "data/registry/bev-model-evidence.json",
-  "evidence_sha256": "a9ac6568592295d41b7665ac4a6776bf7b97caaa892dfd603d7d174effc21bb4",
+  "evidence_sha256": "adfa09a25869dca9272133669e5b98a61bc6f3ef9ac9666a3e6099070fa82b9c",
   "serving_release_id": "P2-CEO-CONFIRMED-20261102-R1",
-  "serving_revision": "be08d092efe2",
+  "serving_revision": "6ff1611f4889",
   "vp1_csv": "vehicle-data/registry/version_powertrains_20261108.csv",
   "vp1_sha256": "1cd36c1ea540909f6343995c0f9d79f7f3facdec24839746a0810618446fd20c",
   "audited_against": "p1-accepted/U12-CEO3-R5 recommendation_view.json"
@@ -16,8 +16,8 @@
   "r5_trims": 807,
   "bev_trim": 55,
   "bev_model_single": 85,
-  "other_known": 280,
-  "unknown": 378,
+  "other_known": 277,
+  "unknown": 381,
   "conflict": 9,
   "r5_typed_ev_but_not_bev": [
    "arcfox/alpha-s5 | Air | 2026 | verdict conflict",
@@ -76,10 +76,10 @@
   ]
  },
  "website_category": {
-  "models_in_category": 85,
+  "models_in_category": 86,
   "by_trim": 37,
   "by_model_single_version": 15,
-  "by_model_only_no_versions": 33,
+  "by_model_only_no_versions": 34,
   "model_only_blocked_no_evidence": [
    "arcfox/alpha-s5",
    "arcfox/alpha-t5",
@@ -2714,22 +2714,12 @@
     },
     {
      "year": 2026,
-     "label": "Wagon Blaze",
-     "pt": "petrol"
-    },
-    {
-     "year": 2026,
      "label": "Hatchback Redline",
      "pt": "petrol"
     },
     {
      "year": 2026,
      "label": "Fastback Redline",
-     "pt": "petrol"
-    },
-    {
-     "year": 2026,
-     "label": "Wagon Redline",
      "pt": "petrol"
     },
     {
@@ -5150,7 +5140,6 @@
   "soueast/s-06": {
    "slug": "soueast-s06",
    "modelPts": [
-    "hybrid",
     "petrol"
    ],
    "trims": [
@@ -5168,11 +5157,6 @@
      "year": 2027,
      "label": "Premium 1.6L Turbo",
      "pt": "petrol"
-    },
-    {
-     "year": 2027,
-     "label": "DM Intelligent 1.5L Turbo PHEV",
-     "pt": "phev"
     }
    ],
    "siblings": [
@@ -5388,7 +5372,6 @@
   "toyota/corolla": {
    "slug": "toyota-corolla",
    "modelPts": [
-    "hybrid",
     "petrol"
    ],
    "trims": [
@@ -8182,6 +8165,56 @@
     "diesel"
    ],
    "trims": [],
+   "siblings": []
+  },
+  "soueast/s-06-dm": {
+   "slug": "soueast-s-06-dm",
+   "modelPts": [
+    "phev"
+   ],
+   "trims": [
+    {
+     "year": 2027,
+     "label": "Intelligent",
+     "pt": "phev"
+    }
+   ],
+   "siblings": [
+    "Intelligent"
+   ]
+  },
+  "hyundai/i30-station-wagon": {
+   "slug": "hyundai-i30-station-wagon",
+   "modelPts": [],
+   "trims": [
+    {
+     "year": 2026,
+     "label": "Blaze",
+     "pt": null
+    },
+    {
+     "year": 2026,
+     "label": "Redline",
+     "pt": null
+    }
+   ],
+   "siblings": [
+    "Blaze",
+    "Redline"
+   ]
+  },
+  "cadillac/escalade-iql": {
+   "slug": "cadillac-escalade-iql",
+   "modelPts": [
+    "ev"
+   ],
+   "trims": [],
+   "bevEvidence": {
+    "status": "CONFIRMED_BEV",
+    "urls": [
+     "https://news.gmegypt.com/en/home/newsroom.detail.html/Pages/news/eg/en/2026/Cadillac-Returns-to-Egypt-with-a-Luxury-Portfolio"
+    ]
+   },
    "siblings": []
   }
  }
