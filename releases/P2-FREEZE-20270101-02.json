@@ -1,0 +1,54 @@
+{
+  "schema": "carindex.p2.freeze-receipt/v2",
+  "cairo_date": "2027-01-01",
+  "snapshot_scope": "GA+W9+W10 accepted integrated public-safe serving snapshot",
+  "data_commit": "24578a07483e7da9093b5dc49fb88b9f859f4355",
+  "artifact_path": "web/data/registry/catalogue-serving.release.json",
+  "serving_revision": "1646947f7e4c",
+  "serving_byte_sha256": "4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14",
+  "serving_bytes": 3384759,
+  "serving_blob_sha": "b957c502e8e22a6004d7fd2cec3c92090c3d1547",
+  "primary_entries": 283,
+  "market_additions": 150,
+  "total_records": 433,
+  "canonical_repository": "KingMega1/scratch",
+  "serving_branch": "main",
+  "legacy_native_factory_branch_head": "7a9eb01c0806bb78beb7ddbf5d370fc30cdd9bf0",
+  "owner": "Suzy — acting Ops Controller (standing user authority)",
+  "builder_identity": "UNAVAILABLE exact current builder ID; historical acceptance is attributed to existing owner receipts, not a new pickup",
+  "independent_reviewer": "Existing independent P2/P1/P5 reviewers per AT174; current audit is metadata-only, no builder self-approval",
+  "acceptance_source": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+  "production_receipt": {
+    "deployment": "dpl_FiHNx8Zqqy9d3qpeAwopwN5UJrTh",
+    "exact_GO": "1Jan10:37Cairo per owner receipt",
+    "observed_live": "1Jan10:39Cairo; READY/production/exactSHA/aliases freshly verified by this audit"
+  },
+  "tests": {
+    "this_executor": {
+      "full_original_serving_bytes_rehashed": true,
+      "revision_parsed": true,
+      "canonical_regression_rerun": false,
+      "new_fact_acceptance": false
+    },
+    "owner_reported": {
+      "CI": "https://github.com/KingMega1/scratch/actions/runs/53110551447",
+      "unit": 235,
+      "browser": 387,
+      "FMC": "18+18",
+      "production_guards": 8,
+      "independent_P5_checks": 115,
+      "native_P2": "205full+19focused for W10 reported",
+      "status": "Attributed exact owner/reviewer reports, no broad rerun by this audit"
+    }
+  },
+  "private_native": {
+    "revision": "1646947f7e4c",
+    "private_native_hash": "f34a164e26deaa429fdffe95a0834923e662215e6442020d84be0d770d76ced5",
+    "private_hash_source": "Published safe delta pin, not independently downloaded full private native dataset",
+    "independent_receipt_hash": "c1788117cd3f4b5e50de911b37af0fb70eee56e30d512f599d5e791fa5b97bb7",
+    "note": "Private-native hash differs from public-safe serving hash above. Do not publish private full data or treat hashes as Git commits."
+  },
+  "publication_branch": "chatgpt/p2-media-support-20261103",
+  "metadata_only": true,
+  "new_release_or_production_action": false
+}
