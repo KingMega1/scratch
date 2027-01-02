@@ -32,11 +32,10 @@ export default async function FindMyCarPage({ params, searchParams }: P) {
   const sp = await searchParams;
   const r = typeof sp.r === 'string' && /^[A-Za-z0-9_-]{1,4000}$/.test(sp.r) ? sp.r : null;
   return (
-    <div className="wrap section fmc-shell" style={{ paddingBlockStart: 32 }} data-fmc-status={status.status} data-engine-version={status.engine_version ?? ''} data-universe-version={status.universe_version ?? ''}
+    <div className="wrap section fmc-shell"  data-fmc-status={status.status} data-engine-version={status.engine_version ?? ''} data-universe-version={status.universe_version ?? ''}
       data-transport-version={status.status === 'ready' ? status.transport_version : ''} data-release={status.status === 'ready' ? status.record : ''}>
       <TrackOnMount event="fmc_view" props={{}} />
-      <h1 className="h-page">{f.h1}</h1>
-      <p className="lede">{f.lede}</p>
+      {status.status !== 'ready' ? <><h1 className="h-page">{f.h1}</h1><p className="lede">{f.lede}</p></> : null}
       {status.status === 'ready' ? (
         <FindMyCar locale={locale} initialCopy={uiCopy(locale)} shareToken={r} identityEnabled={identity().enabled()} leadsEnabled={leadsEnabled()} leadEmail={leadEmailEnabled()} site={{ carPage: f.carPage, compareOnSite: f.compareOnSite, notOnSite: f.notOnSite, loading: f.loading, error: f.error, retry: f.retry }} />
       ) : (

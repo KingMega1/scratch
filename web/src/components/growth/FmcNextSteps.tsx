@@ -10,8 +10,8 @@ import LeadForm from './LeadForm';
 /* The last block of a Find My Car result: request (official price, brochure, test drive), keep/share, feedback.
    Site-owned (P5) copy; the P1 result above it is unchanged. */
 type Car = { id: string; label: string; slug: string | null };
-export default function FmcNextSteps({ locale, leadsOn, emailOn = false, cars, resultId, shareR, mode }: {
-  locale: Locale; leadsOn: boolean; emailOn?: boolean; cars: Car[]; resultId: string | null; shareR: string | null; mode: string | null;
+export default function FmcNextSteps({ locale, leadsOn, emailOn = false, cars, resultId, shareR, mode, onRefine }: {
+  locale: Locale; leadsOn: boolean; emailOn?: boolean; cars: Car[]; resultId: string | null; shareR: string | null; mode: string | null; onRefine?:()=>void;
 }) {
   const g = growth(locale).next;
   const [open, setOpen] = useState(false);
@@ -29,9 +29,9 @@ export default function FmcNextSteps({ locale, leadsOn, emailOn = false, cars, r
   return (
     <section className="fmc-next" aria-labelledby="fmc-next-h" data-fmc-next="true">
       <h2 id="fmc-next-h" className="h3">{g.h}</h2>
-      <p className="small">{leadsOn ? g.sub : g.subOff}</p>
 
-      <div className="note-card fmc-next-request" data-fmc-request={leadsOn ? 'on' : 'off'}>
+
+      <div className="note-card fmc-next-request" data-fmc-request={leadsOn ? 'on' : 'off'} hidden={!leadsOn}>
         <h3>{g.requestH}</h3>
         {leadsOn ? <>
           <p className="small">{g.requestBody}</p>
@@ -51,14 +51,14 @@ export default function FmcNextSteps({ locale, leadsOn, emailOn = false, cars, r
         </div>
       </div>
 
-      <Feedback locale={locale} resultId={resultId} heroId={hero?.id ?? null} mode={mode} />
+      <Feedback locale={locale} resultId={resultId} heroId={hero?.id ?? null} mode={mode} onRefine={onRefine}/>
     </section>
   );
 }
 
-function Feedback({ locale, resultId, heroId, mode }: { locale: Locale; resultId: string | null; heroId: string | null; mode: string | null }) {
+function Feedback({ locale, resultId, heroId, mode, onRefine }: { locale: Locale; resultId: string | null; heroId: string | null; mode: string | null; onRefine?:()=>void }) {
   const g = growth(locale).next;
-  const [useful, setUseful] = useState<boolean | null>(null);
+  const [useful, setUseful] = useState<boolean | 'partial' | null>(null);
   const [reasons, setReasons] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
   const send = (u: boolean, rs: string[]) => {
@@ -69,11 +69,13 @@ function Feedback({ locale, resultId, heroId, mode }: { locale: Locale; resultId
   if (sent) return <div className="note-card fmc-feedback" data-fmc-feedback="sent"><p role="status">{g.fbThanks}</p></div>;
   return (
     <div className="note-card fmc-feedback" data-fmc-feedback="open">
-      <h3>{g.fbH}</h3>
+      <h3>{locale==='ar'?'الاختيارات قريبة من توقعاتك؟':'Are these options close to what you expected?'}</h3>
       <div className="chips">
         <button className="chip" type="button" aria-pressed={useful === true} onClick={() => send(true, [])}>{g.fbYes}</button>
+        {onRefine?<button className="chip" type="button" aria-pressed={useful==='partial'} onClick={()=>setUseful('partial')}>{locale==='ar'?'جزئياً':'Partly'}</button>:null}
         <button className="chip" type="button" aria-pressed={useful === false} onClick={() => setUseful(false)}>{g.fbNo}</button>
       </div>
+      {(useful===false||useful==='partial')&&onRefine?<div><button className="btn btn-primary btn-sm" type="button" onClick={onRefine}>{locale==='ar'?'عدّل طلبك':'Refine requirements'}</button></div>:null}
       {useful === false ? <>
         <p className="small">{g.fbWhy}</p>
         <div className="chips">{FB_REASONS.map(r => <button key={r} className="chip" type="button" aria-pressed={reasons.includes(r)} onClick={() => setReasons(x => (x.includes(r) ? x.filter(y => y !== r) : [...x, r]))}>{g.fbReasons[r]}</button>)}</div>

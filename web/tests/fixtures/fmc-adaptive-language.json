@@ -1,0 +1,668 @@
+[
+  {
+    "id": "hard-bev-en",
+    "locale": "en",
+    "text": "Fully electric only, not hybrid, maximum EGP 650,000, small city hatchback",
+    "expect": {
+      "pt": "bev",
+      "budget": 650000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "hard-bev-ar",
+    "locale": "ar",
+    "text": "عايز عربية كهربا فقط مش هايبرد لحد 650 الف",
+    "expect": {
+      "pt": "bev",
+      "budget": 650000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "hard-bev-alone",
+    "locale": "en",
+    "text": "Only fully electric, max 1.5m",
+    "expect": {
+      "pt": "bev",
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "hard-bev-ar-nonly",
+    "locale": "ar",
+    "text": "مش عايز غير عربية كهربا",
+    "expect": {
+      "pt": "bev"
+    }
+  },
+  {
+    "id": "hard-bev-ar-complete",
+    "locale": "ar",
+    "text": "كهرباء بالكامل لحد مليون ونص",
+    "expect": {
+      "pt": "bev",
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "hard-bev-en-percent",
+    "locale": "en",
+    "text": "100% electric car, EGP 2m max",
+    "expect": {
+      "pt": "bev",
+      "budget": 2000000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "not-bev-en",
+    "locale": "en",
+    "text": "I don't want a fully electric car",
+    "expect": {
+      "pt": "no_ev"
+    }
+  },
+  {
+    "id": "not-bev-ar",
+    "locale": "ar",
+    "text": "مش عايز عربية كهربا",
+    "expect": {
+      "pt": "no_ev"
+    }
+  },
+  {
+    "id": "soft-ev-en",
+    "locale": "en",
+    "text": "Prefer electric but petrol is fine",
+    "expect": {
+      "pt": "ev"
+    }
+  },
+  {
+    "id": "soft-ev-ar",
+    "locale": "ar",
+    "text": "لو كهربا كويس بس بنزين عادي",
+    "expect": {
+      "pt": "ev"
+    }
+  },
+  {
+    "id": "open-ev-ar",
+    "locale": "ar",
+    "text": "معنديش مانع في الكهربا",
+    "expect": {
+      "pt": "open"
+    }
+  },
+  {
+    "id": "uncertain-ev-ar",
+    "locale": "ar",
+    "text": "مش متأكد من الكهربا",
+    "expect": {
+      "pt": null
+    }
+  },
+  {
+    "id": "uncertain-ev-en",
+    "locale": "en",
+    "text": "Not sure about electric vehicles",
+    "expect": {
+      "pt": null
+    }
+  },
+  {
+    "id": "hard-petrol-ar",
+    "locale": "ar",
+    "text": "عايز بنزين بس مش هايبرد",
+    "expect": {
+      "pt": "petrol"
+    }
+  },
+  {
+    "id": "fuel-economy-ar",
+    "locale": "ar",
+    "text": "الأهم عندي البنزين واستهلاك قليل",
+    "expect": {
+      "prioritiesIncludes": "economy",
+      "pt": null
+    }
+  },
+  {
+    "id": "charger-not-negation",
+    "locale": "ar",
+    "text": "عايز عربية كهربا بس مفيش شحن في البيت",
+    "expect": {
+      "pt": "ev",
+      "charging": "no_home"
+    }
+  },
+  {
+    "id": "charging-en",
+    "locale": "en",
+    "text": "Fully electric only, can charge at home, max 2m",
+    "expect": {
+      "pt": "bev",
+      "charging": "home",
+      "budget": 2000000
+    }
+  },
+  {
+    "id": "conflict-pt-ar",
+    "locale": "ar",
+    "text": "لازم كهربا بس مش عايز كهربا",
+    "expect": {
+      "clarify": "pt"
+    }
+  },
+  {
+    "id": "conflict-pt-en",
+    "locale": "en",
+    "text": "Electric only, petrol only, max 2m",
+    "expect": {
+      "clarify": "pt"
+    }
+  },
+  {
+    "id": "seven-hard-ar",
+    "locale": "ar",
+    "text": "محتاج عربية 7 راكب لحد 2.5 مليون",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "seven-hard-en",
+    "locale": "en",
+    "text": "Family SUV 7 seats maximum 2500000 EGP",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "seven-negated-ar",
+    "locale": "ar",
+    "text": "مش عايز 7 كراسي، 5 كفاية",
+    "expect": {
+      "seats": 5
+    }
+  },
+  {
+    "id": "seven-negated-en",
+    "locale": "en",
+    "text": "Don't need 7 seats, 5 is enough",
+    "expect": {
+      "seats": 5
+    }
+  },
+  {
+    "id": "seat-conflict",
+    "locale": "ar",
+    "text": "لازم 7 كراسي ومش عايز 7 كراسي",
+    "expect": {
+      "clarify": "seats"
+    }
+  },
+  {
+    "id": "budget-around-ar",
+    "locale": "ar",
+    "text": "عايز عربية في حدود مليون ونص",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "budget-cap-ar",
+    "locale": "ar",
+    "text": "مليون ونص بس حدي الاقصى",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "budget-k",
+    "locale": "ar",
+    "text": "ميزانيتي 650k",
+    "expect": {
+      "budget": 650000
+    }
+  },
+  {
+    "id": "range-en",
+    "locale": "en",
+    "text": "Budget from 1.2 to 1.5 million EGP",
+    "expect": {
+      "budget": 1500000,
+      "budgetMin": 1200000,
+      "budgetMode": "range"
+    }
+  },
+  {
+    "id": "brands-only-ar",
+    "locale": "ar",
+    "text": "مش عايز غير BYD",
+    "expect": {
+      "brandsOnly": [
+        "byd"
+      ]
+    }
+  },
+  {
+    "id": "brands-only-union",
+    "locale": "ar",
+    "text": "BYD بس أو MG",
+    "expect": {
+      "brandsOnly": [
+        "byd",
+        "mg"
+      ]
+    }
+  },
+  {
+    "id": "brands-soft-en",
+    "locale": "en",
+    "text": "I like Toyota, but other brands are fine",
+    "expect": {
+      "brandsPrefer": [
+        "toyota"
+      ]
+    }
+  },
+  {
+    "id": "brands-exclude-ar",
+    "locale": "ar",
+    "text": "مش عايز MG",
+    "expect": {
+      "brandsExclude": [
+        "mg"
+      ]
+    }
+  },
+  {
+    "id": "chinese-soft-ar",
+    "locale": "ar",
+    "text": "لو مش صيني يكون أفضل",
+    "expect": {
+      "chinese": "prefer_not"
+    }
+  },
+  {
+    "id": "chinese-hard-ar",
+    "locale": "ar",
+    "text": "مش عايز صيني",
+    "expect": {
+      "chinese": "exclude"
+    }
+  },
+  {
+    "id": "named-models-ar",
+    "locale": "ar",
+    "text": "Toyota Corolla ولا Hyundai Elantra",
+    "expect": {
+      "shortlist": [
+        "toyota/corolla",
+        "hyundai/elantra"
+      ],
+      "comparison": true
+    }
+  },
+  {
+    "id": "named-models-en",
+    "locale": "en",
+    "text": "Compare Hyundai Tucson and Kia Sportage",
+    "expect": {
+      "shortlist": [
+        "hyundai/tucson",
+        "kia/sportage"
+      ],
+      "comparison": true
+    }
+  },
+  {
+    "id": "reference-negated",
+    "locale": "ar",
+    "text": "عايز عربية زي Tucson مش Sportage",
+    "expect": {
+      "reference": [
+        "hyundai/tucson"
+      ],
+      "avoid": [
+        "kia/sportage"
+      ]
+    }
+  },
+  {
+    "id": "family-ambiguous-ar",
+    "locale": "ar",
+    "text": "عايز عربية لمراتي وولادي لحد 1.5 مليون",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max",
+      "seats": null
+    }
+  },
+  {
+    "id": "conditional-charger-en",
+    "locale": "en",
+    "text": "If I can charge at home I would like electric, not sure yet",
+    "expect": {
+      "pt": null,
+      "charging": "uncertain"
+    }
+  },
+  {
+    "id": "brand-floor-not-exclusion",
+    "locale": "ar",
+    "text": "مش عايز أقل من تويوتا",
+    "expect": {
+      "unresolved": true
+    }
+  },
+  {
+    "id": "open-fully-electric-en",
+    "locale": "en",
+    "text": "I am open to fully electric cars, but not exclusively",
+    "expect": {
+      "pt": "open"
+    }
+  },
+  {
+    "id": "prefer-fully-electric-en",
+    "locale": "en",
+    "text": "I prefer fully electric, but petrol is fine",
+    "expect": {
+      "pt": "ev"
+    }
+  },
+  {
+    "id": "unrelated-word-no-ev",
+    "locale": "en",
+    "text": "Only every other brand, budget 1.5m",
+    "expect": {
+      "pt": null
+    }
+  },
+  {
+    "id": "uncertain-budget-not-fuel",
+    "locale": "en",
+    "text": "Fully electric only, not sure about budget",
+    "expect": {
+      "pt": "bev"
+    }
+  },
+  {
+    "id": "explicit-cap-beats-around-en",
+    "locale": "en",
+    "text": "Around 1.5 million, but maximum 1.6 million",
+    "expect": {
+      "budget": 1600000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "explicit-cap-beats-around-ar",
+    "locale": "ar",
+    "text": "في حدود مليون ونص بس حدّي الاقصى 1.6 مليون",
+    "expect": {
+      "budget": 1600000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "home-charger-not-ban",
+    "locale": "en",
+    "text": "No home charger, prefer electric",
+    "expect": {
+      "pt": "ev",
+      "charging": "no_home"
+    }
+  },
+  {
+    "id": "hard-ev-petrol-open-conflict",
+    "locale": "en",
+    "text": "Fully electric only, petrol is fine",
+    "expect": {
+      "clarify": "pt"
+    }
+  },
+  {
+    "id": "review-cap-ar",
+    "locale": "ar",
+    "text": "عايز كهربا وبس، مش هايبرد ولا بنزين، سقف المبلغ مليون جنيه",
+    "expect": {
+      "pt": "bev",
+      "budget": 1000000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-target-ceiling-ar",
+    "locale": "ar",
+    "text": "مليون ونص تقريبا لكن مستحيل أعدي ١٧٠٠٠٠٠ جنيه، عربية عائلية",
+    "expect": {
+      "budget": 1700000,
+      "budgetMode": "max",
+      "budgetTarget": 1500000
+    }
+  },
+  {
+    "id": "review-seven-persons-ar",
+    "locale": "ar",
+    "text": "لازم عربية تشيل سبعة أشخاص",
+    "expect": {
+      "seats": 7
+    }
+  },
+  {
+    "id": "review-conditional-bev-ar",
+    "locale": "ar",
+    "text": "عايز عربية كهربا ١٠٠٪ بس لو مفيش عادي بنزين لحد ٢ مليون",
+    "expect": {
+      "pt": "bev",
+      "conditionalFallback": "petrol",
+      "budget": 2000000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-cap-aqsa-ar",
+    "locale": "ar",
+    "text": "أقصى حاجة ١٥٠٠٠٠٠ جنيه",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-cap-last-ar",
+    "locale": "ar",
+    "text": "آخرها ١.٥ مليون جنيه",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-cap-suffix-ar",
+    "locale": "ar",
+    "text": "٢ مليون فوق كده لأ",
+    "expect": {
+      "budget": 2000000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-seven-adult-ar",
+    "locale": "ar",
+    "text": "محتاج عربية تكفي ٧ أفراد",
+    "expect": {
+      "seats": 7
+    }
+  },
+  {
+    "id": "review-seven-passengers-ar",
+    "locale": "ar",
+    "text": "عايز عربية تشيل ٧ ركاب",
+    "expect": {
+      "seats": 7
+    }
+  },
+  {
+    "id": "review-seven-chair-ar",
+    "locale": "ar",
+    "text": "لازم ٧ كراسي",
+    "expect": {
+      "seats": 7
+    }
+  },
+  {
+    "id": "review-negated-seven-ar",
+    "locale": "ar",
+    "text": "مش عايز عربية تشيل سبعة أشخاص، ٥ كراسي كفاية",
+    "expect": {
+      "seats": 5
+    }
+  },
+  {
+    "id": "review-fallback-prohibited-ar",
+    "locale": "ar",
+    "text": "عايز عربية كهربا ١٠٠٪ بس لو مفيش مش عايز بنزين لحد ٢ مليون",
+    "expect": {
+      "pt": "bev",
+      "conditionalFallback": null
+    }
+  },
+  {
+    "id": "review-terminal-budget-only-ar",
+    "locale": "ar",
+    "text": "ميزانيتي مليون ونص بس",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-terminal-budget-approx-ar",
+    "locale": "ar",
+    "text": "ميزانيتي حوالي مليون ونص بس",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "review-budget-conjunction-ar",
+    "locale": "ar",
+    "text": "ميزانيتي مليون ونص بس عايز عربية عائلية",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "review-terminal-budget-only-en",
+    "locale": "en",
+    "text": "My budget is 1.5m only",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-terminal-budget-approx-en",
+    "locale": "en",
+    "text": "My budget is around 1.5m only",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "review-soft-preference-after-budget-ar",
+    "locale": "ar",
+    "text": "ميزانيتي مليون ونص وافضل عربية تويوتا بس",
+    "expect": {
+      "budget": 1500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "review-coordinated-negation-ar",
+    "locale": "ar",
+    "text": "مش عايز عربية كهربائية ولا سبع كراسي، 5 كفاية، سقف المبلغ مليون جنيه",
+    "expect": {
+      "pt": "no_ev",
+      "seats": 5,
+      "budget": 1000000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-coordinated-negation-en",
+    "locale": "en",
+    "text": "I do not want electric or seven seats, 5 seats is enough, maximum 1.5m",
+    "expect": {
+      "pt": "no_ev",
+      "seats": 5,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-positive-seven-after-exclusion-ar",
+    "locale": "ar",
+    "text": "مش عايز عربية كهربائية، لازم سبع كراسي، سقف المبلغ 2.5 مليون جنيه",
+    "expect": {
+      "pt": "no_ev",
+      "seats": 7,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-cap-clause-ar",
+    "locale": "ar",
+    "text": "لازم عربية تشيل سبعة أشخاص، ميزانيتي 2.5 مليون بس، مش عايز صيني",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-cap-clause-en",
+    "locale": "en",
+    "text": "I need seven seats, my budget is 2.5m only, no electric cars",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "max"
+    }
+  },
+  {
+    "id": "review-soft-budget-clause-ar",
+    "locale": "ar",
+    "text": "لازم سبع كراسي، ميزانيتي حوالي 2.5 مليون بس، مش عايز صيني",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "around"
+    }
+  },
+  {
+    "id": "review-conjunction-not-cap-ar",
+    "locale": "ar",
+    "text": "ميزانيتي 2.5 مليون بس عايز عربية تشيل سبعة أشخاص",
+    "expect": {
+      "seats": 7,
+      "budget": 2500000,
+      "budgetMode": "around"
+    }
+  }
+]

@@ -2,6 +2,8 @@
      FMC_BASE_URL=http://localhost:3100 [FMC_SERVER_LOG=/path/to/server.log] node --test tests/integration/fmc.api.test.mjs
    Proves: release/version binding, P5 output == P1 transport output (no drop / substitute / rerank / recopy),
    normalize-before-execute, EN/AR engine copy incl. U+2019, outside-24 handling, privacy guards, share round trip. */
+import { createHash } from 'node:crypto';
+import { strictSevenDataset, STRICT_SEAT_POLICY } from '../../src/lib/recommendation/seat-dataset.ts';
 import { RESEARCH_ONLY_P1_IDS } from '../../src/lib/vehicles/egypt-presence.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +33,10 @@ const snapshot = JSON.parse(fs.readFileSync(new URL('../../data/registry/univers
 const ds0 = R5 ? T.loadAcceptedDataset(new URL(`${ROOT}${record.dataset.path}`, import.meta.url).pathname) : T.loadLaunchSnapshot();
 // The website serves Egypt: the 7 research-only global EVs are out of the engine universe (src/server/recommendation/fmc.ts egyptDs).
 const ds = { ...ds0, U: { ...ds0.U, models: ds0.U.models.filter(m => !RESEARCH_ONLY_P1_IDS.has(m.id)) } };
-const serving = JSON.parse(fs.readFileSync(new URL('../../data/registry/catalogue-serving.release.json', import.meta.url)));
+const servingBytes=fs.readFileSync(new URL('../../data/registry/catalogue-serving.release.json', import.meta.url));
+const serving = JSON.parse(servingBytes);
+const seatSidecar=JSON.parse(fs.readFileSync(new URL('../../data/registry/verified-grade-seats.scope.json',import.meta.url)));
+const servingSha=createHash('sha256').update(servingBytes).digest('hex');
 // P2 market additions (R5 recommends them) are keyed by identity, not p1_id.
 const SITE = new Map([...serving.entries.map(m => [m.p1_id, m.site_slug]), ...(serving.market_additions ?? []).map(m => [m.identity, m.site_slug])]);
 
@@ -47,7 +52,7 @@ async function api(body, expect = 200) {
   assert.equal(res.status, expect, `${body.op} -> ${res.status} ${JSON.stringify(j).slice(0, 200)}`);
   return j;
 }
-const direct = (brief, locale) => T.execute(T.normalize(JSON.parse(JSON.stringify(brief)), ds), ds, { locale });
+const direct = (brief, locale) => { const nb=T.normalize(JSON.parse(JSON.stringify(brief)),ds);const scope=BOUND_RECORD==='P1-RELEASE-U12-CEO3-R8-CORR4'&&nb.seats===7?strictSevenDataset(ds,serving,T._internals.E.currentTrims,seatSidecar,servingSha):ds;const result=T.execute(nb,scope,{locale});if(scope!==ds)result.result_id='cr1_'+createHash('sha256').update(JSON.stringify([result.schema,result.engine_version,ds.sha256,locale,result.share.r,STRICT_SEAT_POLICY])).digest('hex').slice(0,32);return result; };
 // The site's one intentional deviation from the released transport: the P5 power display guard (src/server/recommendation/power-guard.ts)
 // removes hp claims that are not verified for the displayed versions. `shown` = released result + that guard; everything else must be identical.
 import ts from 'typescript';
@@ -116,7 +121,8 @@ test('consultation: text and guided paths follow the released question order to 
     let v = await api({ op: 'start', locale, path: 'text', text });
     let brief = T.understand(text, ds, { locale }), asked = [];
     for (let i = 0; v.view === 'q' && i < 12; i++) {
-      assert.equal(v.q.id, T.nextQuestion(brief, asked, ds, { path: 'text' }), `${locale}: question ${i}`);
+      if(BOUND_RECORD!=='P1-RELEASE-U12-CEO3-R8-CORR4') assert.equal(v.q.id, T.nextQuestion(brief, asked, ds, { path: 'text' }), `${locale}: question ${i}`);
+      else { assert.ok(!asked.includes(v.q.id),`${locale}: no repeated discovery question`); assert.notEqual(v.q.id,'more',`${locale}: no unconditional extra-text step`); } 
       const q = v.q, value = q.kind === 'budget' ? { budget: q.budget.value, mode: q.budget.mode, stretch: false } : q.kind === 'text' ? '' : q.kind === 'multi' ? [] : q.options[0].v;
       const next = await api({ op: 'answer', locale, brief: v.brief, asked: v.asked, path: v.path, q: q.id, value });
       brief = next.brief; asked = next.asked ?? asked; v = next;

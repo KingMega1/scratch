@@ -1,0 +1,143 @@
+{
+  "schema": "carindexed.p5.verified-grade-seat-scope.v1",
+  "review_date": "2027-01-02",
+  "scope": "Hard seating eligibility only; exact independently P2-accepted grade/current cohort, no price/MY/availability alteration; bound_price_egp is identity check only. No transfer across labels, model IDs or years.",
+  "p2_serving_sha256": "4098f67c0d5041bb9e28cc37e4b4ae8947a621aba0e744f763e9c55881121b14",
+  "p2_release_id": "P2-CEO-CONFIRMED-20261102-R1",
+  "p2_revision": "1646947f7e4c",
+  "p1_dataset_sha256": "ffd0df1d4a5eaa78168ed972d9a217920b142814c6cca7e8e4a95b3bbb7d604b",
+  "accepted_count": 13,
+  "held_count": 2,
+  "rows": [
+    {
+      "p1_id": "peugeot/5008",
+      "p2_model_id": "m_000014",
+      "grade": "Allure",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 2275000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-01"
+    },
+    {
+      "p1_id": "peugeot/5008",
+      "p2_model_id": "m_000014",
+      "grade": "GT",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 2575000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-02"
+    },
+    {
+      "p1_id": "jetour/x90-plus",
+      "p2_model_id": "m_000170",
+      "grade": "FL Luxury",
+      "model_year": null,
+      "grade_id": "ceo1102-056",
+      "bound_price_egp": 1560000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-03"
+    },
+    {
+      "p1_id": "jetour/x70-plus-ckd",
+      "p2_model_id": "m_000169",
+      "grade": "FL Luxury",
+      "model_year": null,
+      "grade_id": "ceo1102-053",
+      "bound_price_egp": 1275000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-04"
+    },
+    {
+      "p1_id": "mitsubishi/xpander",
+      "p2_model_id": "m_000217",
+      "grade": "Premium Line",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 1475000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-07"
+    },
+    {
+      "p1_id": "mitsubishi/xpander",
+      "p2_model_id": "m_000217",
+      "grade": "High Line",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 1390000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-08"
+    },
+    {
+      "p1_id": "mitsubishi/xpander",
+      "p2_model_id": "m_000217",
+      "grade": "Mid Line",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 1300000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-09"
+    },
+    {
+      "p1_id": "skoda/kodiaq",
+      "p2_model_id": "m_000244",
+      "grade": "Selection Suite",
+      "model_year": 2027,
+      "grade_id": null,
+      "bound_price_egp": 3000000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-10"
+    },
+    {
+      "p1_id": "skoda/kodiaq",
+      "p2_model_id": "m_000244",
+      "grade": "Selection Loft",
+      "model_year": 2027,
+      "grade_id": null,
+      "bound_price_egp": 2625000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-11"
+    },
+    {
+      "p1_id": "skoda/kodiaq",
+      "p2_model_id": "m_000244",
+      "grade": "Sportline",
+      "model_year": 2027,
+      "grade_id": null,
+      "bound_price_egp": 3150000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-12"
+    },
+    {
+      "p1_id": "soueast/s-07",
+      "p2_model_id": "m_000248",
+      "grade": "Highline 1.5L Turbo",
+      "model_year": 2027,
+      "grade_id": null,
+      "bound_price_egp": 1415000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-13"
+    },
+    {
+      "p1_id": "soueast/s-07",
+      "p2_model_id": "m_000248",
+      "grade": "Premium 1.6L Turbo",
+      "model_year": 2027,
+      "grade_id": null,
+      "bound_price_egp": 1555000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-14"
+    },
+    {
+      "p1_id": "volkswagen/tayron",
+      "p2_model_id": "m_000268",
+      "grade": "R-Line",
+      "model_year": 2026,
+      "grade_id": null,
+      "bound_price_egp": 2890000,
+      "seats": 7,
+      "evidence_ref": "urn:carindexed:evidence:w3-grade-seats-20270102-15"
+    }
+  ]
+}
