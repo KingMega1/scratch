@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import { evMocks } from './helpers/ev-modules.mjs';
+import { recommendationMocks } from './helpers/ev-modules.mjs';
 import { createRequire } from 'node:module';
 
 const root = new URL('../../', import.meta.url);
@@ -21,7 +21,7 @@ const mocks = {
   '../vehicles/read-model':{vehicles:()=>({get:id=>bySite.get(id)??null}),p1DisplaySlug:id=>slugs.get(id)??null},
   '../http/guard':{log:()=>{}},
   './power-guard':{guardPower:r=>r},'./powertrain-label-guard':{guardPowertrainLabel:r=>r}, // display guard: covered by fmc-power-guard.test.mjs
-  ...evMocks()
+  ...recommendationMocks()
 };
 const code = ts.transpileModule(fs.readFileSync(new URL('src/server/recommendation/fmc.ts',root),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;
 const mod={exports:{}}, require=createRequire(import.meta.url);

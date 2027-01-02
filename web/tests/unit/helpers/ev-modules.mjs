@@ -21,3 +21,13 @@ export const evMocks = () => ({
   '@/lib/recommendation/bev-copy': copy,
   '@/lib/vehicles/egypt-presence': presence,
 });
+
+// Legacy VM harnesses load the actual FMC service; resolve its additional pure modules and pinned data.
+// Keep this separate from evMocks so unrelated catalogue tests retain their existing mock graph.
+export const recommendationMocks = () => ({
+  ...evMocks(),
+  '@/lib/recommendation/intent-boundary': load('src/lib/recommendation/intent-boundary.ts'),
+  '@/lib/recommendation/seat-dataset': load('src/lib/recommendation/seat-dataset.ts'),
+  '@data/registry/catalogue-serving.release.json': JSON.parse(fs.readFileSync(new URL('data/registry/catalogue-serving.release.json', root), 'utf8')),
+  '@data/registry/verified-grade-seats.scope.json': JSON.parse(fs.readFileSync(new URL('data/registry/verified-grade-seats.scope.json', root), 'utf8')),
+});

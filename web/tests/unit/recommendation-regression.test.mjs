@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
-import { evMocks } from './helpers/ev-modules.mjs';
+import { recommendationMocks } from './helpers/ev-modules.mjs';
 const require = createRequire(import.meta.url);
 const dir = 'tests/fixtures/p1-accepted/';
 const manifest = JSON.parse(fs.readFileSync(dir + 'manifest.json'));
@@ -70,7 +70,7 @@ test('API envelope: only known ops, bounded inputs; no free-text field outside s
   assert.equal(C.FmcRequest.safeParse({op:'shared',locale:'en',r:'x'.repeat(4001)}).success,false);
   assert.equal(C.FmcRequest.safeParse({op:'score',locale:'en'}).success,false);
 });
-const F=load('src/server/recommendation/fmc.ts',{'server-only':{},'../p1/release':R,'../vehicles/read-model':{vehicles:()=>({get:()=>null})},'../http/guard':{log:()=>{}},'./power-guard':{guardPower:r=>r},'./powertrain-label-guard':{guardPowertrainLabel:r=>r},...evMocks()});
+const F=load('src/server/recommendation/fmc.ts',{'server-only':{},'../p1/release':R,'../vehicles/read-model':{vehicles:()=>({get:()=>null})},'../http/guard':{log:()=>{}},'./power-guard':{guardPower:r=>r},'./powertrain-label-guard':{guardPowertrainLabel:r=>r},...recommendationMocks()});
 test('result guard refuses version mismatch, stale binding, leaked share keys and leaked buyer text',()=>{
   const binding=R.selectedBinding();assert.equal(binding.record,R.ACCEPTED_R8_CORR4.record);assert.equal(binding.record_sha256,R.ACCEPTED_R8_CORR4_W10.record_sha256);
   const rel=R.verifyRelease(R.releaseRoot(),require,binding);assert.equal(rel.ok,true,rel.error);const T=rel.T,ds=rel.ds;
