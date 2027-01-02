@@ -2215,5 +2215,27 @@
     "13exactnewsource candidates held for scoped review;3byte duplicates rejected as new evidence",
     "Sunny72h native status inaccessible without authenticated Page session",
     "Actual current quota/model/token/cost and current hero count unavailable"
-  ]
+  ],
+  "write_receipts": {
+    "initial_ledger_commit": "4fe55d029304f01addf1b30110eb4f7241ef4134",
+    "initial_exact_readback": true,
+    "status_row": {
+      "task_id": "AT-297",
+      "url": "https://app.notion.com/p/4496811407bc81839574e0f2b3df0199",
+      "created": true,
+      "exact_query_count": 1,
+      "event_type": "BLOCKER",
+      "observed_at_utc": "2027-01-02T13:18:00Z"
+    },
+    "queue": {
+      "url": "https://app.notion.com/p/4136811407bc81d2bc0fe3f64a5959a9",
+      "insert_success": true
+    },
+    "owner_queue": {
+      "url": "https://app.notion.com/p/42d6811407bc81f99f81f895a7ac8bba",
+      "insert_success": true
+    },
+    "direct_notification": false,
+    "actual_delivery_or_answer": "UNAVAILABLE — internal queue save is not delivery"
+  }
 }
