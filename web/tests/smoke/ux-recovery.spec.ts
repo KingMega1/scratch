@@ -6,9 +6,14 @@ const media = JSON.parse(readFileSync('data/registry/media-verified.json', 'utf8
 const logos = JSON.parse(readFileSync('data/registry/brand-logos.json', 'utf8')) as { brands: Record<string, unknown> };
 const release = JSON.parse(readFileSync('data/registry/catalogue-serving.release.json', 'utf8')) as { entries: { site_slug: string; brand: string; accepted?: { hero_image?: { src: string }; logo?: { src: string } } }[] };
 const bid = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-// Served images: P2-accepted hero (serving release) first, else the P5 verified media registry.
+// Served images: P2-accepted hero, accepted display-only overlay, or P5 verified media registry.
+const displayOverlay = JSON.parse(readFileSync('data/registry/media-display-overlay.release.json', 'utf8')) as {
+  entries: { site_slug: string; hero: { status: string; src: string } }[];
+};
 const served = new Map<string, string>(media.entries.map(m => [m.site_slug, m.src]));
 for (const e of release.entries) if (e.accepted?.hero_image?.src) served.set(e.site_slug, e.accepted.hero_image.src);
+// Overlay assets are independently accepted and already pinned by the display-overlay contract tests.
+for (const e of displayOverlay.entries) if (e.hero.status === 'ACCEPT' && e.hero.src) served.set(e.site_slug, e.hero.src);
 const lightOnly = new Set([...(readFileSync('src/server/vehicles/read-model.ts', 'utf8').match(/LIGHT_ONLY_LOGOS = new Set\(\[([^\]]*)\]/)![1].matchAll(/'([^']+)'/g))].map(m => m[1]));
 const p2Logo = new Map<string, string>(); for (const e of release.entries) if (e.accepted?.logo?.src && !p2Logo.has(bid(e.brand))) p2Logo.set(bid(e.brand), e.accepted.logo.src);
 const siteBrands = new Set(release.entries.map(e => bid(e.brand)));
@@ -94,7 +99,17 @@ for (const l of ['en', 'ar'] as const) {
       await page.goto(`/${l}/cars/${slug}`);
       await expect(page.locator(`.cd-media img[data-verified-photo][src="${src}"]`)).toBeVisible();
     }
+    // Regression: a newly accepted overlay must be a verified photo, never selected as unavailable.
+    const s5 = displayOverlay.entries.find(e => e.site_slug === 'arcfox-alpha-s5');
+    expect(s5?.hero.status).toBe('ACCEPT');
+    expect(served.get('arcfox-alpha-s5')).toBe(s5?.hero.src);
+    await page.goto(`/${l}/cars/arcfox-alpha-s5`);
+    await expect(page.locator(`.cd-media img[data-verified-photo][src="${s5?.hero.src}"]`)).toBeVisible();
+    await expect(page.locator('.cd-media [data-no-photo]')).toHaveCount(0);
     const noPhoto = release.entries.find(e => !served.has(e.site_slug))!.site_slug;
+    expect(noPhoto).not.toBe('arcfox-alpha-s5');
+    expect(noPhoto).toBe('arcfox-alpha-t5'); // exact retained HOLD, no accepted overlay or hero
+    expect(served.has(noPhoto)).toBe(false);
     await page.goto(`/${l}/cars/${noPhoto}`); // no verified photo: clean unavailable treatment, no substitute car
     await expect(page.locator('.cd-media [data-no-photo]')).toBeVisible();
     await expect(page.locator('.cd-media img.photo')).toHaveCount(0);
