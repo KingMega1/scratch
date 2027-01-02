@@ -8,7 +8,10 @@ for(const locale of ['en','ar']) test(locale+' displayed result follows replacem
  await page.goto('/'+locale+'/find-my-car?r='+r.result.share.r);
  await expect(page.locator('.fmc-result')).toHaveAttribute('data-universe-version','U12-CEO3-R5-2026-11-08');
  await expect(page.locator('.fmc-result')).toHaveAttribute('data-result-id',r.result.result_id);
- await page.getByRole('button',{name:copy.r_edit,exact:true}).click();
+ const edit = page.locator('.fmc-result .fmc-brief-bar .fmc-head-actions button');
+ await expect(edit).toHaveText(locale==='ar'?'عدّل طلبك ↗':'Edit needs ↗');
+ await expect(edit).toBeVisible();
+ await edit.click();
  await expect(page.locator('.fmc-edit')).toBeVisible();
  // Remove the actual exclusion chip and every selected priority/check in the rendered edit form.
  await page.locator('.fmc-edit .chip').filter({hasText:'Kia'}).click();

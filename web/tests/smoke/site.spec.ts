@@ -602,10 +602,10 @@ test.describe('production-only boundaries (local build, no deploy)',()=>{
   });
 });
 
-/* Find My Car journeys over the bound P1 transport (preview: P1-RELEASE-U12-CEO3-R5). Copy assertions use P1 engine-owned strings verbatim. */
+/* Find My Car journeys over the bound P1 transport. P5 owns visible consultation headings/CTA and disclosure labels; the separate API suite verifies verbatim engine-owned copy. */
 const FMC = {
-  en: { text: 'Family SUV around EGP 2 million, hybrid preferred', summary: 'Here’s what we understood', confirm: 'Yes, show my cars', based: 'Based on your brief' },
-  ar: { text: 'عايز عربية عالية في حدود 2.2 مليون.', summary: 'ده اللي فهمناه', confirm: 'أيوه، وريني العربيات', based: 'على أساس طلبك' },
+  en: { text: 'Family SUV around EGP 2 million, hybrid preferred', summary: 'Requirements & preferences', confirm: 'Show my options →', based: 'Your shortlist', more: 'More criteria' },
+  ar: { text: 'عايز عربية عالية في حدود 2.2 مليون.', summary: 'شروطك وتفضيلاتك', confirm: 'ورّيني الاختيارات ←', based: 'اختياراتك للمقارنة', more: 'احتياجات إضافية' },
 } as const;
 async function answerUntilSummary(page: Page) {
   for (let i = 0; i < 12; i++) {
@@ -630,13 +630,15 @@ async function answerUntilSummary(page: Page) {
 test.describe('find my car (P1 transport)', () => {
   test.setTimeout(90_000);
   for (const l of ['en', 'ar'] as const) {
-    test(`${l}: free text -> questions -> summary -> result, engine copy intact`, async ({ page }, testInfo) => {
+    test(`${l}: free text -> questions -> summary -> result, localized UI and P1 contract intact`, async ({ page }, testInfo) => {
       const errors: string[] = []; page.on('pageerror', e => errors.push(String(e)));
       await page.goto(`/${l}/find-my-car`);
       await page.locator('#fmc-brief').fill(FMC[l].text);
       await page.locator('[data-fmc="go"]').click();
       await answerUntilSummary(page);
       await expect(page.locator('#fmc-s-h')).toHaveText(FMC[l].summary);
+      await expect(page.locator('[data-fmc="confirm"]')).toHaveText(FMC[l].confirm);
+      await expect(page.locator('.fmc-stages [aria-current="step"] bdi')).toHaveText('02');
       await shot(page, `fmc-${l}-summary`, testInfo);
       await page.locator('[data-fmc="confirm"]').click();
       const res = page.locator('.fmc-result');
@@ -644,6 +646,7 @@ test.describe('find my car (P1 transport)', () => {
       await expect(res).toHaveAttribute('data-engine-version', P1B.engine);
       await expect(res).toHaveAttribute('data-universe-version', P1B.universe);
       await expect(page.locator('#fmc-r-h')).toHaveText(FMC[l].based);
+      await expect(page.locator('.fmc-stages [aria-current="step"] bdi')).toHaveText('03');
       await expect(page.locator('.fmc')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
       expect(page.url()).toMatch(/\?r=[A-Za-z0-9_-]+$/);
       expect(decodeURIComponent(page.url())).not.toContain(FMC[l].text);
@@ -695,17 +698,28 @@ test.describe('find my car (P1 transport)', () => {
 test.describe('buyer journey end to end', () => {
   test.setTimeout(90_000);
   for (const l of ['en', 'ar'] as const) {
-    test(`${l}: homepage -> FMC -> result -> car detail, analytics clean`, async ({ page, request }) => {
+    test(`${l}: homepage -> FMC -> result -> car detail, analytics clean`, async ({ page, request }, testInfo) => {
       await page.goto(`/${l}`);
       await page.locator('a[data-cta="hero_fmc"]').click();
       await expect(page).toHaveURL(new RegExp(`/${l}/find-my-car`));
       await page.locator('#fmc-brief').fill(FMC[l].text);
       await page.locator('[data-fmc="go"]').click();
       await answerUntilSummary(page);
+      const initialResponse = page.waitForResponse(r => r.url().includes('/api/v1/recommendation') && r.request().postDataJSON()?.op === 'execute');
       await page.locator('[data-fmc="confirm"]').click();
+      const initialHttp = await initialResponse;
+      expect(initialHttp.ok()).toBeTruthy();
+      const initial = await initialHttp.json();
       const res = page.locator('.fmc-result');
       await expect(res).toBeVisible({ timeout: 20_000 });
-      await expect(res.locator('.fmc-detail h3, .fmc-card').first()).toBeVisible(); // WHY block or equal cards
+      await expect(res).toHaveAttribute('data-result-id', initial.result.result_id);
+      await expect(res.locator('.fmc-detail h3, .fmc-card').first()).toBeVisible(); // existing WHY block or equal-card contract
+      const firstCard = res.locator('.fmc-card').first();
+      await expect(firstCard).toHaveAttribute('data-model-id', initial.result.hero.id);
+      if (initial.result.hero.why?.length) {
+        await expect(firstCard.locator('.fmc-v3-checks')).toBeVisible();
+        await expect(firstCard.locator('.fmc-v3-checks')).toContainText(initial.result.hero.why[0].text);
+      }
       const ev = await page.evaluate(() => (window as unknown as { dataLayer: { event: string; props: Record<string, unknown>; result_id: string | null; engine_version: string | null }[] }).dataLayer);
       const names = ev.map(e => e.event);
       for (const n of ['fmc_view', 'fmc_start', 'fmc_q_answer', 'fmc_summary_confirm', 'fmc_result_view']) expect(names, n).toContain(n);
@@ -719,9 +733,36 @@ test.describe('buyer journey end to end', () => {
       expect(Object.keys(done[0]).filter(k => !k.startsWith('gtm.')).sort()).toEqual(['budget_band', 'event', 'result_count']);
       expect(done[0].budget_band).toMatch(/^(lt_1m|1m_1_5m|1_5m_2_5m|2_5m_4m|gte_4m)$/);
       expect(done[0].result_count).toBe(await page.locator('.fmc-result [data-model-id]').count());
-      // adjusting the budget re-renders results but must not fire the completion event again
-      await page.locator('.fmc-budget-inline .icon-btn').last().click();
-      await expect(page.locator('.fmc-result')).toBeVisible({ timeout: 20_000 });
+      // The result's budget controls are now in a native, user-visible localized disclosure.
+      // Prove the user can reveal and use the actual increment; then wait for the NEW result,
+      // not merely the still-visible old card, before asserting one completion event.
+      const criteria = res.locator('.fmc-brief-bar > details.fmc-more-criteria');
+      const disclosure = criteria.locator(':scope > summary');
+      await expect(disclosure).toHaveText(FMC[l].more);
+      await expect(disclosure).toBeVisible();
+      if (await criteria.getAttribute('open') === null) await disclosure.click();
+      await expect(criteria).toHaveAttribute('open', '');
+      const budgetControls = criteria.locator('.fmc-budget-inline .icon-btn');
+      await expect(budgetControls).toHaveCount(2);
+      const increment = budgetControls.last();
+      await expect(increment).toHaveText('+');
+      await expect(increment).toBeVisible();
+      await shot(page, 'fmc-' + l + '-visible-budget-edit', testInfo);
+      const status = await request.post('/api/v1/recommendation', { data: { op: 'status', locale: l } });
+      expect(status.ok()).toBeTruthy();
+      const step = (await status.json()).copy.step_amount as number;
+      expect(step).toBeGreaterThan(0);
+      const adjustedResponse = page.waitForResponse(r => r.url().includes('/api/v1/recommendation') && r.request().postDataJSON()?.op === 'adjust');
+      await increment.click();
+      const adjustedHttp = await adjustedResponse;
+      expect(adjustedHttp.ok()).toBeTruthy();
+      expect(adjustedHttp.request().postDataJSON().action).toEqual({ kind: 'budget', dir: 1 });
+      const adjusted = await adjustedHttp.json();
+      expect(adjusted.brief.budget).toBe(initial.brief.budget + step);
+      expect(adjusted.result.budget.amount).toBeGreaterThan(initial.result.budget.amount);
+      expect(adjusted.result.result_id).not.toBe(initial.result.result_id);
+      await expect(res).toHaveAttribute('data-result-id', adjusted.result.result_id, { timeout: 20_000 });
+      await expect(res).toBeVisible();
       const after = await page.evaluate(() => (window as unknown as { dataLayer: { event: string }[] }).dataLayer.filter(e => e.event === 'find_my_car_complete').length);
       expect(after).toBe(1);
       expect(JSON.stringify(ev)).not.toMatch(/"(text|free_text|notes|q)"\s*:/);
